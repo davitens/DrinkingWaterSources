@@ -1,0 +1,137 @@
+"""Map of Europe painted municipality by municipality, from the per-country tables data/places_*_communes.csv.
+
+    python build_map.py
+
+Every table has country, lau_id, category, source_url. Municipalities are GISCO LAU 2021 polygons, rasterized to the
+1 km (30 arc-second) grid. Land without a value stays grey. No buffers, no national averages.
+
+Outputs: output/map_europe_lau.png, data/places_communes.gpkg (polygons with source and URL), data/coverage.csv.
+"""
+from pathlib import Path
+
+import geopandas as gpd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.patches import Patch
+import rasterio
+from rasterio import features
+from rasterio.transform import from_origin
+from rasterio.windows import from_bounds
+
+ROOT = Path(__file__).resolve().parent
+LAU = ROOT / "data" / "raw" / "gisco_lau" / "LAU_RG_01M_2021_4326.shp"
+NE = ROOT / "data" / "external" / "ne10m_admin1" / "ne_10m_admin_1_states_provinces.shp"
+POP = ROOT / "data" / "external" / "GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0.tif"
+BOX = (-12, 34, 33, 72)            # lon0, lat0, lon1, lat1
+RES = 1 / 120                      # 30 arc-seconds, ~1 km
+COLOR = {"Groundwater": (44, 123, 182), "Bank filtration": (171, 217, 233), "Surface water": (215, 25, 28),
+         "Mixed": (253, 174, 97), "Desalinated seawater": (106, 61, 154)}
+NO_DATA = (225, 225, 225)
+EUROPE = {"AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR",
+          "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "ME", "MD", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS",
+          "SE", "SI", "SK", "UA", "XK"}
+OUT_OF_SCOPE = {"BY", "MD", "UA"}  # drawn, but not in the dataset's scope (EU27, GB, CH, NO, IS, LI, Western Balkans)
+
+
+def load_tables():
+    # a supply register wins over a single-city statement, which wins over withdrawal-by-location statistics
+    rank = lambda f: 2 if "withdrawal" in f.name else 1 if "cities" in f.name else 0
+    files = sorted((ROOT / "data").glob("places_*_communes.csv"), key=rank)
+    t = pd.concat([pd.read_csv(f, dtype={"lau_id": str}) for f in files], ignore_index=True)
+    t["GISCO_ID"] = t["country"].replace({"GR": "EL"}) + "_" + t["lau_id"]
+    return t.drop_duplicates("GISCO_ID")
+
+
+def load_zones():
+    parts = [gpd.read_file(f) for f in sorted((ROOT / "data").glob("places_*_zones.gpkg"))]
+    return pd.concat(parts, ignore_index=True) if parts else gpd.GeoDataFrame()
+
+
+def read_pop(shape):
+    with rasterio.open(POP) as s:
+        win = from_bounds(*BOX, transform=s.transform)
+        pop = s.read(1, window=win, boundless=True, fill_value=0, out_shape=shape).astype("float64")
+    return np.where(pop > 0, pop, 0)
+
+
+def main():
+    t = load_tables()
+    lau = gpd.read_file(LAU)
+    g = lau.merge(t, on="GISCO_ID", how="left")
+    print("table rows:", len(t), "| matched to a polygon:", int(t["GISCO_ID"].isin(lau["GISCO_ID"]).sum()))
+
+    keep = g[g["category"].notna()]
+    keep[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "year", "basis", "source_url", "geometry"]
+         ].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
+
+    cov = (g.assign(has=g["category"].notna(), pop=g["POP_2021"].fillna(0))
+           .groupby("CNTR_CODE").apply(lambda d: pd.Series({
+               "communes": len(d), "with_source": int(d["has"].sum()),
+               "population": d["pop"].sum(), "population_with_source": d.loc[d["has"], "pop"].sum()}),
+               include_groups=False))
+    cov.loc["ALL"] = cov.sum()
+    cov["population_share"] = (cov["population_with_source"] / cov["population"]).round(3)
+    cov.to_csv(ROOT / "data" / "coverage.csv")
+
+    shape = (round((BOX[3] - BOX[1]) / RES), round((BOX[2] - BOX[0]) / RES))
+    tr = from_origin(BOX[0], BOX[3], RES, RES)
+    ne = gpd.read_file(NE).dissolve("iso_a2")
+    ne = ne[ne.index.isin(EUROPE)]
+    land = features.rasterize(((geom, 1) for geom in ne.geometry), out_shape=shape, transform=tr, fill=0,
+                              dtype="uint8")
+    land |= features.rasterize(((geom, 1) for geom in lau.geometry), out_shape=shape, transform=tr, fill=0,
+                               dtype="uint8")
+    codes = {k: i + 1 for i, k in enumerate(COLOR)}
+    cat = features.rasterize(((geom, codes[c]) for geom, c in zip(keep.geometry, keep["category"])),
+                             out_shape=shape, transform=tr, fill=0, dtype="uint8")
+    zones = load_zones()
+    if len(zones):
+        land |= features.rasterize(((geom, 1) for geom in zones.geometry), out_shape=shape, transform=tr, fill=0,
+                                   dtype="uint8")
+        z = zones[zones["category"].notna()]
+        zcat = features.rasterize(((geom, codes[c]) for geom, c in zip(z.geometry, z["category"])),
+                                  out_shape=shape, transform=tr, fill=0, dtype="uint8")
+        cat = np.where(cat == 0, zcat, cat)
+    pop = read_pop(shape)
+    scope = features.rasterize(((geom, 1) for geom in ne[~ne.index.isin(OUT_OF_SCOPE)].geometry), out_shape=shape,
+                               transform=tr, fill=0, dtype="uint8") == 1
+    grid_share = float(pop[(cat > 0) & scope].sum() / pop[scope].sum())
+
+    img = np.full(shape + (3,), 255, np.uint8)
+    img[land == 1] = NO_DATA
+    for name, code in codes.items():
+        img[cat == code] = COLOR[name]
+
+    fig, ax = plt.subplots(figsize=(9, 9))
+    ax.imshow(img, extent=(BOX[0], BOX[2], BOX[1], BOX[3]), interpolation="nearest", origin="upper")
+    ne.boundary.plot(ax=ax, color="#8a8a8a", linewidth=0.3)
+    ax.set_xlim(BOX[0], BOX[2])
+    ax.set_ylim(BOX[1], BOX[3])
+    ax.set_aspect(1.6)
+    ax.set_axis_off()
+    present = [k for k, code in codes.items() if (cat == code).any()]
+    handles = [Patch(facecolor=np.array(COLOR[k]) / 255, edgecolor="none", label=k) for k in present]
+    handles.append(Patch(facecolor=np.array(NO_DATA) / 255, edgecolor="none", label="No data yet"))
+    ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=8)
+    ax.set_title(f"Main drinking-water source by municipality or supply zone ({grid_share:.0%} of population "
+                 "covered)", loc="left", fontsize=9)
+    fig.text(0.01, 0.02, "Municipalities (GISCO LAU 2021): France SISE-Eaux, Spain SINAC, Norway SSB KOSTRA 11786, "
+             "Switzerland trinkwasser.ch, large cities from utility statements;\n"
+             "by place of abstraction: Germany Regionaldatenbank 32211-01-02-4 (district), Poland GUS BDL P3928 (gmina).\n"
+             "Zones: England water resource zones (Environment Agency), Denmark supply areas (Schullehner 2022), "
+             "Netherlands source areas (RIVM 2026).\n"
+             "Population: GHS-POP 2020. Sources in data/places_communes.gpkg and data/places_*_zones.gpkg.",
+             fontsize=6.5, color="#444444")
+    out = ROOT / "output" / "map_europe_lau.png"
+    fig.savefig(out, dpi=300, bbox_inches="tight")
+    print(cov.loc[cov["with_source"] > 0].to_string())
+    print(f"population covered on the 1 km grid (dataset scope, UK included): {grid_share:.1%} "
+          f"of {pop[scope].sum() / 1e6:.0f} M")
+    print("written:", out)
+
+
+if __name__ == "__main__":
+    main()

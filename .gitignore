@@ -1,0 +1,7 @@
+# raw downloads and large external inputs (see README)
+data/raw/
+data/external/
+# generated, too large for the repository
+data/places_communes.gpkg
+__pycache__/
+*.pyc
