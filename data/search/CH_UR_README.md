@@ -39,7 +39,7 @@ Wasserversorgungen der Gemeinden", and the inspectorate counts "rund 570 Wasserv
 | Confidence (`found` rows) | Rows | Why |
 |---|---|---|
 | `high` | 11 | the source gives a share, or names every intake and all of them are springs/wells |
-| `medium` | 8 | the source says "hauptsächlich"/"grössten Teil" (majority wording), or the statement comes from a 2019–2023 project report or news item rather than this year's consumer information |
+| `medium` | 8 | five rows because the source lists the intakes without shares or uses majority wording ("hauptsächlich", "grössten Teil", "mehrere Quellfassungen") — Altdorf, Schattdorf, Bürglen, Erstfeld, Unterschächen; three because the statement is a 2017–2020 project report or news item rather than this year's consumer information — Silenen, Gurtnellen, Wassen |
 
 **Six of the 20 rows were already in `data/places_ch_communes.csv`** (trinkwasser.ch originals: Bauen, Erstfeld,
 Flüelen, Göschenen, Schattdorf, Seedorf (UR)). They are recorded, not re-researched: `current_category` and
@@ -88,9 +88,11 @@ Leads checked before the municipality pass (7, with verdicts) are in `data/searc
 3. **All 19 values are Groundwater.** That is what the sources say, not a fallback: every intake named in Uri is a
    spring catchment or a groundwater pumping works. If a later pass finds a lake or river intake, this file should be
    corrected per municipality, not smoothed.
-4. **Eight rows are `medium`,** five of them because the wording is a majority ("hauptsächlich", "grössten Teil")
-   and the spring/well split is not published; three because the statement is a project report or a 2019–2023 news
-   item (Gurtnellen 2019, Silenen 2017, Wassen 2020). None of them is a share, so no share was written.
+4. **Eight rows are `medium`:** five because the source lists the intakes without a share or uses majority wording
+   ("hauptsächlich", "grössten Teil", "mehrere Quellfassungen") — Altdorf, Schattdorf, Bürglen, Erstfeld,
+   Unterschächen; three because the statement is an engineering report or a news item of 2017–2020 rather than this
+   year's consumer information — Silenen 2017, Gurtnellen 2019, Wassen 2020. None of them gives a share, so no share
+   was written.
 5. **Municipality names carry the canton** where GISCO does ("Altdorf (UR)", "Bürglen (UR)", "Seedorf (UR)"), as in
    the LAU list; the other 17 are plain.
 6. Populations are GISCO `POP_2021`; the sources quote their own served-inhabitant figures (Altdorf 10,567;

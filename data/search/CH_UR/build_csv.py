@@ -168,10 +168,9 @@ ROWS = [
          found_category="Groundwater", confidence="medium",
          evidence=("“Es umfasst mehrere Quellfassungen, Reservoire in unterschiedlichen Höhenlagen sowie diverse "
                    "Druckreduzierschächte.” (The municipal network comprises several spring catchments, reservoirs at "
-                   "different altitudes and pressure-reducing chambers.) The same message reports that the springs of "
-                   "the supply fall sharply in dry summers (“Die Quellen der Wasserversorgung einen starken "
-                   "Rückgang”), and the municipality's history page states that the historic healing spring now "
-                   "flows into the municipal supply."),
+                   "different altitudes and pressure-reducing chambers.) The same message says what the supply "
+                   "depends on: “Trockenperioden führen dazu, dass Quellschüttungen frühzeitig stark zurückgehen” "
+                   "(dry spells make spring yields fall sharply)."),
          source_name="Gemeinde Unterschächen — Botschaft zur Gemeindeversammlung vom 5. November 2026 (GWP)",
          source_url=("https://www.unterschaechen.ch/files/bilder/Botschaftsbrosch%C3%BCre-"
                      "Gemeindeversammlung-5.-November-2026.pdf"),
