@@ -14,6 +14,7 @@ on:
       - "data/inputs/**"
       - "build_map.py"
       - "build_search.py"
+      - ".github/workflows/rebuild-map.yml"
   workflow_dispatch:
 
 permissions:
