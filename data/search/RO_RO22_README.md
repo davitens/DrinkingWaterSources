@@ -203,8 +203,8 @@ queue and can be picked up there rather than in this file.
 
 ## Found rows re-checked after writing
 
-Each URL was opened again and the quote compared with the page/PDF text — three new rows and
-two older ones:
+Each URL was opened again and the quote compared with the page/PDF text — four new rows and one
+from an earlier pass:
 
 1. **Oraş Ianca (43331)** — CJ Brăila strategy, ch. 2.1.1.2: "prin Sistemul Regional Gropeni se
    preleveaza apa tratata … pentru orasul Ianca cu si un numar de 17 comune", and "sursa de apa:
