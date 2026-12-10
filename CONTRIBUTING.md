@@ -73,6 +73,20 @@ Follow the workflow in `BRIEF.md`:
    mark the rest as described in step 4, and open the pull request anyway. A partial file with honest gaps is useful; a
    country left half-done on a branch is not.
 
+### Minimum work before a pull request
+
+A file where (almost) every row is `not searched (time box)` adds nothing to the map and blocks the region for others.
+Before you open a pull request:
+
+- Search the **20 most populous municipalities** of the file (all of them if fewer) **one by one**, each with at least
+  its water utility's own site and the municipality's site. Record what you found or did not find for each.
+- **Search snippets do not count.** Open the page. If a page or PDF cannot be loaded (too large, 404), look for the same
+  statement elsewhere: the utility's HTML pages, a smaller report, the annual water-quality report, a municipal plan.
+- Large utilities that supply many municipalities (e.g. a metropolitan bulk supplier) usually list the municipalities
+  they serve and their intakes. Use those pages, with `confidence=low` and "utility-level" in `notes`.
+- If after all this fewer than 5 rows are `found`, do **not** merge: leave the pull request open as a draft, write in
+  it what blocked you, and move to the next country.
+
 ### Rules you must not break
 
 - **Open every URL you put in the CSV, and check that the page says what your evidence says.** Never build a URL from a

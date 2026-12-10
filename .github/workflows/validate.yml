@@ -9,13 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pandas
       - name: Only data/search/ may change
         run: |
-          git fetch --depth=1 origin "${{ github.base_ref }}"
-          other=$(git diff --name-only FETCH_HEAD HEAD | grep -v '^data/search/' || true)
+          # files changed by the pull request itself (from where it branched off main), so later commits on main,
+          # such as the automatic map rebuild, are not counted
+          other=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}" | grep -v '^data/search/' || true)
           if [ -n "$other" ]; then echo "Files outside data/search/ changed:"; echo "$other"; exit 1; fi
       - run: python data/search/validate_countries.py
