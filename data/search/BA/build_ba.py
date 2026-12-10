@@ -33,11 +33,11 @@ add("BA-FBIH-ILIJAS", "Surface water", "high",
     "Općina Ilijaš", "https://ilijas.ba/index.php/opcina/javne-ustanove-i-preduzeca/javna-preduzeca", "undated",
     "found", "Central (urban) system is river-fed; the rural local systems are spring-fed.")
 
-add("BA-FBIH-TRNOVO-FBIH", "Groundwater", "low",
-    "Trnovo (FBiH) is in Sarajevo canton but outside the ViK Sarajevo network; the canton's water master plan and "
-    "local notices describe small spring-fed local systems. No utility statement naming the Trnovo intake was found.",
-    "Sarajevo canton / Općina Trnovo", "https://trnovo.ba/", "undated", "needs check",
-    "Low confidence: cantonal context only, the municipal intake is not named in a source read here.")
+add("BA-FBIH-TRNOVO-FBIH", "Groundwater", "medium",
+    "Općina Trnovo: \"Općina Trnovo je pokrenula obnovu izvorišta-vodopojilišta Stubo\" - the municipal water source "
+    "is the Stubo spring.",
+    "Općina Trnovo (FBiH)", "https://trnovo.ba/", "2021", "found",
+    "Spring source named by the municipality; no share given.")
 
 add("BA-FBIH-BIHAC", "Groundwater", "high",
     "JP Vodovod Bihać names its sources \"Izvorišta Klokot i Privilica\"; Klokot is described as \"tipično kraško "
@@ -79,7 +79,7 @@ add("BA-FBIH-VELIKA-KLADUSA", "", "", "", "", "", "", "no source found",
 add("BA-FBIH-DOMALJEVAC-SAMAC", "", "", "", "", "", "", "no source found",
     "Only a water-network construction notice on domaljevac.ba; no source type stated.")
 
-add("BA-FBIH-ODZAK", "Groundwater", "low",
+add("BA-FBIH-ODZAK", "", "low",
     "Agencija za vodno područje rijeke Save: \"Glavno izvorište pitke vode locirano je u gradskoj zoni i ono zajedno "
     "sa distributivnom mrežom i postojećim vodotornjem sačinjava vodovodni sistem Odžaka.\" The river Bosna is 2 km away.",
     "Agencija za vodno područje rijeke Save", "https://www.voda.ba/novi-vodotoranj-u-odzaku", "undated", "needs check",
@@ -109,7 +109,7 @@ add("BA-FBIH-DOBOJ-ISTOK", "Groundwater", "low",
     "https://radiogracanica.ba/opcina-doboj-istok-i-grad-gracanica-odobrena-sredstva-za-projekte/", "2026", "found",
     "Wells documented for the Klokotnica scheme; municipal share not stated.")
 
-add("BA-FBIH-GRACANICA", "Groundwater", "low",
+add("BA-FBIH-GRACANICA", "", "low",
     "Vodovod Gračanica: \"Kapacitet ovog vodovoda bio je ograničen na izdašnost izvora koji je iznosio približno 1,1 "
     "litra u sekundi\" - the system grew out of a spring capture.",
     "Vodovod Gračanica", "https://vodovodgracanica.ba", "undated", "needs check",
@@ -154,8 +154,11 @@ add("BA-FBIH-TUZLA", "Mixed", "medium",
     "JKP Vodovod i kanalizacija Tuzla", "https://www.viktuzla.ba", "undated", "found",
     "Qualitative mix of groundwater sources and a lake; the split is not published, so Mixed.")
 
-add("BA-FBIH-ZIVINICE", "", "", "", "", "", "", "no source found",
-    "Utility notices on rtvzivinice.tv report interruptions only; no intake statement.")
+add("BA-FBIH-ZIVINICE", "Groundwater", "low",
+    "Općina Živinice: \"Problem snabdijevanja pitkom vodom rješavamo iz Jablanice i Sušice, na trenutnoj bušotini na "
+    "lokaciji Kolibišta\" - supply from two local sources plus a borehole.",
+    "Općina Živinice", "https://zivinice.ba", "undated", "found",
+    "Borehole plus named local intakes; the share and the town intake are not stated.")
 
 add("BA-FBIH-BREZA", "", "", "", "", "", "", "needs check",
     "JPK Breza has a \"Vodosnabdijevanje\" page but it only reports service status; no source type.")
@@ -163,8 +166,11 @@ add("BA-FBIH-BREZA", "", "", "", "", "", "", "needs check",
 add("BA-FBIH-DOBOJ-JUG", "", "", "", "", "", "", "needs check",
     "Federalna.ba: the municipality protects its \"vodozahvatna zona\"; the intake type is not stated.")
 
-add("BA-FBIH-KAKANJ", "", "", "", "", "", "", "needs check",
-    "JP Vodokom Kakanj notices refer to \"izvorišta kojima raspolaže i upravlja\" without naming the type.")
+add("BA-FBIH-KAKANJ", "Groundwater", "low",
+    "Općina Kakanj notice: MZ Brnj applied for a water permit \"za zahvatanje izvorišta 'Mali izvor', 'Bistra rijeka'\"; "
+    "the municipal systems are spring captures, and JP Vodokom refers to \"izvorišta kojima raspolaže i upravlja\".",
+    "Općina Kakanj", "https://kakanj.gov.ba", "undated", "found",
+    "Spring captures named for a local community; the town system's own intake is not named, hence low confidence.")
 
 add("BA-FBIH-MAGLAJ", "Groundwater", "low",
     "Draft decision on protection zones for \"izvorište vodovodnog sistema Obrovac\" (MZ Straišnica) - the town "

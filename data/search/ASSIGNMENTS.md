@@ -11,7 +11,7 @@ Two people (each with their own agent) fill `data/search/`. To avoid doing the s
 
 Only the maintainer (davitens) edits this file. Change it in its own small pull request, never inside a country one.
 
-`davitens` = the maintainer and their agents. `FRIEND` = the collaborator (replace with the GitHub handle).
+`davitens` = the maintainer and their agents. `Polvi8` = the collaborator.
 
 ## Done or in progress (do not touch)
 
@@ -30,20 +30,20 @@ Ordered by priority (people still on an average or on the Eurostat fallback). Wo
 
 | Country | Owner | Why it matters |
 |---|---|---|
-| PT | FRIEND | 3,092 units (freguesias), 92% of people on a national average |
-| EL | FRIEND | 6,137 units, 91% on an average |
-| CZ | FRIEND | 6,258 units, 81% on an average |
-| SK | FRIEND | 2,927 units, 92% on an average |
-| SE | FRIEND | 290 municipalities, 81% on an average |
-| IE | FRIEND | 166 units, 62% on an average (EPA SAFER lists every supply but is behind a CAPTCHA) |
-| LT | FRIEND | 60 municipalities |
-| LV | FRIEND | 119 municipalities |
-| EE | FRIEND | 79 municipalities |
-| LU | FRIEND | 102 communes |
-| CY | FRIEND | 615 units |
-| MT | FRIEND | 68 localities |
-| IS | FRIEND | 69 municipalities |
-| LI | FRIEND | 11 municipalities, no value at all yet |
+| PT | Polvi8 | 3,092 units (freguesias), 92% of people on a national average |
+| EL | Polvi8 | 6,137 units, 91% on an average |
+| CZ | Polvi8 | 6,258 units, 81% on an average |
+| SK | Polvi8 | 2,927 units, 92% on an average |
+| SE | Polvi8 | 290 municipalities, 81% on an average |
+| IE | Polvi8 | 166 units, 62% on an average (EPA SAFER lists every supply but is behind a CAPTCHA) |
+| LT | Polvi8 | 60 municipalities |
+| LV | Polvi8 | 119 municipalities |
+| EE | Polvi8 | 79 municipalities |
+| LU | Polvi8 | 102 communes |
+| CY | Polvi8 | 615 units |
+| MT | Polvi8 | 68 localities |
+| IS | Polvi8 | 69 municipalities |
+| LI | Polvi8 | 11 municipalities, no value at all yet |
 | IT | davitens | 7,903 comuni, 85% on a regional average |
 | RO | davitens | 3,181 units, 86% on an average |
 | HU | davitens | 3,155 units, 80% on an average |
