@@ -7,8 +7,8 @@ Output: `data/search/PT_D11.csv`, 134 rows, one per GISCO LAU 2021 unit with `LA
 | Status | Count |
 |---|---|
 | found | 0 |
-| needs check | 0 |
-| no source found | 134 |
+| needs check | 4 (Cascais: all four units, low, utility-level) |
+| no source found | 130 |
 
 No category is set for any freguesia. Not one municipality could be verified as EPAL-supplied from an opened page.
 
@@ -27,6 +27,14 @@ No category is set for any freguesia. Not one municipality could be verified as 
 - **EPAL's own site (epal.pt):** not reached; no page URL came up in search.
 - **Search snippets (not opened, not used):** Castelo do Bode about 83% of EPAL production (2015); Alviela springs;
   Tejo at Valada.
+
+## Needs check (opened source)
+
+- **Cascais (4 units: Cascais e Estoril, São Domingos de Rana, Carcavelos e Parede, Alcabideche):** Matriz da Água de
+  Cascais (2019), pp. 24–26, downloaded with curl and text extracted locally. Quotes: "A água fornecida à população de
+  Cascais é maioritariamente proveniente do sistema adutor da [EPAL]" (p. 24); "A maior parte desta água provém do
+  sistema adutor da EPAL (82 a 91% no período 2013-2017)" (p. 26). Own sources about 15%. The report does not say whether
+  EPAL water is surface or groundwater, so no category is set.
 
 ## Top 20 by population
 
