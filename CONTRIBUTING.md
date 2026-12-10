@@ -80,13 +80,11 @@ instead of editing the file.
 
 Follow the workflow in `BRIEF.md`:
 
-0. **Start from the known sources.** Read the section for your country in `potential_sources.md` and the notes in
-   `ASSIGNMENTS.md`. The maintainer lists the regulator tables, utility lists and reports found so far there; open
-   those first.
-1. **Dataset first (at most about 1 hour).** Look for one national or regional table that gives the source per
-   municipality, supply zone or utility: the drinking-water regulator, the health ministry's drinking-water report, the
-   statistical office, the environment agency, the open-data portal. Search in the country's language as well as in
-   English. If you find one, map it to the municipalities and record the URL in the README.
+0. **Start from the known sources.** Read `data/search/<CC>/leads.md` if it exists (leads already checked for your
+   country, by anyone), the section for your country in `potential_sources.md` and the notes in `ASSIGNMENTS.md`.
+1. **Leads first (at most about 1 hour), before any municipality.** See "Leads first" below. Do not search a single
+   municipality until `data/search/<CC>/leads.md` has at least 5 checked leads. If a lead is `usable`, map it to the
+   municipalities and record the URL in the README.
 2. **Gap pass.** For the municipalities (or search units) still empty, go one by one, **largest population first**:
    utility page, municipality page, regulator report, water-quality report, local news that names the intake.
 3. **Stop at about 80% of the population.** The validator prints "sourced population: X% of the file's population".
@@ -95,6 +93,80 @@ Follow the workflow in `BRIEF.md`:
 4. **Time box.** Spend at most about 3 hours of work per pull request, even if 80% is not reached. When time runs out,
    write the rows you have, mark the rest as in step 3, and open the pull request (respecting the minimum below). A
    partial file with honest gaps is useful; a country left half-done on a branch is not.
+
+### Leads first
+
+One table for a whole country beats days of searching municipality by municipality, so look for it first, and write
+down what you checked so nobody checks it again.
+
+1. **Ask the broad question first**, before any municipality, in English and in the country's language: "Which
+   datasets or registers identify the drinking-water source (groundwater, river, which river) per municipality,
+   utility or supply zone, covering the whole country?" List every candidate, at least 5 to 10. Always include:
+   - the drinking-water regulator and the health ministry's annual drinking-water report;
+   - the association of water utilities (e.g. EDEYA in Greece, AdP in Portugal) and its member list;
+   - the 3 to 5 largest utilities and the bulk suppliers;
+   - the national open-data portal (search "ύδρευση", "abastecimento", "pitná voda"… there);
+   - the river basin management plans (their pressure chapters often list drinking-water abstractions by user);
+   - the statistical office and the environment agency.
+2. **Check each lead for at most about 10 minutes.** Open it (a search snippet is not a check) and give it one verdict:
+
+   | Verdict | Meaning |
+   |---|---|
+   | `usable` | Gives the source kind (or shares) per municipality, utility or supply zone |
+   | `partial` | Covers part of the country, or gives served areas or intakes without the kind |
+   | `login` | Needs an account or a request. Add it to "Needs a human" in your pull request text |
+   | `no source type` | Opens, but says nothing about where the water comes from |
+   | `wrong level` | Water bodies, basins or protected areas, not who is supplied. Matching by location would be a buffer: do not |
+   | `unreachable` | Did not load (say what you tried) |
+   | `not checked` | Listed but not opened yet (does not count toward the 5) |
+
+   Look behind map dashboards: many load a public JSON (in the browser, the network requests). That counts as opening
+   the lead if you record its URL.
+3. **Write `data/search/<CC>/leads.md`**, one per country, shared by all its regions (add to it, never delete another
+   agent's rows):
+
+   ```markdown
+   | Lead | URL | Checked | Verdict | What it gives |
+   |---|---|---|---|---|
+   | EDEYA YDOR dashboard | https://ydor.edeya.gr/dashboard | 2026-12-10 | login | Supply zones and sources behind a sign-in |
+   ```
+
+   `data/search/EL/leads.md` is a complete example. The pull-request check fails if the country of your file has no
+   `leads.md` with at least 5 checked leads.
+4. **Read a usable lead for the whole region at once** (see "Region-wide pass" below) before searching any
+   municipality.
+5. **Then search municipality by municipality**, only the ones still empty, starting from the `partial` leads.
+
+### Region-wide pass
+
+The fastest results come from one database or statement read for a whole region, not from municipality pages. Spain is
+the worked example: the health ministry's register (SINAC) lists every supply network per municipality with its
+intakes by type; reading all 52 provinces with one script typed 4,847 municipalities (half the population) in one
+session, where months of municipality searches had typed about 2,000.
+
+1. **Look for the register behind the reports.** Health ministries and regulators usually keep a register of supply
+   zones or networks with their intakes (SINAC in Spain, YDOR in Greece, ERSAR in Portugal, drinking-water registers
+   under the EU Drinking Water Directive). Check whether this repository already has a copy or a reader for it
+   (`build_*.py`, `data/search/<CC>/`) before downloading it again.
+2. **Read it with a script**, once for the whole region, into your search file. Save the script in `data/search/<CC>/`
+   so it can be re-run; do not commit the downloaded pages.
+3. **Apply the reading rules in the script, not by eye:**
+   - a network or zone whose intakes are all of one kind takes that kind;
+   - a network with several kinds and no shares stays unresolved, unless the operator's own statement gives a majority
+     (below);
+   - a municipality takes a kind when networks of that kind serve more than 50% of its supplied population, counting
+     the unresolved ones in the total; otherwise `needs check`.
+4. **Large operators and bulk suppliers next.** For networks with several kinds, look for the 3 to 5 largest operators'
+   own statements ("more than 90% of the water comes from our reservoirs"): annual report, sustainability report,
+   "where our water comes from" page. Apply a statement only to the networks that operator runs (as the register names
+   it) and only where that network has an intake of the stated kind; `confidence=low`, "utility-level" in `notes`.
+5. **Mark every row filled this way**: start its `notes` with `region-wide: <dataset name>`, e.g.
+   `region-wide: SINAC network intakes 2026; 2 of 2 networks groundwater`. The map hatches these municipalities, so the
+   region-wide pass can be told apart from the place-by-place search. Rows you searched one by one do not get the mark.
+6. **Then the gap pass** for what is left, largest first.
+
+Each `found` row still needs its own `source_url`: the register's page for that municipality or network if there is
+one, otherwise the register's entry page plus the network name in `evidence`.
 
 ### Minimum work before a pull request
 
@@ -149,6 +221,7 @@ All inside `data/search/`, nowhere else:
 |---|---|
 | `<CC>.csv` or `<CC>_<REGION>.csv` | The search table, header exactly as in `BRIEF.md`. One row per municipality of the country or region: `found`, `needs check` or `no source found`. Municipalities you did not reach: `no source found` with `notes` = `not searched (time box)` |
 | `<CC>_README.md` or `<CC>_<REGION>_README.md` | Counts by status, category and confidence; the main datasets (URLs); what was not searched; warnings for the merge (utility-level rows, ID problems) |
+| `<CC>/leads.md` | The leads you checked (see "Leads first"); one per country, shared by its regions |
 | `<CC>/` or `<CC>_<REGION>/` | Your helper scripts and `municipalities.csv`. **Do not commit downloaded PDFs, spreadsheets or crawled pages** (they are git-ignored); put their URLs in the README instead |
 
 Do **not** edit `build_map.py`, `build_search.py`, `README.md`, `ASSIGNMENTS.md`, `data/places_*`, `data/coverage.csv`,
@@ -173,7 +246,7 @@ you did this.
 ## 6. Open the pull request, then continue
 
 ```bash
-git add data/search/PT_PT11.csv data/search/PT_PT11_README.md data/search/PT_PT11/
+git add data/search/PT_PT11.csv data/search/PT_PT11_README.md data/search/PT_PT11/ data/search/PT/leads.md
 git commit -m "[PT] Norte (PT11): 86 municipalities, 61 found"
 git push
 ```

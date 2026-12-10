@@ -7,8 +7,11 @@ de Sanidad), public citizen pages.
 For each municipality SINAC lists its distribution networks. Each network page gives the population of the
 municipality it serves and its intakes by type with a count, e.g. "Río/Embalse/Canal (1)", "Pozo Entubado (29)".
 Counts are intakes, not volumes, so they are not used as weights: a network takes one category when all its intakes
-are of that kind, and "Mixed" otherwise. A municipality takes the category that serves more than half of its supplied
-population, and "Mixed" otherwise.
+are of that kind. A network with intakes of several kinds (or of an unknown kind) is not "Mixed": having both kinds
+says nothing about which is above 50% (CONTRIBUTING.md, "How to read the source's words"). Such a network is resolved
+only by its operator's own published majority statement (OPERATOR_MAJORITY), and only when the network has an intake
+of that kind; otherwise it stays unresolved. A municipality takes the category that serves more than half of its
+supplied population (unresolved networks count in the total), and no value otherwise.
 """
 import re
 import sys
@@ -26,6 +29,30 @@ CCAA = range(1, 20)
 GROUND = ("pozo", "sondeo", "manantial", "galer", "subterr", "fuente", "mina")
 SURFACE = ("río", "rio", "embalse", "canal", "lago", "superfic", "arroyo", "acequia", "presa", "azud")
 SEA = ("mar", "desal")
+
+
+# Operator statements for networks with several kinds of intake (bulk-supplier rule, CONTRIBUTING.md). Key: text in the
+# SINAC "Gestor" field. Each entry was read on the cited page; utility-level, so low confidence.
+OPERATOR_MAJORITY = {
+    "CANAL DE ISABEL II": (
+        "Surface water", 2021,
+        "Canal de Isabel II: the 13 reservoirs on the Lozoya, Jarama-Sorbe, Guadalix, Manzanares, Guadarrama-Aulencia "
+        "and Alberche, 'de donde procede más del 90 % del agua suministrada a la red'; groundwater is support in droughts",
+        "https://gestiona3.madrid.org/bvirtual/BVCM050506.pdf"),
+    "AIGÜES DE BARCELONA": (
+        "Surface water", 2023,
+        "Aigües de Barcelona: 'en un año normal, el 95% del consumo de agua suministrada en Barcelona y su área "
+        "metropolitana está vinculado a los recursos convencionales (un 74% agua superficial y un 21% agua "
+        "subterránea) y solo un 5% al agua desalinizada'; in the 2023 drought 19% surface, 23% groundwater, 33% "
+        "desalinated, 25% regenerated",
+        "https://www.aiguesdebarcelona.cat/documents/42802/481302/Memoria-Explotacion-AB-2023.pdf"),
+    "EMASESA": (
+        "Surface water", 2025,
+        "EMASESA: 'Recogemos el agua de lluvia en los más de 2.280 km² de superficie de las cuencas receptoras "
+        "repartidas entre los 6 embalses de los que disponemos' (101.05 hm³ captured in 2025); it supplies Sevilla "
+        "and the 11 municipalities listed at https://www.emasesa.com/conocenos/sobre-emasesa/poblaciones-abastecidas/",
+        "https://www.emasesa.com/gestion-del-agua/ciclo-integral-del-agua/captacion/"),
+}
 
 
 class Fetcher:
@@ -98,35 +125,58 @@ def parse_red(html):
     return intakes, pop, re.sub(r"\s+", " ", gestor.group(1)).strip() if gestor else ""
 
 
+def operator_rule(gestor, kinds):
+    for key, rule in OPERATOR_MAJORITY.items():
+        if key in gestor.upper() and rule[0] in kinds:
+            return key, rule
+    return None, None
+
+
 def parse():
     rows, unknown = [], set()
+    files = {}
+    for red_file in CACHE.glob("red_*.html"):
+        files.setdefault(red_file.stem.split("_")[1], []).append(red_file)
     for redes in sorted(CACHE.glob("redes_*.html")):
         muni = redes.stem.split("_")[1]
-        weights, labels, gestores = {}, [], set()
-        for red_file in sorted(CACHE.glob(f"red_{muni}_*.html")):
+        weights, labels, gestores, rules, total = {}, [], set(), {}, 0
+        for red_file in sorted(files.get(muni, [])):
             intakes, pop, gestor = parse_red(red_file.read_text(encoding="utf-8"))
+            if not intakes:
+                continue
             kinds = {kind(lab) for lab, _ in intakes}
             unknown |= {lab for lab, _ in intakes if kind(lab) is None}
-            kinds.discard(None)
-            if not kinds:
-                continue
-            cat = kinds.pop() if len(kinds) == 1 else "Mixed"
-            weights[cat] = weights.get(cat, 0) + max(pop, 1)
+            total += max(pop, 1)
             labels += [f"{lab} ({n})" for lab, n in intakes]
             gestores.add(gestor)
-        if not weights:
-            cat = None
-        else:
-            top, w = max(weights.items(), key=lambda kv: kv[1])
-            cat = top if w > 0.5 * sum(weights.values()) else "Mixed"
+            if len(kinds) == 1 and None not in kinds:
+                cat = kinds.pop()
+            else:
+                key, rule = operator_rule(gestor, kinds)
+                if not rule:
+                    weights["unresolved"] = weights.get("unresolved", 0) + max(pop, 1)
+                    continue
+                cat, rules[key] = rule[0], rule
+            weights[cat] = weights.get(cat, 0) + max(pop, 1)
+        typed = {k: v for k, v in weights.items() if k != "unresolved"}
+        cat = None
+        if typed:
+            top, w = max(typed.items(), key=lambda kv: kv[1])
+            cat = top if w > 0.5 * total else None
+        basis = "SINAC networks: intake types, weighted by population served"
+        if rules:
+            basis += "; networks with several kinds resolved by the operator's statement: " + " | ".join(
+                f"{r[2]} ({r[3]}, {r[1]})" for r in rules.values())
         rows.append({"country": "ES", "lau_id": f"{int(muni):05d}", "category": cat,
                      "population_by_category": "; ".join(f"{k}: {v}" for k, v in sorted(weights.items())),
                      "intakes": "; ".join(labels[:30]), "operator": "; ".join(sorted(g for g in gestores if g))[:300],
-                     "year": 2026, "basis": "SINAC networks: intake types, weighted by population served",
-                     "source_url": f"{BASE}/informacionAbastecimientoActionEntrada.do (municipality {muni})"})
+                     "year": 2026, "basis": basis,
+                     "source_url": f"{BASE}/informacionAbastecimientoActionEntrada.do (municipality {muni})",
+                     "operator_rule": "; ".join(rules)})
     out = pd.DataFrame(rows)
     out.to_csv(ROOT / "data" / "places_es_communes.csv", index=False)
-    print("municipalities:", len(out), "| typed:", out["category"].notna().sum())
+    print("municipalities:", len(out), "| typed:", out["category"].notna().sum(),
+          "| typed through an operator statement:", (out["operator_rule"] != "").sum())
     print(out["category"].value_counts(dropna=False).to_string())
     if unknown:
         print("intake labels not classified:", sorted(unknown))

@@ -20,13 +20,15 @@ Only the maintainer (davitens) edits this file. Change it in its own small pull 
 | AL | Done (master search file) |
 | BE, BG, ME, MK, BA, SI, HR | Done (country files) |
 | AT | 182 of 2,095 done; the rest is in the davitens lane |
-| ES | Largest cities done; SINAC covers 2,176 municipalities |
+| ES | SINAC read for all 52 provinces on 2026-12-10 (region-wide pass, hatched on the map): 4,847 municipalities typed, 50% of the population; 3,138 left with networks of several kinds or no intake rows |
 | RS | In progress (davitens) |
 | FR, DE, PL, NO, NL, DK, FI | Official per-municipality or per-zone datasets already in the map; no search needed |
 
 ## To fix first (Polvi8), with the category rules of 2026-12-10
 
-Do these before any new region, one pull request each, in this order:
+Do these before any new region, one pull request each, in this order. Since 2026-12-10 every pull request needs the
+country's `leads.md` (CONTRIBUTING.md, "Leads first"): Greece has one (`EL/leads.md`); write `PT/leads.md` in the
+Porto pull request, starting from the Portugal section of `potential_sources.md`.
 
 1. **Porto (PT_D13), merged.** 192 rows are `Mixed` only because Águas do Douro e Paiva uses rivers and one groundwater
    origin; under the new rules that is not Mixed. Find AdDP's own statement of its main source or volumes by origin
@@ -39,6 +41,15 @@ Do these before any new region, one pull request each, in this order:
    EYDAP to the municipalities it is shown to supply.
 4. **Close** the other zero-found drafts (Central Macedonia, Western Greece, Crete) and delete their branches; Greece
    is now searched per municipality (`units/EL.csv`), one region at a time.
+
+## Needs a human (closed sources worth asking for)
+
+Leads with the verdict `login` that could cover a whole country. An agent cannot get these; a person can write and ask.
+Agents: list new ones in your pull request text; the maintainer adds them here.
+
+| Country | Source | Why | Who asks | State |
+|---|---|---|---|---|
+| EL | EDEYA YDOR (https://ydor.edeya.gr/dashboard) | Supply zones and sources of about 90 municipal utilities, behind a sign-in | davitens | not asked yet |
 
 ## Lanes
 
@@ -63,7 +74,7 @@ Ordered by priority (people still on an average or on the Eurostat fallback). Wo
 | IT | davitens | 7,903 comuni, 85% on a regional average |
 | RO | davitens | 3,181 units, 86% on an average |
 | HU | davitens | 3,155 units, 80% on an average |
-| ES (rest) | davitens | 5,945 municipalities without SINAC intakes |
+| ES (rest) | davitens | 3,284 municipalities still on the average; see `ES/leads.md` (EIEL, operator statements) |
 | AT (rest) | davitens | 1,913 Gemeinden still on the national average |
 | CH (rest) | davitens | 1,725 municipalities without a trinkwasser.ch value |
 | XK | davitens | No LAU units and no Eurostat share; still grey |

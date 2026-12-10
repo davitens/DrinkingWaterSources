@@ -52,7 +52,7 @@ country,lau_id,municipality,population,current_category,current_value_type,found
 - `source_url`: direct URL to the page/PDF/table. No search-result URLs.
 - `year`: publication/data year, or `undated`.
 - `status`: `found`, `needs check`, `no source found`.
-- `notes`: caveats, share, utility-level attribution, list-source ID, etc.
+- `notes`: caveats, share, utility-level attribution, list-source ID, etc. Rows filled from a region-wide database start with `region-wide: <dataset name>`.
 
 Output path: `data/search/<CC>.csv` for a whole country, or `data/search/<CC>_<REGION>.csv` for one region of a large country (e.g. `data/search/AT.csv`, `data/search/PT_PT11.csv`).
 
@@ -71,7 +71,12 @@ Validate at the end with `python data/search/validate_countries.py <CC or CC_REG
 ## Workflow
 
 1. **Build the municipality list** and save it under `data/search/<CC>/municipalities.csv`.
-2. **Dataset-first pass.** Search for a national/regional open dataset with source type per municipality/utility. Check the country's statistical office, water regulator, environment agency, open-data portal, and EU/EEA sources.
+2. **Leads first.** Before any municipality, list and check at least 5 candidate datasets (regulator, health ministry report, utilities' association, largest utilities, open-data portal, river basin management plans, statistical office) and write them to `data/search/<CC>/leads.md` with a verdict each (`CONTRIBUTING.md`, "Leads first"; example `data/search/EL/leads.md`). The pull-request check requires it.
+   - **Region-wide pass:** if a lead is a register of supply zones or networks with their intakes (like SINAC in
+     Spain), read it with a script for the whole region before any municipality, apply the reading rules in the
+     script, then add the largest operators' own statements for networks with several kinds. Start the `notes` of
+     every row filled this way with `region-wide: <dataset name>`; the map hatches them (`CONTRIBUTING.md`,
+     "Region-wide pass").
    - If a dataset covers all/most municipalities, map it carefully. Do not assume a utility-level value applies to a municipality unless the dataset/utility says so; if it is utility-level, set `confidence=low` and explain in `notes`.
 3. **Gap pass.** For municipalities not covered, search municipality by municipality:
    - official municipality site (search for `ujësjellës`/`wasser`/`eau`/`water`, `burim`/`Quelle`/`source`, `pus`/`put`/`Brunnen`, `liqen`/`See`/`lac`, `lum`/`Fluss`/`rivière`),

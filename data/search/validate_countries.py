@@ -3,11 +3,14 @@
 
     python data/search/validate_countries.py              # every <CC>.csv and <CC>_<REGION>.csv
     python data/search/validate_countries.py PT_PT11 MK   # only these
+    python data/search/validate_countries.py --require-leads PT_PT11   # also require <CC>/leads.md (pull requests)
 
 It does not modify any file. It checks schema, uniqueness, allowed values, that found rows have evidence and a URL,
 that lau_id exists in the GISCO LAU 2021 list (lau_2021_list.csv) for countries that have LAU units, and, when a
 municipality list was saved in <STEM>/municipalities.csv (or <CC>/municipalities.csv), that every listed unit has a row.
-Exit code 1 if anything is wrong.
+With --require-leads it also checks the country's leads file, <CC>/leads.md (CONTRIBUTING.md, "Leads first"): a
+Markdown table with the columns Lead | URL | Checked | Verdict | What it gives, at least 5 checked leads, each with an
+http URL and an allowed verdict. Exit code 1 if anything is wrong.
 """
 import sys
 from pathlib import Path
@@ -24,7 +27,11 @@ CATEGORIES = {"", "Groundwater", "Surface water", "Mixed", "Bank filtration", "D
 STATUS = {"found", "needs check", "no source found"}
 CONFIDENCE = {"", "high", "medium", "low"}
 
-stems = sys.argv[1:] or sorted(p.stem for p in [*BASE.glob("??.csv"), *BASE.glob("??_*.csv")])
+VERDICTS = {"usable", "partial", "login", "no source type", "wrong level", "unreachable", "not checked"}
+args = sys.argv[1:]
+require_leads = "--require-leads" in args
+args = [a for a in args if a != "--require-leads"]
+stems = args or sorted(p.stem for p in [*BASE.glob("??.csv"), *BASE.glob("??_*.csv")])
 lau = pd.read_csv(BASE / "lau_2021_list.csv", dtype=str)
 lau["CNTR_CODE"] = lau["CNTR_CODE"].replace({"EL": "GR"})
 ok = True
@@ -93,6 +100,37 @@ for stem in stems:
             bad(f"municipalities in the list without a row, first: {sorted(expected - actual)[:10]}")
     else:
         print(f"\n(no municipality list at {stem}/municipalities.csv)")
+
+def check_leads(cc):
+    path = BASE / cc / "leads.md"
+    print(f"\n=== leads {path.relative_to(BASE)} ===")
+    if not path.exists():
+        bad(f"missing {path.relative_to(BASE)}: list the datasets you checked before searching per municipality "
+            "(CONTRIBUTING.md, 'Leads first')")
+        return
+    rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip().startswith("|") and not set(line.strip()) <= set("|-: ")]
+    if not rows or [c.lower() for c in rows[0][:5]] != ["lead", "url", "checked", "verdict", "what it gives"]:
+        bad("leads table header must be: | Lead | URL | Checked | Verdict | What it gives |")
+        return
+    rows = rows[1:]
+    for r in rows:
+        if len(r) < 5:
+            bad(f"leads row with fewer than 5 columns: {r}")
+        elif r[3] not in VERDICTS:
+            bad(f"leads verdict '{r[3]}' not in {sorted(VERDICTS)} ({r[0]})")
+        elif not r[1].startswith("http"):
+            bad(f"leads URL must start with http ({r[0]})")
+    checked = [r for r in rows if len(r) >= 5 and r[3] in VERDICTS - {"not checked"}]
+    print(f"leads: {len(rows)} | checked: {len(checked)} | usable or partial: "
+          f"{sum(r[3] in ('usable', 'partial') for r in checked)}")
+    if len(checked) < 5:
+        bad(f"only {len(checked)} checked leads; check at least 5 before searching per municipality")
+
+
+if require_leads:
+    for cc in sorted({s[:2] for s in stems}):
+        check_leads(cc)
 
 print("\nALL OK" if ok else "\nPROBLEMS FOUND")
 sys.exit(0 if ok else 1)
