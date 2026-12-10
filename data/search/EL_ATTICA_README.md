@@ -23,11 +23,10 @@ athens.gr returned an empty page.
 
 ## Not reachable
 - Athens (403), Nikaia, Amarousio, Agios Dimitrios, Palaio Faliro, Vyronas (DNS not found), Korydallos (HTTP 404).
-- EYDAP water-quality data PDF (linked from the water page): fetched as binary, not parsed. It may list supply zones per
-  municipality; this is an open lead, not a source for any row yet.
+- EYDAP water-quality data PDF "Δεδομένα Ελέγχου Ποιότητας Πόσιμου Νερού 2025" (linked from the water page): parsed, 5
+  pages, network-wide parameter table only. It names no municipality, zone or area, so it cannot map supply to units.
 
 ## Open leads
-- Parse the EYDAP water-quality PDF for supply-zone-to-municipality mapping.
 - Find EYDAP's list of municipalities (the Mornos aqueduct page names 18 municipalities and communities outside
   Attica; the rest of Attica is not listed on the pages read).
 - Municipal utilities (ΔΕΥΑ) in Attica, if any, for the units EYDAP does not serve.
