@@ -26,33 +26,36 @@ Romanian LAU_ID values are SIRUTA-based; their leading digits do not encode the 
 
 ## Counts
 
+Second pass (2026-12-10, follow-up branch `search/ro-ro21b`): the 132 rows of the first pass are unchanged; 114 of
+the 420 empty rows were filled — 95 `found` and 19 `needs check`. The file now has 227 `found`.
+
 | Status | Rows |
 |---|---|
-| found | 132 |
-| needs check | 0 |
-| no source found | 420 (all `not searched (time box)`) |
+| found | 227 |
+| needs check | 19 |
+| no source found | 306 (all `not searched (time box)`) |
 
-Sourced population: **56%** of the file's population (2,234,621 of 3,987,727).
+Sourced population: **67%** of the file's population (2,673,973 of 3,987,727). The first pass reached 56%.
 
 | Category | Rows |
 |---|---|
-| Groundwater | 91 |
-| Surface water | 41 |
+| Groundwater | 154 |
+| Surface water | 73 |
 | Mixed | 0 |
 
 | Confidence | Rows |
 |---|---|
-| medium | 108 |
-| low | 24 |
+| medium | 200 |
+| low | 27 |
 
-| County | found | no source found |
-|---|---|---|
-| Bacău | 48 | 45 |
-| Iași | 39 | 59 |
-| Suceava | 18 | 96 |
-| Neamț | 17 | 66 |
-| Botoșani | 5 | 73 |
-| Vaslui | 5 | 81 |
+| County | found (pass 1 → 2) | needs check | no source found |
+|---|---|---|---|
+| Bacău | 48 → 55 | 0 | 38 |
+| Iași | 39 → 58 | 15 | 25 |
+| Suceava | 18 → 25 | 0 | 89 |
+| Neamț | 17 → 29 | 3 | 51 |
+| Botoșani | 5 → 30 | 1 | 47 |
+| Vaslui | 5 → 30 | 0 | 56 |
 
 ## Datasets and documents used
 
@@ -72,6 +75,12 @@ each supply zone) and the regional operators' own source lists:
 | Studiu de specialitate ACET Suceava (municipalities and towns) | town | Sources of every ACET town: Câmpulung Moldovenesc (Sadova/Aeroport wells), Fălticeni (Baia 1–2 wells, Baia 3 surface in conservation), Rădăuți (Măneuți wells), Vatra Dornei (Dorna river), Gura Humorului (Voroneț wells), Liteni (wells), Broșteni (drain), Siret (Austriac well), Salcea (Salcea-Prelipca wells) | https://campulungmoldovenesc.ro/files/infoHCL/anexa-3_2023-12-07-110644_mvfy.pdf |
 | Strategia integrată de dezvoltare urbană, zona urbană Suceava | city | Suceava: Berchișești groundwater (75 wells) is the main source, Mihoveni (Suceava river) the second | https://www.comunamoara.ro/wp-content/uploads/2021/07/2.6.-Echiparea-Tehnico-Edilitara_SIDU-Suceava.pdf |
 | Primăria Vicovu de Sus | town | "the main source of water is groundwater ... four boreholes" | https://primaria-vicovudesus.ro/comunitate/prezentare-generala/ |
+| DSP Iași, county drinking-water report 2020 | supply zone (ZAP) → commune | All 24 zones of the county with their source and the component systems (communes) of each: ZAP Prut (Prut + Chirița), ZAP Vlădeni (Hălceni), ZAP Gorban (Prut), ZAP Țibănești (Tungujei), ZAP Belcești (Tansa), ZAP Andrieșeni-Bivolari (Stânca-Costești + Hălceni), ZAP Victoria (Prut), ZAP Pașcani and the small zones (Moțca-Pașcani, Cristești, Lespezi-Velnița, Deleni, Boldești) on groundwater, and the blended zones (Timișești + Moldova, the Prut/Timișești blend) | https://dspiasi.ro/wp-content/uploads/documents/raportapa//2020/Raport%20Judetean%20apa%202020.docx |
+| DSP Botoșani, county drinking-water reports 2024 and 2025 (scanned, read by OCR) | supply zone → localities | Source and served localities of the two large zones (Bucecea reservoir on the Siret; Stânca-Costești reservoir on the Prut) and ~15 small zones with "Sursa de apă: adâncime / profunzime" | https://dspbotosani.ro/raport-anual-privind-calitatea-apei-potabile/ |
+| DSP Bacău, county drinking-water report 2025 | supply zone (ZAP) | The 21 zones with a non-compliance, each with "Sursa de apă: apa de profunzime – puțuri forate / drenuri" | https://www.aspjbacau.ro/images/stories/file/2026/RAPORTUL%20JUDETEAN%20APA%20%202025_final_%2009%20Martie.pdf |
+| APASERV S.A. (Neamț), "Sistemele publice de alimentare cu apă și de canalizare" | system → commune | The operator's systems one by one with their intake and the communes supplied: Bicaz and Tașca (Ticoș wells), Bodești-Dobreni and Ștefan cel Mare (deep source), Horia (5 boreholes), Ruginoasa (3), Brusturi (2), Pipirig (surface capture on the Dolia), the Roman zone (Pildești-Simionești boreholes and caissons) | https://www.apaserv.eu/sistemele-publice-de-alimentare-cu-apa-si-de-canalizare/ |
+| RIM AQUAVAS, §2.2.2 "Descrierea situației actuale" (the same Vaslui document) | commune, village | One paragraph per commune with its existing supply: borehole counts for ~25 communes (Zorleni, Perieni, Fălciu, Stănilești, Miclești, Dodești, Bogdana, Laza, Tanacu, Ivăști, Pădureni, Rebricea, Băcani, Fruntișeni, Rafaila, Băcești, Vetrișoaia, Costești, Berezeni, Codăești, Iana, Dimitrie Cantemir, Alexandru Vlahuță, Bogdănești, Murgeni), all groundwater | https://anmap.gov.ro/documents/29689/71289772/RIM%20AQUAVAS%20SA%20-%20modificar%20rev.%201.pdf |
+| DSP Suceava, county drinking-water report 2025 | supply zone (ZAP) | Source type of the 17 zones with a non-compliance (Vatra Dornei and Solca surface; Pătrăuți, Dorna Candrenilor, Voitinel, Șaru Dornei, Mălini, Poiana Stampei, Brodina deep groundwater) | https://www.dspsv.ro/uploads/Rapoarte%20apa%202025/Raport%20calitatea%20apei%20potabile%202025.pdf |
 
 Checked and not usable: data.gov.ro *Captări de apă destinate potabilizării* (a polygon layer of drinking-water
 protection areas with no volumes and no served locality — a proxy, not supply); INS TEMPO (county volumes by
@@ -92,14 +101,54 @@ source, no commune); the national synthesis of the 2024 county reports (insp.gov
 - No `Mixed` rows were written: no document gave a 50/50 split.
 - Counts by utility (not usable as rows, for information): Bacău county's central plants 80% surface / 20%
   groundwater; Suceava county's capture 70% groundwater / 30% surface (master plan, 2012 data).
+- Second pass: the county reports are read as supply evidence only where they name the commune (a ZAP's
+  "subzonele (sistemele) componente" list, a zone named after the commune, or the localities a system serves).
+  Rows filled from a zone list are `confidence=medium` and say "zone-level" or "utility-level" in `notes`.
+- Second pass: zones that blend two kinds with no share were **not** forced into a category. The 15 Iași
+  communes of ZAP Timișești (Timișești drains + Moldova river) and of the Prut/Timișești blend, the Neamț
+  communes fed from the Apavital adduction, and Răchiți (Botoșani), which has both the Bucecea surface zone and
+  its own Costești wells, are `needs check` with the quote that creates the ambiguity.
+- Botoșani's 2024 and 2025 reports are scans without a text layer. They were read by OCR (Tesseract); the
+  quotes in `evidence` are the reports' wording with the diacritics restored, and no figure was taken from a
+  doubtful OCR token.
+- `water_body` was added to the file in this pass and filled for the 32 new surface-water rows; the 41 surface
+  rows of the first pass are still without a water body (they are in the water-body queue).
 
 ## What was not searched
 
-420 municipalities, all marked `no source found` / `not searched (time box)`: most rural communes of
-Botoșani (73), Vaslui (81), Suceava (96), Neamț (66), Iași (59) and the 45 Bacău communes that the master
-plan does not assign a capture front. Botoșani and Vaslui are the weakest counties: only the towns are typed.
-A per-commune source for those two needs the county water operator's own list of localities and sources
-(Nova Apaserv Botoșani; Aquavas Vaslui), which was not found in the time box.
+306 municipalities, all marked `no source found` / `not searched (time box)`: Suceava 89, Vaslui 56, Neamț 51,
+Botoșani 47, Bacău 38, Iași 25. The 19 `needs check` rows are described above.
+
+Where the next pass should look:
+
+- **Suceava (89):** the ACET Suceava service area covers the towns; the remaining rural communes each run their
+  own small system. The 2025 county report describes only the 17 zones that had a non-compliance. The county
+  master plan (ADI ACET) or the commune sites are the way in.
+- **Vaslui (56) and Botoșani (47):** both county DSP sites are unreachable (`dspvaslui.ro` does not answer;
+  `dspbotosani.ro` publishes only the zone reports used here) and the operators publish no served-locality or
+  source list (Aquavas: none; Nova ApaServ: a JavaScript document index). The Vaslui regional-project report used
+  here describes 25 communes; its remaining communes are outside the project area.
+- **Neamț (51):** the operator page covers the systems it runs. The other communes have local systems that no
+  fetched document describes; `dspneamt.ro` was unreachable.
+- **Bacău (38):** the master plan assigns no capture front to these communes, and the county report describes
+  only the zones with a non-compliance.
+- **Iași (25):** the 15 `needs check` rows are the largest gap in population (Miroslava, Ciurea, Popricani…) and
+  need the share between the Timișești drains, the Moldova river and the Prut, which no fetched document gives.
+
+## Reuse terms
+
+`data/search/RO/reuse.csv` records 17 source names. Of the 227 `found` rows:
+
+| Reuse | Rows |
+|---|---|
+| not stated | 158 |
+| not allowed | 69 |
+
+`not allowed` sources: the AQUAVAS regional-project report hosted on `anmap.gov.ro` (the site footer says "Toate
+drepturile rezervate") — 30 Vaslui/Botoșani rows — and the APAVITAL booklet (site terms: materials "protected by
+copyright law", rights belonging to APAVITAL S.A.) — 39 Iași rows. Nothing was dropped for its terms; the county
+public-health reports (the bulk of the new rows) state no terms at all, only the site footer carries a copyright
+line.
 
 ## Merge warnings
 
@@ -109,3 +158,10 @@ A per-commune source for those two needs the county water operator's own list of
   Pâncești, Ștefan cel Mare, Valea Seacă, Negrești, Bogdănești) were resolved by county from the NUTS-3 join;
   the build script matches on name plus county and refuses ambiguous matches.
 - Every URL in the file was opened; `apabotosani.ro` answers 404 to HEAD but serves the PDF on GET.
+- `data/search/RO_RO21.csv` gained the three `water_body` columns in this pass (empty for rows that name no water
+  body, as for all groundwater rows and for the 41 surface rows of the first pass).
+- Botoșani's 2024 report is served as a PDF at a page URL
+  (`…/dsp-bt-raportul-judetean-al-calitatii-apei-potabile-pentru-anul-2024-dsp-botosani/`); that URL is the
+  citation in those rows.
+- The 19 `needs check` rows carry no category and no confidence, so they stay grey on the map until someone
+  resolves the blend.
