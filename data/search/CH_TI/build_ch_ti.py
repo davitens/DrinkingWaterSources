@@ -471,6 +471,200 @@ F["Savosa"] = ("Mixed", "low",
     "di Paradiso, whose 2009 volumes were lake 50.5% / springs 43.3% / AIL 6.2%; low because no share is "
     "published for Savosa and the Paradiso figures are 2009.")
 
+# ---------------------------------------------------------------------------------------------
+# Fourth pass (search/ch-ti4, 2026-12-10): the Gran Consiglio subsidy messages of the PCAI
+# (one per comprensorio/supply work) and the comuni's own OPPD art. 5 information sheets.
+# ---------------------------------------------------------------------------------------------
+
+F["Cadenazzo"] = ("Groundwater", "high",
+    "The cantonal message on the PCAI del Gambarogno (17.09.2013) describes the supply of the "
+    "comune: «Cadenazzo è approvvigionato dalla sorgente Pianturina e dai due pozzi ‘Scuole’ e ‘Prati "
+    "grandi’» — one spring and two wells, all groundwater; the ‘Scuole’ well «viene pompata direttamente "
+    "in rete … unicamente in casi eccezionali», while the ‘Prati grandi’ well feeds the Ronchi and "
+    "Robasacco reservoirs.",
+    "Repubblica e Cantone Ticino — Messaggio 6849 (PCAI del Gambarogno, Cadenazzo e Gambarogno)",
+    "https://m4.ti.ch/fileadmin/POTERI/GC/allegati/odg-mes/pdf/M6849.pdf", "2013", "found",
+    "Cantonal PCAI message, complete list of the comune's source kinds (spring + two wells); no lake or "
+    "river intake. The ‘Scuole’ well is used only exceptionally.")
+
+F["Terre di Pedemonte"] = ("Groundwater", "medium",
+    "The cantonal message 8351 (08.11.2023) on the Cavigliano–Intragna connection states the operating "
+    "rule of the comune's supply: «Nello spirito del PCAI, i fabbisogni nei Comuni saranno in prima "
+    "priorità soddisfatti dalle proprie sorgenti, in seguito dagli scambi sorgivi intercomunali, e solo "
+    "quando necessario si farà ricorso a pompaggi», and names «i pompaggi dall'attuale pozzo di "
+    "Cavigliano» as the last resort; the comune's energy plan lists «dieci zone sorgive ancora attive per "
+    "l'approvvigionamento idrico» and names the spring catchments (Alpetto Pianezzo, Chilasco, Canvetto "
+    "Vanoni, Corte della Cima, Cortaccio …), plus the Verscio well.",
+    "Repubblica e Cantone Ticino — Messaggio 8351 (condotta Cavigliano–Intragna)",
+    "https://www4.ti.ch/user_librerie/php/GC/allegato.php?allid=164821", "2023", "found",
+    "Springs first, the existing Cavigliano well only when needed: every kind named is groundwater, so no "
+    "share is needed for the category; medium because the message states the PCAI operating rule rather "
+    "than a volume split. Ten active supply springs are listed in the comune's Concetto energetico 2015 "
+    "(https://www.pedemonte.ch/Rapporto-Peco-c5763100).")
+
+F["Acquarossa"] = ("Groundwater", "high",
+    "The cantonal message on the supply works of Acquarossa and Serravalle (22.10.2013) lists the comune's "
+    "intakes per Sezione: «L'approvvigionamento idrico del Comune di Acquarossa era garantito dalle "
+    "sorgenti Sentida (Sezione di Dongio), Ponzella, Pié, Ciouss e Rusgia (Sezione di Corzoneso), Fontai, "
+    "Murin, Barboion (Sezione di Leontica), Crenone (Sezione di Lottigna), Pianezza (Sezioni di Castro e "
+    "Prugiasco), Pescia ad'Zura (Sezione di Marolta), Mondra Alta (Sezione di Largario), Canva dru Göbb, "
+    "Sasel, Funtana Lesna, Scaioi e Fontana (Sezione di Ponto Valentino)» — springs only.",
+    "Repubblica e Cantone Ticino — Messaggio 6863 (opere di approvvigionamento idrico di Acquarossa e "
+    "Serravalle)",
+    "https://www4.ti.ch/fileadmin/POTERI/GC/allegati/odg-mes/pdf/M6863.pdf", "2013", "found",
+    "Cantonal PCAI message listing every Sezione's springs, no well, lake or stream intake. The message "
+    "also records that Lottigna abandoned its own spring (Crenone) and is now fed from Torre (Blenio).")
+
+F["Blenio"] = ("Groundwater", "medium",
+    "The cantonal message on the supply works of Blenio (15.02.2011) states that «L'approvvigionamento in "
+    "acqua potabile del Comune di Blenio è garantito dagli acquedotti delle singole Sezioni di Aquila, "
+    "Campo Blenio, Ghirone, Olivone e Torre», that Olivone's network «è alimentata principalmente dalle "
+    "sorgenti della Val d'Infern nella valle del Lucomagno, e dalle sorgenti Ri d'Com» and that "
+    "«Complessivamente le sorgenti coprono il fabbisogno idrico di Olivone»; the 70% figure of the Val "
+    "d'Infern springs refers to Olivone only.",
+    "Repubblica e Cantone Ticino — Messaggio 6459 (opere di approvvigionamento idrico del Comune di "
+    "Blenio)",
+    "https://www4.ti.ch/fileadmin/POTERI/GC/allegati/odg-mes/pdf/6459M.pdf", "2011", "found",
+    "The message details Olivone (springs cover its whole demand) and names the five Sezioni' aqueducts; "
+    "no well, lake or stream intake is named for the comune, but the other Sezioni are not described in "
+    "detail, hence medium.")
+
+F["Lamone"] = ("Groundwater", "medium",
+    "The comune's history of its water supply states that the aqueduct was long fed by the Arosio spring "
+    "and that, «non potendo trovare altre sorgenti, si optò per la captazione dell'acqua dal sottosuolo»: "
+    "the 1942 well in Bedano territory taps «la falda freatica» 19 m down, and in 1997 the Consiglio "
+    "comunale funded «un nuovo pozzo di captazione e il trattamento dell'acqua per ridurne la durezza» "
+    "together with Bedano — while «Naturalmente fu mantenuta la sorgente di Arosio».",
+    "Comune di Lamone — Acqua potabile (storia dell'acquedotto)",
+    "https://www.lamone.ch/servizi/servizi-comunali/acqua-potabile/", "2026", "found",
+    "Spring plus phreatic wells, all groundwater; the page is a history, not a volume table, hence medium.")
+
+F["Bedano"] = ("Groundwater", "medium",
+    "The comune's page on its acquedotto states that the plant, «realizzato in collaborazione con il "
+    "Comune di Lamone, con una nuova stazione di pompaggio, fa capo a un nuovo serbatoio … ubicato in "
+    "località \"Bedo\"; inoltre esso consente di sfruttare le sorgenti esistenti», with pumping tests "
+    "measuring «una portata di 16'000 litri/minuto»; Lamone's account of the same shared works names the "
+    "pumped water as «la falda freatica» of the Bedano plain.",
+    "Comune di Bedano — Acquedotto comunale",
+    "https://www.bedano.ch/Acquedotto-comunale-fcc18300", "undated", "found",
+    "Pumping station over the phreatic aquifer shared with Lamone plus the existing springs; both kinds "
+    "are groundwater, no lake or river intake named.")
+
+F["Giornico"] = ("Groundwater", "high",
+    "The comune's OPPD art. 5 information for 2025 gives, for the distribution zone «Giornico», the line "
+    "«Origine dell'acqua: 100 % acqua di falda», treated with UV only.",
+    "Comune di Giornico — Informazione all'utenza sulla qualità dell'acqua potabile 2025 (quartiere di "
+    "Giornico)",
+    "https://www.giornico.ch/Informazione-all-utenza-sulla-qualit-dell-acqua-potabile-del-Comune-di-"
+    "Giornico-per-l-anno-2025-quartiere-di-Giornicopdf-29428e00", "2025", "found",
+    "Own label of the comune for the Giornico quartiere. The same series covers the Bodio quartiere "
+    "(separate LAU unit, see its row).")
+
+F["Bodio"] = ("Groundwater", "high",
+    "The comune's OPPD art. 5 information for 2025 gives, for the distribution zone «Bodio», the line "
+    "«Origine dell'acqua: 100 % acqua di sorgente», treated with UV only.",
+    "Comune di Giornico — Informazione all'utenza sulla qualità dell'acqua potabile 2025 (quartiere di "
+    "Bodio)",
+    "https://www.giornico.ch/Informazione-all-utenza-sulla-qualit-dell-acqua-potabile-del-Comune-di-"
+    "Giornico-per-l-anno-2025-quartiere-di-Bodiopdf-91167200", "2025", "found",
+    "Own label of the comune (Bodio is a quartiere of Giornico since 2016, but the LAU 2021 unit CH5064 is "
+    "still separate); spring water only.")
+
+F["Quinto"] = ("Groundwater", "high",
+    "The comune's water service states «Tutte le frazioni del Comune di Quinto si forniscono di acqua di "
+    "sorgente», and its per-zone quality map gives «Provenienza: Acqua sorgiva» for every one of the "
+    "twelve distribution sectors (Giof, Ambrì, Piotta, Deggio, Riva/Altanca/Scruengo, Catto/San Martino, "
+    "Lurengo, Varenzo/Serta, Quinto/Morenca …).",
+    "Comune di Quinto — Servizio approvvigionamento idrico / Mappa qualità sorgenti idriche",
+    "https://www.tiquinto.ch/acqua-potabile/servizio-approvvigionamento-idrico", "2026", "found",
+    "Own statement for all frazioni plus the per-zone labels; spring water only, no well, lake or stream "
+    "intake named. Zone map: https://www.tiquinto.ch/acqua-potabile/mappa-qualita-sorgenti-idriche")
+
+F["Prato (Leventina)"] = ("Groundwater", "medium",
+    "The water service of Quinto also runs «il servizio approvvigionamento idrico … circondario di Quinto "
+    "e Prato Leventina», and its quality map for Prato Leventina gives «Provenienza: Acqua sorgiva» for "
+    "the zones Rodi-Fiesso and Prato (Leventina).",
+    "Comune di Quinto — Mappa qualità sorgenti idriche Prato Leventina",
+    "https://www.tiquinto.ch/acqua-potabile/mappa-qualita-sorgenti-idriche-prato-leventina", "2026",
+    "found",
+    "utility-level: the operator is Quinto's servizio approvvigionamento idrico, which serves both "
+    "circondari; spring water only, but the two zone labels are the whole published record, hence medium.")
+
+F["Lavizzara"] = ("Groundwater", "high",
+    "The cantonal message on the supply works of Lavizzara (28.02.2012) states that «Gli acquedotti degli "
+    "ex Comuni erano indipendenti e senza nessun collegamento tra di loro. L'approvvigionamento idrico in "
+    "acqua potabile era garantito unicamente dalle proprie sorgenti», and then lists, per Sezione, the "
+    "springs that feed each one (Fusio: Portol Fora, Canedo, Fontanatorta; Peccia: Soveneda, Sgrus; Prato "
+    "Sornico: Pian Mosello; Broglio: Lavatoio; Menzonio: Corte; Brontallo: Lör).",
+    "Repubblica e Cantone Ticino — Messaggio 6609 (opere di approvvigionamento idrico del Comune di "
+    "Lavizzara)",
+    "https://www4.ti.ch/fileadmin/POTERI/GC/allegati/odg-mes/pdf/6609m.pdf", "2012", "found",
+    "«unicamente dalle proprie sorgenti» for all six former comuni (Fusio, Mogno, Peccia, Prato Sornico, "
+    "Broglio, Menzonio, Brontallo); no other kind named.")
+
+F["Miglieglia"] = ("Groundwater", "high",
+    "The cantonal message on the supply works of Miglieglia (22.02.2011) states «L'approvvigionamento in "
+    "acqua potabile del Comune era garantito delle proprie sorgenti Boscone, Fontana Maggiore e "
+    "Pellegrina», with the reservoirs fed by Boscone 1 and 2 and Fontana Maggiore; the works subsidised "
+    "are the rehabilitation of those same springs.",
+    "Repubblica e Cantone Ticino — Messaggio 6464 (opere di approvvigionamento idrico del Comune di "
+    "Miglieglia)",
+    "https://www4.ti.ch/fileadmin/POTERI/GC/allegati/odg-mes/pdf/6464M.pdf", "2011", "found",
+    "Own springs only; the Pellegrina 1 and 2 catchments were taken out of service for arsenic, and the "
+    "message's works keep the spring supply. No well, lake or river intake named.")
+
+F["Sessa"] = ("Groundwater", "high",
+    "The cantonal message on the Sessa/Astano supply works (24.08.2010) states «L'approvvigionamento "
+    "idrico in acqua potabile nel Comune di Sessa era garantito dalle proprie sorgenti Bonzaglio, "
+    "Mirabello, Messerli e Suino e dal pozzo Campagna, situato nella Piana del Palone, che beneficiava di "
+    "una concessione di 600 litri al minuto» — springs plus one well, all groundwater.",
+    "Repubblica e Cantone Ticino — Messaggio 6391 (opere di approvvigionamento idrico nei Comuni di Sessa "
+    "e Astano)",
+    "https://www4.ti.ch/fileadmin/POTERI/GC/allegati/odg-mes/pdf/6391M.pdf", "2010", "found",
+    "Four springs and the Campagna well; the message also records the water table at Sessa as the "
+    "solution adopted for Astano.")
+
+F["Astano"] = ("Groundwater", "high",
+    "The cantonal message on the Sessa/Astano supply works (24.08.2010) states «Il Comune di Astano era "
+    "approvvigionato dalle proprie sorgenti di Nove Fontane e Froda che alimentano gli omonimi serbatoi», "
+    "and that after the 1996 arsenic finding the comune was connected to Sessa's «pozzo Campagna», a "
+    "groundwater well in the Piana del Palone.",
+    "Repubblica e Cantone Ticino — Messaggio 6391 (opere di approvvigionamento idrico nei Comuni di "
+    "Sessa e Astano)",
+    "https://www4.ti.ch/fileadmin/POTERI/GC/allegati/odg-mes/pdf/6391M.pdf", "2010", "found",
+    "Own springs (Nove Fontane, Froda) plus the Sessa groundwater well; no surface water named.")
+
+F["Centovalli"] = ("Groundwater", "high",
+    "The comune's OPPD art. 5 label for 2025 (published May 2026) gives, for the distribution zone «Comune "
+    "di Centovalli», the line «Provenienza: Acqua sorgiva», with UV disinfection in Intragna, Corcapolo, "
+    "Calezzo, Golino, Costa di Intragna, Sassalto, Verdasio, Moneto, Bordei, Palagnedra, Camedo, "
+    "Borgnone and Lionza — i.e. the whole comune.",
+    "Comune di Centovalli — Etichetta acqua potabile 2026 (OPPD art. 5)",
+    "https://centovalli.wodisiba.myhostpoint.ch/wp-content/uploads/2026/05/etichetta-acqua-potabile-"
+    "Comune-Centovalli-2026_.pdf", "2025", "found",
+    "One label for the whole comune, listing the 13 served places; spring water only. The cantonal message "
+    "6866 (2013) describes Intragna's three Ingiustria springs, consistent with this label.")
+
+F["Ponte Capriasca"] = ("Groundwater", "medium",
+    "The comune's acquedotto organisation sheet (2017) gives, per distribution zone, «Provenienza: Acqua "
+    "sorgiva» (zone Monte Tamaro) and «Provenienza: Acqua sorgiva e di falda» (rete comunale), for the "
+    "aqueducts Caiscio, Sala Caprisca/Bossago and the Monte Tamaro/Capriasca connection; both kinds are "
+    "groundwater.",
+    "Comune di Ponte Capriasca — Organizzazione acquedotti Ponte Capriasca",
+    "https://www.pontecapriasca.ch/Organizzazione-acquedotti-caa9c700?i=1", "2017", "found",
+    "Spring and groundwater only, no surface water; medium because the origin line is in the 2017 sheet "
+    "and the current (2026) analysis sheets no longer print it.")
+
+F["Grancia"] = ("Groundwater", "low",
+    "The supply zone «Collina d'Oro e Grancia» of the Comune di Collina d'Oro, published on trinkwasser.ch, "
+    "gives «Herkunft und Aufbereitung des Wassers: Grundwasser (100%)» and names Grancia among the served "
+    "areas («Valido per: Agra, Carabietta, Gentilino, Montagnola, Grancia»).",
+    "trinkwasser.ch (SVGW) — Comune di Collina d'Oro, zona Collina d'Oro e Grancia",
+    "https://trinkwasser.ch/de/versorger/1593/comune-di-collina-doro/3500/collina-doro-e-grancia", "2025",
+    "found",
+    "utility-level: Grancia is served by the Collina d'Oro aqueduct in the same supply zone; the 100% "
+    "groundwater statement is the supplier's for the whole zone, hence low.")
+
 # Water bodies for the rows whose category is not Groundwater (CONTRIBUTING.md, "Surface water").
 WB = {"Paradiso": "Lago di Lugano (San Martino intake)"}
 
@@ -548,6 +742,26 @@ N["Orselina"] = ("needs check",
     "Only a part of Orselina's water comes from LEA; the remaining source is not documented, so the comune "
     "cannot be typed.")
 
+N["Comano"] = ("needs check",
+    "Comano's OPPD art. 5 information for 2026 gives, for the distribution zone Comano, «Provenienza: "
+    "Acquistata al 100% AIL» and «Origine acqua: Sorgenti, falda e lago in percentuali variabili» — the "
+    "whole supply is bought from AIL and is a mixture of spring, groundwater and lake water with no share.",
+    "Comune di Comano — Informazioni sulla qualità dell'acqua potabile 2026",
+    "https://www.comano.ch/Informazioni-2025-eragazione-AP-b3dcce00", "2026",
+    "Three kinds named without any share, so no kind can be shown to be above 50%; AIL's own 26/30/39/5 "
+    "split is published for the Lugano network, not for the water it sells wholesale to Comano, so it "
+    "cannot be copied here. The label also confirms the lake water is treated (ozone, flocculation, sand "
+    "and activated-carbon filtration).")
+
+N["Vezia"] = ("needs check",
+    "Vezia's OPPD art. 5 information for 2026 gives, for the distribution zone Comune di Vezia, "
+    "«Provenienza: Acqua fornita da AIL (Acqua sorgiva, di falda e di superficie)» — spring, groundwater "
+    "and surface water from AIL, with no share.",
+    "Comune di Vezia — Informazioni sulla qualità dell'acqua potabile 2026",
+    "https://vezia.ch/Informazioni-sulla-qualit-acqua-potabile-445a2e00", "2026",
+    "The label names three kinds, one of them surface water, without any share, so no majority can be "
+    "shown. Vezia's own SAAP page describes only the service and the water meters.")
+
 # Comuni that already carry a trinkwasser.ch value in data/places_ch_communes.csv: recorded, not re-searched.
 CURRENT = {
     "Lugano": ("Mixed", "original",
@@ -578,6 +792,12 @@ CURRENT = {
 
 # Comuni whose water page was opened and states no origin (documented negative).
 NOSRC = {
+    "Serravalle": "Searched without a usable origin statement: the comune's water service page "
+                  "(serravalle.ch, Servizio acqua potabile) publishes only the analytical tables of the "
+                  "three sections (Ludiano, Malvaglia, Semione), with sampling points «prima UV/dopo UV», "
+                  "never the provenance; the cantonal messages only describe the Ludiano section (its "
+                  "Cascinella spring, messaggio 6863, and the Ludiano aqueduct rehabilitation, messaggio "
+                  "7420), so the other two sections cannot be typed.",
     "Minusio": "The Azienda Acqua Potabile page (https://www.minusio.ch/acap) describes the service, "
                "which runs the water infrastructure of Minusio and Brione sopra Minusio, but states no "
                "origin of the water.",
