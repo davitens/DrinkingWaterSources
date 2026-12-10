@@ -8,12 +8,19 @@ district, largest population first; Lisboa, D11, was merged in #5).
 | Status | Count |
 |---|---|
 | found | 4 (all Valongo units, confidence low, utility-level) |
-| needs check | 0 |
-| no source found | 239 |
+| needs check | 14 (Gondomar 7, Porto 7; utility-level, low) |
+| no source found | 225 |
 
 Found: Ermesinde (131503), Valongo (131505), União das freguesias de Campo e Sobrado (131506), Alfena (131501).
 Category Surface water, from the concelho statement in the Valongo municipal report (see below).
 **Only 4 rows are found, so this PR stays a draft (fewer than 5 `found`).**
+
+## Needs check (opened sources, no category set)
+
+- **Gondomar (7 units):** Câmara Municipal de Gondomar, Relatório REOT (dez. 2018), pp. 61–62, citing Águas de Gondomar:
+  the intake table lists captações by pressure zone ("Alta"/"Baixa") but not water type. Not set as found.
+- **Porto (7 units):** Águas do Porto, Relatório e Contas 2016, p. 13: bulk supply is the "multimunicipal de captação,
+  tratamento e abastecimento de água, a Águas do Douro e Paiva". No intake or water type given.
 
 ## Verified source (opened)
 
@@ -45,6 +52,8 @@ Category Surface water, from the concelho statement in the Valongo municipal rep
 - The 20 most populous freguesias were **not** all checked one by one with opened utility and municipality pages.
   Only Valongo (Ermesinde is #11) has an opened source. The other most-populous units are not verified.
 - The decree-law 82/2025 page returned empty text; the AdDP 2020 report's TLS certificate does not match its host.
+- Gaia, Maia, Matosinhos, Póvoa de Varzim, Vila do Conde: only search snippets; the Maia REOT 2024 PDF returns 404.
+  Their rows remain `no source found` (not verified).
 - Other freguesias: rows remain `not searched (time box)`.
 
 ## Notes for the merge
