@@ -23,7 +23,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 SEARCH = [ROOT / "data" / "municipality_source_search.csv", *sorted((ROOT / "data" / "search").glob("??.csv")),
           *sorted((ROOT / "data" / "search").glob("??_*.csv"))]   # country and region files (CONTRIBUTING.md)
-LAU = ROOT / "data" / "raw" / "gisco_lau" / "LAU_RG_01M_2021_4326.shp"
+LAU = ROOT / "data" / "search" / "lau_2021_list.csv"   # GISCO LAU 2021 ids and names, exported from the shapefile
 # countries without LAU units: boundary file of the search, its ID column, and (if lau_id is not that ID) the
 # municipality list that maps lau_id to it
 BOUNDS = {
@@ -49,7 +49,7 @@ def main():
     dup = t.duplicated(["country", "lau_id"], keep=False)
     if dup.any():
         raise SystemExit(f"duplicate municipalities across search files: {t.loc[dup, ['country', 'lau_id']].values}")
-    lau = gpd.read_file(LAU, ignore_geometry=True)[["CNTR_CODE", "LAU_ID", "LAU_NAME"]]
+    lau = pd.read_csv(LAU, dtype=str)[["CNTR_CODE", "LAU_ID", "LAU_NAME"]]
     lau["country"] = lau["CNTR_CODE"].replace({"EL": "GR"})
 
     for cc, (path, key, idmap) in BOUNDS.items():
