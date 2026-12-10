@@ -10,38 +10,38 @@ Built with `AT/build_at.py` (curated evidence table + the LAU list). Re-run with
 ## Result in one line
 
 Austria's public drinking water is groundwater or spring water everywhere —
-25 rows rest on a utility statement with a percentage in the first two passes, and 42 in
-total; 52 on a utility or association statement without a municipality-specific share,
-203 on a regional supplier's, water association's or audit report's membership/delivery
-list. 1,798 municipalities have **no municipality-specific source**; there is no open
+25 rows rest on a utility statement with a percentage in the first two passes, and 45 in
+total; 60 on a utility or association statement without a municipality-specific share,
+254 on a regional supplier's, water association's or audit report's membership/delivery
+list. 1,736 municipalities have **no municipality-specific source**; there is no open
 Austrian register that types the supply of every municipality.
 
 | status | rows |
 |---|---|
-| found | 297 |
+| found | 359 |
 | needs check | 0 |
-| no source found | 1,798 |
+| no source found | 1,736 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 297 |
+| Groundwater | 359 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
-| high | 42 |
-| medium | 52 |
-| low | 203 |
+| high | 45 |
+| medium | 60 |
+| low | 254 |
 
-Population: 4.70 M of 8.93 M (52.6 %) sit in a municipality with a sourced value.
-Median population of a `found` municipality: ~2,900.
+Population: 4.90 M of 8.93 M (54.8 %) sit in a municipality with a sourced value.
+Median population of a `found` municipality: ~2,800.
 
-By province (found rows): Niederösterreich 98, Burgenland 86, Steiermark 56,
-Oberösterreich 29, Vorarlberg 11, Kärnten 6, Tirol 6, Salzburg 4, Wien 1. The second pass
+By province (found rows): Niederösterreich 140, Burgenland 86, Steiermark 61,
+Oberösterreich 29, Salzburg 15, Vorarlberg 13, Kärnten 7, Tirol 7, Wien 1. The second pass
 of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
-Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52 more —
-see below.
+Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52 and the
+fourth pass 62 more — see below.
 
 ## Dataset-first pass — what exists and what does not
 
@@ -202,40 +202,104 @@ built a per-municipality "Wasserherkunft" list but states that much of it had to
 estimated from consented volumes; springs and wells are both groundwater there, so it adds
 no category. Details in `AT/leads.md`.
 
+## Fourth pass, 2026-12-10 (62 more rows)
+
+Largest remaining towns first, then the district lists and regional registers that name
+whole groups of municipalities.
+
+**EVN Wasser district lists (42 rows, `low`).** In July 2025 NÖN and MeinBezirk published
+one article per district, naming every municipality as directly supplied to the household,
+indirectly supplied to the municipal boundary, or partly supplied, and stating that the
+water comes "vorwiegend" from named well fields (groundwater). Read:
+[Hollabrunn](https://www.noen.at/hollabrunn/evn-wasser-sicher-versorgt-so-kommt-das-trinkwasser-in-den-bezirk-hollabrunn-a376858)
+(22 new; Hollabrunn itself already found),
+[Horn](https://www.meinbezirk.at/horn/c-lokales/so-sieht-die-trinkwasserversorgung-im-bezirk-horn-aus_a7473778) (9),
+[Zwettl](https://www.meinbezirk.at/zwettl/c-wirtschaft/wasserversorgung-im-bezirk-zwettl_a7482013) (5) and
+[Mödling](https://www.noen.at/moedling/lebensnotwendig-viele-raedchen-sichern-trinkwasser-im-bezirk-moedling-a384968) (5).
+Municipalities listed only as "bei Bedarf" (on demand) were not typed.
+
+**Wasserverband Salzburger Becken (11 rows).** The
+[Land Salzburg Wasserbuch extract](https://service.salzburg.gv.at/wisonline/wbo_wb_auszug.aspx?ANL_ID=A3581875)
+lists the member municipalities, the water right "Brunnen Taugl — Vertikalfilterbrunnen"
+(a well, so groundwater) and the plants that receive the water. Seven members get
+`medium`; Anif, Oberalm, Puch bei Hallein and Grödig are only in the "liefert Wasser an"
+list, so they get `low` and say they may have own sources.
+
+**Zentral-Wasserversorgung Hochschwab Süd (5 rows).** The company's
+[plant page](https://www.zwhs.at/trinkwasserversorgung/versorgungsanlage/) says "Die
+Wassergewinnung erfolgt mittels zweier Vertikalfilterbrunnen" in a gravel body it calls
+"ein riesiger Grundwasserkörper". The shareholder municipalities are listed in the
+[Steirischer Wasserversorgungsverband register](https://www.stwv.at/verband/mitglieder/mitglieder-detail/52-zentral-wasserversorgung-hochschwab-sued-gmbh-bm).
+Frohnleiten, Pernegg an der Mur, Tragöß-Sankt Katharein, Thörl and Turnau were new.
+
+**Own utility statements (3 rows).**
+
+| Municipality | What the utility says | Conf. |
+|---|---|---|
+| St. Veit an der Glan | plants: "4 Übergabeschächte aus der Wasserschiene Klagenfurt - St. Veit; 2 Pumpwerke der GWVA St. Veit an der Glan (Tiefbrunnen); 1 Pumpwerk der GWVA Karnberg (Bohrbrunnen)" | high |
+| Lienz | "Über 70 Quellen, ein neuer Tiefbrunnen"; three spring areas (Bannberg, Schlossberg, Thurn) plus the Lienz Süd deep well | high |
+| Grafenegg | Wasserband Wagram: three member municipalities; transport main "vom Brunnenfeld Grunddorf/Donaudorf bis ... zu den einzelnen Wohnorten" | low |
+
+**Trinkwasserverband Rheintal (2 rows).** Altach: "Die gesamte Versorgung der Gemeinde
+Altach erfolgt über den Trinkwasserverband Rheintal" (medium). Mäder: "Die Gemeinde Mäder
+bezieht das gesamte Trinkwasser vom Trinkwasserverband"; the association's three
+groundwater wells are in the Rhine foreland at Mäder (high). Götzis is a member but uses
+the association only for emergencies, so it was not typed.
+
 ## Remaining municipalities
 
-`AT/remaining_municipalities.txt` lists all 1,798 `no source found` rows
+`AT/remaining_municipalities.txt` lists all 1,736 `no source found` rows
 (`lau_id<TAB>name`). They are not "no water" — they are municipalities for which no
 public statement names the intake. Austria's national figure (groundwater, ~55 % wells
 and 45 % springs, plus ~7 % house wells) applies to them through
 `build_national_average.py`.
 
 What was tried and did not work, so the next pass does not repeat it:
-* EVN's own "Versorgungsgebiet" page is an interactive check with a map image, no list;
-  the per-district newspaper lists are partly paywalled.
+* EVN's own "Versorgungsgebiet" page is an interactive check with a map image, no list.
+  The 2025 district articles are the usable form; only four districts could be found
+  through the search engine, and the rest are not indexed.
 * `wasser.echonet.at` (a per-municipality waterworks profile with source) is offline;
   `wasserwerk.at` / `unsertrinkwasser.at` link to ~74 municipal water pages, of which
   roughly one in eight states the source.
-* ZWHS (Hochschwab Süd, 27 members) publishes only its handover points, not the member
-  list; Wasserverband Eferding publishes its members but no source statement.
-* Provincial WIS registers and the Wasserbuch are plant-level and not enumerable.
-* St. Veit an der Glan's water pages (`stveit.com`) and its Wasserleitungsordnung state no
-  origin; the town stays `no source found` until the Wasserschiene Kärnten or a water
-  report names its springs. The same applies to the rest of the Klagenfurt–Villach ring.
+* ZWHS (Hochschwab Süd) publishes its handover points and shareholders but not a
+  municipality-by-municipality share; Wasserverband Eferding publishes its members but no
+  source statement.
+* Provincial WIS registers and the Wasserbuch are plant-level and not enumerable. A single
+  plant extract (e.g. Gratwein-Straßengel's spring) does not show that the plant is the
+  main supply, so it was not used.
+* The Wasserschiene Kärnten is a project (construction from 2028), not an operating
+  source; it cannot type the Klagenfurt–Villach ring. St. Veit's own waterworks page, by
+  contrast, names its deep wells and the existing Klagenfurt–St. Veit main, so the town is
+  now found.
 
 Practical routes left, in order of yield:
-1. EVN Wasser's remaining district lists (178 of 219 municipalities) and the two big
-   supra-regional suppliers in Niederösterreich.
-2. The remaining water associations (ZWHS, Wagram, Wolkersdorf, Rheintal, the Salzburg
-   and Carinthian associations) — one member list plus one source sentence each.
+1. EVN Wasser's remaining district lists (177 of 219 municipalities) — the articles exist
+   for every district but are hard to enumerate; try the newspaper site search by district
+   name.
+2. The remaining water associations (Wolkersdorf, Eferding, the Salzburg and Carinthian
+   associations) — one member list plus one source sentence each.
 3. Municipal websites one by one (works, but ~1 request per municipality and the site
    layouts are inconsistent).
+
+## Reuse terms
+
+`AT/reuse.csv` was started in the fourth pass. It records the terms of the sources newly
+used (EVN district articles, the Salzburg water register, ZWHS, the Wagram and Rheintal
+associations, St. Veit, Lienz). The ~60 sources behind the earlier `found` rows are not in
+it yet; the validator still warns about them.
+
+Of the 359 `found` rows, the new ones rest on: 42 district-article rows (NÖN articles are
+`not allowed`; MeinBezirk articles are `not stated`), 11 from the Land Salzburg water
+register (`not stated`), 5 from ZWHS (`not stated`), 3 from municipal pages
+(`not stated`/`not checked`), 2 from Rheintal municipal pages (`not allowed`/`not
+checked`). The `not allowed` publishers are NÖN, the municipality of Mäder and the
+municipality of Fels am Wagram (seat of the Wagram association).
 
 ## Merge warnings
 
 * **Do not read `no source found` as "no supply".** The column means no
   municipality-specific statement was found.
-* **All 297 found values are Groundwater.** No Austrian municipality was found whose
+* **All 359 found values are Groundwater.** No Austrian municipality was found whose
   public supply is majority surface water. Rivers and lakes are used for industry,
   hydropower and irrigation, not for drinking water; the Vienna and Innsbruck systems
   are karst springs, not surface water.
@@ -247,19 +311,25 @@ Practical routes left, in order of yield:
   groundwater. If the merge wants Ranney and horizontal filter wells counted as bank
   filtration, these are the rows to change.
 * **`low` rows are utility/association-level.** If the merge wants originals only,
-  filter `confidence in ('high','medium')` (94 rows). The `low` rows duplicate the
+  filter `confidence in ('high','medium')` (105 rows). The `low` rows duplicate the
   national average's category, so dropping them loses no map colour.
 * **Duplicated evidence is intentional:** the 66 Burgenland rows share one quote and
-  one URL, the 41 EVN rows share one, the 29 Triestingtal rows another, the 19
+  one URL, the 41 older EVN rows share one, the 29 Triestingtal rows another, the 19
   "Wasserverband Südliches Burgenland" rows one, the 30 Vulkanland rows one, the 21
   LINZ AG rows one, the 5 Stockerau-area rows one, the 3 Ternitz-area rows one, the 2
-  Hard/Fußach rows one. They are not independent observations.
+  Hard/Fußach rows one. The 42 new EVN rows share four district articles (Hollabrunn 22,
+  Horn 9, Zwettl 5, Mödling 5) and the 11 Salzburg rows share one water-register extract.
+  They are not independent observations.
 * **The LINZ AG rows** rest on a waterworks-to-municipality assignment table, not on a
   share. "St. Florian" is listed only with the parts "Wambacher Berg" and
   "Betriebsgebiet Taunleiten"; the list's "Weißkirchen" is read as Weißkirchen an der
   Traun (Wels-Land).
-* **`year` on EVN rows is the year of the district list** (2025 for Tulln and
-  Waidhofen, 2020 for Gänserndorf), not of EVN's source statement.
+* **`year` on EVN rows is the year of the district list** (2025 for Tulln, Waidhofen,
+  Hollabrunn, Horn, Zwettl and Mödling; 2020 for Gänserndorf), not of EVN's source
+  statement.
+* **`low` EVN rows include partly supplied municipalities.** The district lists mark
+  municipalities as direct, indirect or partial; all three were typed, "on demand" ones
+  were not. A municipality may also run its own wells, but both kinds are groundwater.
 * **IDs** are GISCO LAU 2021 `LAU_ID` (5-digit Gemeindekennzahl, first digit =
   province). Names follow the shapefile, including "Weissenbach an der Triesting",
   "Sooß", "Sankt Andrä-Wördern", "Grafenbach-St. Valentin" and
@@ -269,5 +339,6 @@ Practical routes left, in order of yield:
   pipeline before this file.
 * **`water_body`, `water_body_lat`, `water_body_lon` are empty** — every value is
   groundwater.
-* **`AT/reuse.csv` does not exist yet.** The reuse terms of the 71 sources behind the
-  `found` rows still have to be recorded; the validator prints a warning for it.
+* **`AT/reuse.csv` is partial.** It records the nine sources newly used in the fourth
+  pass; the sources behind the earlier `found` rows still need rows, and the validator
+  prints warnings for them.

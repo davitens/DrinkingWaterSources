@@ -125,7 +125,6 @@
 20519	Micheldorf
 20520	Mölbling
 20523	St. Georgen am Längsee
-20527	St. Veit an der Glan
 20530	Straßburg
 20531	Weitensfeld im Gurktal
 20534	Frauenstein
@@ -324,49 +323,18 @@
 30939	Unserfrau-Altweitra
 30940	Waldenstein
 30942	Weitra
-31001	Alberndorf im Pulkautal
-31008	Göllersdorf
-31009	Grabern
-31014	Guntersdorf
-31015	Hadres
 31016	Hardegg
-31018	Haugsdorf
-31019	Heldenberg
-31021	Hohenwarth-Mühlbach a.M.
-31025	Mailberg
-31026	Maissau
-31028	Nappersdorf-Kammersdorf
-31033	Pernersdorf
-31035	Pulkau
-31036	Ravelsbach
-31037	Retz
-31038	Retzbach
-31041	Schrattenthal
-31042	Seefeld-Kadolz
-31043	Sitzendorf an der Schmida
-31051	Wullersdorf
-31052	Zellerndorf
-31053	Ziersdorf
 31101	Altenburg
 31102	Brunn an der Wild
 31103	Burgschleinitz-Kühnring
-31104	Drosendorf-Zissersdorf
-31105	Eggenburg
 31106	Gars am Kamp
-31107	Geras
 31109	Horn
 31110	Irnfritz-Messern
 31111	Japons
-31113	Langau
-31114	Meiseldorf
 31117	Pernegg
 31119	Röhrenbach
-31120	Röschitz
 31121	Rosenburg-Mold
 31123	St. Bernhard-Frauenhofen
-31124	Sigmundsherberg
-31129	Weitersfeld
-31130	Straning-Grafenberg
 31201	Bisamberg
 31202	Enzersfeld im Weinviertel
 31203	Ernstbrunn
@@ -384,7 +352,6 @@
 31302	Albrechtsberg an der Großen Krems
 31303	Bergern im Dunkelsteinerwald
 31304	Dürnstein
-31308	Grafenegg
 31309	Furth bei Göttweig
 31310	Gedersdorf
 31311	Gföhl
@@ -499,14 +466,9 @@
 31654	Wilfersdorf
 31655	Wolkersdorf im Weinviertel
 31658	Ottenthal
-31701	Achau
-31702	Biedermannsdorf
-31707	Gießhübl
 31709	Gumpoldskirchen
 31714	Laab im Walde
-31716	Maria Enzersdorf
 31718	Münchendorf
-31725	Wiener Neudorf
 31801	Altendorf
 31802	Aspang-Markt
 31803	Aspangberg-St. Peter
@@ -663,8 +625,6 @@
 32501	Allentsteig
 32502	Arbesbach
 32503	Bärnkopf
-32504	Echsenbach
-32505	Göpfritz an der Wild
 32506	Grafenschlag
 32508	Groß Gerungs
 32509	Großgöttfritz
@@ -679,11 +639,8 @@
 32521	Rappottenstein
 32522	Sallingberg
 32523	Schönbach
-32524	Schwarzenau
-32525	Schweiggers
 32528	Bad Traunstein
 32529	Waldhausen
-32530	Zwettl-Niederösterreich
 40401	Altheim
 40402	Aspach
 40403	Auerbach
@@ -1099,26 +1056,17 @@
 50204	Golling an der Salzach
 50206	Krispl
 50207	Kuchl
-50208	Oberalm
-50209	Puch bei Hallein
 50210	Rußbach am Paß Gschütt
-50211	Sankt Koloman
 50212	Scheffau am Tennengebirge
 50213	Bad Vigaun
-50301	Anif
-50302	Anthering
-50303	Bergheim
 50304	Berndorf bei Salzburg
-50305	Bürmoos
 50306	Dorfbeuern
 50307	Ebenau
 50308	Elixhausen
-50309	Elsbethen
 50310	Eugendorf
 50311	Faistenau
 50312	Fuschl am See
 50313	Göming
-50314	Grödig
 50315	Großgmain
 50316	Hallwang
 50317	Henndorf am Wallersee
@@ -1131,12 +1079,10 @@
 50324	Neumarkt am Wallersee
 50325	Nußdorf am Haunsberg
 50326	Oberndorf bei Salzburg
-50327	Obertrum am See
 50328	Plainfeld
 50329	Sankt Georgen bei Salzburg
 50330	Sankt Gilgen
 50331	Schleedorf
-50332	Seeham
 50335	Straßwalchen
 50336	Strobl
 50337	Thalgau
@@ -1241,7 +1187,6 @@
 60654	Weinitzen
 60659	Deutschfeistritz
 60661	Eggersdorf bei Graz
-60663	Frohnleiten
 60664	Gratwein-Straßengel
 60665	Hitzendorf
 61001	Allerheiligen bei Wildon
@@ -1384,19 +1329,15 @@
 62105	Breitenau am Hochlantsch
 62115	Krieglach
 62116	Langenwang
-62125	Pernegg an der Mur
 62128	Sankt Lorenzen im Mürztal
 62131	Spital am Semmering
 62132	Stanz im Mürztal
-62135	Turnau
 62138	Aflenz
 62141	Kindberg
 62142	Mariazell
 62144	Neuberg an der Mürz
 62145	Sankt Barbara im Mürztal
 62146	Sankt Marein im Mürztal
-62147	Thörl
-62148	Tragöß-Sankt Katharein
 62202	Bad Blumau
 62205	Buch-St. Magdalena
 62206	Burgau
@@ -1618,7 +1559,6 @@
 70713	Kartitsch
 70714	Lavant
 70715	Leisach
-70716	Lienz
 70717	Matrei in Osttirol
 70718	Nikolsdorf
 70719	Nußdorf-Debant
@@ -1774,7 +1714,6 @@
 80238	Sulzberg
 80239	Warth
 80240	Wolfurt
-80401	Altach
 80402	Düns
 80403	Dünserberg
 80405	Frastanz
@@ -1784,7 +1723,6 @@
 80409	Klaus
 80410	Koblach
 80411	Laterns
-80412	Mäder
 80413	Meiningen
 80415	Röns
 80416	Röthis
