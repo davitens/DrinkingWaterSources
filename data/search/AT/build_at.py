@@ -1304,6 +1304,126 @@ add("Eben im Pongau", "Groundwater", "low",
                 "the Marbach spring; the share it covers and any own sources are not stated.")
 
 
+# ---------------------------------------------------------------------------
+# 6. Sixth pass (2026-12-10): the towns named in the brief, and the
+#    Fernwasserverband Mühlviertel's own member list, which names 36 supplied
+#    municipalities and the groundwater well fields behind them.
+# ---------------------------------------------------------------------------
+add("Gratwein-Straßengel", "Groundwater", "medium",
+    "Land Steiermark, Wasserbuch extract of the market town's public water supply plant "
+    "(water right 6/827): name \"Marktgemeinde Gratwein-Straßengel\", type "
+    "\"Versorgungsanlage - Trinkwasser und Nutzwasser\", sparte \"Trinkwasserversorgung von "
+    "Gemeinden\"; the intake is a \"Quellgebiet am Nordrand des Frauenkogels, südöstlich der "
+    "Kirche; Filterrohrbrunnen ca. 900 m nordwestlich der Kirche in Straßengel\", and the "
+    "water body is \"Hauptgewässer: Grundwasser / Nebengewässer: Quellwasser\" (main water: "
+    "groundwater, secondary: spring water), 30 l/s.",
+    "Land Steiermark, Wasserbuch (WIS)",
+    "https://wis.stmk.gv.at/wisonlineext/wbo_wb_auszug.aspx?ANL_ID=M3653731R0", "2026",
+    "The extract documents the water right of the market town's supply plant for its "
+    "cadastral village Judendorf-Straßengel (spring area on the Frauenkogel plus a filter "
+    "tube well); springs and wells are both groundwater. The 2026 ÖEK Erläuterungsbericht is "
+    "a scan without a text layer and could not be read, and the older PDF that the search "
+    "index quotes returns 404.")
+
+add("Seekirchen am Wallersee", "Groundwater", "medium",
+    "Stadtgemeinde Seekirchen, Wasserversorgung: \"Derzeit wird in Seekirchen von drei "
+    "unterschiedlichen Versorgungsnetzen Wasser eingespeist: vom Brunnen Riedlwald und den "
+    "Quellen in Hipping und Reindlmühle.\" - \"Die Stadtgemeinde Seekirchen versorgt über "
+    "einen Tiefbrunnen und ein Quellgebiet 7.500 Personen mit Trinkwasser. Der Rest wird über "
+    "Wassergenossenschaften versorgt.\"",
+    "Stadtgemeinde Seekirchen am Wallersee",
+    "https://www.seekirchen.at/Service_Leistungen/Infrastruktur/Wasserversorgung", "2026",
+    "The municipal network draws from a deep well (Brunnen Riedlwald) and the Hipping and "
+    "Reindlmühle springs, both groundwater; about 7,500 of the 11,001 inhabitants are on it, "
+    "the rest on water cooperatives whose sources are not published.")
+
+add("Lauterach", "Groundwater", "high",
+    "Marktgemeinde Lauterach, Wasserwerk: \"Die Marktgemeinde Lauterach bezieht ihr "
+    "Trinkwasser aus dem Horizontalfilterbrunnen Unterfeld. Das Grundwasser wird durch "
+    "verschiedene Schutzzonen, die besonders strengen Auflagen unterliegen, geschützt.\"",
+    "Marktgemeinde Lauterach",
+    "https://www.lauterach.at/amt-service/infrastruktur-entsorgung/wasserwerk", "2026",
+    "One horizontal filter well in the Unterfeld; the page calls the water groundwater, not "
+    "bank filtration, so the row stays groundwater.")
+
+add("Wolfurt", "Groundwater", "high",
+    "Marktgemeinde Wolfurt, Wasserwerk: \"Nacht für Nacht werden vom Pumpwerk am Gänsbühel "
+    "aus die 5 Hochbehälter mit einem Gesamtfassungsvermögen von 2.400 m³ mit reinem "
+    "Grundwasser gefüllt. Der Anschlussgrad der Objekte im Ortsgebiet liegt bei fast 100 %.\"",
+    "Marktgemeinde Wolfurt",
+    "https://www.wolfurt.at/Wasserwerk", "2026",
+    "Pump works at the Gänsbühel fill five reservoirs with groundwater; two protection zones "
+    "were bought for the wells.")
+
+add("Laakirchen", "Groundwater", "medium",
+    "Stadtgemeinde Laakirchen, Trinkwasserqualität: \"Die Laakirchner Gemeindebrunnen werden "
+    "mehrmals jährlich von einer unabhängigen Untersuchungsanstalt ebenso wie das in Verkehr "
+    "gebrachte Wasser geprüft.\" The published AGES report is for the \"WVA der Marktgemeinde "
+    "Laakirchen\" and its sample point \"Probehahn Brunnen Wimberger\"; the lab records "
+    "\"Rückschluss auf Grundwasserbeschaffenheit: ... lässt einen Rückschluss auf die "
+    "Grundwasserbeschaffenheit zu\".",
+    "Stadtgemeinde Laakirchen / AGES",
+    "https://www.laakirchen.ooe.gv.at/Leben_in_Laakirchen/Natur_Umwelt/Trinkwasserqualitaet",
+    "2026",
+    "Municipal wells (Gemeindebrunnen) supply the town; the published report samples the "
+    "Wimberger well of the municipal waterworks. No share of wells against other sources is "
+    "published, and no surface-water intake is named.")
+
+# Fernwasserverband Mühlviertel: 44 member municipalities, 36 of them supplied from
+# the association's mains ("Vollmitglieder beziehen bereits Wasser aus den
+# Verbandsanlagen"); the water comes from groundwater well fields and springs.
+FWM_URL = "https://fernwasser-muehlviertel.at/verband/"
+FWM_EV = ("Fernwasserverband Mühlviertel: \"Der Verband hat 44 Mitgliedsgemeinden, von denen "
+          "aktuell bereits 36 mit hochqualitativem Trinkwasser aus den Verbandsanlagen "
+          "versorgt werden.\" The association's water \"kommt aus verschiedenen "
+          "grundwasserführenden Regionen des Mühlviertels\": the Zirking well field (four "
+          "wells), the Schörgendorf deep wells in the Linzer Sande, the Rodl horizontal filter "
+          "well and springs in the Böhmerwald (Jagerbrunn, Prälaten, Rosstauscher, Geyer).")
+FWM_NOTE = ("utility-level: the municipality is named in the association's list of the 36 "
+            "member municipalities supplied from the association's mains (delivery point is "
+            "usually the municipal reservoir); the association's water is groundwater from "
+            "wells and springs. No municipality-specific share is published, and local wells "
+            "may add a share. Groundwater statement: "
+            "https://fernwasser-muehlviertel.at/technik-betrieb/")
+FWM = {
+    "Betriebsabschnitt Aigen": [
+        "Altenfelden", "Arnreit", "Auberg", "Hörbich", "Kirchberg ob der Donau",
+        "Kleinzell im Mühlkreis", "Neufelden", "Niederwaldkirchen", "Oepping",
+        "Rohrbach-Berg", "St. Martin im Mühlkreis", "St. Peter am Wimberg",
+        "St. Ulrich im Mühlkreis"],
+    "Betriebsabschnitt Hellmonsödt": [
+        "Altenberg bei Linz", "Eidenberg", "Feldkirchen an der Donau",
+        "Haibach im Mühlkreis", "Hellmonsödt", "Herzogsdorf", "Kirchschlag bei Linz",
+        "Lichtenberg", "St. Gotthard im Mühlkreis", "Sonnberg im Mühlkreis", "Walding"],
+    "Betriebsabschnitt Pregarten": [
+        "Alberndorf in der Riedmark", "Hagenberg im Mühlkreis", "Katsdorf", "Kefermarkt",
+        "Neumarkt im Mühlkreis", "Pregarten", "Ried in der Riedmark", "Schwertberg",
+        "Tragwein", "Wartberg ob der Aist", "Unterweitersdorf"],
+}
+for _abschnitt, _names in FWM.items():
+    for _n in _names:
+        add(_n, "Groundwater", "low", FWM_EV, "Fernwasserverband Mühlviertel",
+            FWM_URL, "undated", FWM_NOTE + " Listed under \"%s\"." % _abschnitt)
+
+# Wasserverband Kurbezirk Bad Hall: operates the water supply of five municipalities;
+# its published drinking-water report samples the spring Brodingmühle and the lab
+# records a groundwater inference.
+WBH_URL = "https://www.wavbadhall.at/"
+WBH_EV = ("Wasserverband Kurbezirk Bad Hall: \"Der Wasserverband Kurbezirk Bad Hall betreut "
+          "die Wasser- und Abwasseranlagen in Adlwang, Bad Hall, Pfarrkirchen bei Bad Hall "
+          "und Waldneukirchen sowie die Wasserversorgung in Rohr im Kremstal.\" The "
+          "association's drinking-water report for Bad Hall names the sample point \"Quelle "
+          "Brodingmühle\" of the \"WV Bad Hall\" and records the lab's note \"Rückschluß auf "
+          "Grundwasser: JA\" (inference of groundwater: yes).")
+WBH_NOTE = ("utility-level: the association operates the water supply of this municipality; "
+            "its water comes from spring water (the report samples the Brodingmühle spring "
+            "and infers groundwater). No municipality-specific share is published.")
+for _n in ["Adlwang", "Bad Hall", "Pfarrkirchen bei Bad Hall", "Waldneukirchen",
+           "Rohr im Kremstal"]:
+    add(_n, "Groundwater", "low", WBH_EV, "Wasserverband Kurbezirk Bad Hall",
+        WBH_URL, "2026", WBH_NOTE)
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):

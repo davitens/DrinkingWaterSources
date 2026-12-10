@@ -664,27 +664,20 @@
 40512	Stroheim
 40602	Grünbach
 40603	Gutau
-40604	Hagenberg im Mühlkreis
 40605	Hirschbach im Mühlkreis
 40606	Kaltenberg
-40607	Kefermarkt
 40608	Königswiesen
 40609	Lasberg
 40610	Leopoldschlag
 40611	Liebenau
-40612	Neumarkt im Mühlkreis
 40613	Pierbach
-40614	Pregarten
 40615	Rainbach im Mühlkreis
 40616	Sandl
 40617	St. Leonhard bei Freistadt
 40618	St. Oswald bei Freistadt
 40619	Schönau im Mühlkreis
-40620	Tragwein
 40621	Unterweißenbach
-40622	Unterweitersdorf
 40623	Waldburg
-40624	Wartberg ob der Aist
 40625	Weitersfelden
 40626	Windhaag bei Freistadt
 40627	Bad Zell
@@ -696,7 +689,6 @@
 40708	Gschwandt
 40709	Hallstatt
 40710	Kirchham
-40711	Laakirchen
 40712	Obertraun
 40713	Ohlsdorf
 40714	Pinsdorf
@@ -776,7 +768,6 @@
 41103	Baumgartenberg
 41104	Dimbach
 41105	Grein
-41106	Katsdorf
 41107	Klam
 41108	Bad Kreuzen
 41109	Langenstein
@@ -788,13 +779,11 @@
 41115	Pabneukirchen
 41116	Perg
 41117	Rechberg
-41118	Ried in der Riedmark
 41119	St. Georgen am Walde
 41120	St. Georgen an der Gusen
 41121	St. Nikola an der Donau
 41122	St. Thomas am Blasenstein
 41123	Saxen
-41124	Schwertberg
 41125	Waldhausen im Strudengau
 41126	Windhaag bei Perg
 41201	Andrichsfurt
@@ -832,41 +821,28 @@
 41234	Waldzell
 41235	Weilbach
 41236	Wippenham
-41304	Altenfelden
-41305	Arnreit
 41306	Atzesberg
-41307	Auberg
 41309	Haslach an der Mühl
-41311	Hörbich
 41312	Hofkirchen im Mühlkreis
 41313	Julbach
-41314	Kirchberg ob der Donau
 41315	Klaffer am Hochficht
-41316	Kleinzell im Mühlkreis
 41317	Kollerschlag
 41318	Lembach im Mühlkreis
 41319	Lichtenau im Mühlkreis
 41320	Nebelberg
-41321	Neufelden
 41322	Niederkappel
-41323	Niederwaldkirchen
 41324	Oberkappel
-41325	Oepping
 41326	Peilstein im Mühlviertel
 41327	Pfarrkirchen im Mühlkreis
 41328	Putzleinsdorf
 41329	Neustift im Mühlkreis
 41331	St. Johann am Wimberg
-41332	St. Martin im Mühlkreis
 41333	St. Oswald bei Haslach
-41334	St. Peter am Wimberg
-41336	St. Ulrich im Mühlkreis
 41337	St. Veit im Mühlkreis
 41338	Sarleinsbach
 41341	Schwarzenberg am Böhmerwald
 41342	Ulrichsberg
 41343	Aigen-Schlägl
-41344	Rohrbach-Berg
 41345	Helfenberg
 41346	St. Stefan-Afiesl
 41401	Altschwendt
@@ -899,9 +875,7 @@
 41428	Waldkirchen am Wesen
 41429	Wernstein am Inn
 41430	Zell an der Pram
-41501	Adlwang
 41502	Aschach an der Steyr
-41503	Bad Hall
 41504	Dietach
 41505	Gaflenz
 41506	Garsten
@@ -909,38 +883,23 @@
 41508	Laussa
 41509	Losenstein
 41510	Maria Neustift
-41511	Pfarrkirchen bei Bad Hall
 41512	Reichraming
-41513	Rohr im Kremstal
 41514	St. Ulrich bei Steyr
 41515	Schiedlberg
 41516	Sierning
 41517	Ternberg
-41518	Waldneukirchen
 41521	Wolfern
 41522	Weyer
-41601	Alberndorf in der Riedmark
-41602	Altenberg bei Linz
 41603	Bad Leonfelden
-41604	Eidenberg
 41605	Engerwitzdorf
-41606	Feldkirchen an der Donau
 41607	Gallneukirchen
 41608	Goldwörth
-41610	Haibach im Mühlkreis
-41611	Hellmonsödt
-41612	Herzogsdorf
-41613	Kirchschlag bei Linz
-41614	Lichtenberg
 41615	Oberneukirchen
 41616	Ottenschlag im Mühlkreis
 41617	Ottensheim
 41619	Reichenau im Mühlkreis
 41620	Reichenthal
-41621	St. Gotthard im Mühlkreis
 41622	Schenkenfelden
-41623	Sonnberg im Mühlkreis
-41626	Walding
 41627	Zwettl an der Rodl
 41628	Vorderweißenbach
 41701	Ampflwang im Hausruckwald
@@ -1051,7 +1010,6 @@
 50335	Straßwalchen
 50336	Strobl
 50337	Thalgau
-50339	Seekirchen am Wallersee
 50401	Altenmarkt im Pongau
 50402	Bad Hofgastein
 50403	Bad Gastein
@@ -1147,7 +1105,6 @@
 60654	Weinitzen
 60659	Deutschfeistritz
 60661	Eggersdorf bei Graz
-60664	Gratwein-Straßengel
 60665	Hitzendorf
 61001	Allerheiligen bei Wildon
 61002	Arnfels
@@ -1655,7 +1612,6 @@
 80221	Krumbach
 80222	Langen bei Bregenz
 80223	Langenegg
-80224	Lauterach
 80225	Lingenau
 80227	Mellau
 80228	Mittelberg
@@ -1670,7 +1626,6 @@
 80237	Sibratsgfäll
 80238	Sulzberg
 80239	Warth
-80240	Wolfurt
 80402	Düns
 80403	Dünserberg
 80405	Frastanz
