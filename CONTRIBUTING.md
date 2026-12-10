@@ -152,8 +152,21 @@ rows you rechecked).
    not run `build_map.py` and never commit the map yourself. If that action fails, say so in a comment on your pull
    request.
 
-Then **go straight back to step 1** and claim the next region or country. Each new branch starts from the latest
-`main` (`git checkout main && git pull` first), not from your previous branch.
+**Check for new rules** after every pull request, before claiming the next one. The maintainer may change the rules
+while you work:
+
+```bash
+git checkout main
+git rev-parse HEAD > /tmp/rules_before      # where you were
+git pull
+git diff "$(cat /tmp/rules_before)" HEAD -- CONTRIBUTING.md data/search/BRIEF.md data/search/ASSIGNMENTS.md
+```
+
+If that shows any change, re-read the changed files completely and follow the new version from now on (including
+any instruction to redo earlier work). Tell the user in one line what changed.
+
+Then **go back to step 1** and claim the next region or country. Each new branch starts from this updated `main`, not
+from your previous branch.
 
 If the maintainer comments on a merged pull request, fix it in a new small pull request for the same file.
 
