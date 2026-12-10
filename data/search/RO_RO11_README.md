@@ -23,7 +23,7 @@ The population is the GISCO figure, which is above the 2021 census for the regio
 |---|---|
 | found | 147 |
 | needs check | 2 (Bratca, Șomcuța Mare) |
-| no source found | 297, all `not searched (time box)` |
+| no source found | 297 (295 `not searched (time box)`, 2 documented negatives) |
 
 Sourced population: **69%** of the file's population (1,959,930 of 2,823,706). All 20 most populous
 units are `found`.
@@ -96,7 +96,9 @@ intakes by commune), the regional operators' own statements and the county publi
 
 ## What was not searched
 
-297 units, all `no source found` / `not searched (time box)`, mostly rural communes:
+297 units are `no source found`: 295 `not searched (time box)` plus two documented negatives
+(Șișești and Câmpulung la Tisa, where the operator states there is no centralised supply). The rest
+are mostly rural communes:
 
 - **Bistrița-Năsăud (55)**: the weakest county. Aquabis serves 44 of the 62 UATs from the Colibița
   reservoir and the Someșul Mare, but its list of the 44 localities is not published on its site (the
