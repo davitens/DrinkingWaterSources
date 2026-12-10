@@ -1844,6 +1844,183 @@ add("Purkersdorf", "Groundwater", "low",
     "and EVN delivers well water. The town publishes no intake of its own.")
 
 
+# ---------------------------------------------------------------------------
+# 9. Ninth pass (2026-12-10): a regional supplier that publishes the list of
+#    municipalities it serves (Leibnitzerfeld Wasserversorgung), a Lower
+#    Austrian and an Upper Austrian water association with their own origin
+#    pages, and the remaining Styrian associations whose plants the Land's
+#    2002 water-supply plan describes.
+# ---------------------------------------------------------------------------
+
+# Leibnitzerfeld Wasserversorgung GmbH (LFWV): 12 wells in four well fields;
+# the site names the five municipalities it supplies to the end consumer and
+# the 24 it supplies as a bulk supplier. Style of the seventh pass
+# (Leibnitz row), now applied to every other municipality of the list.
+LFV_URL = "https://www.leibnitzerfeld.at/betriebsanlagen"
+LFV_EV = ("Leibnitzerfeld Wasserversorgung GmbH, \"Betriebsanlagen\": \"Unsere "
+          "Jahrestrinkwasserförderung beträgt rund 3,7 Mio. m3, wobei 29 Gemeinden, davon drei "
+          "Gesellschaftergemeinden ... versorgt werden\"; \"12 Brunnenanlagen (200 l/s)\"; the "
+          "well fields are \"Brunnenfeld Leibnitz-Kaindorf mit 5 Brunnenanlagen\", "
+          "\"Brunnenfeld Leitring mit 1 Brunnenanlage\", \"Brunnenfeld St. Georgen an der "
+          "Stiefing mit 2 Brunnenanlagen\" and \"Brunnenfeld Haslach mit 4 Brunnenanlagen\".")
+LFV_CENTRAL_NOTE = ("utility-level: the company names this municipality among the \"5 Gemeinden "
+                    "im Zentralraum Leibnitz, LFWV-GmbH versorgt bis zum Endverbraucher\" and "
+                    "draws all of its water from 12 wells; no municipality-specific share is "
+                    "published. Leibnitz itself is typed from the same company's own "
+                    "\"Woher kommt das Wasser\" page.")
+LFV_TRANS_NOTE = ("utility-level: the company names this municipality in its list of \"24 "
+                  "Gemeinden im Transportsystem, LFWV-GmbH liefert das Trinkwasser als "
+                  "Fernwasserversorger\"; its water comes from 12 wells in four well fields "
+                  "(groundwater). Delivery stops at the municipal reservoir and a local well or "
+                  "cooperative may add a share; parts of some municipalities are named in "
+                  "brackets. No municipality-specific share is published.")
+for _n in ["Gralla", "Wagna", "Tillmitsch", "Gabersdorf"]:
+    add(_n, "Groundwater", "medium", LFV_EV, "Leibnitzerfeld Wasserversorgung GmbH",
+        LFV_URL, "undated", LFV_CENTRAL_NOTE)
+for _n in ["Allerheiligen bei Wildon", "Empersdorf", "Heiligenkreuz am Waasen", "Heimschuh",
+           "Hengsberg", "Kitzeck im Sausal", "Kirchbach-Zerlach", "Pirching am Traubenberg",
+           "Preding", "Ragnitz", "Schwarzautal", "Wildon", "Wettmannstätten",
+           "Sankt Andrä-Höch", "Sankt Georgen an der Stiefing", "Sankt Nikolai im Sausal",
+           "Sankt Stefan im Rosental"]:
+    add(_n, "Groundwater", "low", LFV_EV, "Leibnitzerfeld Wasserversorgung GmbH",
+        LFV_URL, "undated", LFV_TRANS_NOTE)
+
+# Gemeindeverband Wasserversorgung Schneebergland (NÖ): five member
+# municipalities; the network is fed by wells and springs of the region.
+SBL_URL = "https://www.wasser-gv.at/verband/versorgungsgebiet"
+SBL_EV = ("Gemeindeverband Wasserversorgung Schneebergland, \"Versorgungsgebiet\": \"Das "
+          "Versorgungsgebiet umfasst 5 Verbandsgemeinden (Würflach, Willendorf, Hohe Wand, St. "
+          "Egyden, Winzendorf) ... Unser Netz erstreckt sich über ca. 170 Kilometer und wird "
+          "durch Brunnen- und Quellwasser aus der Region gespeist.\" Its \"Wasserqualität\" "
+          "page: \"Der Badbrunnen in Würflach und der Wiesbrunnen in St. Egyden liefern unser "
+          "bestes Trinkwasser, da sie direkt auf der Thermenlinie einliegen und aus einer großen "
+          "Tiefe kommen.\"")
+SBL_NOTE = ("utility-level: the association names its five member municipalities and states "
+            "that its network is fed by well and spring water, both groundwater. It supplied "
+            "about 10,452 people per day when the page was written; no municipality-specific "
+            "share is published. Members and their Ortsteile: "
+            "https://www.wasser-gv.at/verband/mitgliedsgemeinden. Schrattenbach is \"mitbetreut\" "
+            "but not a member, so it is not typed.")
+for _n in ["Würflach", "Willendorf", "Hohe Wand", "St. Egyden am Steinfeld",
+           "Winzendorf-Muthmannsdorf"]:
+    add(_n, "Groundwater", "low", SBL_EV,
+        "Gemeindeverband Wasserversorgung Schneebergland", SBL_URL, "undated", SBL_NOTE)
+
+# Wasserverband Grieskirchen und Umgebung (OÖ): one spring and four wells, with
+# the share of each in the total output, and the three member municipalities.
+WVG_URL = "https://www.wvgrieskirchen.at/versorgungssystem"
+WVG_EV = ("Wasserverband Grieskirchen und Umgebung, \"Versorgungssystem\", \"Wassergewinnung\": "
+          "\"Das Versorgungssystem des Wasserverbandes Grieskirchen und Umgebung wird von einer "
+          "Quelle, drei Eigenbrunnenanlagen und einer Fremdbrunnenanlage gespeist.\" The plant "
+          "list gives the shares of the total output: Quellen Steindlberg 26 %, Brunnen "
+          "Pfarrhofberg 40 %, Brunnen Winkeln 20 %, Brunnen Schwabegg 12 %, Fremdbrunnenanlage "
+          "Gallspach 1 %; the connection degrees are Grieskirchen 96.27 %, St. Georgen 62.35 %, "
+          "Tollet 70.38 %.")
+WVG_NOTE = ("utility-level: the association names its three member municipalities "
+            "(https://www.wvgrieskirchen.at/verbandsorganisation: \"mit den drei "
+            "Mitgliedsgemeinden Grieskirchen, St. Georgen bei Grieskirchen und Tollet\") and "
+            "states that 99 % of its output comes from one spring and four wells, i.e. "
+            "groundwater. The connection degree says how much of each municipality is on the "
+            "association's network; the rest is on local cooperatives, whose origin is not "
+            "published.")
+for _n in ["Grieskirchen", "St. Georgen bei Grieskirchen", "Tollet"]:
+    add(_n, "Groundwater", "low", WVG_EV, "Wasserverband Grieskirchen und Umgebung", WVG_URL,
+        "2022", WVG_NOTE)
+
+# Wasserverband Safental (HF): three artesian wells and two wells, no spring
+# (Land Steiermark water-supply plan 2002). Members from the Styrian register.
+SAF_EV = ("Land Steiermark, Wasserversorgungsplan 2002, Wasserverband Safental: the plant "
+          "table lists no spring, \"Arteser 3 ... ΣQk = 7,5 l/s\" and \"Brunnen 2 ... ΣQk = 1,3 "
+          "l/s\" for 2,580 supplied inhabitants; the same table gives the Stadtwerke Hartberg "
+          "\"Quellen 18\", \"Arteser 6\" and \"Brunnen 4\".")
+SAF_NOTE = (WVP_NOTE + " The association's plants are artesian and pumped wells only (both "
+            "groundwater); the member municipalities are the current list in the Styrian water "
+            "association register (Bad Waltersdorf and Hartberg): "
+            "https://www.stwv.at/verband/mitglieder/mitglieder-detail/411-wasserverband-safental-hf")
+for _n in ["Bad Waltersdorf", "Hartberg"]:
+    add(_n, "Groundwater", "low", SAF_EV,
+        "Land Steiermark (Wasserversorgungsplan) / Wasserverband Safental", WVP_URL, "2002",
+        SAF_NOTE)
+
+# Wasserverband Köflach-Voitsberg: four springs and four wells, four named
+# member municipalities.
+KVL_EV = ("Land Steiermark, Wasserversorgungsplan 2002, Wasserverband Köflach - Voitsberg: "
+          "\"Der Wasserverband beliefert über rund 10.000 Hausanschlüsse etwa 25.000 Einwohner "
+          "in den Gemeinden Köflach, Voitsberg, Maria Lankowitz und Rosental.\" The plant table "
+          "lists \"Quellen 4\" and \"Brunnen 4\".")
+KVL_NOTE = (WVP_NOTE + " Wells and springs are both groundwater. Köflach and Voitsberg are "
+            "typed from their own utilities; Maria Lankowitz and Rosental rest on the "
+            "association's member list.")
+for _n in ["Maria Lankowitz", "Rosental an der Kainach"]:
+    add(_n, "Groundwater", "low", KVL_EV,
+        "Land Steiermark (Wasserversorgungsplan) / Wasserverband Köflach - Voitsberg", WVP_URL,
+        "2002", KVL_NOTE)
+
+# Wasserverband Weizberg-Jaritzberg: nine springs and one well; the plan names
+# the municipalities it supplies.
+WZJ_EV = ("Land Steiermark, Wasserversorgungsplan 2002, Wasserverband Weizberg-Jaritzberg: "
+          "\"Der Wasserverband versorgt die Gemeinden Stiwoll und St. Bartholomä sowie einen "
+          "Teil der Gemeinde St. Oswald b. Plankenwarth.\" The plant table lists \"Quellen 9\" "
+          "and \"Brunnen 1\".")
+WZJ_NOTE = ("utility-level: statement from the Land Steiermark water-supply plan (Kurzfassung, "
+            "2002); the plan itself names the two municipalities, and its plant table contains "
+            "springs and one well only (both groundwater). No municipality-specific share is "
+            "published, and a local well or cooperative may add a share. St. Oswald bei "
+            "Plankenwarth is supplied only in part and is already typed from the Söding-Lieboch "
+            "list.")
+for _n in ["Stiwoll", "Sankt Bartholomä"]:
+    add(_n, "Groundwater", "low", WZJ_EV,
+        "Land Steiermark (Wasserversorgungsplan) / Wasserverband Weizberg-Jaritzberg", WVP_URL,
+        "2002", WZJ_NOTE)
+
+# Sankt Stefan ob Stainz (the municipality of Greisdorf): the 2002 plan gives
+# the origin of one of its six suppliers only, 50 % of that association's
+# spring water, so the majority is still unpublished.
+add("Sankt Stefan ob Stainz", "", "", 
+    "Land Steiermark, Wasserversorgungsplan 2002, Wasserverband Raum Reinischkogel: \"Der "
+    "Wasserverband Raum Reinischkogel gewinnt jährlich ca. 140.000 m3 Wasser aus den Quellen "
+    "beim Aibelwirt am Westhang des Schusterkogels und verteilt das Wasser über eine ca. 14 km "
+    "lange Transportleitung zu 50 % an die Gemeinde St. Stefan o. Stainz, zu 40 % an die "
+    "Wassergenossenschaft Stierhämmer und zu 10 % an die Wassergenossenschaft Gundersdorf.\" "
+    "The municipality's water page names its suppliers (Wasserverband Greisdorf, "
+    "Wassergenossenschaft Greisdorf, Schlieb, Stierhämmer, Gundersdorf and its own plant) but "
+    "no origin for any of them.",
+    "Land Steiermark (Wasserversorgungsplan) / Gemeinde St. Stefan ob Stainz", WVP_URL, "2002",
+    "needs check: only 50 % of the Reinischkogel association's spring water is shown to reach "
+    "the municipality, and that association is one of six suppliers, so no majority is "
+    "documented. The Greisdorf association (members: Wassergenossenschaft Greisdorf Zone 1, "
+    "Wassergenossenschaft Langegg and the municipality, "
+    "https://www.stwv.at/verband/mitglieder/mitglieder-detail/420-wasserverband-greisdorf-dl) "
+    "publishes no intake; the 2015 Styrian water-supply plan lists a transport main \"TL Gem. "
+    "Greisdorf - WV Söding-Lieboch\" as a measure, not as an operating source. Suppliers: "
+    "https://www.st-stefan-stainz.gv.at/wasserversorgung", status="needs check")
+
+# NÖ Wasserbuch: EVN Wasser's "An der Leitha" plant extract ("Gewässer: GR
+# Grundwasser", well fields Petronell, Hof/Leithagebirge, Reisenberg,
+# Mitterndorf, Moosbrunn) lists the municipal supply plants it feeds. Same
+# route as the Ebreichsdorf row of the eighth pass, applied to the ten
+# municipalities of that list that were still open.
+NOE_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N1220465R3"
+NOE_EV = ("NÖ Wasserbuch extract for \"WVA EVN Wasser, An der Leitha BL-837\" (EVN Wasser "
+          "GmbH): \"Typ: Versorgungsanlage - Trinkwasser\", \"Gewässer: GR Grundwasser\"; the "
+          "plant description names the well fields Petronell, Hof/Leithagebirge, Reisenberg and "
+          "Mitterndorf (\"Brunnenfeld Petronell: 2 Brunnen ... BRUNNENFELD MITTERNDORF: Brunnen "
+          "I und II\"), and under \"liefert Wasser an\" it lists this municipality's supply "
+          "plant.")
+NOE_NOTE = ("utility-level: the water-right record shows EVN Wasser's groundwater well fields "
+            "feeding the municipality's supply plant; it does not give the share EVN covers, and "
+            "a local well may add to it (both kinds are groundwater). The municipality's own "
+            "pages publish no intake. EVN's own figure: \"32 Millionen m3 ... aus 38 "
+            "Brunnenfeldern mit 100 Brunnen\" "
+            "(https://www.evn.at/home/wasser/informationen-trinkwasserverordnung).")
+for _n in ["Bad Deutsch-Altenburg", "Bruck an der Leitha", "Göttlesbrunn-Arbesthal",
+           "Haslau-Maria Ellend", "Höflein", "Hundsheim", "Petronell-Carnuntum",
+           "Prellenkirchen", "Rohrau", "Scharndorf"]:
+    add(_n, "Groundwater", "low", NOE_EV,
+        "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+        NOE_URL, "2026", NOE_NOTE)
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
