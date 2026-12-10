@@ -3,10 +3,8 @@
 10321	Stotzing
 10401	Bocksdorf
 10402	Burgauberg-Neudauberg
-10403	Eberau
 10404	Gerersdorf-Sulz
 10405	Güssing
-10406	Güttenbach
 10407	Heiligenbrunn
 10408	Kukmirn
 10409	Neuberg im Burgenland
@@ -26,9 +24,7 @@
 10423	Tschanigraben
 10424	Heugraben
 10425	Rohr im Burgenland
-10426	Bildein
 10427	Rauchwart
-10428	Moschendorf
 10501	Deutsch Kaltenbrunn
 10502	Eltendorf
 10503	Heiligenkreuz im Lafnitztal
@@ -72,36 +68,21 @@
 10828	Oberloisdorf
 10901	Bad Tatzmannsdorf
 10902	Bernstein
-10903	Deutsch Schützen-Eisenberg
 10904	Grafenschachen
 10905	Großpetersdorf
 10906	Hannersdorf
-10907	Kemeten
-10908	Kohfidisch
 10909	Litzelsdorf
 10910	Loipersdorf-Kitzladen
 10911	Mariasdorf
 10912	Markt Allhau
 10913	Markt Neuhodis
-10914	Mischendorf
-10915	Oberdorf im Burgenland
 10916	Oberschützen
-10917	Oberwart
 10918	Pinkafeld
 10919	Rechnitz
-10920	Riedlingsdorf
-10921	Rotenturm an der Pinka
-10922	Schachendorf
-10923	Stadtschlaining
 10924	Unterkohlstätten
-10925	Unterwart
-10926	Weiden bei Rechnitz
 10927	Wiesfleck
 10928	Wolfau
 10929	Neustift an der Lafnitz
-10930	Jabing
-10931	Badersdorf
-10932	Schandorf
 20302	Dellach
 20305	Hermagor-Pressegger See
 20306	Kirchbach
@@ -212,7 +193,6 @@
 20812	Ruden
 20813	St. Kanzian am Klopeiner See
 20815	Sittersdorf
-20817	Völkermarkt
 20901	Bad St. Leonhard im Lavanttal
 20905	Frantschach-St.Gertraud
 20909	Lavamünd
@@ -233,7 +213,6 @@
 21010	Steuerberg
 30301	Waidhofen an der Ybbs
 30501	Allhartsberg
-30502	Amstetten
 30503	Ardagger
 30504	Aschbach-Markt
 30506	Behamberg
@@ -425,7 +404,6 @@
 31315	Hadersdorf-Kammern
 31319	Jaidhof
 31321	Krumau am Kamp
-31322	Langenlois
 31323	Lengenfeld
 31324	Lichtenau im Waldviertel
 31326	Maria Laach am Jauerling
@@ -561,7 +539,6 @@
 31814	Kirchberg am Wechsel
 31815	Mönichkirchen
 31817	Natschbach-Loipersbach
-31818	Neunkirchen
 31820	Otterthal
 31821	Payerbach
 31823	Pitten
@@ -815,7 +792,6 @@
 40702	Bad Goisern am Hallstättersee
 40703	Bad Ischl
 40704	Ebensee am Traunsee
-40705	Gmunden
 40706	Gosau
 40707	Grünau im Almtal
 40708	Gschwandt
@@ -907,7 +883,6 @@
 41018	Piberbach
 41019	Pucking
 41020	St. Marien
-41021	Traun
 41022	Wilhering
 41101	Allerheiligen im Mühlkreis
 41102	Arbing
@@ -1267,7 +1242,6 @@
 50616	Piesendorf
 50617	Rauris
 50618	Saalbach-Hinterglemm
-50619	Saalfelden am Steinernen Meer
 50620	Sankt Martin bei Lofer
 50621	Stuhlfelden
 50622	Taxenbach
@@ -1313,8 +1287,6 @@
 60663	Frohnleiten
 60664	Gratwein-Straßengel
 60665	Hitzendorf
-60666	Nestelbach bei Graz
-60668	Sankt Marein bei Graz
 61001	Allerheiligen bei Wildon
 61002	Arnfels
 61007	Empersdorf
@@ -1335,7 +1307,6 @@
 61045	Wagna
 61051	Gleinstätten
 61052	Heiligenkreuz am Waasen
-61053	Leibnitz
 61055	Sankt Georgen an der Stiefing
 61057	Schwarzautal
 61059	Wildon
@@ -1343,7 +1314,6 @@
 61105	Kalwang
 61106	Kammern im Liesingtal
 61107	Kraubath an der Mur
-61108	Leoben
 61109	Mautern in Steiermark
 61110	Niklasdorf
 61111	Proleb
@@ -1417,31 +1387,23 @@
 61708	Fischbach
 61710	Floing
 61711	Gasen
-61716	Markt Hartmannsdorf
-61719	Hofstätten an der Raab
 61727	Ludersdorf-Wilfersdorf
 61728	Miesenbach bei Birkfeld
 61729	Mitterdorf an der Raab
 61730	Mortantsch
 61731	Naas
-61740	Puch bei Weiz
 61741	Ratten
 61743	Rettenegg
 61744	St. Kathrein am Hauenstein
 61745	Sankt Kathrein am Offenegg
-61746	St. Margarethen an der Raab
-61748	Sinabelkirchen
 61750	Strallegg
 61751	Thannhausen
 61756	Anger
 61757	Birkfeld
 61758	Fladnitz an der Teichalm
-61759	Gersdorf an der Feistritz
 61760	Gleisdorf
 61761	Gutenberg-Stenzengreith
-61762	Ilztal
 61763	Passail
-61764	Pischelsdorf am Kulm
 61765	Sankt Ruprecht an der Raab
 61766	Weiz
 62007	Fohnsdorf
@@ -1455,7 +1417,6 @@
 62036	Unzmarkt-Frauenburg
 62038	Zeltweg
 62039	Lobmingtal
-62040	Judenburg
 62041	Knittelfeld
 62042	Obdach
 62043	Pöls-Oberkurzheim
@@ -1473,8 +1434,6 @@
 62132	Stanz im Mürztal
 62135	Turnau
 62138	Aflenz
-62139	Bruck an der Mur
-62140	Kapfenberg
 62141	Kindberg
 62142	Mariazell
 62144	Neuberg an der Mürz
@@ -1492,14 +1451,12 @@
 62219	Hartberg
 62220	Hartberg Umgebung
 62226	Lafnitz
-62232	Ottendorf an der Rittschein
 62233	Pinggau
 62235	Pöllauberg
 62242	Sankt Jakob im Walde
 62244	Sankt Johann in der Haide
 62245	Sankt Lorenzen am Wechsel
 62247	Schäffern
-62252	Söchau
 62256	Stubenberg
 62262	Wenigzell
 62264	Bad Waltersdorf
@@ -1507,9 +1464,6 @@
 62266	Feistritztal
 62267	Fürstenfeld
 62268	Grafendorf bei Hartberg
-62269	Großwilfersdorf
-62270	Hartl
-62271	Ilz
 62272	Kaindorf
 62273	Bad Loipersdorf
 62274	Neudau
@@ -1520,29 +1474,14 @@
 62279	Waldbach-Mönichwald
 62311	Edelsbach bei Feldbach
 62314	Eichkögl
-62326	Halbenrain
 62330	Jagerberg
 62332	Kapfenstein
-62335	Klöch
 62343	Mettersdorf am Saßbach
-62368	Tieschen
-62372	Unterlamm
-62375	Bad Gleichenberg
 62376	Bad Radkersburg
-62377	Deutsch Goritz
-62378	Fehring
 62379	Feldbach
-62380	Gnas
 62381	Kirchbach-Zerlach
-62382	Kirchberg an der Raab
-62383	Mureck
-62384	Paldau
 62385	Pirching am Traubenberg
-62386	Riegersburg
-62387	Sankt Anna am Aigen
-62388	Sankt Peter am Ottersbach
 62389	Sankt Stefan im Rosental
-62390	Straden
 70201	Arzl im Pitztal
 70202	Haiming
 70203	Imst
@@ -1617,7 +1556,6 @@
 70351	Seefeld in Tirol
 70352	Sellrain
 70353	Sistrans
-70354	Hall in Tirol
 70355	Steinach am Brenner
 70356	Telfes im Stubai
 70357	Telfs
@@ -1822,7 +1760,6 @@
 70941	Zellberg
 80101	Bartholomäberg
 80102	Blons
-80103	Bludenz
 80104	Bludesch
 80105	Brand
 80106	Bürs
