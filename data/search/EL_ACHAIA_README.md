@@ -1,4 +1,4 @@
-# Western Greece (EL_WESTERN_GREECE): drinking-water source search
+# Achaia regional unit (EL_ACHAIA): drinking-water source search
 
 Region: prefix 37 of the 2021 LAU list, 245 units, 0.31 M people. Greece has no per-unit file, so the search is per LAU
 unit, largest population first. Patras (168k) is the largest unit.
