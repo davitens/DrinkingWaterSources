@@ -242,7 +242,7 @@ Seventh pass (2026-12-10): every commune still empty in the five counties was lo
 environment agency's media library (DJM Suceava 5,799 files, Vaslui 2,579, Neamț 2,892, Iași 2,203, Bacău 2,294)
 and every document that names it was opened — the communes' environmental permits (CAEN 3600), the memorii of
 their water, gas, road and forestry projects, the PUG files. The result was 19 rows and 82 documented negatives:
-each empty row's `notes` now says what the library holds for that commune instead of "not searched (time box)".
+every row still empty now records that check in `notes` instead of "not searched (time box)".
 
 - **Suceava (17):** all 17 are master-plan negatives; their DJM files (project memoranda for network
   extensions, PUG dossiers) name no intake, and `Poieni-Solca` has no file at all. The commune sites were
