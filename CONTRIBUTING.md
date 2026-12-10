@@ -183,6 +183,10 @@ degrees WGS84, latitude first, one pair per water body in the same order, separa
 given, leave them blank. Write in `notes` where the coordinates come from (`coords: <URL>`) if it is not the row's
 `source_url`. Do not estimate coordinates by clicking on a map.
 
+`data/water_body_gaps.csv` lists the surface-water values on the map that still have no water body, largest
+population first. When you work on a country, fill its rows from your search file first (re-open the cited page); the
+`intake` column there, if set, is the intake place already known.
+
 The validator checks that the three columns have the same number of items and that the coordinates fall inside Europe.
 Files written before 2026-12-10 without these columns still pass with a warning; add the columns when you next edit
 such a file.

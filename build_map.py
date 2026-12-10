@@ -80,6 +80,9 @@ def add_water_bodies(keep):
     print(f"surface, bank-filtration or mixed units with a sourced value: {int(surf.sum())} | water body named: "
           f"{int((surf & keep['water_body'].notna()).sum())} | intake only: "
           f"{int((surf & keep['water_body'].isna() & keep['intake'].notna()).sum())}")
+    gaps = keep[surf & keep["water_body"].isna()].sort_values("POP_2021", ascending=False)
+    gaps[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "table", "intake", "source_url"]].to_csv(
+        ROOT / "data" / "water_body_gaps.csv", index=False)   # the to-do list for naming water bodies, largest first
     return keep
 
 
