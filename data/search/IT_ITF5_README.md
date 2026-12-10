@@ -14,41 +14,35 @@ and Matera (077, 31 comuni). Population 547,579 (GISCO LAU 2021, `POP_2021`).
 
 | Status | Rows | Population |
 |---|---|---|
-| `found` | 22 | 111,927 |
-| `needs check` | 34 | 150,480 |
-| `no source found` | 75 | 285,172 |
+| `found` | 108 | 479,353 |
+| `needs check` | 10 | 48,734 |
+| `no source found` | 13 | 19,492 |
 | **Total** | **131** | **547,579** |
 
-Sourced population (status `found`): **20%** of the file — below the 80% target. The
-three-hour box was spent on the dataset pass (see "What was not searched").
+Sourced population (status `found`): **88%** of the file — above the 80% target (it was
+20% in the first pass).
 
 | `found_category` | Rows | Population | Confidence |
 |---|---|---|---|
-| Groundwater | 20 | 42,190 | `low` 20 |
-| Surface water | 2 | 69,737 | `low` 2 |
+| Groundwater | 103 | 372,340 | `low` 103 |
+| Surface water | 5 | 107,013 | `low` 5 |
 | Mixed / Bank filtration / Desalinated | 0 | 0 | — |
 
 | Confidence | Rows |
 |---|---|
 | high | 0 |
 | medium | 0 |
-| low | 22 |
+| low | 108 |
 
 By province:
 
 | Province | Comuni | `found` | `needs check` | `no source found` |
 |---|---|---|---|---|
-| 076 Potenza | 100 | 6 (Groundwater) | 25 | 69 |
-| 077 Matera | 31 | 16 | 9 | 6 |
+| 076 Potenza | 100 | 86 | 1 | 13 |
+| 077 Matera | 31 | 22 (17 groundwater, 5 surface) | 9 | 0 |
 
-Matera province is largely covered (16 of 31 comuni, 104,000 of 193,000 people); Potenza
-province is not (6 of 100 comuni, 8,000 of 354,000 people). **Potenza itself, the regional
-capital and the largest comune (65,988), is `no source found`.**
-
-**No row is a measurement for a single comune.** The 22 `found` rows rest on
-(i) an Acquedotto Lucano notice naming the comune among those fed by the Frida spring, plus
-the Region's scheme-level 73% spring figure, and (ii) a regional-report sentence that names
-Matera and Montescaglioso and their three external sources.
+**No row is a measurement for a single comune.** Every `found` row rests on a scheme or
+operator statement for the supply the comune belongs to; `confidence=low` throughout.
 
 ## The region in one paragraph
 
@@ -57,188 +51,204 @@ regional integrated water service. Its own page says it serves **130 comuni, 562
 inhabitants and 295,840 users** with **2 potabilizzatori, 46 wells, 265 spring groups fed by
 412 springs and 842 reservoirs**, and that the water is drawn "from spring systems, wells,
 potabilizzatori and adduction systems of other water-service operators"
-(<https://www.acquedottolucano.it/infrastrutture-gestite>). The regional supply is organised
+(<https://www.acquedottolucano.it/infrastrutture-gestite>). The region's supply is organised
 in schemes — Basento-Camastra, Alta Val d'Agri, Pollino-Lagonegrese, Marmo-Platano,
-Vulture-Melfese, Fascia Jonica, Collina Materana, Matera — and the Region's July 2025
-water-crisis report gives the source mix of each (§ "Main sources"). Where the report names
-the scheme but not the comuni, this file records the statement and leaves the comune
-untyped. In the Vulture-Melfese the water comes from Acquedotto Pugliese's Sele aqueduct and
-the Conza reservoir; in the Collina Materana from the Frida spring (73%) and low springs
-(27%); around Matera from the Monte Cotugno and Pertusillo reservoirs.
+Vulture-Melfese, Fascia Jonica, Collina Materana, Matera — and the **ATO's Piano d'Ambito
+2013** gives, for each large scheme, the intakes and a table of the litres per second
+delivered **to every comune**, plus a census of springs and wells per comune. The **district
+water observatory** publishes the current source mix of each scheme every few months.
 
 ## Main sources
 
-1. **Acquedotto Lucano, press release "PROBLEMI NELL'EROGAZIONE IDRICA PER INTORBIDIMENTO
-   SORGENTI FRIDA E SAN GIOVANNI" (22/12/2019)**
+1. **EGRIB (ATO Basilicata), Piano d'Ambito 2013** — zip with the plan and its annexes:
+   <https://www.egrib.it/PianoAmbito/PianoAmbito2013.zip>
+   - `01 - PIANO 2013-2032.pdf`, §2 "Schemi idrici" (pp. 49–58): the seven large schemes,
+     their intakes and one bilancio idropotabile table per scheme with the l/s and m³/year
+     delivered to each comune, and the three-way bilancio idrico of the whole region
+     (third-party purchases from AQP; springs and wells of the main schemes; "sorgenti e
+     pozzi locali").
+   - `02 - SORGENTI.pdf`: census of the springs and wells managed by Acquedotto Lucano,
+     comune by comune, with the capture points, the places served and the maximum flow.
+   - **This is the source of the 24 Torbido-Maratea, Sinni and census rows**, and the
+     membership source of every Basento and Vulture row. Data year 2011–2012.
+
+2. **Autorità di Bacino Distrettuale dell'Appennino Meridionale, Osservatorio permanente
+   sugli utilizzi idrici, bollettino aggiornato al 3 febbraio 2026**
+   <https://www.distrettoappenninomeridionale.it/wp-content/uploads/2026/02/OP/BOLLETTINO%20OSSERVATORIO%203%20febbraio%202026.pdf>
+   — the current source mix of each scheme (quotes below). **Source URL of the 60 Basento
+   and Vulture rows.**
+
+3. **Acquedotto Lucano, press releases on the Frida spring outage (22–23/12/2019)**
    <https://www.acquedottolucano.it/problemi-nellerogazione-idrica-per-intorbidimento-sorgenti-frida-e-san-giovanni>
-   — turbidity of the Frida spring (San Severino Lucano) and the San Giovanni spring
-   (Castelluccio Inferiore) stopped supply "in the following comuni", with the list.
-
-2. **Acquedotto Lucano, press release "NUOVO AGGIORNAMENTO EROGAZIONE IDRICA COMUNI SERVITI
-   DAL FRIDA" (23/12/2019)**
-   <https://www.acquedottolucano.it/nuovo-aggiornamento-erogazione-idrica-comuni-serviti-dal-frida>
-   — the same outage, described as affecting the "comuni served by the Frida spring"
-   («comuni serviti dalla sorgente del Frida»), in three groups: restored, partial, still
-   suspended. **This is the source URL of the 20 Groundwater rows.**
-
-3. **Acquedotto Lucano, press release "COMPLESSO INTERVENTO DI RIPARAZIONE SU CONDOTTA
-   MAESTRA DEL FRIDA" (25/09/2019)**
-   <https://www.acquedottolucano.it/complesso-intervento-di-riparazione-su-condotta-maestra-del-frida>
-   — a repair on the Frida main; lists the same comuni as those that may be affected. Read as
-   corroboration, not as the source of any row.
+   and <https://www.acquedottolucano.it/nuovo-aggiornamento-erogazione-idrica-comuni-serviti-dal-frida>
+   — the comuni served by the Frida spring. **Source URL of the 20 Frida rows.**
 
 4. **Regione Basilicata, "Crisi idrica — relazione del Presidente Bardi al Consiglio
    regionale", July 2025 (PDF, 18 pp.)**
    <https://agr.regione.basilicata.it/wp-content/uploads/2025/07/CRISI-IDRICA-LUGLIO.pdf>
-   — the only document found that gives the source mix of each regional scheme (quotes
-   below). **This is the source URL of the 34 `needs check` rows and of the two Matera
-   rows.**
+   — comuni counts and source mix per scheme; names only Matera and Montescaglioso.
+   **Source URL of the 2 Matera rows and of the 10 `needs check` rows.**
 
-5. **EGRIB (Ente di Governo per i rifiuti e le risorse idriche della Basilicata), "Gestore"**
-   <https://www.egrib.it/gestore/>
-   — the authority's list of the comuni of each Acquedotto Lucano operational centre
-   (Potentino, Materano, Metapontino, Vulture-Melfese, Pollino Lagonegrese, Valle dell'Agri),
-   with the office addresses. Used to place a comune in its operational area; it says
-   nothing about source type.
+5. **Acquedotto Lucano, "Con il pozzo MALTA migliora il servizio a Muro Lucano e Bella"
+   (31/07/2020)**
+   <https://www.acquedottolucano.it/con-il-pozzo-malta-migliora-il-servizio-a-muro-lucano-e-bella>
+   — the new 30 l/s well on the Marmo scheme, "nel Comuni di Muro Lucano e Bella".
+
+6. **EGRIB, "Gestore"** <https://www.egrib.it/gestore/> — the 131 comuni of each Acquedotto
+   Lucano operational centre. Says nothing about source type; used to place a comune.
+
+7. **Acquedotto Lucano, zone pages under "Uffici"** (e.g.
+   <https://www.acquedottolucano.it/zona-11-melfi>, "Comprende i comuni di: …") — operational
+   zones, no source type.
 
 Background, read but used for no row:
 
 - **Acquedotto Lucano, "La potabilizzazione: cos'è, come avviene"**
-  <https://www.acquedottolucano.it/la-potabilizzazione-cose-come-avviene> — "the waters of
-  the surface reservoirs treated by the potabilizzatori of the Camastra (Camastra dam) and of
-  Montalbano Jonico (Senise dam) are classified in category A2".
-- **ARPAB, "Acque dolci destinate alla produzione di acqua potabile"**
-  <https://www.arpab.it/temi-ambientali/acqua/acque-dolci-destinate-alla-produzione-di-acqua-potabile/>
-  — the three reservoirs monitored for potable production are Camastra, Pertusillo and Monte
-  Cotugno; since 2025 monitoring was extended to the Basento intake at Albano di Lucania, the
-  Trivigno weir (Brindisi di Montagna), the San Giuliano reservoir (Matera, Miglionico,
-  Grottole) and the Pantano di Pignola.
-- **Acquedotto Lucano, "Emergenza idrica — Schema idrico Basento Camastra"**
-  <https://www.acquedottolucano.it/emergenza-idrica> — the 2024 emergency intake on the
-  Basento at Castelmezzano/Albano di Lucania feeding the "Camastrino" and the Masseria
-  Romaniello potabilizzatore; from 17 January 2025 the plant treats water "coming exclusively
-  from the Camastra reservoir".
-- **Acquedotto Lucano, "Infrastrutture gestite"**
-  <https://www.acquedottolucano.it/infrastrutture-gestite> — the 130 comuni / 46 wells / 265
-  spring groups / 2 potabilizzatori figures quoted above; "the surface sources, quantitatively
-  more abundant but qualitatively more vulnerable" on the "La tua acqua" page
-  <https://www.acquedottolucano.it/la-tua-acqua>.
-- **Acquedotto Lucano per-comune lab reports (RDP 2024)**, one PDF per reservoir, listed at
-  <https://www.acquedottolucano.it/comuni-dalla-a-alla-i> — these give the sampling point
-  ("Serbatoio …") and the chemistry only, never the source type; one was downloaded and read
-  to confirm that.
+  <https://www.acquedottolucano.it/la-potabilizzazione-cose-come-avviene>.
+- **Acquedotto Lucano, "Infrastrutture gestite"** <https://www.acquedottolucano.it/infrastrutture-gestite>.
+- **Acquedotto Lucano per-comune lab reports (RDP 2024)**, listed at
+  <https://www.acquedottolucano.it/comuni-dalla-a-alla-i> — sampling point ("Serbatoio …")
+  and chemistry only, never the source type.
+- **ARPA Basilicata, "Acque dolci destinate alla produzione di acqua potabile"**
+  <https://www.arpab.it/temi-ambientali/acqua/acque-dolci-destinate-alla-produzione-di-acqua-potabile/>.
+- **Acquedotto Pugliese, "Il Canale principale"** <https://www.aqp.it/scopri-acquedotto/il-canale-principale>
+  — **could not be opened** (403 to every automated request); the district bulletin quotes
+  the same facts and is used instead.
 
-## The report's scheme statements (translated; original in brackets)
+## The schemes and their source mix
 
-| Scheme | Comuni / people | What the report says | Kind |
+| Scheme | Comuni / people | Sources | Kind |
 |---|---|---|---|
-| Basento-Camastra | not given | at criticality level 3; the Camastra plant "at full rate cannot treat more than 2,500 m³/h" | Surface water (reservoir) |
-| Alta Val d'Agri | 17 comuni, 37,000 | "the system is fed by springs and wells of the Val d'Agri itself" | Groundwater |
-| Pollino-Lagonegrese | 6 comuni, 40,000 | "the springs are at altitude" | Groundwater |
-| Marmo-Platano | 10 comuni, 24,000 | "Marmo: served by the Laviano spring, in Campania"; "Melandro: fed by local wells" | Groundwater |
-| Vulture-Melfese | 13 comuni, 74,000 | "86% of the supply comes from the Sele aqueduct (AQP) and only 14% from local resources" | not stated for the 86% |
-| Fascia Jonica | 8 comuni (+ Ginosa Marina) | Montalbano Ionico plant on the Monte Cotugno reservoir + Missanello plant on the Pertusillo | Surface water |
-| Collina Materana | 33 comuni, 130,000 | "fed 73% by the Frida spring and the remaining 27% by low springs" | Groundwater (springs) |
-| Matera | Matera + Montescaglioso, 69,000 | "depend entirely on external supplies: Monte Cotugno (Parco del Marchese), Pertusillo (Missanello), Sele aqueduct via Altamura"; 300 l/s + 50 l/s | Surface water |
-
-The report names no comune for any scheme except Matera and Montescaglioso. That is why 34
-rows are `needs check`: the scheme is documented, the comune's membership of it is not.
+| Basento-Camastra (-Agri) | 29 comuni in the 2024-26 rotation notices; the 2013 balance covers 47 (it includes the Agri and Alto Basento groups) | 2026: "gruppi sorgentizi (circa il 61%)", "invaso del Camastra, circa il 36%", "sorgenti locali (circa il 3%)" | Groundwater (≈64%) |
+| Alta Val d'Agri | 17 comuni, 37,000 | "springs and wells of the Val d'Agri itself" | Groundwater |
+| Pollino-Lagonegrese | 6 comuni, 40,000 | "Sorgenti locali in quota" | Groundwater |
+| Marmo-Platano | 10 comuni, 24,000 | Marmo: the Laviano spring (Campania); Melandro: local wells | Groundwater |
+| Vulture-Melfese | 13 comuni, ~74,000 | 86% "Canale Principale del Sele" (AQP), rest local springs | Groundwater (Sele-Calore is a spring scheme) |
+| Fascia Jonica | 8 comuni, ~40,000 | Monte Cotugno plant 72%, Missanello (Pertusillo) 18%, Pertusillo direct | Surface water |
+| Collina Materana | 33 comuni, 130,000 | Frida spring + low springs (73/27) | Groundwater |
+| Matera | Matera + Montescaglioso, 69,000 | Monte Cotugno, Pertusillo, Sele via Altamura | Surface water |
+| Torbido-Maratea | 6 comuni (the Pollino-Lagonegrese six) | seven spring groups + the Sorgimpiano and Monaca wells, no surface intake | Groundwater |
+| Sinni (Acquedotti Metapontini) | the Ionic coast | Sinni reservoir, treated at Montalbano Ionico | Surface water |
+| Pertusillo | Bernalda, Pisticci (Marconia, Tinchi), Tursi | Pertusillo reservoir, treated at Missanello | Surface water |
 
 ## How the category was derived
 
-- **Groundwater (20).** Acquedotto Lucano lists the comune as served by the **Frida spring**
-  (turbidity in the spring interrupted supply; a repair on the "condotta maestra del Frida"
-  reaches the same comuni). The Region's report puts the Collina Materana scheme at **73%
-  Frida spring + 27% low springs** — all spring water. Springs count as Groundwater; the
-  73% is a published majority. `confidence=low` because the statement is scheme-level and
-  the per-comune share is unknown.
-- **Surface water (2), Matera and Montescaglioso.** A named-comune sentence: three external
-  sources, of which two are reservoirs, and 300 of the 350 l/s come from the Sinni/Pertusillo
-  system. Montescaglioso's *rural zones* were also reached by the Frida spring in 2019, which
-  is in the notes.
-- **`needs check`, Vulture-Melfese (24).** The report gives a share (86% Sele aqueduct, 14%
-  local resources) but does not say how much of the 86% is spring and how much is Conza
-  reservoir water — it names both in the same section. A category would be an invention.
-- **`needs check`, Fascia Jonica and Sinni side (10).** Two surface plants are documented for
-  the area (Monte Cotugno/Montalbano Ionico, Pertusillo/Missanello) *and* the comune is named
-  among those fed by the Frida spring in 2019. Both kinds, no share → not Mixed, `needs
-  check` (see BRIEF: using both kinds is not `Mixed`).
-- **`Mixed` is not used anywhere.** Every `needs check` row names more than one kind without
-  a share, which is not a claim that neither is above 50%.
+The ATO's bilancio idrico 2011 accounts for the whole regional supply under exactly three
+headings — volumes bought from Acquedotto Pugliese (Pertusillo, Sinni, Sele), volumes from
+the **springs and wells** of the main schemes, and "**sorgenti e pozzi locali**"
+(247.28 l/s). There is no other source in the region. That makes the division simple:
 
-## What was not searched
+- **Groundwater (103).**
+  - **Frida / Collina Materana (20, unchanged from the first pass).** The 2019 Acquedotto
+    Lucano notice names the comune as served by the Frida spring; the Collina Materana
+    scheme is "73% Frida + 27% low springs" (2025 report) and the 2026 bulletin says its
+    comuni "hanno come prevalente fonte di approvvigionamento le sorgenti del Frida".
+  - **Basento-Camastra (47).** The bulletin covers the scheme as the plan defines it (47 comuni, the Agri
+    and Alto Basento groups included; Acquedotto Lucano’s 2024-26 rotation notices speak of 29). The 2026
+    bulletin gives 61% spring groups + 3% local springs
+    against 36% Camastra, and the ATO's table lists each comune with its delivery. This
+    includes **Potenza** (309.34 l/s for the town, 42.16 rural, 5.91 industrial).
+  - **Vulture-Melfese (13).** 86% of the scheme's water is the "Canale Principale del Sele"
+    and the rest local springs; the bulletin says the Sele-Calore scheme — "le sorgenti di
+    Cassano Irpino e la sorgente Sanità di Caposele" — is the "prevalente fonte di
+    approvvigionamento" of these comuni, and its Conza-reservoir integration is capped at
+    70 l/s of 480–550 l/s.
+  - **Torbido-Maratea (6: Lauria, Maratea, Lagonegro, Nemoli, Rivello, Trecchina).** The ATO
+    describes the scheme as spring-fed, "integrate da quelle rivenienti dai pozzi
+    Sorgimpiano … Monaca"; all 152.47 l/s are springs or wells.
+  - **Muro Lucano and Bella (2).** The new Malta well (30 l/s, 250 m deep) feeds "le reti di
+    adduzione di Muro Lucano e Bella" on a scheme that has "assenza di sorgenti".
+  - **Local springs and wells (15).** The ATO spring/well census names the springs that feed
+    the town itself (Rotonda, Castelluccio Inferiore and Superiore, San Severino Lucano,
+    Viggianello, Castelsaraceno, San Chirico Raparo, Terranova di Pollino, Latronico,
+    Episcopia, Teana, Fardella, Moliterno, Paterno, Tramutola), and none of them appears in
+    any surface scheme of the same plan.
+- **Surface water (5).**
+  - **Matera and Montescaglioso**, unchanged: the 2025 report names them and their three
+    external sources, 300 of 350 l/s being reservoir water.
+  - **Policoro and Scanzano Jonico.** The ATO's Sinni scheme delivers 54.72 l/s and 36.00 +
+    4.25 l/s to them and has no spring or well intake; the 2026 bulletin gives the same
+    scheme 72% Monte Cotugno + 18% Missanello.
+  - **Bernalda.** 33.38 l/s from the Pertusillo, 5.99 at Metaponto Borgo and 9.00 at
+    Metaponto lido from the Sinni, against 13.35 l/s from the Frida springs — about 78%
+    reservoir water.
+- **`needs check` (10), the Ionic/Sinni side.** Senise, Pisticci, Craco, Montalbano Jonico,
+  Tursi, Rotondella, Nova Siri, Colobraro, Valsinni, San Giorgio Lucano. Both a surface
+  scheme (Monte Cotugno/Montalbano Ionico, Pertusillo/Missanello) and the Frida springs are
+  documented for them, and the two sources disagree: the ATO's 2011 balance gives the Frida
+  the larger share (up to 93% at Tursi, 99% at Montalbano), while the 2026 bulletin gives
+  the Fascia Jonica scheme 90% reservoir water without naming its eight comuni. No current
+  per-comune share exists, so no kind is claimed.
+- **`Mixed` is not used anywhere.** No source gives two kinds with no share above 50%.
 
-**75 comuni, 285,172 people (52% of the region) are `no source found` with
-`notes = "not searched (time box)"`.** They were not searched one by one; the box ended after
-the dataset pass. Largest: Potenza (65,988), Policoro (17,868), Lauria (12,126), Bernalda
-(11,894), Avigliano (10,739), Scanzano Jonico (7,514), Tito (7,179), Pignola (6,834),
-Sant'Arcangelo (6,267), Picerno (5,672), Marsicovetere (5,597), Lagonegro (5,057),
-Muro Lucano (5,037), Maratea (4,900), Tricarico (4,900).
+## What was not found
 
-Minimum-work note: the 20 most populous comuni were **not** each searched with their own
-utility and municipal page. Potenza, Policoro, Lauria, Bernalda, Avigliano, Scanzano Jonico,
-Tito, Pignola, Sant'Arcangelo and Picerno are unsourced, so this file does not meet the
-"20 most populous searched one by one" minimum; it does exceed the "5 found" minimum.
-
-Where the next pass should go, in order of value:
-
-1. **Potenza (65,988).** The city is fed through the Basento-Camastra scheme and the Masseria
-   Romaniello potabilizzatore (Camastra reservoir; Basento emergency intake). A statement
-   naming Potenza was not found: the potabilizzatore pages describe the plant but not its
-   served comuni. Candidates: the comune's "carta del servizio idrico"/piano d'emergenza
-   comunale, the AL "Piano di Sicurezza dell'Acqua" (presented 2019 for the Sinni-Montalbano,
-   Agri-Basento and Vulture-Melfese schemes), and the AL "Piano degli Interventi" on the
-   transparency portal <https://www.enti33.it/ACQUEDOTTOLUCANO>.
-2. **The scheme→comuni lists.** The report gives comuni counts (17, 6, 10, 13, 8, 33), not
-   names. Any document that lists the comuni of one scheme (Piano d'Ambito ATO Basilicata, the
-   Water Safety Plans, the 2024 emergency ordinances) would convert most of the 34
-   `needs check` rows and add the Val d'Agri, Pollino, Marmo and Metapontino comuni.
-3. **The AQP side of the Vulture-Melfese.** Acquedotto Pugliese's own pages on the Sele/Conza
-   scheme would fix the kind of the 86% and turn the 24 Vulture rows into a category.
-4. **Comune pages.** No municipal website was opened in this pass.
+**13 comuni, 19,492 people (3.6%)** are `no source found`, each with a note saying what was
+checked (they are not time-box gaps): Balvano, Calvello, Calvera, Carbone, Castelgrande,
+Grumento Nova, Rapolla, Rapone, Ruvo del Monte, Sant'Angelo Le Fratte, Sarconi, Savoia di
+Lucania, Vietri di Potenza. For all of them the ATO's balance shows a delivery that comes
+from no surface scheme — i.e. it is booked under "sorgenti e pozzi locali" — but no
+document names the spring or well, so the row stays untyped rather than being inferred from
+the balance alone. Rapolla, Rapone and Ruvo del Monte are in the Vulture-Melfese operational
+area but are **not** among the 13 comuni of the Vulture scheme, so the 86/14 share does not
+apply to them.
 
 ## Warnings for the merge
 
-- **No `high` or `medium` confidence anywhere.** All 22 `found` rows are `low`: a utility
-  notice naming the comune plus a scheme-level share, or a regional sentence covering two
-  comuni. If the maintainer prefers the labelled ISTAT regional average over a scheme figure,
-  the whole file can be treated as `low`.
+- **No `high` or `medium` confidence anywhere.** All 108 `found` rows are `low`: every
+  category is a scheme-level or operator-level statement applied to the comuni the scheme
+  serves. If the maintainer prefers the labelled ISTAT regional average over a scheme
+  figure, the whole file can be treated as `low`.
+- **The Basento category depends on the year.** The 2012 balance put the Camastra at 52% of
+  the scheme (493.74 l/s against 456.22 l/s of springs and wells); the February 2026
+  bulletin puts springs at 61% + 3% local against 36% Camastra. The 2026 figures are used.
+  Anyone re-reading only the Piano d'Ambito would get `Surface water` for the same 47
+  comuni.
+- **Vulture: the 13 comuni are inferred.** The bulletin and the 2025 report give 13 comuni
+  (and "n. 11 comuni della provincia di Potenza" on p. 9 of the bulletin) without naming
+  them; the 13 used here are the ones the ATO's Vulture table supplies, whose combined 2021
+  population (75,984) matches the stated ~74,000. If the maintainer has a named list, this
+  is the place to check it.
+- **The 60 Basento/Vulture rows cite two documents**: the 2026 bulletin for the source mix
+  and the Piano d'Ambito zip for the comune's membership (the zip URL is in `notes`).
+- **The `region-wide:` prefix** is on the 60 Basento/Vulture rows and the 24 Torbido/Sinni
+  and census rows; the 22 rows kept from the first pass use their original wording
+  ("Utility-level: …"). The map hatches the former.
+- **Groundwater rows can understate surface water** in the Ionic belt, where the 2026
+  Fascia Jonica scheme (90% reservoir water) overlaps the Frida-fed comuni; that is exactly
+  why the 10 Ionic rows are `needs check` and not `found`.
 - **The ISTAT regional average for Basilicata is Surface water (81% surface, 19% groundwater,
   2020).** This file carries **no** average: `current_category` and `current_value_type` are
-  blank in every row, as required.
-- **Groundwater rows can understate surface water.** The Frida scheme is a spring scheme, but
-  several of its comuni also receive water from interconnected surface works (the 2019 notice
-  itself shows Frida water reaching Metapontino comuni whose own scheme is the Monte Cotugno
-  plant). The rows are typed by the spring that the utility names, not by a measured share.
-- **Matera province is over-represented.** 16 of the 22 `found` rows are in Matera province
-  because that is where the Frida scheme and the Matera statement point. Potenza province
-  stays almost entirely on the regional average.
-- **`needs check` rows carry a category?** No: `found_category` is blank for all 34, so the
-  merge ignores them (the validator prints a note only when a category is present).
+  blank in every row, as required. The 88% groundwater in this file is a per-scheme reading,
+  not a regional share, and it disagrees with ISTAT's 81% surface — worth a second look by
+  the maintainer.
 - **Population** is GISCO `POP_2021` for every row; no blanks, total 547,579.
 - **IDs** are GISCO LAU 2021 with leading zeros (`076001`…`077031`); 131 unique, all in
   `lau_2021_list.csv`, all matching `IT_ITF5/municipalities.csv` (131 covered, 0 missing,
   0 extra).
 - **Acquedotto Lucano says 130 comuni, the LAU list has 131.** The difference is not
-  documented on the pages read; no row was dropped for it. It is probably one comune served
-  by another operator or by a municipal network, which the file does not identify.
-- **Name joins.** GISCO writes "Sant'Angelo Le Fratte" while the EGRIB page writes
-  "Sant'Angelo le Fratte", "Brindisi Montagna" vs "Brindisi di Montagna", "Castronuovo di
-  Sant'Andrea" vs "Castronuovo Sant'Andrea", "Corleto Perticara" vs "Corleto". All matches in
-  this file were made on the GISCO spelling.
-- **No downloaded file is committed.** The 2025 report PDF, the three press-release pages and
-  one RDP lab report were read in `/tmp` only; their URLs are above.
+  documented on the pages read; no row was dropped for it (the EGRIB list does include
+  Rotonda, which the company profile excludes).
+- **Name joins.** GISCO writes "Sant'Angelo Le Fratte" while sources write "S. Amgelo le F.",
+  "S. Angelo le Fratte"; "Brindisi Montagna" vs "Brindisi di M."; "Castronuovo di
+  Sant'Andrea" vs "Castronuovo S. A."; "Corleto Perticara" vs "Corleto P."; "Satriano di
+  Lucania" vs "Satriano"; "Vaglio Basilicata" vs "Vaglio di B."; "Genzano di Lucania" vs
+  "Genzano di L.". All matches were made on the GISCO spelling.
+- **No downloaded file is committed.** The 2026 bulletin, the 2025 report, the Piano
+  d'Ambito zip, the press releases and one RDP lab report were read in `/tmp` only; their
+  URLs are above.
 
 ## Five rows rechecked (2026-12-10)
 
 | lau_id | Comune | Category | URL opened | Check |
 |---|---|---|---|---|
-| 077014 | Matera | Surface water, low | <https://agr.regione.basilicata.it/wp-content/uploads/2025/07/CRISI-IDRICA-LUGLIO.pdf> | "Infine Matera e Montescaglioso, con 69.000 abitanti … dipendono interamente da forniture esterne … dall'invaso di Monte Cotugno … dal Pertusillo … e dall'acquedotto del Sele via Altamura" — present, as quoted ✔ |
-| 077017 | Montescaglioso | Surface water, low | same | same paragraph; "300 l/s dal sistema Sinni/Pertusillo; 50 l/s dalla Murgia" also present ✔ |
-| 077008 | Ferrandina | Groundwater, low | <https://www.acquedottolucano.it/nuovo-aggiornamento-erogazione-idrica-comuni-serviti-dal-frida> | "comuni serviti dalla sorgente del Frida" and "Ferrandina (abitato e zona industriale)" both on the page ✔; 73% spring figure in the report ✔ |
-| 077011 | Grassano | Groundwater, low | same | "Grassano" in the "erogazione ancora sospesa" list ✔ |
-| 076034 | Francavilla in Sinni | Groundwater, low | same | "Francavilla" first in the "servizio tornato alla regolarità" list ✔ |
+| 076063 | Potenza | Groundwater, low | <https://www.distrettoappenninomeridionale.it/wp-content/uploads/2026/02/OP/BOLLETTINO%20OSSERVATORIO%203%20febbraio%202026.pdf> | "gruppi sorgentizi (circa il 61%)", "invaso del Camastra, circa il 36%", "sorgenti locali (circa il 3%)" present on p. 22 ✔; "L'invaso del Camastra è destinato all'approvvigionamento potabile di aree lucane, tra le quali la città di Potenza" on p. 22 ✔; "Potenza centro 309,34" in the Piano d'Ambito table ✔ |
+| 076048 | Melfi | Groundwater, low | same bulletin | "Comuni serviti n. 13; circa 74.000 ab." and "apporti del Canale Principale del Sele gestito da AQP (circa l'86%)" present on p. 24 ✔; "Le fonti di alimentazione dello schema potabile Sele-Calore sono le sorgenti di Cassano Irpino e la sorgente Sanità di Caposele" on p. 32 ✔ |
+| 076042 | Lauria | Groundwater, low | <https://www.egrib.it/PianoAmbito/PianoAmbito2013.zip> | "Lauria e fraz. 34,75" and "Le portate addotte dallo schema sorgentizio sono integrate da quelle rivenienti dai pozzi: Sorgimpiano … Monaca" both in `01 - PIANO 2013-2032.pdf`, pp. 57–58 ✔ |
+| 077003 | Bernalda | Surface water, low | same zip | "Bernalda 33,38" (Pertusillo), "Metaponto borgo (Fraz. di Bernalda) 5,99", "Metaponto lido (Fraz. di Bernalda) 9,00" and "Bernalda 13,35" (Frida) all present ✔; 48.37 of 61.72 l/s = 78% ✔ |
+| 076053 | Muro Lucano | Groundwater, low | <https://www.acquedottolucano.it/con-il-pozzo-malta-migliora-il-servizio-a-muro-lucano-e-bella> | "30 litri di acqua al secondo", "reti di adduzione di Muro Lucano e Bella" and "assenza di sorgenti" all on the page ✔ |
+| 077008 | Ferrandina (old row) | Groundwater, low | <https://www.acquedottolucano.it/nuovo-aggiornamento-erogazione-idrica-comuni-serviti-dal-frida> | "comuni serviti dalla sorgente del Frida" and "Ferrandina (abitato e zona industriale)" both on the page ✔ |
 
-Also re-read while rechecking: `076020 San Paolo Albanese` and `076055 Noepoli` (same notice,
-same paragraph), and the corroborating 25/09/2019 repair notice, which lists the same comuni
-for the "condotta maestra del Frida".
+Also re-read while rechecking: the 2019 first notice (22/12/2019), the EGRIB "Gestore" page
+(the 131 comuni of the six operational centres), and `02 - SORGENTI.pdf` for the local-spring
+rows.
