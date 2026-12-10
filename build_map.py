@@ -7,6 +7,9 @@ GISCO LAU 2021 polygons, rasterized to the 1 km (30 arc-second) grid. Land witho
 Averages (value_type "average", from build_it_average.py and build_national_average.py) fill only where no original exists.
 Where nothing at all is known, the Eurostat national figure (build_eurostat_average.py) is the last fallback, also paler.
 
+Municipalities listed in data/region_pass.csv (filled from one region-wide database or statement rather than searched
+place by place) get a thin dark hatch, so that pass can be told apart on the map.
+
 Outputs: output/map_europe_lau.png, data/places_communes.gpkg (polygons with source and URL), data/coverage.csv.
 """
 from pathlib import Path
@@ -166,6 +169,17 @@ def main():
     for name, code in codes.items():
         img[cat == code] = COLOR[name]
     img[averaged] = (img[averaged] * 0.5 + 127).astype(np.uint8)
+    rp_file = ROOT / "data" / "region_pass.csv"
+    region_pass = 0
+    if rp_file.exists():
+        rp = pd.read_csv(rp_file, dtype={"lau_id": str})
+        rp_ids = set(rp["country"].replace({"GR": "EL"}) + "_" + rp["lau_id"])
+        rp_r = features.rasterize(((geom, 1) for geom in g[g["GISCO_ID"].isin(rp_ids) & g["category"].notna()].geometry),
+                                  out_shape=shape, transform=tr, fill=0, dtype="uint8")
+        rows, cols = np.indices(shape)
+        hatch = (rp_r == 1) & ((rows + cols) % 5 == 0) & (cat > 0)
+        img[hatch] = (img[hatch] * 0.45).astype(np.uint8)
+        region_pass = int(rp_r.sum())
 
     fig, ax = plt.subplots(figsize=(9, 9))
     ax.imshow(img, extent=(BOX[0], BOX[2], BOX[1], BOX[3]), interpolation="nearest", origin="upper")
@@ -177,6 +191,9 @@ def main():
     present = [k for k, code in codes.items() if (cat == code).any()]
     handles = [Patch(facecolor=np.array(COLOR[k]) / 255, edgecolor="none", label=k) for k in present]
     handles.append(Patch(facecolor=np.array(NO_DATA) / 255, edgecolor="none", label="No data yet"))
+    if region_pass:
+        handles.append(Patch(facecolor="white", edgecolor="#555555", hatch="////", linewidth=0.3,
+                             label="Hatched: from a region-wide database"))
     ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=8)
     ax.set_title(f"Main drinking-water source by municipality or supply zone ({grid_original:.0%} of population "
                  f"with a sourced value; {grid_share:.0%} with averages, shown paler)", loc="left", fontsize=9)
