@@ -53,6 +53,20 @@ OPERATOR_MAJORITY = {
         "repartidas entre los 6 embalses de los que disponemos' (101.05 hm³ captured in 2025); it supplies Sevilla "
         "and the 11 municipalities listed at https://www.emasesa.com/conocenos/sobre-emasesa/poblaciones-abastecidas/",
         "https://www.emasesa.com/gestion-del-agua/ciclo-integral-del-agua/captacion/"),
+    "EMASAGRA": (
+        "Surface water", 2026,
+        "Emasagra (Granada): 'Los embalses de Canales y Quéntar constituyen las principales fuentes de captación de "
+        "agua para la ciudad de Granada y su área metropolitana', while 'el acuífero de la Vega de Granada "
+        "constituye el reservorio de emergencia para casos de sequía' — an emergency reserve, so not counted; the "
+        "page adds that this guarantees supply 'a toda el área servida por Emasagra' (read 2026-12-10)",
+        "https://www.emasagra.es/captacion"),
+    "AQUAVALL": (
+        "Surface water", 2026,
+        "Aquavall (Valladolid): 'En la ciudad de Valladolid la captación de agua se obtiene del canal de Castilla y "
+        "del canal del Duero ambas por gravedad. Con tomas alternativas en el rio Pisuerga y en el rio Duero'; the "
+        "Canal de Castilla plant 'produce el 70% del agua que se consume en Valladolid' and the San Isidro plant on "
+        "the Canal del Duero 'produce el 30% restante' (read 2026-12-10)",
+        "https://aquavall.es/captacion/"),
 }
 
 # Operators whose SINAC "Gestor" text does not name them (Bizkaia networks show "EKUIS…"): applied by the municipalities
