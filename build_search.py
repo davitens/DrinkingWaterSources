@@ -45,6 +45,7 @@ def rows(t):
 
 def main():
     t = pd.concat([pd.read_csv(f, dtype=str) for f in SEARCH], ignore_index=True)
+    t["country"] = t["country"].replace({"EL": "GR"})   # Greek files may use the Eurostat code
     t = t[(t["status"] == "found") & t["found_category"].notna() & t["source_url"].notna()]
     dup = t.duplicated(["country", "lau_id"], keep=False)
     if dup.any():

@@ -27,7 +27,7 @@ Read these before searching:
 - **Category:** `Groundwater`, `Surface water`, or `Mixed`.
   - Springs count as **Groundwater**.
   - Artificial recharge counts as **Surface water**.
-  - Majority rule: a kind above 50% wins; otherwise `Mixed`.
+  - Majority rule: a kind above 50% wins; otherwise `Mixed`. "Mainly / essentially" counts as a majority; using both kinds is not `Mixed` (details in `CONTRIBUTING.md`, "How to read the source's words").
 - **Status:** `found` (category + evidence), `needs check` (a source is named but type/share is unclear), `no source found` (documented search, nothing usable).
 - **Confidence:** `high`, `medium`, `low`. Use `low` for utility-level or partial/village-level evidence and say so in `notes`.
 - Do **not** fabricate a category, URL, quote, percentage or population.

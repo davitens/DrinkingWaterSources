@@ -9,6 +9,10 @@ units") and expand_units.py copies the result to the unit's LAU units.
 
 Portugal: LAU units are freguesias (code DDCCFF); water is run by the concelho (municipality, DDCC). Names of the
 308 concelhos from Wikidata (property P6324, INE code), units/pt_concelhos_wikidata.tsv.
+
+Greece: LAU units are local communities (code DDMMxxxx); water is run by the municipality (dimos, DDMM, usually through
+its DEYA utility). Names of the 333 municipalities (Mount Athos included) from Wikidata (property P1116, ELSTAT
+Kallikratis code), units/el_dimoi_wikidata.tsv.
 """
 from pathlib import Path
 
@@ -27,9 +31,18 @@ def portugal(lau):
     return d
 
 
+def greece(lau):
+    d = lau[lau["CNTR_CODE"] == "EL"].copy()
+    names = pd.read_csv(OUT / "el_dimoi_wikidata.tsv", sep="\t", dtype=str).set_index("code")["name"]
+    d["unit_id"] = "EL-" + d["LAU_ID"].str[:4]
+    d["unit_name"] = d["LAU_ID"].str[:4].map(names)
+    d["unit_level"] = "municipality (dimos)"
+    return d
+
+
 def main():
     lau = pd.read_csv(BASE / "lau_2021_list.csv", dtype={"LAU_ID": str})
-    for cc, fn in {"PT": portugal}.items():
+    for cc, fn in {"PT": portugal, "EL": greece}.items():
         d = fn(lau)
         assert d["unit_name"].notna().all(), d.loc[d["unit_name"].isna(), "LAU_ID"].tolist()
         d = d.rename(columns={"LAU_ID": "lau_id", "LAU_NAME": "lau_name", "POP_2021": "pop_2021"})

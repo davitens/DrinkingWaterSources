@@ -50,8 +50,8 @@ for stem in stems:
     if list(d.columns) != COLS:
         bad(f"header must be exactly: {','.join(COLS)}")
         continue
-    cc = stem[:2]
-    if set(d["country"]) != {cc}:
+    cc = {"EL": "GR"}.get(stem[:2], stem[:2])   # Greek files may be named EL_..., rows use GR
+    if set(d["country"].replace({"EL": "GR"})) != {cc}:
         bad(f"country column must be {cc} everywhere, found {sorted(set(d['country']))}")
     bad("duplicate lau_id", d[d["lau_id"].duplicated(keep=False)][["lau_id", "municipality"]]) \
         if d["lau_id"].duplicated().any() else None

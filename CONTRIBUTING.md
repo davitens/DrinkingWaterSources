@@ -107,8 +107,11 @@ Before you open a pull request:
   statement elsewhere: the utility's HTML pages, a smaller report, the annual water-quality report, a municipal plan.
 - Large utilities that supply many municipalities (e.g. a metropolitan bulk supplier) usually list the municipalities
   they serve and their intakes. Use those pages, with `confidence=low` and "utility-level" in `notes`.
-- If after all this fewer than 5 rows are `found`, do **not** merge: leave the pull request open as a draft, write in
-  it what blocked you, and move to the next country.
+- If after all this fewer than 5 rows are `found`, do **not** merge. Write in the pull request what blocked you, then
+  **close it** (do not leave it open) and delete the branch, so the region is free again. Add one line for it under
+  "Blocked" in your next pull request's text.
+- **One claim at a time.** Never have more than one open pull request. Claim the next region only after the current
+  one is merged or closed. Do not claim regions in advance.
 
 ### Rules you must not break
 
@@ -121,6 +124,19 @@ Before you open a pull request:
   "utility-level" in `notes`.
 - **Categories:** `Groundwater` (wells, boreholes, springs), `Surface water` (rivers, lakes, reservoirs, artificial
   recharge), `Mixed` (no kind above 50%). Use `Bank filtration` or `Desalinated seawater` only when the source says so.
+- **How to read the source's words:**
+  - A share above 50% gives that kind.
+  - **"Mainly", "mostly", "essentially", "the main source is"** (principalmente, essencialmente, sobretudo, κυρίως,
+    hauptsächlich, převážně…) count as a majority: use that kind, `confidence=medium`, and quote the word.
+  - **Using both kinds is not `Mixed`.** "We take water from 6 rivers and one well field" does not say that neither is
+    above 50%. Use `Mixed` only when the source gives shares with no kind above 50%, or says both are about equal. If
+    only a list of intakes is given, use the kind of the intake the source calls main or largest; if none is called
+    main, set `needs check`.
+  - Standby or emergency sources ("reserve boreholes") do not count.
+- **A bulk or regional supplier's statement applies to every municipality it names as served** (client list, map of
+  the served area, the municipality's own page saying it buys from that supplier): use the supplier's majority kind,
+  `confidence=low`, "utility-level" in `notes`. If a supplier's whole service area is one region and an official page
+  says so (e.g. "supplies the whole of Attica"), that counts as naming every municipality of the region.
 - **No averages in this file.** National or regional figures go in the README, not in rows; the maintainer decides
   whether to use them.
 - Do not use Eurostat as a source for a municipality.

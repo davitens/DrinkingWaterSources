@@ -24,6 +24,22 @@ Only the maintainer (davitens) edits this file. Change it in its own small pull 
 | RS | In progress (davitens) |
 | FR, DE, PL, NO, NL, DK, FI | Official per-municipality or per-zone datasets already in the map; no search needed |
 
+## To fix first (Polvi8), with the category rules of 2026-12-10
+
+Do these before any new region, one pull request each, in this order:
+
+1. **Porto (PT_D13), merged.** 192 rows are `Mixed` only because Águas do Douro e Paiva uses rivers and one groundwater
+   origin; under the new rules that is not Mixed. Find AdDP's own statement of its main source or volumes by origin
+   (annual report / "relatório e contas", the Lever treatment-plant page) and set the category from it; if none is
+   found, change those rows to `needs check`. Edit `PT_D13/units_result.csv`, run `expand_units.py PT_D13`.
+2. **Lisboa (PT_D11).** Continue on `search/pt-d11-redo`. EPAL's own statement that its system is mainly surface water
+   (Castelo do Bode, Tejo) counts as a majority now; apply it to the concelhos EPAL is shown to supply.
+3. **Attica (EL_ATTICA).** EYDAP: "κυρίως από επιφανειακούς υδατικούς πόρους" is a majority statement (Surface
+   water). Redo per municipality with `data/search/units/EL.csv` (333 municipalities; Attica = codes 45–52) and apply
+   EYDAP to the municipalities it is shown to supply.
+4. **Close** the other zero-found drafts (Central Macedonia, Western Greece, Crete) and delete their branches; Greece
+   is now searched per municipality (`units/EL.csv`), one region at a time.
+
 ## Lanes
 
 Ordered by priority (people still on an average or on the Eurostat fallback). Work top to bottom.
