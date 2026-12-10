@@ -292,6 +292,47 @@ F["Caslano"] = ("Groundwater", "medium",
     "comprensorio-level: the base source of the Basso Malcantone supply area, not a share; no later origin "
     "statement was found for Caslano. The report is published with Bioggio's municipal message 2012-05.")
 
+F["Lavertezzo"] = ("Groundwater", "high",
+    "The page of the comune's water commission (ACAP) states «L'acqua fornita all'utenza di Lavertezzo, "
+    "proviene dalle sorgenti della Val Pesta, di proprietà del Comune di Cugnasco-Gerra (Comuni "
+    "convenzionati: Lavertezzo e Locarno)» — the water supplied to Lavertezzo's users comes from the Val "
+    "Pesta springs, owned by Cugnasco-Gerra under the 1964 convention between Cugnasco, Gerra Verzasca, "
+    "Lavertezzo and Locarno. Springs only, no other kind named.",
+    "Comune di Lavertezzo — ACAP, Commissione amministratrice",
+    "https://www.lavertezzo.ch/il-comune-legislativo-ed-esecutivo/acap/commissione-amministratrice",
+    "undated", "found",
+    "Own statement of the comune's water commission for the water it distributes; the springs belong to "
+    "Cugnasco-Gerra and are shared with Locarno. The same site's «Convenzione Cugnasco-Gerra» page dates "
+    "the capture convention to 15.06.1964 "
+    "(https://www.lavertezzo.ch/il-comune-legislativo-ed-esecutivo/acap/convenzione-cugnasco-gerra).")
+
+F["Ponte Tresa"] = ("Groundwater", "medium",
+    "The cantonal supply plan for the Malcantone (PCAI-MAL, final report of 17 May 2011) states that «Il "
+    "comprensorio del Basso Malcantone (Caslano, Magliaso, Ponte Tresa e Pura) … fa capo alla falda del "
+    "delta della Magliasina (Golf)» — the Basso Malcantone supply area, Ponte Tresa among its four comuni, "
+    "draws on the Magliasina delta aquifer. No surface water is named.",
+    "Cantone Ticino / Regione Malcantone — PCAI Malcantone, rapporto conclusivo 2011",
+    "https://bioggio.ch/MM-2012-05-concernente-la-costituzione-del-Consorzio-per-la-realizzazione-e-la-"
+    "gestione-delle-opere-di-interesse-regionale-d-approvvigionamento-idrico-per-i-Comuni-di-Agno-Alto-"
+    "Malcantone-Aranno-Bedigliora-Bioggio-Cademario-Croglio-Curio-Mi-6ac6ec00?i", "2011", "found",
+    "comprensorio-level: the base source of the Basso Malcantone supply area, named in the plan together with "
+    "Caslano, Magliaso and Pura; not a share. Ponte Tresa merged into the new Comune di Tresa in 2022 and the "
+    "LAU 2021 unit predates the merger; no origin statement of the successor comune was found.")
+
+F["Monteggio"] = ("Groundwater", "medium",
+    "The cantonal supply plan for the Malcantone (PCAI-MAL, final report of 17 May 2011) names one of its four "
+    "supply areas after this comune: «Il comprensorio dei Comuni Monteggio-Sessa e Astano che fa capo "
+    "essenzialmente alla falda della Pevereggia (piana di Sessa e Monteggio)» — the area draws essentially on "
+    "the Pevereggia aquifer in the Sessa and Monteggio plain. «essenzialmente» (essentially) is a majority "
+    "statement and the source is a water table, i.e. groundwater.",
+    "Cantone Ticino / Regione Malcantone — PCAI Malcantone, rapporto conclusivo 2011",
+    "https://bioggio.ch/MM-2012-05-concernente-la-costituzione-del-Consorzio-per-la-realizzazione-e-la-"
+    "gestione-delle-opere-di-interesse-regionale-d-approvvigionamento-idrico-per-i-Comuni-di-Agno-Alto-"
+    "Malcantone-Aranno-Bedigliora-Bioggio-Cademario-Croglio-Curio-Mi-6ac6ec00?i", "2011", "found",
+    "comprensorio-level: the base source of the Monteggio–Sessa–Astano supply area, not a share; the comune is "
+    "named in the area's name. Monteggio merged into the new Comune di Tresa in 2022; no origin statement of "
+    "the successor comune was found.")
+
 F["Tenero-Contra"] = ("Groundwater", "high",
     "The cantonal report 8611 R (30.10.2025) states that the Valle dei Mulini springs «rappresentano "
     "un'importante fonte di approvvigionamento di acqua sorgiva, in particolare per la rete di "
@@ -807,6 +848,28 @@ NOSRC = {
                  "origin of the water in the served HTML.",
     "Arbedo-Castione": "The comune's 'Acqua Potabile' page (arbedocastione.ch) lists the service, "
                        "regulations, fees and the AMB emergency number, but no origin of the water.",
+    "Bissone": "The comune's 'Acqua potabile' page (bissone.ch/acqua) is the text of the water-supply "
+               "regulation — definitions, connection and disconnection rules, fees — and states no origin "
+               "of the water. No etichetta OPPD art. 5 and no water page with a «Provenienza» line was "
+               "found on the site.",
+    "Cademario": "The Azienda Acqua Potabile page (cademario.ch, 'Azienda Acqua Potabile') describes who "
+                 "runs the utility — the capodicastero AAP, the fontaniere and the cancelleria — with the "
+                 "address and opening hours, and states no origin of the water. No etichetta OPPD art. 5 "
+                 "was found on the site.",
+    "Neggio": "The Azienda Acqua Potabile page (neggio.ch/aap) describes production, storage and "
+              "distribution, the sampling by the cantonal laboratory and the 150 connections, and states "
+              "no origin of the water.",
+    "Isone": "The 'Acqua potabile' page (isone.ch/Acqua-potabile-18024600) was opened; the served HTML "
+             "carries only the section menu and no origin of the water. No etichetta OPPD art. 5 was found "
+             "on the site.",
+    "Gravesano": "The 'Acqua potabile' page (gravesano.ch/Acqua-potabile-43c1f900) was opened; the served "
+                 "HTML carries only the section menu and no origin of the water. No etichetta OPPD art. 5 "
+                 "was found on the site.",
+    "Bosco/Gurin": "Searched: the cantonal message 7192 (18.05.2016) subsidies the comune's «Risanamento "
+                   "sorgenti» (rehabilitation of its springs, fr. 586'000) within the PCAI della Rovana, "
+                   "which points to spring water, but the message describes the work and not the comune's "
+                   "whole supply, and the comune's own site publishes no origin. A category cannot be "
+                   "established from it.",
 }
 
 NOT_SEARCHED = ("not searched (time box)")
