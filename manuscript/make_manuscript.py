@@ -40,14 +40,14 @@ TAB = HERE / "tables"
 
 # provenance classes, in drawing order (sourced first, then averages, then fallback)
 CLASSES = {
-    1: ("Supply register", "#08519c"),
-    2: ("Utility or municipal statement", "#4fa3d8"),
-    3: ("Abstraction statistics", "#2ca25f"),
-    4: ("Regional average", "#f4a259"),
-    5: ("National average", "#e3c79f"),
-    6: ("Eurostat national fallback", "#c9a0c9"),
+    1: ("Supply register", "#1b3a5c"),
+    2: ("Utility or municipal statement", "#3f7cac"),
+    3: ("Abstraction statistics", "#7fb7be"),
+    4: ("Regional average", "#e2b86b"),
+    5: ("National average", "#f1e2bd"),
+    6: ("Eurostat national fallback", "#c97b63"),
 }
-NO_DATA = "#e6e6e6"
+NO_DATA = "#e4e1db"
 ORIGINAL = (1, 2, 3)
 
 # file name -> provenance class; zone layers below
@@ -201,19 +201,19 @@ def fig_workflow():
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 34)
     boxes = [
-        (1, 20, 17, 11, "Municipality list\nGISCO LAU 2021\n(98,000 units)", "#f0f0f0"),
-        (21, 20, 17, 11, "Leads first\n≥5 candidate datasets\nchecked per country", "#f0f0f0"),
+        (1, 20, 17, 11, "Municipality list\nGISCO LAU 2021\n(98,000 units)", "#eef3f7"),
+        (21, 20, 17, 11, "Leads first\n≥5 candidate datasets\nchecked per country", "#eef3f7"),
         (41, 20, 17, 11, "Region-wide pass\nsupply registers read\nby script", CLASSES[1][1]),
         (61, 20, 17, 11, "Operator and bulk\nsupplier statements\n(served lists)", CLASSES[2][1]),
         (81, 20, 18, 11, "Search unit by unit\nlargest first,\nto ~80% of people", CLASSES[2][1]),
-        (21, 2, 17, 11, "Category rules\n>50% wins; 'mainly' =\nmajority; else Mixed", "#f0f0f0"),
-        (41, 2, 17, 11, "Precedence\nregister > statement >\nabstraction > average", "#f0f0f0"),
+        (21, 2, 17, 11, "Category rules\n>50% wins; 'mainly' =\nmajority; else Mixed", "#eef3f7"),
+        (41, 2, 17, 11, "Precedence\nregister > statement >\nabstraction > average", "#eef3f7"),
         (61, 2, 17, 11, "Labelled averages\nregional, national,\nthen Eurostat", CLASSES[4][1]),
-        (81, 2, 18, 11, "Checks\nschema validator, URL\nre-reading, statistics", "#f0f0f0"),
+        (81, 2, 18, 11, "Checks\nschema validator, URL\nre-reading, statistics", "#eef3f7"),
     ]
     for x, y, w, h, s, c in boxes:
         dark = c in (CLASSES[1][1],)
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.2", fc=c, ec="#555555",
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.2", fc=c, ec="#7d93a6",
                                     lw=0.6))
         ax.text(x + w / 2, y + h / 2, s, ha="center", va="center", fontsize=6.5, color="white" if dark else "black")
     arrow = dict(arrowstyle="-|>", lw=0.7, color="#333333", mutation_scale=7)
@@ -345,7 +345,7 @@ def fig_validation(d):
     v = pd.DataFrame(rows).set_index("country")
     fig, ax = plt.subplots(figsize=(3.5, 3.3))
     ax.plot([0, 1], [0, 1], color="#999999", lw=0.6, ls="--", zorder=0, label="1:1 line")
-    sc = ax.scatter(v["eurostat"], v["ours"], s=12 + 60 * v["cover"], c=CLASSES[1][1], alpha=0.8, lw=0)
+    sc = ax.scatter(v["eurostat"], v["ours"], s=12 + 60 * v["cover"], c=CLASSES[2][1], alpha=0.85, lw=0)
     # labels to the right of their point, pushed apart vertically where they would overlap
     placed = []
     for k, r in v.sort_values(["ours", "eurostat"], ascending=False).iterrows():
@@ -360,7 +360,7 @@ def fig_validation(d):
     ax.set_xlabel("Eurostat: groundwater share of abstraction\nfor public water supply")
     ax.set_ylabel("This dataset: share of population in units\nwith an original value typed Groundwater")
     for c in (0.5, 1.0):
-        ax.scatter([], [], s=12 + 60 * c, c=CLASSES[1][1], alpha=0.8, lw=0, label=f"{c:.0%} with original value")
+        ax.scatter([], [], s=12 + 60 * c, c=CLASSES[2][1], alpha=0.85, lw=0, label=f"{c:.0%} with original value")
     ax.legend(loc="lower right", fontsize=6, handletextpad=0.3)
     save(fig, "f05")
     r = np.corrcoef(v["eurostat"], v["ours"])[0, 1] if len(v) > 2 else float("nan")
@@ -381,8 +381,8 @@ def fig_search(s):
                           np.where(s["status"].eq("needs check"), "needs check",
                                    np.where(s["not_searched"], "not searched (time box)", "no source found")))
     order = ["found", "needs check", "no source found", "not searched (time box)"]
-    colors = {"found": CLASSES[2][1], "needs check": "#9ecae1", "no source found": "#bdbdbd",
-              "not searched (time box)": "#ececec"}
+    colors = {"found": CLASSES[2][1], "needs check": "#a9cce3", "no source found": "#c9c5bd",
+              "not searched (time box)": "#ecebe6"}
     ct = s.groupby(["country", "state"]).size().unstack(fill_value=0).reindex(columns=order, fill_value=0)
     ct = ct.loc[ct.sum(axis=1).sort_values().index]
     f = s[s["status"].eq("found")]
@@ -399,7 +399,7 @@ def fig_search(s):
         axes[0].text(1.01, yi, f"n = {n:,}", va="center", fontsize=6)
     tot = conf.sum(axis=1).replace(0, np.nan)
     left = np.zeros(len(conf))
-    for c, col in zip(["high", "medium", "low"], ["#08519c", "#4fa3d8", "#c6dbef"]):
+    for c, col in zip(["high", "medium", "low"], ["#1b3a5c", "#3f7cac", "#a9cce3"]):
         v = (conf[c] / tot).fillna(0).to_numpy()
         axes[1].barh(y, v, left=left, color=col, label=c, height=0.75, lw=0)
         left += v

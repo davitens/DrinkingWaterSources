@@ -36,9 +36,9 @@ NE = ROOT / "data" / "inputs" / "ne_admin1_europe.gpkg"
 POP = ROOT / "data" / "inputs" / "ghs_pop_2020_europe.tif"
 BOX = (-12, 34, 33, 72)            # lon0, lat0, lon1, lat1
 RES = 1 / 120                      # 30 arc-seconds, ~1 km
-COLOR = {"Groundwater": (44, 123, 182), "Bank filtration": (171, 217, 233), "Surface water": (215, 25, 28),
-         "Mixed": (253, 174, 97), "Desalinated seawater": (106, 61, 154)}
-NO_DATA = (225, 225, 225)
+COLOR = {"Groundwater": (38, 84, 124), "Bank filtration": (122, 190, 186), "Surface water": (214, 104, 72),
+         "Mixed": (236, 196, 112), "Desalinated seawater": (122, 92, 160)}
+NO_DATA = (228, 225, 219)
 EUROPE = {"AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR",
           "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "ME", "MD", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS",
           "SE", "SI", "SK", "UA", "XK"}
