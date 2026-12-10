@@ -49,11 +49,11 @@ DANUBE_EV_GROPENI = (
     "fluviul Dunarea ... priza de mal pe bratul Calia in zona localitatii Gropeni]."
 )
 WELL_EV = (
-    "The strategy's chapter on localities with their own systems states that \"for these "
-    "systems the water source consists of underground intakes through drilled wells\" "
-    "[sursa de apa consta in captari subterane prin puturi forate] and names this commune; "
-    "the west-zone section repeats that the locality \"currently has a supply system whose "
-    "source is drilled wells\" [avand ca sursa de apa puturi forate]."
+    "The strategy's chapter \"localities that have their own water-supply systems – underground "
+    "source\" [Localitati care dispun de sisteme proprii de alimentare cu apa – sursa subterana] "
+    "states that \"for these systems the water source consists of underground intakes through "
+    "drilled wells\" [sursa de apa consta in captari subterane prin puturi forate], and this "
+    "commune's system is described in that chapter."
 )
 WELL_EV_NOSYS = (
     "The strategy says the commune's villages \"do not currently have centralised "
@@ -62,9 +62,14 @@ WELL_EV_NOSYS = (
     "gospodariilor]; household wells are groundwater."
 )
 BRAILA_NOTE_WL = ("region-wide: CJ Brăila utilities strategy 2020-2026; utility-level: the "
-                  "commune is named as served by the zonal/regional system, there is no "
-                  "commune statement. The strategy also plans the connection of the west, "
-                  "south-east and south-west systems to the Gropeni regional system.")
+                  "commune is named as served by the zonal/regional system, not by a commune "
+                  "statement. The strategy also plans the connection of the west, south-east and "
+                  "south-west systems to the Danube-fed Gropeni regional system, so the category "
+                  "is the situation described in 2020.")
+BRAILA_NOTE_GW = ("region-wide: CJ Brăila utilities strategy 2020-2026; the commune is named in "
+                  "the chapter on systems with their own source (drilled wells). The same "
+                  "strategy plans the connection of these systems to the Danube-fed Gropeni "
+                  "regional system, so the category is the situation described in 2020.")
 
 BRAILA = {}
 for lid in ["44560", "42708", "43992", "44257"]:          # Cazasu, Chiscani, Siliștea, Tudor Vladimirescu
@@ -95,47 +100,47 @@ BRAILA_NOTE_FAUREI = ("needs check: the strategy says Făurei \"has a centralise
 # ---------------------------------------------------------------- Galați
 GALATI = {}
 GALATI_SHEETS = {
-    # lau_id: (commune as printed on the sheet, quoted source line)
-    "76692": ("Matca", "\"Sursa: Tip Subterana\""),
-    "75766": ("Brăhășești", "\"Brahasesti Subterana 2 foraje 120 m\" and \"Toflea Subterana 2 foraje 150 m\""),
-    "75258": ("Munteni", "\"Munteni Subterana 3 foraje 130 m\" and \"Ungureni Subterana 2 foraje 70 m\""),
-    "77331": ("Tulucești", "\"Subterana 10 foraje 125÷150 m\""),
-    "75953": ("Corod", "\"Subterana 3 foraje 80 ÷ 100 m\""),
-    "76406": ("Ghidigeni", "\"Subterana 4 foraje 100 m\""),
-    "77224": ("Smârdan", "\"Subterana 4 foraje 150 m\""),
-    "76255": ("Fârțănești", "\"Subterana 3 foraje 150 m\""),
-    "77153": ("Schela", "\"Subterana 1 foraj 60 m\", \"1 foraj 70 m\", \"1 foraj 100 m\" (five boreholes listed)"),
-    "76282": ("Foltești", "\"Subterana 4 foraje 180 m\""),
-    "77579": ("Negrilești", "\"Subterana 1 foraj\""),
+    # lau_id: (commune as printed on the sheet, source type and the row's borehole count/depth)
+    "76692": ("Matca", "\"Subterana\" for the single village, with no borehole count on the sheet"),
+    "75766": ("Brăhășești", "\"Subterana\" for both villages (Brahasesti 2 boreholes 120 m deep, Toflea 2 boreholes 150 m)"),
+    "75258": ("Munteni", "\"Subterana\" for both village rows (Munteni 3 boreholes 130 m deep, Ungureni 2 boreholes 70 m)"),
+    "77331": ("Tulucești", "\"Subterana\", 10 boreholes 125–150 m deep"),
+    "75953": ("Corod", "\"Subterana\", 3 boreholes 80–100 m deep"),
+    "76406": ("Ghidigeni", "\"Subterana\", 4 boreholes 100 m deep"),
+    "77224": ("Smârdan", "\"Subterana\", 4 boreholes 150 m deep"),
+    "76255": ("Fârțănești", "\"Subterana\", 3 boreholes 150 m deep"),
+    "77153": ("Schela", "\"Subterana\" for the five borehole rows (60 m, 70 m and 100 m deep)"),
+    "76282": ("Foltești", "\"Subterana\", 4 boreholes 180 m deep"),
+    "77579": ("Negrilești", "\"Subterana\", 1 borehole (no depth given)"),
     "75819": ("Buciumeni", "\"Subterana\""),
-    "77377": ("Țepu", "\"Subterana 2 foraje 190 m\""),
-    "77028": ("Priponești", "\"Priponestii de Sus/Jos Subterana 3 foraje 120 m\" and \"Liesti, Ciorasti Subterana 3 foraje 120 m\""),
-    "76004": ("Corni", "\"Maciseni Subterana 2 foraje 160 m\" and \"Corni Subterana 2 foraje 160 m\""),
-    "76763": ("Nămoloasa", "\"Subterana 2 foraje 100 m\""),
-    "77082": ("Rediu", "\"Subterana 4 foraje 200 m\""),
-    "76932": ("Oancea", "\"Subterana 1 foraj 45 m\" and \"Subterana 2 foraje 150 m\""),
+    "77377": ("Țepu", "\"Subterana\", 2 boreholes 190 m deep"),
+    "77028": ("Priponești", "\"Subterana\" for both village rows (3 boreholes 120 m deep each)"),
+    "76004": ("Corni", "\"Subterana\" for both village rows (Maciseni 2 boreholes 160 m deep, Corni 2 boreholes 160 m)"),
+    "76763": ("Nămoloasa", "\"Subterana\", 2 boreholes 100 m deep"),
+    "77082": ("Rediu", "\"Subterana\", 4 boreholes 200 m deep"),
+    "76932": ("Oancea", "\"Subterana\" on both borehole rows (1 borehole 45 m deep and 2 boreholes 150 m deep)"),
     "77260": ("Smulți", "\"Subterana\""),
 }
 for lid, (name, quote) in GALATI_SHEETS.items():
     GALATI[lid] = (
         "Groundwater", "medium",
-        f"The county water master plan's sheet for \"Comuna {name}\" gives {quote} in its "
-        f"\"Sursa / Tip\" line — underground water from drilled wells.",
+        f"The county water master plan's sheet for \"Comuna {name}\" gives the source type "
+        f"{quote} — underground water from drilled wells.",
         "",
     )
 GALATI["75917"] = ("Surface water", "medium",
-                   "The county water master plan's sheet for \"Comuna Cerțești\" gives the source "
-                   "line \"Sipote - Certesti Suprafata 1 dren 15 m\", \"Jerdea - Cotoroaia Suprafata "
-                   "1 dren 35 m\" and \"Carlomanesti Suprafata 1 dren 25 m\" — surface water, "
-                   "collected through drains.", "")
+                   "The county water master plan's sheet for \"Comuna Cerțești\" lists three "
+                   "sources, all with source type \"Suprafata\" and one drain each — \"Sipote - "
+                   "Certesti\" (15 m deep), \"Jerdea - Cotoroaia\" (35 m) and \"Carlomanesti\" "
+                   "(25 m): surface water collected through drains.", "")
 GALATI["77587"] = ("Surface water", "medium",
-                   "The county water master plan's sheet for \"Comuna Poiana\" gives the source "
-                   "line \"Suprafata 2 drenuri 6 l/s\" — surface water, collected through drains.",
-                   "")
+                   "The county water master plan's sheet for \"Comuna Poiana\" gives the source type "
+                   "\"Suprafata\" with two drains and a flow of 6 l/s — surface water collected "
+                   "through drains.", "")
 GALATI_NOTE = ("region-wide: Galați water master plan, ZAA sheets; the sheet gives the source "
                "of the commune's ZAA; sheet data are from 2012.")
 GALATI_NOTE_SMARDAN = ("needs check resolved: the ZAA sheet of the county water master plan gives "
-                       "\"Subterana 4 foraje 150 m\" for Smârdan, i.e. groundwater, which agrees "
+                       "\"Subterana\", 4 boreholes 150 m deep, for Smârdan, i.e. groundwater, which agrees "
                        "with the operator's list of deep-water communes; the 2025 Galați PUG "
                        "statement that the commune is fed from the city network was the conflicting "
                        "document.")
@@ -205,7 +210,8 @@ def main():
         df.at[i, "water_body_lon"] = ""
 
     for lid, (cat, conf, ev, wb) in BRAILA.items():
-        setrow(lid, cat, conf, ev, BRAILA_NAME, BRAILA_URL, "2020", BRAILA_NOTE_WL, wb)
+        note = BRAILA_NOTE_GW if cat == "Groundwater" else BRAILA_NOTE_WL
+        setrow(lid, cat, conf, ev, BRAILA_NAME, BRAILA_URL, "2020", note, wb)
     lid = "42753"
     i = df.index[df.lau_id == lid][0]
     df.at[i, "status"] = "needs check"
