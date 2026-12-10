@@ -10,7 +10,8 @@ Counts are intakes, not volumes, so they are not used as weights: a network take
 are of that kind. A network with intakes of several kinds (or of an unknown kind) is not "Mixed": having both kinds
 says nothing about which is above 50% (CONTRIBUTING.md, "How to read the source's words"). Such a network is resolved
 only by its operator's own published majority statement (OPERATOR_MAJORITY), and only when the network has an intake
-of that kind; otherwise it stays unresolved. A municipality takes the category that serves more than half of its
+of that kind (OPERATOR_MEMBERS when SINAC does not name the operator: by its published member list); otherwise it
+stays unresolved. A municipality takes the category that serves more than half of its
 supplied population (unresolved networks count in the total), and no value otherwise.
 """
 import re
@@ -52,6 +53,24 @@ OPERATOR_MAJORITY = {
         "repartidas entre los 6 embalses de los que disponemos' (101.05 hm³ captured in 2025); it supplies Sevilla "
         "and the 11 municipalities listed at https://www.emasesa.com/conocenos/sobre-emasesa/poblaciones-abastecidas/",
         "https://www.emasesa.com/gestion-del-agua/ciclo-integral-del-agua/captacion/"),
+}
+
+# Operators whose SINAC "Gestor" text does not name them (Bizkaia networks show "EKUIS…"): applied by the municipalities
+# the operator lists as its members. Key -> (INE codes, rule as in OPERATOR_MAJORITY).
+OPERATOR_MEMBERS = {
+    "CONSORCIO DE AGUAS BILBAO BIZKAIA": (
+        set("""48001 48002 48004 48006 48007 48011 48012 48013 48014 48015 48016 48017 48018 48020 48021 48023 48024
+        48025 48026 48027 48028 48029 48030 48031 48032 48033 48035 48036 48037 48038 48040 48041 48042 48043 48044 48045
+        48046 48047 48048 48049 48050 48052 48053 48054 48055 48056 48057 48059 48060 48061 48062 48063 48065 48066 48067
+        48068 48069 48070 48071 48073 48074 48076 48077 48078 48080 48081 48082 48083 48084 48085 48086 48087 48088 48089
+        48090 48091 48092 48093 48094 48095 48096 48097 48901 48902 48903 48904 48905 48906 48907 48908 48909 48910 48911
+        48912 48913 48914 48915""".split()),
+        ("Surface water", 2022,
+         "Consorcio de Aguas Bilbao Bizkaia: the Ullibarri-Gamboa and Santa Engracia reservoirs (Zadorra system) "
+         "'almacenan el 90% del agua que el Consorcio de Aguas distribuye' (101.99 hm³ captured in 2022); applied to the "
+         "97 member municipalities listed under 'Los siguientes municipios forman parte del CABB' at "
+         "https://www.consorciodeaguas.eus/quienes-somos/el-consorcio/ (Usansolo, created in 2022, is not a LAU 2021 unit)",
+         "https://www.consorciodeaguas.eus/gestion-del-agua/embalses/")),
 }
 
 
@@ -125,9 +144,12 @@ def parse_red(html):
     return intakes, pop, re.sub(r"\s+", " ", gestor.group(1)).strip() if gestor else ""
 
 
-def operator_rule(gestor, kinds):
+def operator_rule(gestor, kinds, lau_id):
     for key, rule in OPERATOR_MAJORITY.items():
         if key in gestor.upper() and rule[0] in kinds:
+            return key, rule
+    for key, (members, rule) in OPERATOR_MEMBERS.items():
+        if lau_id in members and rule[0] in kinds:
             return key, rule
     return None, None
 
@@ -152,7 +174,7 @@ def parse():
             if len(kinds) == 1 and None not in kinds:
                 cat = kinds.pop()
             else:
-                key, rule = operator_rule(gestor, kinds)
+                key, rule = operator_rule(gestor, kinds, f"{int(muni):05d}")
                 if not rule:
                     weights["unresolved"] = weights.get("unresolved", 0) + max(pop, 1)
                     continue
