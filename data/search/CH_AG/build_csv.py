@@ -170,6 +170,32 @@ MULTI = {
 }
 
 
+# Supply areas whose point on trinkwasser.ch is demonstrably wrong: the supplier placed the area far from the
+# municipality it belongs to, and the point landed in an Aargau municipality that the area does not serve. Excluded so
+# that the misplaced point cannot type a municipality. (build_ch.py has no such filter and does type them.)
+EXCLUDE = {
+    "Meilen, Mittlere Versorgungszone (Zone 2, Büelen-Hohenegg)":
+        "Infrastruktur Zürichsee AG put the point of this Meilen (ZH) zone 24 km away from its four sibling zones and "
+        "inside Oberrüti (AG)",
+    "Obergoms Hungerberg und Gerendorf":
+        "Gemeinde Obergoms (VS) put the point 111 km away from Obergoms and inside Siglistorf (AG)",
+}
+
+
+# Municipalities whose only trinkwasser.ch area is excluded above because the supplier's point is wrong. The existing
+# data/places_ch_communes.csv does type them from that point, which is why they are called out here.
+MISPLACED = {
+    "CH4237": "No usable source. The only trinkwasser.ch area mapped here is \"Meilen, Mittlere Versorgungszone\" "
+              "(Infrastruktur Zürichsee AG), whose point the supplier placed 24 km from its sibling zones, inside "
+              "Oberrüti; it describes Meilen (ZH) and not this municipality. data/places_ch_communes.csv types Oberrüti "
+              "from that point. No other statement found.",
+    "CH4319": "No usable source. The only trinkwasser.ch area mapped here is \"Obergoms Hungerberg und Gerendorf\" "
+              "(Gemeinde Obergoms, VS), whose point the supplier placed 111 km from Obergoms, inside Siglistorf; it "
+              "describes Obergoms and not this municipality. data/places_ch_communes.csv types Siglistorf from that "
+              "point. No other statement found.",
+}
+
+
 def areas():
     t = KARTE.read_text(encoding="utf-8")
     regs = json.JSONDecoder().raw_decode(t[t.find("var regions = ") + len("var regions = "):])[0]
@@ -179,6 +205,9 @@ def areas():
 
     rows = []
     for r in regs:
+        if r["name"] in EXCLUDE:
+            print("excluded area (bad point):", r["name"], "-", EXCLUDE[r["name"]])
+            continue
         sup = r["supplier"] or {}
         tip = (r.get("tooltip") or {}).get("de") or ""
         m = re.search(r'href="([^"]+)"', tip)
@@ -320,7 +349,9 @@ def main():
             continue
 
         # no trinkwasser.ch area at all
-        if mun.LAU_ID in BLOCKED:
+        if mun.LAU_ID in MISPLACED:
+            row.update(status="no source found", notes=MISPLACED[mun.LAU_ID])
+        elif mun.LAU_ID in BLOCKED:
             row.update(status="no source found",
                        notes="No statement on the origin of the water was found. The municipality's own site (and its "
                              "Wasserversorgung page) could not be opened from the search machine on 2026-12-10 "

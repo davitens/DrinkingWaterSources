@@ -11,20 +11,20 @@ see `CH_AG/municipalities.csv`).
 
 | Status | Rows | Population |
 |---|---|---|
-| `found` | 123 | 495,601 (72% of 685,845) |
+| `found` | 121 | 493,423 (72% of 685,845) |
 | `needs check` | 17 | 51,967 (8%) |
-| `no source found` | 70 | 138,277 (20%) |
+| `no source found` | 72 | 140,455 (20%) |
 | **total** | **210** | **685,845** |
 
 | Category (`found` rows) | Rows |
 |---|---|
-| Groundwater | 123 |
+| Groundwater | 121 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | Confidence (`found` rows) | Rows |
 |---|---|
-| high | 112 |
+| high | 110 |
 | medium | 2 |
 | low | 9 |
 
@@ -86,8 +86,9 @@ bought-in water. That figure belongs in the README, not in a row.
   (4,756), Rudolfstetten-Friedlisberg (4,508), Sins (4,278), Widen (3,779), Ennetbaden (3,501), Beinwil am See (3,361),
   Unterkulm (3,134), Murgenthal (3,013), Turgi (3,004), Sarmenstorf (2,929), Boswil (2,873), Endingen (2,565),
   Hägglingen (2,445), Eiken (2,301). Their sites refused the search machine on 2026-12-10 (HTTP 403 from the shared
-  municipal CMS, or no answer), and the Internet Archive had no snapshot of their water pages. 17 of the 70
-  `no source found` rows carry that documented negative; the other 53 are `not searched (time box)`.
+  municipal CMS, or no answer), and the Internet Archive had no snapshot of their water pages. 17 of the 72
+  `no source found` rows carry that documented negative; the other 53 are `not searched (time box)`, plus 2 whose
+  only trinkwasser.ch area has a misplaced point (warning 6).
 - **`needs check` (17 rows, 51,967 people).** The reading gives the origin of the supplier's own water but 50% or more
   of the volume is bought from another supplier whose water is not described: Oftringen (14,101; 90% bought in), Zufikon
   (lake 75% of own production, 80% bought in), Seengen, Lupfig, Birmenstorf, Waltenschwil, Dintikon, Jonen, Mägenwil,
@@ -115,7 +116,13 @@ bought-in water. That figure belongs in the README, not in a row.
    into Baden in 2024 and several Zurzach-district municipalities merged in 2022–2023, so some rows are places that no
    longer exist as municipalities. They keep their LAU 2021 code, which is what the map joins on.
 5. **`population`** is GISCO LAU 2021 `POP_2021`, not a current figure.
-6. **The `source_url` of a `region-wide` row is one supply area's page** (the newest one used). A municipality with
+6. **Two trinkwasser.ch areas have a wrong point and are excluded.** Infrastruktur Zürichsee AG placed its
+   "Meilen, Mittlere Versorgungszone" 24 km from its four sibling zones, inside **Oberrüti (AG)**, and Gemeinde Obergoms
+   placed "Obergoms Hungerberg und Gerendorf" 111 km away, inside **Siglistorf (AG)**. `build_ch.py` has no such filter,
+   so `data/places_ch_communes.csv` currently types Oberrüti and Siglistorf from these two points (`Groundwater`).
+   `CH_AG.csv` leaves both as `no source found` and says why. Filtering areas whose name starts with another
+   municipality's name, or areas far from their supplier's other areas, would fix `build_ch.py`.
+7. **The `source_url` of a `region-wide` row is one supply area's page** (the newest one used). A municipality with
    several areas has all of them, with their shares and years, in `evidence`.
 
 ## Reproducing
