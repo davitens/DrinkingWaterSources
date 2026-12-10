@@ -244,20 +244,10 @@
 30616	Klausen-Leopoldsdorf
 30626	Pottendorf
 30701	Au am Leithaberge
-30702	Bad Deutsch-Altenburg
 30703	Berg
-30704	Bruck an der Leitha
-30708	Göttlesbrunn-Arbesthal
 30710	Hainburg a.d.Donau
-30711	Haslau-Maria Ellend
-30712	Höflein
 30713	Hof am Leithaberge
-30715	Hundsheim
 30716	Mannersdorf am Leithagebirge
-30718	Petronell-Carnuntum
-30719	Prellenkirchen
-30721	Rohrau
-30722	Scharndorf
 30728	Wolfsthal
 30729	Ebergassing
 30730	Fischamend
@@ -453,7 +443,6 @@
 31827	Raach am Hochgebirge
 31829	Reichenau an der Rax
 31830	St. Corona am Wechsel
-31831	St. Egyden am Steinfeld
 31832	Scheiblingkirchen-Thernberg
 31833	Schottwien
 31834	Schrattenbach
@@ -466,8 +455,6 @@
 31842	Bürg-Vöstenhof
 31843	Warth
 31844	Wartmannstetten
-31845	Willendorf
-31847	Würflach
 31848	Zöbern
 31849	Höflein an der Hohen Wand
 31901	Altlengbach
@@ -556,7 +543,6 @@
 32308	Gutenstein
 32309	Hochneukirchen-Gschaidt
 32310	Hochwolkersdorf
-32311	Hohe Wand
 32312	Hollenthon
 32313	Katzelsdorf
 32314	Kirchschlag in der Buckligen Welt
@@ -579,7 +565,6 @@
 32333	Walpersbach
 32334	Weikersdorf am Steinfelde
 32335	Wiesmath
-32336	Winzendorf-Muthmannsdorf
 32337	Wöllersdorf-Steinabrückl
 32338	Zillingdorf
 32501	Allentsteig
@@ -692,7 +677,6 @@
 40805	Gallspach
 40806	Gaspoltshofen
 40807	Geboltskirchen
-40808	Grieskirchen
 40809	Haag am Hausruck
 40810	Heiligenberg
 40811	Hofkirchen an der Trattnach
@@ -708,12 +692,10 @@
 40822	Pram
 40823	Rottenbach
 40824	St. Agatha
-40825	St. Georgen bei Grieskirchen
 40826	St. Thomas
 40827	Schlüßlberg
 40828	Steegen
 40829	Taufkirchen an der Trattnach
-40830	Tollet
 40831	Waizenkirchen
 40832	Wallern an der Trattnach
 40833	Weibern
@@ -1061,43 +1043,22 @@
 50626	Wald im Pinzgau
 50627	Weißbach bei Lofer
 60323	Pölfing-Brunn
-60324	Preding
 60329	Sankt Peter im Sulmtal
-60341	Wettmannstätten
-60348	Sankt Stefan ob Stainz
 60349	Bad Schwanberg
 60613	Gratkorn
 60623	Kainbach bei Graz
 60628	Laßnitzhöhe
 60632	Peggau
-60639	Sankt Bartholomä
 60645	Semriach
 60646	Stattegg
-60647	Stiwoll
 60651	Übelbach
 60659	Deutschfeistritz
-61001	Allerheiligen bei Wildon
 61002	Arnfels
-61007	Empersdorf
-61008	Gabersdorf
-61012	Gralla
 61013	Großklein
-61016	Heimschuh
-61017	Hengsberg
-61019	Kitzeck im Sausal
 61020	Lang
 61021	Lebring-Sankt Margarethen
 61024	Oberhaag
-61027	Ragnitz
-61030	Sankt Andrä-Höch
 61032	Sankt Johann im Saggautal
-61033	Sankt Nikolai im Sausal
-61043	Tillmitsch
-61045	Wagna
-61052	Heiligenkreuz am Waasen
-61055	Sankt Georgen an der Stiefing
-61057	Schwarzautal
-61059	Wildon
 61101	Eisenerz
 61105	Kalwang
 61106	Kammern im Liesingtal
@@ -1155,7 +1116,6 @@
 61445	Stadl-Predlitz
 61446	Teufenbach-Katsch
 61615	Mooskirchen
-61618	Rosental an der Kainach
 61621	Sankt Martin am Wöllmißberg
 61624	Stallhofen
 61626	Bärnbach
@@ -1163,7 +1123,6 @@
 61628	Geistthal-Södingberg
 61629	Hirschegg-Pack
 61630	Kainach bei Voitsberg
-61632	Maria Lankowitz
 61708	Fischbach
 61711	Gasen
 61727	Ludersdorf-Wilfersdorf
@@ -1216,7 +1175,6 @@
 62211	Friedberg
 62214	Greinbach
 62216	Großsteinbach
-62219	Hartberg
 62220	Hartberg Umgebung
 62226	Lafnitz
 62233	Pinggau
@@ -1226,7 +1184,6 @@
 62245	Sankt Lorenzen am Wechsel
 62247	Schäffern
 62262	Wenigzell
-62264	Bad Waltersdorf
 62265	Dechantskirchen
 62268	Grafendorf bei Hartberg
 62273	Bad Loipersdorf
@@ -1239,9 +1196,6 @@
 62314	Eichkögl
 62330	Jagerberg
 62332	Kapfenstein
-62381	Kirchbach-Zerlach
-62385	Pirching am Traubenberg
-62389	Sankt Stefan im Rosental
 70201	Arzl im Pitztal
 70202	Haiming
 70204	Imsterberg
