@@ -349,43 +349,145 @@ F["Sant'Antonino"] = ("Groundwater", "high",
     "https://www.santonino.ch/ambiente-e-territorio/azienda-acqua-potabile", "2026", "found",
     "Own shares of the municipal utility (95% groundwater, 5% springs); both kinds are groundwater.")
 
+F["Torricella-Taverne"] = ("Groundwater", "high",
+    "The commune's water service states that «L'ACQUA DEI NOSTRI MONTI sgorga da 16 sorgenti situate "
+    "nella zona dei Monti di Torricella» (the water springs from 16 springs in the Monti di Torricella), "
+    "stored in the Fontanelle and Val Cagiana reservoirs, with a mean output of about 450,000 m3 a year; "
+    "when the springs run low it draws on «l'acqua proveniente dalle sorgenti del Demanio di Cusello "
+    "(gestite dalle AIL SA)», which is spring water too.",
+    "Comune di Torricella-Taverne — Servizio approvvigionamento acqua potabile",
+    "https://www.torricella-taverne.ch/territorio", "undated", "found",
+    "The commune's own description of its water; 16 springs plus the Cusello springs of AIL in dry "
+    "periods, no well, lake or river named. The same text is in the 2022 etichetta "
+    "(https://www.torricella-taverne.ch/wp-content/uploads/2022/03/Info-analisi-acqua-2022-3.pdf), whose "
+    "«Provenienza» line reads «Acqua sorgiva».")
+
+F["Cugnasco-Gerra"] = ("Groundwater", "high",
+    "The commune's Etichetta qualità dell'acqua anno 2025 gives both distribution zones the same origin: "
+    "«Zona di distribuzione Gerra Piano e Agarone — Provenienza: Acqua di sorgente (100%)» and «Zona di "
+    "distribuzione Cugnasco Piano e Collina — Provenienza: Acqua di sorgente (100%)».",
+    "Comune di Cugnasco-Gerra — Servizio approvvigionamento idrico, Etichetta acqua 2025",
+    "https://www.cugnasco-gerra.ch/Etichetta-acqua-2025-70f3a600?G2cid=527&i=1", "2025", "found",
+    "Both zones state 100% spring water. The PDF is image-only and was read by rendering and OCR on "
+    "2026-12-10. The Val Pesta spring (SO2) is being repaired (MM no. 35 and the 2020 debris-flow damage).")
+
+F["Riva San Vitale"] = ("Groundwater", "high",
+    "AIM's consumer information for 2025-2026 (29.06.2026) gives the origin of the Riva San Vitale network "
+    "as «Origine dell'acqua: 100% acqua di falda (Pozzi Lümaghera)» — the whole supply is groundwater from "
+    "the Lümaghera wells.",
+    "Aziende Industriali di Mendrisio (AIM) — Informazione all'utenza sulla qualità dell'acqua potabile di "
+    "Riva San Vitale 2025-2026",
+    "https://www.rivasanvitale.ch/Avviso-Controllo-qualit-acqua-potabile-46fbeb00?i=1", "2026", "found",
+    "Operator-level statement for the whole distribution zone. ARM's lake plant at Riva San Vitale enters "
+    "service in 2027 and will change this (see the README).")
+
+F["Maggia"] = ("Groundwater", "medium",
+    "The commune's water page lists «Le nostre sorgenti» — one spring per frazione (Riveo: Monte del Piano; "
+    "Someo: Selva; Giumaglio: Selva Al Ört; Coglio: Ronchi; Lodano: Galleria Ofima; Moghegno: Valeggia; "
+    "Aurigeno: Ronchini, Valegg Canigg) — for the seven municipal aqueducts it runs («i sette acquedotti "
+    "comunali»). No other kind of intake is named.",
+    "Comune di Maggia — Acqua potabile",
+    "https://www.maggia.ch/it/acqua-potabile", "undated", "found",
+    "Only springs are named, one per frazione and aqueduct; no share and no well, lake or river intake. "
+    "The same page says the analysis results are available from the Ufficio tecnico, so no volume table "
+    "was published, hence medium.")
+
+F["Magliaso"] = ("Groundwater", "high",
+    "The Etichetta della qualità dell'acqua potabile for 2025 (issued February 2026) gives the origin of "
+    "the Magliaso network as «Origine dell'acqua: Acqua di falda» — groundwater only.",
+    "Comune di Magliaso — Etichetta della qualità dell'acqua potabile 2025",
+    "https://www.magliaso.ch/Informazini-sulla-qualita-dell-acqua-2019-849c6900", "2025", "found",
+    "The commune's own label (OPPD art. 5), one distribution zone; deacidification only, no surface water "
+    "named. The page title still says 2019, the document inside is the 2025 label.")
+
+F["Porza"] = ("Mixed", "high",
+    "Porza's Etichetta qualità dell'acqua anno 2025 (01.06.2025) publishes the origin of the water it buys "
+    "from AIL: «Acqua acquistata da AIL … Origine: 26% da sorgenti, 30% da falda, 39% da lago e da fiumi, "
+    "5% acquistata da altre aziende produttrici» — no kind reaches 50%.",
+    "Comune di Porza — Etichetta qualità dell'acqua 2025",
+    "https://www.porza.ch/010625-Etichetta-qualita-acqua-Aquati-20-fd837300?i=1", "2025", "found",
+    "Published shares of the comune's own label: lake and river water 39% is the largest single kind, "
+    "springs 26% and groundwater 30%, so Mixed. The lake is not named on the label, so water_body is blank.")
+
+F["Cureglia"] = ("Mixed", "high",
+    "Cureglia's Etichetta qualità dell'acqua anno 2025 publishes the origin of the water it buys from AIL: "
+    "«Acqua acquistata da AIL … Origine: 26% da sorgenti, 30% da falda, 39% da lago e da fiumi, 5% "
+    "acquistata da altre aziende produttrici» — no kind reaches 50%.",
+    "Comune di Cureglia — Etichetta qualità dell'acqua 2025",
+    "https://www.cureglia.ch/Informazione-sulla-qualita-dell-acqua-potabile-01130a00", "2025", "found",
+    "Same AIL mix as Porza (the two comuni publish the same label), no kind above 50%, so Mixed. The lake "
+    "is not named, so water_body is blank.")
+
+F["Alto Malcantone"] = ("Groundwater", "medium",
+    "The commune's quality information gives «Provenienza: Acqua sorgiva» for both distribution zones "
+    "(«Frazioni di Arosio/Mugena» and «Frazioni di Breno/Vezio/Fescoggia/…»), with UV disinfection only; "
+    "the water service page adds that «L'acqua distribuita proviene da sorgenti proprie e da sorgenti di "
+    "proprietà del CAIM» (own springs and CAIM's springs).",
+    "Comune di Alto Malcantone — Qualità dell'acqua potabile erogata",
+    "https://www.altomalcantone.ch/Qualit-dell-acqua-potabile-erogata-anno-2018-48313800", "2018", "found",
+    "Spring water in both zones; the label is the 2018 edition and the current service page names the same "
+    "two spring owners (own springs and CAIM), no other kind, hence medium.")
+
+F["Pollegio"] = ("Groundwater", "high",
+    "The 2026 consumer information for Pollegio gives «Provenienza: Acqua sorgiva» for the Pollegio "
+    "distribution zone, treated by UV disinfection only.",
+    "Comune di Pollegio — Qualità dell'acqua erogata dal Comune di Pollegio 2026",
+    "https://www.pollegio.ch/Qualit-dell-acqua-erogata-dal-Comune-di-Pollegio-2026-aa589800?i=1", "2026",
+    "found",
+    "The commune's own label: spring water only. The groundwater the comune uses for watering public green "
+    "is explicitly «acqua di falda non potabile» (non-drinking water) and is not part of the supply.")
+
+F["Massagno"] = ("Mixed", "high",
+    "AIL's annual analyses for 2024 publish the origin of the Lugano integrated network, whose bacino "
+    "explicitly includes «Comune di Massagno»: «Origine: da sorgenti 26%, da falda 30%, da lago e fiumi "
+    "39%, acquistata 5%» — no kind reaches 50%.",
+    "AIL SA — Analisi annuali 2024 dell'acqua potabile distribuita dalle AIL SA (bacino Lugano Integrata)",
+    "https://www.ail.ch/dam/jcr:f7a7a5f7-2dee-4413-a50f-1d7082867aca/2024%20Analisi%20Acqua.pdf", "2024",
+    "found",
+    "The bacino is «Comune di Lugano, quartieri di … e Comune di Massagno», so the shares are published "
+    "for Massagno itself, not only utility-level. This replaces the earlier `needs check`: AIL's 2026 "
+    "per-comune label (cca-lab.ch) still says only «miscela di sorgenti, falda, lago e fiume», but the "
+    "2024 analysis gives the percentages for the network Massagno belongs to.")
+
+F["Morcote"] = ("Mixed", "medium",
+    "AIL's annual analyses for 2024 give the Morcote bacino as «Origine: da sorgenti 43%, da falda 0%, da "
+    "lago e fiumi 0%, acquistata 57%»; the 57% is water bought from AIL, whose own published mix for the "
+    "Lugano network is 26% springs, 30% groundwater, 39% lake and rivers, 5% bought.",
+    "AIL SA — Analisi annuali 2024 dell'acqua potabile distribuita dalle AIL SA (bacino Morcote)",
+    "https://www.ail.ch/dam/jcr:f7a7a5f7-2dee-4413-a50f-1d7082867aca/2024%20Analisi%20Acqua.pdf", "2024",
+    "found",
+    "43% of Morcote's water is its own spring water and 57% is bought from AIL, whose own water is a "
+    "spring/groundwater/lake mixture; no kind is above 50% in the comuni's own figures, hence Mixed. "
+    "Medium because the kind of the purchased 57% is read from AIL's separate Lugano-network table.")
+
+F["Savosa"] = ("Mixed", "low",
+    "Savosa's technical office states that «L'approvvigionamento idrico è garantito dall'Azienda acqua "
+    "potabile del Comune di Paradiso», with some houses on Porza's aqueduct and some on AIL's network; "
+    "Paradiso's own production is about half lake water (San Martino intake on Lake Lugano) and half "
+    "spring water, and Porza and AIL both deliver a spring/groundwater/lake mixture.",
+    "Comune di Savosa — Ufficio tecnico comunale (Acqua potabile)",
+    "https://www.savosa.ch/Ufficio-tecnico-comunale-85065000", "undated", "found",
+    "utility-level: Savosa has no water service of its own and is supplied by the Azienda acqua potabile "
+    "di Paradiso, whose 2009 volumes were lake 50.5% / springs 43.3% / AIL 6.2%; low because no share is "
+    "published for Savosa and the Paradiso figures are 2009.")
+
 # Water bodies for the rows whose category is not Groundwater (CONTRIBUTING.md, "Surface water").
 WB = {"Paradiso": "Lago di Lugano (San Martino intake)"}
 
 N = {}
 
-N["Massagno"] = ("needs check",
-    "AIL's water label for Massagno (Etichettatura 2026) gives the origin as «miscela di acque di "
-    "sorgenti, falda, lago e fiume» — a mixture of spring, groundwater, lake and river water, with no "
-    "share for any of them. AIL's network page describes 103 springs on Monte Tamaro (Cusello aqueduct), "
-    "the Vedeggio water table covering «circa il 25% del fabbisogno complessivo dell'Acquedotto di "
-    "Lugano» and Lake Ceresio as the «riserva strategica», still without a share.",
-    "AIL SA — Etichettatura 2026, Massagno",
-    "https://www.cca-lab.ch/wp-content/uploads/2026/06/25.-Etichettatura-Massagno-1.pdf", "2026",
-    "Four kinds are named and AIL publishes no share, so no kind can be shown to be above 50%. The label "
-    "PDF was re-opened and rendered on 2026-12-10 (image-only, no percentages); AIL's page: "
-    "https://www.ail.ch/privati/acqua/informazioni/la-rete-di-distribuzione.html")
-
-N["Morcote"] = ("needs check",
-    "AIL's water label for Morcote (Etichettatura 2026) gives the origin as «miscela di acque di sorgenti, "
-    "falda, lago e fiume» — four kinds, no share. The commune's 2024 sustainability report adds that the "
-    "commune owns springs at Barbengo (Garaverio) whose water enters Lugano's network, and that «una parte "
-    "di questa acqua viene ridistribuita a Morcote, mescolata con acqua proveniente da altre fonti della "
-    "rete luganese».",
-    "AIL SA — Etichettatura 2026, Morcote",
-    "https://www.cca-lab.ch/wp-content/uploads/2026/06/30.-Etichettatura-Morcote-2.pdf", "2026",
-    "Four kinds named, no share published: no majority can be shown. Sustainability report: "
-    "https://www.morcote.ch/Primo-Rapporto-di-Sostenibilita-2024-5d6d5200")
+# Massagno and Morcote are typed from AIL's 2024 analysis (see F above); they are no longer `needs check`.
 
 N["Muzzano"] = ("needs check",
-    "AIL's water label for Muzzano (Etichettatura 2026) gives the origin as «miscela di acque di sorgenti, "
-    "falda, lago e fiume» — four kinds, no share. AIL's network page names its sources without a share: "
-    "103 springs on Monte Tamaro, the Vedeggio water table (about 25% of the Lugano aqueduct's demand) and "
-    "Lake Ceresio as the «riserva strategica».",
-    "AIL SA — Etichettatura 2026, Muzzano",
-    "https://www.cca-lab.ch/wp-content/uploads/2026/06/31.-Etichettatura-Muzzano-2.pdf", "2026",
-    "Four kinds named, no share published: no majority can be shown. AIL's page: "
-    "https://www.ail.ch/privati/acqua/informazioni/la-rete-di-distribuzione.html")
+    "AIL's annual analyses for 2024 give the Muzzano bacino as «Origine: da sorgenti 0%, da falda 0%, da "
+    "lago e fiumi 0%, acquistata 100%» — the whole supply is bought from AIL, whose own Lugano network is "
+    "26% springs, 30% groundwater, 39% lake and rivers and 5% bought. AIL's per-comune label for Muzzano "
+    "(Etichettatura 2026) says only «miscela di acque di sorgenti, falda, lago e fiume».",
+    "AIL SA — Analisi annuali 2024 dell'acqua potabile distribuita dalle AIL SA (bacino Muzzano)",
+    "https://www.ail.ch/dam/jcr:f7a7a5f7-2dee-4413-a50f-1d7082867aca/2024%20Analisi%20Acqua.pdf", "2024",
+    "The share table gives no kind for Muzzano's own water (it is all purchased), and AIL publishes no "
+    "per-zone mix for the water it delivers to Muzzano, so no kind can be shown to be above 50% for the "
+    "comune. AIL's label: https://www.cca-lab.ch/wp-content/uploads/2026/06/31.-Etichettatura-Muzzano-2.pdf")
 
 N["Melide"] = ("needs check",
     "«Il fabbisogno idrico comunale è garantito dalla sorgente denominata 'Colombaio' … e da un "
