@@ -44,25 +44,25 @@ shortlist actually searched.
 
 | Status | Rows |
 |---|---|
-| found | 97 |
-| needs check | 3 (Estavayer was resolved; now Vuisternens-devant-Romont, Lully, Cheyres-Châbles) |
-| no source found (30 of them `not searched (time box)`, 4 documented) | 34 |
+| found | 114 |
+| needs check | 2 (Lully, Les Montets) |
+| no source found (10 of them `not searched (time box)`, 8 documented) | 18 |
 
 | Category (found rows) | Rows |
 |---|---|
-| Groundwater | 85 |
-| Surface water | 12 |
+| Groundwater | 101 |
+| Surface water | 13 |
 | Mixed | 0 |
 | Bank filtration | 0 |
 | Desalinated seawater | 0 |
 
 | Confidence | Rows |
 |---|---|
-| high | 66 |
-| medium | 7 |
-| low (24 found + the 3 `needs check` rows) | 27 |
+| high | 74 |
+| medium | 10 |
+| low (30 found + the 2 `needs check` rows) | 32 |
 
-**Sourced population: 89%** of the file's population (286,692 of 321,831).
+**Sourced population: 94.6%** of the file's population (304,365 of 321,831).
 The first pass reached 74 rows, the second (2026-12-10, `CH_FR/fill_followup.py`) added 30 rows: the ten
 largest communes then open (Düdingen, Châtel-Saint-Denis, Wünnewil-Flamatt, Kerzers, Schmitten,
 Granges-Paccot, Plaffeien, Tafers, Bösingen, Le Mouret) and their neighbours served by the same utilities
@@ -71,7 +71,7 @@ groups). The third pass (`CH_FR/fill_ch_fr3.py`) added eleven found rows — Att
 (Veveyse), La Verrerie, Le Flon, Saint-Martin, Sâles, Bas-Intyamon, Haut-Intyamon, Treyvaux and Remaufens —
 and turned Vuisternens-devant-Romont from `not searched` into a documented `needs check`.
 
-The fourth pass (this branch, `CH_FR/fill_ch_fr4.py` + `CH_FR/notes_ch_fr4.py`) added **twelve found rows**
+The fourth pass (2026-12-10, `CH_FR/fill_ch_fr4.py` + `CH_FR/notes_ch_fr4.py`) added **twelve found rows**
 and resolved Estavayer: **Val-de-Charmey, Vuadens, Estavayer, Cugy (FR), Heitenried, Tentlingen, Cressier (FR),
 Hauteville, Crésuz, Morlon, Fräschels and Pierrafortscha** (21,484 people). It read the communes' own art. 5
 TBDV consumer information instead of the commune home pages, which is where the origin is stated:
@@ -80,6 +80,20 @@ utility's drought report, Vuadens/Crésuz/Hauteville/Lully/Cressier on a "qualit
 2024 table gives the inhabitants *and* the water type of every village, which turns its earlier `needs check`
 into Surface water (about 86% of 10,573 supplied inhabitants on lake water). Lully and Cheyres-Châbles were
 downgraded from `not searched` to a documented `needs check` (two distributors, no volume per part).
+
+The fifth pass (this branch, `CH_FR/fill_ch_fr5.py`) added **17 found rows**, resolved two of the three
+`needs check` rows and turned one open commune into a documented `needs check`: **Villaz, Courgevaux,
+Cheyres-Châbles, Vuisternens-devant-Romont, Mézières (FR), Torny, St. Silvester, Châtonnaye, Brünisried,
+Botterens, Pont-la-Ville, Massonnens, Nuvilly, Le Châtelard, Sévaz, Grangettes and La Roche** (17,673
+people), with Les Montets moved from `not searched` to `needs check`. It started from the canton's **Annuaire
+des communes**, whose export table gives the official website of every commune (this is how Villaz —
+`communevillaz.ch`, not the Valais `villaz.ch` — and Les Montets — `les-montets.ch` — were finally found),
+then read the water associations' own consumer information: the **GAGN** statutes and 2025 letter for
+Villaz/Torny/Châtonnaye, the **GAGEC** pages in Vuisternens' 2024 bulletin for Massonnens/Grangettes/Le
+Châtelard/Mézières, the **ARRIBRU** type corroborated by Nuvilly and Estavayer for Cheyres-Châbles, and the
+communes' art. 5 sheets for the rest (Pont-la-Ville, Botterens, Nuvilly, Sévaz, Courgevaux, St. Silvester,
+Brünisried). For communes whose sites block non-Swiss addresses the route was an **Internet Archive**
+snapshot or the `r.jina.ai` text proxy, and every note says which.
 
 ## Main datasets found
 
@@ -118,6 +132,18 @@ downgraded from `not searched` to a documented `needs check` (two distributors, 
 | WAGROM — supplier page on eaupotable.ch | https://www.eaupotable.ch/fr/distributeur/844/wagrom-wasserverbund-grosses-moos | "verschiedenen Quellen in den Gebieten Schaltenrain und Jolimont, sowie aus den drei Grundwasserfassungen bei Aarberg, Wileroltigen und der Rewagau" — springs and wells only, no lake intake. Gave Fräschels, which joined WAGROM in 2024. |
 | EauSud SA — zone "Morlon" | https://www.eaupotable.ch/fr/distributeur/869/eausud-sa/3048/morlon | "Zone de couverture: concerne tout le réseau d'eau communal de Morlon" + "Origine et traitement de l'eau: Achat (100%)". |
 | Canton de Fribourg — "Liste des associations de communes 2024" (PDF) | https://www.fr.ch/sites/default/files/2024-09/liste-des-associations-de-communes-2024_0.pdf | The 13 drinking-water associations with their names; used to know which utility a commune can belong to (GAGEC, GAGN, AGSO, ACAPE, GRAC, ARRIBRU, AVGG, ABV, TWB, CEFREN, GAME, AESO, Sodbach). |
+| **Canton de Fribourg — Annuaire des communes, export des entités** | https://www.fr.ch/etat-et-droit/communes/reglements-annuaire-et-infoscom-pour-les-collectivites-publiques/annuaire-des-communes · https://www.fr.ch/diaf/scom/app/acom_entites/OTk5OTk5LTg0ODEyMzkyNA | **The index that unlocked Villaz and Les Montets.** One official table of all 134 communes with address, e-mail and website; gave `communevillaz.ch` (the previous passes had tried and failed with villaz.ch, the Valais namesake) and `les-montets.ch` (previously tried as lesmontets.ch). |
+| **GAGN — statuts 2021 + information qualité de l'eau 2025** | https://www.chatonnaye.ch/_iserv/dlfiles/dl.php?ddl=gagn-statuts-signes-202107011.pdf · https://www.communevillaz.ch/_doc/6894553 | **The Glâne-Nord register.** The statutes name the members (Châtonnaye, Torny, Villaz) and the 2021 takeover of « la totalité des réseaux communaux »; the 2025 consumer information lists four spring catchments (La Côte, Rialet, Les Noutes, La Praly) and two wells (Au Bois, En Cudré), the Torny well being fire-defence only. Gave Villaz (high), Torny and Châtonnaye (utility-level). |
+| **GAGEC — consumer information in the Vuisternens-devant-Romont bulletin, mai 2024** | https://vuisternens.ch/fileadmin/user_upload/public/Administration__autorites_et_informatique/Assemblees_communales/Bulletins_communaux/Vuisternens_Bulletin_Mai_2024_.pdf | **The Glâne-Sud-Ouest register.** « GAGEC (Grangettes, Le Châtelard, Massonnens, Mézières, secteur de Berlens, Vuisternens-devant-Romont, secteurs de Estévenens et La Neirigue) … L'eau de notre réseau provient de la source du Mausson, sise sur la commune de Grangettes ». Also gives Vuisternens' own La Berleire spring and the AVGG/EauSud shares. Gave Massonnens, Grangettes, Le Châtelard and Vuisternens-devant-Romont. |
+| **Commune de Pont-la-Ville — "Information sur l'eau potable 2026" (PDF)** | https://www.pont-la-ville.ch/v2/index.php/download_file/force/868e260c-4331-4d8c-a06f-15f79451f628/310 · page https://www.pont-la-ville.ch/v2/index.php/service-technique/gestion-de-leau | Explicit shares: « Environ 62% par la commune de La Roche : Eau de source • Environ 38 % par l'ACAPE : Eau de nappe » (86/14 in the 2025 sheet). Gave Pont-la-Ville (high) and, utility-level, La Roche. |
+| **Commune de Botterens — "Eau potable"** | https://www.botterens.ch/vivre/eau-potable/ | « L'eau potable distribuée dans la commune provient de la source des Baumes à Villarbeney et des captages d'EauSud du Pont de Roc et de Grandvillard. » Gave Botterens. |
+| **Commune de Nuvilly — "Eau"** | https://nuvilly.ch/construction-environnement/eau | « L'eau de Nuvilly provient essentiellement du captage de Nuvilly (eau de source), du captage des Montets (eau de source) et de l'Arribru (eau de source). » Gave Nuvilly, and the ARRIBRU's water type used for Cheyres-Châbles. |
+| **Gemeinde St. Silvester — "Wasserversorgung"** | http://www.stsilvester.ch/wasserversorgung.html | « Beim Trinkwasser unserer Gemeinde handelt es sich um Grundwasser. » Gave St. Silvester. |
+| **Gemeinde Brünisried — "Trinkwasser"** | https://www.bruenisried.ch/trinkwasser.php | Lower zone: « zwei Quellen bei der Hohlmatt und einer Quelle im Tromoos »; upper zone: « durch Einspeisung der Gemeinde Plaffeien ». Gave Brünisried. |
+| **Commune de Courgevaux — "Eau potable" (2025)** | https://courgevaux.ch/index.php/fr/les-themes/eau-potable-eau-usee/eau-potable | « Provenance de l'eau : Eau de source » (sample 25-FR-32331, 10.09.2025). The site blocks non-Swiss addresses; read from the Wayback Machine snapshot of 9 Nov 2025. Gave Courgevaux. |
+| **Commune de Sévaz — "Eau potable" / Commune des Montets — "Eau potable"** | https://sevaz.ch/contact/eau-potable · https://les-montets.ch/constructions-environnement/eau-potable | Sévaz is supplied « via le réseau du GRAC » (lake water, utility-level). Les Montets states the type per sector but no population: spring for Aumont/Granges-de-Vesin/Montet, Lake Neuchâtel for Frasses — hence `needs check`. |
+| **Internet Archive — Wayback CDX and snapshots** | http://web.archive.org/cdx/search/cdx | The route for commune sites that answer 403/connection reset to non-Swiss addresses (Courgevaux, Brünisried, Villaz, Gruyères…). Also the only readable copy of some communal PDFs. Every row filled this way names the snapshot in its notes. |
+| **AESO — "Devoir d'information" 2025 (PDF, hosted by Neyruz)** | http://www.neyruz.ch/fileadmin/neyruz/Administrations_et_services/pdf/Devoir_d_information_2025_-_AESO.pdf | Per-member provenance table (Avry, La Brillaz, Prez/Noréaz/Prez-vers-Noréaz/Corserey, Cottens, Neyruz) with nappe/source/eau de surface shares and the AESO resources. A better source than the CEFREN membership of five earlier rows; **not applied here** because existing found rows must be preserved — a later correction pass can use it. |
 
 ## Cantonal and regional figures (README only, never in a row)
 
@@ -134,24 +160,27 @@ downgraded from `not searched` to a documented `needs check` (two distributors, 
 
 ## What was not searched
 
-34 communes are `no source found`. 30 of them carry `not searched (time box)`, all below about 1,200
-inhabitants except Vuisternens-devant-Romont's neighbours; 4 were searched and recorded as documented
-negatives. The largest that were tried and could not be read are:
+18 communes are `no source found`. 10 of them carry `not searched (time box)` and 8 were searched and
+recorded as documented negatives. Two more are `needs check` (Lully and Les Montets). The largest that were
+tried and could not be read are:
 
 | Commune | Population | Why it is still open |
 |---|---|---|
-| Villaz | 2,303 | no commune site: villaz.ch is the Evolène (Valais) tourism site, villaz-fr.ch and commune-villaz.ch do not resolve; the cantonal PSIEau lists its two wells (En Cudré, La Forêt) but abstraction is not supply |
-| Gruyères | 2,212 | the 94-URL sitemap and the publications page hold only a 2015 **hardness** sheet ("15-24° fH"), no origin; the cantonal PSIEau lists its intakes (Le Pont well, Rio de l'Enfer and Crêt de la Ville springs), again abstraction only |
-| Les Montets | 1,520 | no commune website found |
-| Semsales | 1,435 | "Service des eaux" page gives the fontainier and the connection form only |
-| Courgevaux | 1,428 | the site answers 403 "Votre emplacement (US) a été mis en liste noire" (non-Swiss addresses blocked) to the direct request and to the text proxy; no Wayback snapshot |
-| St. Ursen | 1,345 | "Wasser" page gives fees and the regulation only |
-| Rechthalten | 1,108 | no water page found on the site |
-| Vaulruz | 1,071 | only a water-restriction news item, no water-service or quality page |
-| Fétigny / Ménières | 1,068 / 437 | fetigny-menieres.ch has no water page; no origin statement |
-| Plasselb | 1,013 | no water page found on the site |
-| Chénens, Châtonnaye, Corbières, Autigny, Torny, St. Silvester, Brünisried, Surpierre, Botterens, Pont-la-Ville, Massonnens, Châtillon, Nuvilly, Montet, Cheiry, Le Châtelard, Sévaz, Châtel-sur-Montsalvens, Grangettes, Prévondavaux | < 1,000 each | small communes of the Glâne, Broye and Sense; most have no water page or publish only chemistry (Autigny's SAAV report has no provenance line) |
-| Greng | 173 | "Die Gemeinde bezieht das Trinkwasser von der Gemeinde Courgevaux und IB-Murten" — two suppliers, neither type nor share, and the Courgevaux site is blocked |
+| Gruyères | 2,212 | the 94-URL sitemap and the publications page hold only a 2015 **hardness** sheet ("15-24° fH"), no origin; its one PDF (`info_durete_de_leau.pdf`) is a scanned page not archived by the Wayback Machine, so it could not be read; PSIEau lists its intakes (Le Pont well, Rio de l'Enfer and Crêt de la Ville springs), again abstraction only |
+| Les Montets | 1,520 | **needs check**: the commune's own page gives the water type per sector — spring for Aumont, Granges-de-Vesin and Montet, Lake Neuchâtel for Frasses — but no population or volume per sector, so no kind reaches 50% |
+| Semsales | 1,435 | "Service des eaux" page gives the fontainier and the connection form only; no TBDV sheet on the site |
+| St. Ursen | 1,345 | "Wasser" page gives fees and the regulation only; its water is operated jointly with Rechthalten ("Trinkwasserversorgung Rechthalten – St. Ursen" notice), but that utility publishes no origin |
+| Lully | 1,178 | **needs check**: lake water through the GRAC for the Lully sector, spring water through the ARRIBRU for Seiry-Bollion, no volume or population per sector |
+| Rechthalten | 1,108 | no water page found on the site; the joint utility with St. Ursen publishes no origin |
+| Vaulruz | 1,071 | "Édilité / service de l'eau" page gives contacts only; no quality or origin page |
+| Fétigny | 1,068 | Fétigny-Ménières has no water page and its two water regulations name no source |
+| Plasselb | 1,013 | the "Wasserversorgung" page gives the waterwart and the hardness only; its intake list is in PSIEau (abstraction) and it sells water to Tafers |
+| Corbières | 908 | "Évacuation des eaux" page only; its Entente Botterens–Corbières–Hauteville is named by the canton but publishes no origin |
+| Chénens | 842 | only SAAV analysis reports; the AESO gives it an "approvisionnement exceptionnel d'un secours" only |
+| Autigny | 796 | the 2026 SAAV analysis report gives chemistry only, no provenance line |
+| Châtel-sur-Montsalvens | 295 | the Entente Crésuz–Châtel-sur-Montsalvens is named by the canton, but no document of the entente gives an origin |
+| Greng | 173 | "Die Gemeinde bezieht das Trinkwasser von der Gemeinde Courgevaux und IB-Murten" — two suppliers, neither type nor share |
+| Surpierre, Châtillon, Ménières, Montet (Glâne), Cheiry, Prévondavaux | < 750 each | `not searched (time box)` — small Broye/Glâne communes; their sites have no water page or were not reached |
 
 Also not usable as a per-commune source: the cantonal **AquaFri** cadastre (infrastructure GIS, no public
 origin data), the **PSIEau** annexes (A2.2 = deficit/surplus maps, A3 = catchments without served areas), the
@@ -167,34 +196,45 @@ Recorded in `data/search/CH/reuse.csv` (see the CH README of the country files f
 
 | reuse | found rows in CH_FR.csv |
 |---|---|
-| not allowed | 29 |
-| not stated | 31 |
+| not allowed | 30 |
+| not stated | 47 |
 | not checked | 36 |
 | allowed with conditions | 1 |
 
 `not allowed` sources: **trinkwasser.ch / eaupotable.ch (SVGW)** — "all further rights are reserved" — the
 **communal Impressums** of Düdingen, Schmitten, Bösingen, Ueberstorf, Montagny and Rue ("written consent must
 be obtained before any reproduction" / "Tous droits réservés"), **Vuadens** ("© 2020, Vuadens, tous droits
-réservés"), plus **IB-Murten** and **ABV**. `not stated`: the commune pages and PDFs of Marly, Mont-Vully,
-Gibloux, Broc, Châtel-Saint-Denis, Granges-Paccot, Siviriez, Giffers, Plaffeien, Wünnewil-Flamatt, GAME,
-Cheyres-Châbles, Cressier, Heitenried, the WVGT report and the third-pass sources (the **AVGG** letter and
-the pages of Bossonnens, Bas-Intyamon, Haut-Intyamon, Remaufens, Treyvaux and Vuisternens-devant-Romont),
-none of which carry a licence. `not checked`: the older trinkwasser.ch-area rows of other cantons that were
-never reviewed, plus the pages of Val-de-Charmey, Estavayer, Hauteville, Crésuz, Cugy, Lully and Fräschels,
-whose terms were not read in the time box. Nothing here was dropped because of its terms; the maintainer
-decides what is published.
+réservés"), **Botterens** ("Tous droits réservés © 2026"), plus **IB-Murten** and **ABV**. `not stated`: the
+commune pages and PDFs of Marly, Mont-Vully, Gibloux, Broc, Châtel-Saint-Denis, Granges-Paccot, Siviriez,
+Giffers, Plaffeien, Wünnewil-Flamatt, GAME, Cheyres-Châbles, Cressier, Heitenried, the WVGT report, the
+third-pass sources (the **AVGG** letter and the pages of Bossonnens, Bas-Intyamon, Haut-Intyamon, Remaufens,
+Treyvaux and Vuisternens-devant-Romont), and the fifth-pass sources (Villaz/GAGN, Courgevaux, Pont-la-Ville,
+Nuvilly, Sévaz, Les Montets, St. Silvester, Brünisried, the **GAGN** statutes, the **GAGEC** pages in the
+Vuisternens bulletin and the Mézières SAAV report), none of which carry a licence. `not checked`: the older
+trinkwasser.ch-area rows of other cantons that were never reviewed, plus the pages of Val-de-Charmey,
+Estavayer, Hauteville, Crésuz, Cugy, Lully and Fräschels, whose terms were not read in the time box. Nothing
+here was dropped because of its terms; the maintainer decides what is published.
 
 ## Merge warnings
 
 - **134 rows, not ~126.** The extra rows are the LAU units merged since the LAU 2021 snapshot (table above).
   They are real polygons on the map; if the maintainer prefers only current communes, drop those twelve LAU
   ids and their populations (about 12,000 people).
-- **24 found rows are `confidence = low`**, almost all utility-level ("utility-level" in `notes`): the five
+- **30 found rows are `confidence = low`**, almost all utility-level ("utility-level" in `notes`): the five
   ABV communes, the three TWB communes (Gurmels, Kleinbösingen, Ulmiz), Muntelier and Meyriez (IB-Murten
   area mix), Riaz and Ponthaux (water bought in from EauSud / SINEF), Mont-Vully (56% of its volume from the
   ABV, but the statement is the commune's own), Kerzers and Ried bei Kerzers (WAGROM reading), Avry, Cottens,
-  Grolley and La Brillaz (CEFREN membership), Granges-Paccot (own spring ≈50% + CEFREN), and the fourth-pass
-  rows **Cugy (GRAC), Morlon (100% EauSud) and Pierrafortscha (WVGT)**.
+  Grolley and La Brillaz (CEFREN membership), Granges-Paccot (own spring ≈50% + CEFREN), the fourth-pass
+  rows **Cugy (GRAC), Morlon (100% EauSud) and Pierrafortscha (WVGT)**, and the fifth-pass rows **Mézières,
+  Massonnens, Grangettes, Le Châtelard, Sévaz and La Roche**.
+- **The fifth-pass utility-level rows rest on a two- or three-document chain** and all say "utility-level" in
+  `notes`: Châtonnaye and Torny (GAGN statutes + the group's 2025 consumer information), Massonnens,
+  Grangettes and Le Châtelard (the GAGEC consumer information published in Vuisternens' bulletin),
+  Mézières (the SAAV sector name "avec Eau de Romont" + Romont's own groundwater reading + the GAGEC
+  statement for Berlens), Sévaz (the commune names the GRAC; the lake type comes from Estavayer's and
+  Lully's pages). **La Roche is the weakest row in the file**: its own consumer information could not be
+  found and the type comes only from Pont-la-Ville's sheet ("La Roche … plusieurs sources … Eau de source").
+  If the maintainer prefers only first-hand statements, La Roche should go back to `no source found`.
 - **The Cugy, Morlon and Pierrafortscha rows rest on a two-document chain**: the commune (or the zone page)
   names the supplier, and the supplier's own statement gives the kind. They are `low` and say
   "utility-level". Cugy is the weakest: the GRAC publishes no readable origin document, so its lake water is
@@ -207,14 +247,18 @@ decides what is published.
   letter gives four producing utilities (15.93% / 32.26% / 34.75% / 17.05%) and a legend that classes each of
   them as water-table or spring water, so the category is groundwater by the legend rather than by one stated
   groundwater figure: both rows are `confidence=medium`.
-- **Three `needs check` rows**, all with two distributors and no volume per part: Vuisternens-devant-Romont
-  (own network, 4 villages, origin unpublished + AVGG for 5 villages); Lully (GRAC lake water for the Lully
-  sector, ARRIBRU springs for Seiry-Bollion); Cheyres-Châbles (own springs + ARRIBRU, no share, and the
-  ARRIBRU publishes no origin).
+- **Two `needs check` rows remain**, both with two kinds and no volume per part: **Lully** (GRAC lake water for
+  the Lully sector, ARRIBRU springs for Seiry-Bollion) and **Les Montets** (spring water for Aumont,
+  Granges-de-Vesin and Montet, Lake Neuchâtel water for Frasses; the commune publishes no population or
+  volume per sector). Vuisternens-devant-Romont and Cheyres-Châbles were resolved in the fifth pass: the
+  Vuisternens bulletin gives the La Berleire spring for its own network and the AVGG/GAGEC sources for the
+  other villages, and every source Cheyres-Châbles names (own springs + ARRIBRU) is spring water.
+- **Cheyres-Châbles is `medium`, not `high`**: the ARRIBRU's water type comes from two other member communes
+  (Nuvilly's page, Estavayer's 2024 table), not from the ARRIBRU itself.
 - **No `Mixed` rows** and no `Bank filtration` / `Desalinated seawater` rows.
-- **Water bodies** are named for all 12 surface-water rows (Murtensee ×4, Lac de Neuchâtel ×6, the AVGG/ABV
-  and Cugy rows: 6 ABV + 4 Murtensee + Estavayer/Cugy left blank). No coordinates were found in the sources,
-  so the coordinate columns are empty.
+- **Water bodies** are named for 10 of the 13 surface-water rows (Murtensee ×4, Lac de Neuchâtel ×6). Estavayer,
+  Cugy and Sévaz are left blank: their sources say "eau de lac" or name only the GRAC without naming the
+  lake, and it was not guessed. No coordinates were found in the sources, so the coordinate columns are empty.
 - Rows from the supplier platform start with `region-wide: trinkwasser.ch …` in `notes` (the map hatches them).
 - The 16 communes that already had a trinkwasser.ch value keep it in `current_category` / `current_value_type`
   (`original`); no existing file was modified.
@@ -231,6 +275,7 @@ python data/search/CH_FR/fill_followup.py          # second pass: 30 rows (large
 python data/search/CH_FR/fill_ch_fr3.py            # third pass: 11 found + 1 needs check (AVGG and commune pages)
 python data/search/CH_FR/fill_ch_fr4.py            # fourth pass: 12 found (TBDV sheets, Estavayer table)
 python data/search/CH_FR/notes_ch_fr4.py           # fourth pass: documented negatives + 2 needs check
+python data/search/CH_FR/fill_ch_fr5.py            # fifth pass: 17 found, 2 needs check resolved, 1 new needs check
 python data/search/validate_countries.py --require-leads CH_FR
 ```
 
