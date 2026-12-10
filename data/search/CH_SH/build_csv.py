@@ -243,10 +243,10 @@ def main():
                 row.update(found_category=cur_cat, confidence="high", evidence=ev,
                            source_name=TW, source_url=newest.url, year=str(int(d["year"].max())),
                            status="found",
-                           notes=("already the value in data/places_ch_communes.csv (trinkwasser.ch "
-                                  "supplier reading); not re-researched in this pass, only recorded. "
-                                  f"trinkwasser.ch supplier shares for the supply area in this "
-                                  f"municipality; terms: {TW_IMPRESSUM}"))
+                           notes=("region-wide: trinkwasser.ch (SVGW) supplier reading, already the "
+                                  "value in data/places_ch_communes.csv; not re-researched in this "
+                                  "pass, only recorded. Shares published by the supplier for the supply "
+                                  "area in this municipality."))
             else:
                 row.update(found_category=cat, confidence="high", evidence=ev,
                            source_name=TW, source_url=newest.url, year=str(int(d["year"].max())),
