@@ -14,32 +14,32 @@ Napoli (063), Avellino (064) and Salerno (065). Population 5,679,759 (GISCO LAU 
 
 | Status | Rows | Population |
 |---|---|---|
-| `found` | 543 | 5,641,491 |
-| `needs check` | 7 | 38,268 |
+| `found` | 545 | 5,650,507 |
+| `needs check` | 5 | 29,252 |
 | `no source found` | 0 | 0 |
 | **Total** | **550** | **5,679,759** |
 
 | `found_category` | Rows |
 |---|---|
-| Groundwater | 543 |
+| Groundwater | 545 |
 | Surface water / Mixed / Bank filtration / Desalinated | 0 |
 
 | Confidence | Rows |
 |---|---|
 | high | 0 |
 | medium | 29 (28 comuni that run their own water works + Napoli) |
-| low | 514 (supply-system level) |
+| low | 516 (supply-system level, or one utility statement) |
 
-The 7 `needs check` comuni: Capua, Rocca d'Evandro, Morcone, Agerola, Calvanico,
-Castiglione del Genovesi, Ceraso. They are among the plan's 38 "sistemi autonomi", but the
-works register has no block for their own operator and the works physically in the comune
-belong to other operators, so the service link is not documented. No category is claimed
-for them.
+The 5 `needs check` comuni: Capua, Rocca d'Evandro, Morcone, Calvanico, Ceraso. They are
+among the plan's 38 "sistemi autonomi" (supply independent of the main systems), but the
+works register has no block for their own operator, and the works physically in the comune
+belong to other operators or carry no type in their name, so the service link is not
+documented. No category is claimed for them.
 
 ## Main datasets
 
-Both are published by **Ente Idrico Campano (EIC)**, the government body of the single
-regional water ambit (ATO) created by L.R. 15/2015.
+The first two are published by **Ente Idrico Campano (EIC)**, the government body of the
+single regional water ambit (ATO) created by L.R. 15/2015.
 
 1. **Piano d'Ambito Regionale, Relazione** (approved 22 December 2021, data year 2019)
    <https://www.enteidricocampano.it/wp-content/uploads/2021/12/Relazione-PDA-Regionale_rev1_2021.pdf>
@@ -59,9 +59,12 @@ regional water ambit (ATO) created by L.R. 15/2015.
      "Acqua Spasa"). The plan's own system tables classify every listed resource as
      `sorgente` or `pozzo`.
 
-Supporting, used for one row:
+3. **Ausino S.p.A., Chi siamo** (Amalfi-coast operator)
+   <https://www.ausino.it/ausino/chi-siamo.html> — lists the comuni it manages and says its
+   main sources are "le sorgenti ubicate nel Comune di Acerno". Used for Agerola and
+   Castiglione del Genovesi.
 
-3. **ABC Napoli, Qualità dell'acqua** (city of Naples)
+4. **ABC Napoli, Qualità dell'acqua** (city of Naples)
    <https://www.abc.napoli.it/utente/qualita-e-carta-dei-servizi/qualita-acqua> — the page
    links the network scheme `schema_rete_2021.pdf` (December 2021), which lists the sources
    entering Naples: *Sorgenti Serino, Acquedotto Campano, Campo pozzi Cancello, Pozzi AIR,
@@ -77,7 +80,7 @@ Sele; GORI in Sarnese-Vesuviano; Alto Calore in Irpino; Gesesa in Sannita), ARPA
 The register and the plan are a **supply-infrastructure** source, not a measurement of the
 water delivered to a single tap:
 
-- **System-level rows (514, confidence low).** The comune appears in the "Comuni serviti"
+- **System-level rows (516, confidence low).** The comune appears in the "Comuni serviti"
   list of one of the plan's supply systems; the category comes from that system's own
   sources, which the plan lists as springs and well fields only. Springs count as
   Groundwater.
@@ -103,9 +106,13 @@ Not done, in order of value for a later pass:
   Ausino, Consac, Sistemi Salerno, Alto Calore, Acquedotti S.c.p.a./ITL, Gesesa and ASIA
   Benevento publish water-quality pages and service charters that may confirm (or refine)
   the system-level category for their comuni. Only ABC Napoli was read.
-- **The 7 `needs check` comuni.** Their operator could be pinned down from the district
+- **The 5 `needs check` comuni.** Their operator could be pinned down from the district
   tariff files (ARERA "Schema Regolatorio" attachments on the EIC district pages) or from
   the utilities' own sites.
+- **Regione Campania, "Pertinenze acquedottistiche"** (BURC special issue, Decreto
+  dirigenziale 347/2009, Allegato M) seems to list each acqueduct with the kind of water it
+  uses per comune (`ACQUE SORGENTI`, …). The host
+  `sito.regione.campania.it` did not respond to a direct download, so it was not read.
 - **The 2021 Piano d'Ambito district documents** (800 MB–1 GB ZIPs per district) were not
   downloaded; only the regional Relazione and Allegato 1 were.
 - **ARERA** open data has operator performance, not source type; not used.
@@ -114,10 +121,10 @@ Not done, in order of value for a later pass:
 
 ## Warnings for the merge
 
-- **No `high` confidence.** All 543 found rows are system-level or utility-level. If the
+- **No `high` confidence.** All 545 found rows are system-level or utility-level. If the
   merge prefers to keep the labelled regional average over these, the whole file can be
   treated as `low`. The information added is *which system* supplies each comune.
-- **Groundwater everywhere.** The file says Groundwater for all 543 found comuni. That is
+- **Groundwater everywhere.** The file says Groundwater for all 545 found comuni. That is
   consistent with the ISTAT regional split (97% groundwater) and with the register, which
   has no surface-water intake, but the 3% surface share of the regional figure is not
   represented at comune level — it is probably industrial/other use or minor local schemes

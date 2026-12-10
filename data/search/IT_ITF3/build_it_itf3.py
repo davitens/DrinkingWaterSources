@@ -129,6 +129,14 @@ OPERATOR_FALLBACK = {
 }
 
 # Utility statement that beats the supply-system wording (source precedence: utility first).
+_AUSINO = dict(
+    found_category="Groundwater", confidence="low", status="found",
+    evidence="Ausino S.p.A., the integrated water service operator of the Amalfi coast area, lists this comune among those it has managed since 2013-2015 and states: 'Le principali fonti idriche captate sono le sorgenti ubicate nel Comune di Acerno' - the main sources are the springs in the comune of Acerno, feeding the Costiera Amalfitana. Springs count as groundwater.",
+    source_name="Ausino S.p.A. Servizi Idrici Integrati, Chi siamo",
+    source_url="https://www.ausino.it/ausino/chi-siamo.html",
+    notes="Utility-level: Ausino serves the comune (start date given on its page); category comes from the operator's own description of its sources, not from a measurement for the comune.",
+)
+
 OVERRIDE = {
     "063049": dict(  # Napoli, ABC Napoli
         found_category="Groundwater", confidence="medium", status="found",
@@ -138,6 +146,8 @@ OVERRIDE = {
         notes="Utility statement for the city of Naples; the linked scheme 'schema_rete_2021.pdf' (December 2021) lists Sorgenti Serino, Acquedotto Campano, Campo pozzi Cancello, Pozzi AIR and Acquedotto Campania Occidentale. No surface-water source named.",
     ),
 }
+OVERRIDE["063003"] = _AUSINO   # Agerola
+OVERRIDE["065036"] = _AUSINO   # Castiglione del Genovesi
 
 
 def kind(den: str) -> str:
