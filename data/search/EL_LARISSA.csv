@@ -127,7 +127,7 @@ EL,22050504,Κοινότητα Νέσσωνος,94,,,,,,,,,no source found,not s
 EL,22050505,Κοινότητα Όσσης,530,,,,,,,,,no source found,not searched (time box)
 EL,22050506,Κοινότητα Πουρναρίου,502,,,,,,,,,no source found,not searched (time box)
 EL,22050507,Κοινότητα Σπηλιάς,370,,,,,,,,,no source found,not searched (time box)
-EL,22060101,Κοινότητα Τυρνάβου,12572,,,,,,,,,no source found,Tyrnavos: tyrnavos.gr did not resolve (DNS).
+EL,22060101,Κοινότητα Τυρνάβου,12572,,,,,,,,,no source found,"Tyrnavos: tyrnavos.gr did not resolve (DNS); no official domain found in search. Ministry circular 11786 lists ΔΕΥΑ Τυρνάβου as a recipient, no source."
 EL,22060102,Κοινότητα Αργυροπουλείου,1670,,,,,,,,,no source found,not searched (time box): top-20 unit
 EL,22060103,Κοινότητα Δαμασίου,1444,,,,,,,,,no source found,not searched (time box)
 EL,22060104,Κοινότητα Δένδρων Τυρνάβου,1291,,,,,,,,,no source found,not searched (time box)
@@ -135,7 +135,7 @@ EL,22060201,Κοινότητα Αμπελώνος,6083,,,,,,,,,no source found,n
 EL,22060202,Κοινότητα Βρυοτόπου,585,,,,,,,,,no source found,not searched (time box)
 EL,22060203,Κοινότητα Δελερίων,655,,,,,,,,,no source found,not searched (time box)
 EL,22060204,Κοινότητα Ροδιάς,732,,,,,,,,,no source found,not searched (time box)
-EL,22070101,Κοινότητα Φαρσάλων,9337,,,,,,,,,no source found,Farsala: farsala.gr returned 301 redirect to dimosfarsalon.gr; not followed.
+EL,22070101,Κοινότητα Φαρσάλων,9337,,,,,,,,,no source found,"Farsala: dimosfarsalon.gr read, no water-source statement; deyafarsalon.gr (Δ.Ε.Υ.Α.Φ.) names the utility and its area, no source named."
 EL,22070102,Κοινότητα Αχιλλείου,208,,,,,,,,,no source found,not searched (time box)
 EL,22070103,Κοινότητα Βρυσιών,437,,,,,,,,,no source found,not searched (time box)
 EL,22070201,Κοινότητα Μεγάλου Ευυδρίου,615,,,,,,,,,no source found,not searched (time box)
