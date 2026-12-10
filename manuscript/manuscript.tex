@@ -1,0 +1,393 @@
+% Scientific Data, Data Descriptor. Generated: edit THIS file (manuscript_template.tex), not manuscript.tex.
+% Numbers in double angle brackets are filled by make_manuscript.py from the repository (numbers.json).
+% Items marked \todo{...} need the authors.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,longtable,array,xcolor,lineno,setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\setstretch{1.25}
+\linenumbers
+\graphicspath{{figures/}}
+
+\begin{document}
+\sloppy
+
+\begin{flushleft}
+{\LARGE\bfseries Main drinking water source of every municipality in Europe from supply registers and utility statements\par}
+\vspace{1em}
+David Abert\textsuperscript{1,*} and Pol Vidal Lamolla\textsuperscript{2}\par
+\vspace{0.5em}
+{\small
+\textsuperscript{1}\todo{Department}, Universitat de Girona, Girona, Spain \todo{confirm}\\
+\textsuperscript{2}\todo{affiliation}\\
+\textsuperscript{*}Corresponding author: david.abert@udg.edu\par}
+\vspace{0.5em}
+{\small Draft generated on 10 December 2026 from repository commit \texttt{d34b39d}.\par}
+\end{flushleft}
+
+\section*{Abstract}
+Whether a community drinks groundwater or surface water shapes its exposure to contaminants, its vulnerability to
+drought and the protection its sources need, yet across Europe this is reported mostly as national abstraction totals.
+We compiled the main source of drinking water (groundwater, surface water, bank filtration, desalinated seawater, or
+mixed) for 97,723 of the 98,188 local administrative units of the GISCO 2021 layer and for
+2,783 supply zones in 37 European countries. Values come from national drinking-water supply registers, utility and
+regulator statements found through a documented search, and abstraction statistics; where none exists, a labelled
+regional or national average is given. Every value carries the evidence it rests on and the address of the page,
+table or document it was read from, and states whether it is an original value or an average. Original values cover
+74.9\% of the population in scope. The dataset supports exposure assessment, water-security and
+epidemiological studies that need the source of supply at the municipal scale.
+
+\section*{Background \& Summary}
+The Drinking Water Directive (EU) 2020/2184\cite{dwd} asks Member States to assess and manage risks from the catchment
+of each abstraction point to the tap. Studies of exposure to nitrate, pesticides, per- and polyfluoroalkyl substances or
+microbial contamination, and assessments of drought vulnerability, need to know which kind of water reaches a given
+population. \todo{add 3--5 references on source-dependent exposure and drought risk.} European statistics report the
+volume of water abstracted for public supply by country and, for some countries, by river basin district
+(Eurostat \texttt{env\_wat\_abs}\cite{eurostat}); the European Environment Agency collects the large supply zones
+reported under the Directive, but without their source type\cite{wisedwd}. Several countries publish registers of their
+supply zones or networks with the intake type (for example SISE-Eaux in France\cite{sise} and SINAC in Spain\cite{sinac}),
+in different formats, languages and spatial units, and most countries publish only utility-level statements.
+
+This dataset brings these sources together at one spatial unit, the GISCO 2021 local administrative unit
+(LAU)\cite{lau}, with supply zones kept where they are the native unit (England and Wales, Denmark, the Netherlands). For
+each unit it gives one category under a majority rule, the evidence (shares, intake counts or a quotation), the source
+address and year, and whether the value is an original statement for that unit or an average applied to it. Averages
+are never mixed with original values and are labelled with the way they were made, so users can restrict analyses to
+original values. The dataset is assembled by open scripts from public sources and is versioned, so coverage can grow as
+further registers and statements are added.
+
+\section*{Methods}
+
+\subsection*{Spatial units and scope}
+The scope is the European Union, the United Kingdom, Switzerland, Norway, Iceland, Liechtenstein and the Western Balkans
+(37 countries with population in the 1 km grid used below). Municipalities are the LAU units of the
+GISCO 2021 layer (98,188 units)\cite{lau}, identified by \texttt{GISCO\_ID} (country code and national LAU code;
+Greece as EL). Where a source is organised by supply zone and the zones do not follow municipal boundaries, the zones are
+kept as polygons: water resource zones in England and Wales, supply areas in Denmark\cite{dk} and source areas in the
+Netherlands\cite{nl}. Bosnia and Herzegovina and Montenegro, which have no LAU units in the 2021 layer, are represented
+by municipality polygons from the source used in their search.
+
+\subsection*{Categories and reading rules}
+Each unit receives one of five categories (Table~\ref{tab:categories}). A kind of water that supplies more than half of
+the unit's water or population gives the category; when shares are given and no kind exceeds one half, the unit is
+\emph{Mixed}. Statements that a unit is supplied ``mainly'', ``mostly'' or ``essentially'' from one kind (and their
+equivalents in other languages) are read as a majority. A list of intakes of both kinds is not read as \emph{Mixed}:
+it does not say which kind is larger, so such a unit is left without a value unless the source names its main intake.
+Standby and emergency sources are not counted. Springs count as groundwater; river water infiltrated into an aquifer
+counts as surface water, and wells next to a river that draw river water through the bank as bank filtration where the
+source says so.
+
+\begin{table}[ht]
+\centering\small
+\caption{Categories.}\label{tab:categories}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Category & Meaning \\
+\midrule
+Groundwater & Wells, boreholes and springs \\
+Bank filtration & Wells next to a river or lake that draw river water through the bank \\
+Surface water & Rivers, lakes, reservoirs and canals; artificial recharge with surface water \\
+Desalinated seawater & Seawater or brackish water through desalination plants \\
+Mixed & Shares given and no kind above 50\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Original values}
+Original values are statements about the unit itself. They come from three kinds of source, listed in
+Table~\ref{tab:inputs} with the number of units each one types.
+
+\emph{Supply registers.} National registers that describe each distribution unit, network or supply area together with
+its source were read in full by country scripts. In France, SISE-Eaux gives the nature of the water of each distribution
+unit and the communes it serves\cite{sise}. In Spain, the SINAC citizen pages\cite{sinac} list every distribution network
+of each municipality with the population served and its intakes by type and count; counts are not volumes, so a network
+takes a category only when all its intakes are of one kind. A network with intakes of several kinds takes a category only
+through its operator's own published majority statement, and only if it has an intake of that kind (for example Canal de
+Isabel II, whose reservoirs provide more than 90\% of the water supplied to its network). A municipality takes the
+category serving more than half of its supplied population, with unresolved networks counted in the total. This
+typed 4,921 of 7,985 Spanish municipalities, 196 of them through an operator statement. Norway
+(residents by the main source of their waterworks)\cite{no}, Switzerland (shares published by each supplier)\cite{ch},
+Finland (intakes and water trade of each utility)\cite{fi}, Ireland (source type of each public scheme)\cite{ie}, Denmark
+(water type of the waterworks of each supply area)\cite{dk} and the Netherlands (source areas)\cite{nl} were read in the
+same way. In England and Wales, each water resource zone takes the sources listed for it in its company's water
+resources management plan.
+
+\emph{Utility, municipal and regulator statements.} For countries without a register, units were searched one by one
+under a written protocol (repository files \texttt{CONTRIBUTING.md} and \texttt{data/search/BRIEF.md}). Each country or
+region starts with a list of at least five candidate datasets, each opened and given a verdict (usable, partial, login
+required, no source type, wrong spatial level, unreachable), so that any dataset covering a whole region is used before
+municipal pages. Units are then searched in descending order of population on the water utility's site, the
+municipality's site, the regulator's reports and water-quality reports, until about 80\% of the population of the file
+has a value or a time limit is reached. A statement by a bulk or regional supplier is applied to the municipalities it
+names as served, with low confidence. Every row records the category, a quotation or paraphrase of the evidence with the
+original wording where short, the source name and address, the year, a status (found, needs check, no source found) and
+a confidence level (high, medium, low). The search files hold 12,387 rows in 32 files for
+11 countries, of which 8,069 are found, citing 798 distinct documents on
+233 web domains. Most searches were carried out by large language model agents working under this
+protocol, each producing a pull request that was checked automatically (below) and reviewed before merging; no value
+was accepted without an address that was opened during the search. Statements for 80 large German cities and for
+further large cities in 20 countries were collected in the same way.
+
+\emph{Abstraction statistics.} In Germany and Poland, official statistics give the volume of water abstracted for public
+supply by kind of water in each district (Kreis)\cite{de} or municipality (gmina)\cite{pl}. These describe where water
+is abstracted rather than where it is delivered, so they rank below supply statements (below) and are labelled as such.
+
+\subsection*{Averages}
+Where no original value exists, a published regional or national split is applied to every unit in its scope and
+labelled \texttt{value\_type = average}, with the way it was made in the \texttt{averaging} field. Regional averages are
+used for Italy (regional split of drinking-water abstraction, ISTAT 2020\cite{istat}), Catalonia, Ireland (by county),
+Sweden, Czechia, Bulgaria and Serbia; national averages for the other countries come from national agencies, statistical
+offices or utility associations (Supplementary Table~1). Where neither exists, the Eurostat national split of
+abstraction for public water supply between fresh groundwater and fresh surface water\cite{eurostat} is used as a last,
+labelled fallback.
+
+\subsection*{Assembly and precedence}
+Tables are combined in a fixed order of precedence: supply registers, then single-city statements, then abstraction
+statistics, then regional averages, then national averages, then the Eurostat fallback. A unit keeps the first value it
+receives in this order; an average is never applied to a unit that has an original value, and no value is extended to a
+neighbouring unit by distance or interpolation. For coverage statistics and maps, units and zones are rasterised to a
+30 arc-second grid (about 1 km) and weighted by the GHS-POP 2020 population grid\cite{ghspop}; areas are computed from
+the same grid.
+
+\section*{Data Records}
+The dataset is deposited at \todo{Zenodo DOI}\cite{dataset}; the working repository is
+\url{https://github.com/davitens/DrinkingWaterSources}. The deposit contains:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \texttt{places\_communes.gpkg}: one polygon per typed LAU unit with the fields in Table~\ref{tab:fields};
+\item \texttt{places\_*\_communes.csv}: the per-source tables behind it, with the same fields plus \texttt{evidence};
+\item \texttt{places\_\{gb,dk,nl\}\_zones.gpkg}: supply-zone polygons with the same fields;
+\item \texttt{search/*.csv}: the search tables with status, confidence and notes for every unit searched, and
+\texttt{search/*/leads.md}, the candidate datasets checked for each country;
+\item \texttt{coverage.csv}: units and population with an original value and with an average, per country.
+\end{itemize}
+Figure~\ref{fig:provenance} shows how each area's value was obtained and Figure~\ref{fig:coverage} the share of
+population and area under each kind of source per country. Original values cover 74.9\% of the population
+in scope (32.1\% from supply registers, 27.0\% from utility or municipal statements and 15.8\% from
+abstraction statistics) and 58.9\% of the area. Regional and national averages cover a further
+20.5\% and the Eurostat fallback 4.2\%. Of the 98,188 LAU units, 62,351 have an original
+value, 35,034 a regional or national average and 338 the Eurostat fallback.
+
+\begin{table}[ht]
+\centering\small
+\caption{Fields of the municipality layer.}\label{tab:fields}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Field & Content \\
+\midrule
+\texttt{GISCO\_ID} & GISCO LAU 2021 identifier: country code, underscore, national LAU code \\
+\texttt{CNTR\_CODE}, \texttt{LAU\_NAME}, \texttt{POP\_2021} & Country, name and 2021 population from the LAU layer \\
+\texttt{category} & Groundwater, Surface water, Bank filtration, Desalinated seawater or Mixed \\
+\texttt{evidence} & The statement the value rests on: shares, intake counts or a quotation \\
+\texttt{value\_type} & \texttt{original} (a statement about the unit) or \texttt{average} \\
+\texttt{averaging} & For averages: the scope and figure applied (empty for original values) \\
+\texttt{year} & Year of the figure or statement, where the source gives one \\
+\texttt{basis} & Dataset and method that produced the value \\
+\texttt{source\_url} & Address of the page, table or document the value was read from \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\caption{Sources of original values and the number of units (LAU units or zones) each one types in the assembled
+dataset or in its own table.}\label{tab:inputs}
+\begin{tabularx}{\textwidth}{L{1.6cm}L{4.3cm}L{3.0cm}XR{1.3cm}}
+\toprule
+Country & Source & Unit & Kind of evidence & Units \\
+\midrule
+FR & SISE-Eaux, Ministère de la Santé & Distribution unit, linked to communes & Supply register & 34,784 \\
+ES & SINAC, Ministerio de Sanidad & Distribution network & Supply register (intake types) & 4,921 \\
+CH & trinkwasser.ch (SVGW) & Supplier, placed in municipality & Supply register (shares) & 514 \\
+NO & SSB KOSTRA table 11786 & Municipality & Supply register (residents by source) & 361 \\
+FI & SYKE VEETI & Utility, linked to municipality & Supply register (intakes, trade) & 271 \\
+IE & EPA SAFER 2024 & Supply scheme & Supply register (scheme source) & 17 \\
+NL & RIVM Drinkwaterbronnen & Supply area & Supply register (zones) & 4 \\
+DK & Supply areas (Schullehner 2022) + GEUS Jupiter & Supply area & Supply register (zones) & 2,602 \\
+GB & EA water resource zones + company WRMP24 & Water resource zone & Utility plans (zones) & 112 \\
+DE & Regionaldatenbank 32211-01-02-4 & District (Kreis) & Abstraction statistics & 10,881 \\
+PL & GUS Bank Danych Lokalnych P3928 & Gmina & Abstraction statistics & 2,341 \\
+DE & Utility statements, 80 large cities & Municipality & Utility statement & 80 \\
+17 countries & Municipality-by-municipality search (this work) & Municipality or zone & Utility, municipal or regulator statement & 8,068 \\
+20 countries & City utility statements & Municipality & Utility statement & 134 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Data Overview}
+Figure~\ref{fig:categories} maps the category of every unit, with averages drawn paler than original values.
+
+\section*{Technical Validation}
+\emph{Schema and evidence checks.} Every search file is checked by a validator on each pull request: the header, one row
+per unit of the LAU list, identifiers present in the layer, allowed categories and statuses, and a source address and
+evidence for every found row; the country must also have a list of at least five checked candidate datasets. Before
+each search file was merged, five random found rows were re-opened and their address, quotation and category checked
+again. Country scripts check that every register record is matched to a unit and report unclassified intake labels.
+
+\emph{Consistency with national statistics.} For the 21 countries where original values cover at least
+40\% of the population, the population share in units classed as groundwater was compared with the groundwater share of
+abstraction for public supply reported to Eurostat (Fig.~\ref{fig:validation}). The two measures differ by construction
+(a majority class per unit weighted by population, against a volume share for the whole country), so they are not
+expected to be equal, but they should rank countries alike. Their correlation is $r$ = 0.80 and the mean absolute
+difference 10 percentage points.
+
+\emph{Search outcome and confidence.} Figure~\ref{fig:search} shows, per country, how many units were found, need a
+check, have no source or were not reached, and the confidence of the found rows (731 high,
+1,792 medium, 5,546 low). Low confidence marks utility-level statements applied to the
+municipalities a utility serves, and partial or village-level evidence.
+
+\emph{Known limitations.} Intake counts are not volumes, so in Spain a network with intakes of several kinds is resolved
+only by an operator statement. Abstraction statistics in Germany and Poland type a district or municipality by the water
+abstracted within it, not the water delivered to it; a unit that imports its water is typed by its own intakes unless a
+supply statement overrides it. Utility-level statements are applied to every municipality a utility names as served.
+The years of the sources range over about a decade, and municipal reforms after 2021 are not reflected.
+
+\section*{Usage Notes}
+Filter on \texttt{value\_type = original} for analyses at the municipal scale; averages only say that the unit lies in a
+region or country with the stated majority. Join other data through \texttt{GISCO\_ID}. Each value keeps the licence
+of its source (for example Licence Ouverte 2.0 for SISE-Eaux and CC BY 4.0 for the Danish supply areas); cite the source
+in \texttt{source\_url} when a value is used. New versions are released as coverage grows; cite the version used.
+
+\section*{Data Availability}
+The dataset is available at \todo{Zenodo DOI}\cite{dataset}: \texttt{places\_communes.gpkg}, the per-source tables, the
+supply-zone layers, the search tables with their candidate-dataset lists, and \texttt{coverage.csv}, as described in
+Data Records. The working repository is \url{https://github.com/davitens/DrinkingWaterSources}.
+
+\section*{Code Availability}
+All processing is done by the Python scripts in the repository (\texttt{build\_*.py} for each country or source,
+\texttt{build\_search.py}, \texttt{build\_map.py}, and \texttt{manuscript/make\_manuscript.py} for the figures and
+numbers in this paper), using geopandas, pandas, numpy, rasterio and matplotlib. Each script states its input files and
+where they come from. \todo{code licence}
+
+\begin{thebibliography}{99}\small
+\bibitem{dwd} European Parliament and Council. Directive (EU) 2020/2184 on the quality of water intended for human
+consumption. \url{https://eur-lex.europa.eu/eli/dir/2020/2184/oj} (2020).
+\bibitem{eurostat} Eurostat. Annual freshwater abstraction by source and sector (\texttt{env\_wat\_abs}).
+\url{https://ec.europa.eu/eurostat/databrowser/view/env_wat_abs/default/table} (accessed 2026).
+\bibitem{wisedwd} European Environment Agency. WISE Drinking Water Directive reporting (\texttt{WISE\_DWD}).
+\url{http://dd.eionet.europa.eu/datasets/latest/WISE_DWD}.
+\bibitem{sise} Ministère de la Santé. Résultats du contrôle sanitaire de l'eau distribuée commune par commune
+(SISE-Eaux). \url{https://www.data.gouv.fr/datasets/5cf8d9ed8b4c4110294c841d}.
+\bibitem{sinac} Ministerio de Sanidad. Sistema de Información Nacional de Aguas de Consumo (SINAC), citizen pages.
+\url{https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do} (accessed 2026).
+\bibitem{lau} Eurostat GISCO. Local Administrative Units (LAU) 2021.
+\url{https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units}.
+\bibitem{dk} Schullehner, J. Danish water supply areas. \url{https://doi.org/10.22008/FK2/I5R1SS} (2022).
+\bibitem{nl} RIVM. Drinkwaterbronnen. \url{https://data.rivm.nl/geo/alo/wfs} (2026).
+\bibitem{no} Statistics Norway. KOSTRA table 11786. \url{https://www.ssb.no/statbank/table/11786/}.
+\bibitem{ch} SVGW. Trinkwasser-Karte. \url{https://trinkwasser.ch/karte}.
+\bibitem{fi} Finnish Environment Institute (SYKE). VEETI water utility database, open interface.
+\todo{URL}
+\bibitem{ie} Environmental Protection Agency (Ireland). SAFER drinking water supplies 2024. \todo{URL}
+\bibitem{de} Statistische Ämter des Bundes und der Länder. Regionaldatenbank, table 32211-01-02-4.
+\url{https://www.regionalstatistik.de/datenbank/online/table/32211-01-02-4} (2022 data).
+\bibitem{pl} Statistics Poland. Bank Danych Lokalnych, subject P3928.
+\url{https://bdl.stat.gov.pl/bdl/dane/podgrup/temat/9/220/3928} (2023 data).
+\bibitem{istat} ISTAT. Censimento delle acque per uso civile, anno 2020.
+\url{https://www.istat.it/tavole-di-dati/censimento-delle-acque-per-uso-civile-anno-2020/}.
+\bibitem{ghspop} European Commission, Joint Research Centre. GHS-POP R2023A, population grid 2020, 30 arc-seconds.
+\url{https://human-settlement.emergency.copernicus.eu/download.php?ds=pop}.
+\bibitem{dataset} Abert, D. \& Vidal Lamolla, P. Drinking water sources of Europe by municipality. \todo{Zenodo DOI}
+(2026).
+\end{thebibliography}
+
+\section*{Acknowledgements}
+\todo{non-author contributors, or remove}
+
+\section*{Author Contributions}
+\todo{D.A. \ldots; P.V.L. \ldots}
+
+\section*{Competing Interests}
+The authors declare no competing interests. \todo{confirm}
+
+\section*{Funding}
+\todo{funder and grant number}
+
+\clearpage
+\section*{Figures}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{fig1_workflow.pdf}
+\caption{Workflow. Each country starts from its municipality list and a checked list of candidate datasets; supply
+registers are read for whole regions, then operator statements and unit-by-unit searches fill the rest. Category rules
+and the order of precedence are applied in the scripts; averages fill only units without an original value.}
+\label{fig:workflow}
+\end{figure}
+
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{fig2_provenance.pdf}
+\caption{How each area's value was obtained. Blues and green: original values (supply registers, utility or municipal
+statements, abstraction statistics); orange and beige: regional and national averages; violet: Eurostat national
+fallback; grey: no value. 30 arc-second grid.}
+\label{fig:provenance}
+\end{figure}
+
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{fig3_coverage.pdf}
+\caption{Share of population (\textbf{a}, GHS-POP 2020) and of area (\textbf{b}) under each kind of source, per country,
+sorted by the share with an original value.}
+\label{fig:coverage}
+\end{figure}
+
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{fig4_categories.pdf}
+\caption{Main source of drinking water per unit. Paler colours: labelled regional, national or Eurostat averages, which
+say nothing about a single municipality.}
+\label{fig:categories}
+\end{figure}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=0.55\textwidth]{fig5_validation.pdf}
+\caption{Population share in units with an original value classed as groundwater, against Eurostat's groundwater share
+of abstraction for public water supply, for the 21 countries where original values cover at least 40\% of
+the population. Marker size: share of population with an original value. Dashed: 1:1 line.}
+\label{fig:validation}
+\end{figure}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{fig6_search.pdf}
+\caption{Outcome of the unit-by-unit search. \textbf{a}, units per country by status; \textbf{b}, confidence of the
+found rows.}
+\label{fig:search}
+\end{figure}
+
+\clearpage
+\section*{Supplementary Table 1. National averages}
+{\scriptsize
+\begin{longtable}{L{3cm}L{2.6cm}L{1.4cm}L{8cm}}
+\toprule
+Country & Category & Year & Source \\
+\midrule
+Austria & Groundwater & undated & BMLUK Wasser in Österreich, Zahlen: Grundwasser \\
+Hungary & Groundwater & undated & European Commission Water Wise EU, Hungary \\
+Slovakia & Groundwater & 2022 & SHMU indicator, drinking water abstraction by source \\
+Slovenia & Groundwater & 2020 & World Water Day 2022 publication, Slovenia (copy on lendava.si) \\
+Croatia & Groundwater & 2025 & HZJZ (Croatian Institute of Public Health), report on water for human consumption in Croatia for 2025 (copy on zzjzlsz.hr) \\
+Bulgaria & Groundwater & 2024 & NSI, water abstraction time series 9.1.1, public water supply \\
+Romania & Surface water & 2025 & INS TEMPO Online, TGD0611: water abstracted by economic activity and source (sector Populatie) \\
+Portugal & Surface water & 2020 & APA 2020 figure, quoted on the CGD sustainability page \\
+Greece & Groundwater & undated & OECD financing water supply country fact sheet, Greece \\
+Belgium & Surface water & 2023 & Flemish Environment Agency 2023, reported by Belga \\
+Czechia & Surface water & 2019 & Czech Statistical Office 2019, quoted in a Zenodo paper \\
+Sweden & Mixed & 2022 & Svenskt Vatten VASS waterworks report 2022 \\
+Luxembourg & Mixed & 2015 & Luxembourg national drinking-water quality report 2015 \\
+Lithuania & Groundwater & undated & European Commission Water Wise EU, Lithuania \\
+Latvia & Groundwater & 2020 & Veselības inspekcija (Health Inspectorate), report on drinking-water quality and supervision in 2020, section 1 \\
+Estonia & Groundwater & undated & Ministry of Climate, Estonia, water \\
+Iceland & Groundwater & undated & Náttúrufræðistofnun Íslands, water \\
+Serbia & Groundwater & undated & Danubis country note, Serbia, and ICPDR fact sheet 2020 \\
+North Macedonia & Groundwater & 2025 & State Statistical Office of North Macedonia, MakStat: Public water supply system by water sources \\
+Finland & Groundwater & 2019 & Finnish Water Utilities Association, where tap water comes from \\
+Cyprus & Desalinated seawater & 2026 & Water Development Department, as reported by CNA \\
+Spain & Surface water & 2022 & INE, Encuesta sobre el Suministro y Saneamiento del Agua 2022 \\
+Switzerland & Groundwater & undated & BAFU (Federal Office for the Environment), drinking water \\
+Malta & Desalinated seawater & 2025 & Water Services Corporation figures, reported by The Malta Independent \\
+\bottomrule
+\end{longtable}}
+
+\end{document}

@@ -53,6 +53,7 @@ def load_tables():
         else 1 if "cities" in f.name else 0
     files = sorted((ROOT / "data").glob("places_*_communes.csv"), key=lambda f: (rank(f), f.name))
     t = pd.concat([pd.read_csv(f, dtype={"lau_id": str}) for f in files], ignore_index=True)
+    t = t[t["category"].notna()]  # a row without a value (SINAC unresolved) must not block a lower-ranked one
     t["value_type"] = t["value_type"].fillna("original")
     t["averaging"] = t["averaging"].fillna("")
     t["GISCO_ID"] = t["country"].replace({"GR": "EL"}) + "_" + t["lau_id"]
@@ -98,8 +99,8 @@ def main():
           cc[gap].value_counts().to_dict())
 
     keep = g[g["category"].notna()]
-    keep[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "value_type", "averaging", "year", "basis",
-          "source_url", "geometry"]].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
+    keep[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "evidence", "value_type", "averaging", "year",
+          "basis", "source_url", "geometry"]].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
 
     orig = g["value_type"].eq("original") & g["category"].notna()
     avg = g["value_type"].eq("average") & g["category"].notna()
