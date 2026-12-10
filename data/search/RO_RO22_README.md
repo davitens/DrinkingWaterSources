@@ -3,7 +3,7 @@
 Search file: `data/search/RO_RO22.csv` — one row per GISCO LAU 2021 unit of the six counties
 Brăila, Buzău, Constanța, Galați, Tulcea and Vrancea.
 
-**198 of 390 units are typed, 78.5% of the file's population** (after the follow-up pass
+**216 of 390 units are typed, 78.5% of the file's population** (after the follow-up pass
 that added Constanța, Galați, Tulcea and part of Buzău). The first pass had 53 found rows
 and 22% of the population; every one of those rows is unchanged (see
 "Rows from the first pass").
@@ -30,9 +30,9 @@ also exists for other countries in `lau_2021_list.csv`, so the build script join
 
 | Status | Rows |
 |---|---|
-| found | 198 |
+| found | 216 |
 | needs check | 3 |
-| no source found | 189 |
+| no source found | 171 |
 
 Sourced population: **78.5%** of the file's population (2,190,732 of 2,790,544).
 
@@ -44,8 +44,8 @@ Sourced population: **78.5%** of the file's population (2,190,732 of 2,790,544).
 
 | Confidence | Rows |
 |---|---|
-| medium | 138 |
-| low | 78 |
+| medium | 154 |
+| low | 80 |
 
 | County | units | found | needs check | no source found | found population | share of county |
 |---|---|---|---|---|---|---|
@@ -140,7 +140,7 @@ Only two rows use a majority share:
 
 ## What was not searched
 
-189 units are `no source found`:
+171 units are `no source found`:
 
 | County | units | why |
 |---|---|---|
@@ -163,7 +163,7 @@ is `dspjtulcea.ro`), `dsptulcea.ro` (timeout), the DSP Constanța and DSP Buzău
 ## Reuse terms
 
 `data/search/RO/reuse.csv` (new in this pass; the file did not exist before) records 12
-sources. Of the 198 found rows:
+sources. Of the 216 found rows:
 
 | Reuse | found rows |
 |---|---|
