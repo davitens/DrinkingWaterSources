@@ -48,7 +48,7 @@ STATEMENTS = [
                "as surface water",
          water_body="Mälaren"),
     dict(names=["Bjuv", "Burlöv", "Båstad", "Eslöv", "Helsingborg", "Höganäs", "Kävlinge", "Landskrona", "Lomma",
-                "Lund", "Malmö", "Skurup", "Staffanstorp", "Svalöv", "Svedala", "Vellinge", "Ängelholm"],
+                "Lund", "Malmö", "Staffanstorp", "Svalöv", "Svedala", "Vellinge", "Ängelholm"],
          category="Surface water", confidence="low",
          evidence="Sydvatten 'produces drinking water for 17 municipalities in western Skåne' (producerar dricksvatten "
                   "till 17 kommuner i västra Skåne); 'the water is taken from Bolmen in Småland and Vombsjön in Skåne, "
@@ -227,7 +227,8 @@ SINGLE = [
      "grundvattnet).",
      "Falu kommun, PM Påverkan av skyfall på den allmänna VA-anläggningen",
      "https://www.falun.se/download/18.157641df1992cb9948fbf2e8/1758634337341/PM%20P%C3%A5verkan%20av%20skyfall%20p%C3%A5%20den%20allm%C3%A4nna%20VA-anl%C3%A4ggningen.pdf",
-     "2025", "", ""),
+     "2025", "SGU RR 2025:01 figure 8 classes Falun as mostly surface water (5-25% groundwater dependence), "
+     "probably artificial recharge; the municipality's own statement is kept", ""),
     ("Örnsköldsvik", "Groundwater", "medium",
      "Miva: 'Gerdal waterworks, which supplies the whole central town of Örnsköldsvik with drinking water'; 'the "
      "groundwater is pumped up from the ground and on in a pipe to Gerdal waterworks'; Gerdal is the largest of 29 "
@@ -258,15 +259,54 @@ SINGLE = [
      "grundvatten ut och förstärkning sker av vatten från Lygnern); it 'supplies among others Kungsbacka town'.",
      "SGU, K 609 Grundvattenmagasinet Fjärås Bräcka (rapport)",
      "https://resource.sgu.se/dokument/publikation/k/k609karta/k609-rapport.pdf", "undated", ESKER, ""),
+    ("Karlstad", "Surface water", "medium",
+     "Karlstads kommun: 'Sörmoverket takes its raw water from Vänern, but turns it into artificial groundwater' "
+     "(Sörmoverket tar råvattnet från Vänern, men omvandlar det till konstgjort grundvatten); Sörmoverket, the "
+     "municipality's largest waterworks, 'delivers water to Karlstad town, Alster, Skattkärr, Väse and Hammarö "
+     "municipality'. The other works are small groundwater works for villages.",
+     "Karlstads kommun, Vattenverk", "https://karlstad.se/bygga-bo-och-leva-hallbart/vatten-och-avlopp/dricksvatten/vattenverk", "2026",
+     "artificial recharge from Vänern counts as surface water; the works supply about 90% of residents", "Vänern"),
+    ("Hammarö", "Surface water", "medium",
+     "Hammarö kommun: 'The water distributed within Hammarö municipality is produced at Sörmon waterworks in "
+     "Karlstad' (Vattnet som distribueras inom Hammarö kommun produceras vid Sörmons vattenverk i Karlstad); Karlstad: "
+     "'Sörmoverket takes its raw water from Vänern, but turns it into artificial groundwater'.",
+     "Hammarö kommun, Kommunalt dricksvatten",
+     "https://hammaro.se/bygga-bo-och-miljo/vatten-och-avlopp/dricksvatten/kommunalt-dricksvatten", "2026",
+     "utility-level (bulk supplier Karlstad, Sörmoverket, https://karlstad.se/bygga-bo-och-leva-hallbart/vatten-och-avlopp/dricksvatten/vattenverk); artificial recharge from Vänern counts as "
+     "surface water", "Vänern"),
+    ("Nyköping", "Surface water", "medium",
+     "SGU K 220: the water delivered by Högåsen waterworks (Nyköping-Oxelösunds vattenverksförbund) 'is a mixture of "
+     "natural groundwater and water created by infiltration of surface water from Yngaren'; 'total production is "
+     "about 180 l/s, of which natural groundwater is about 40 l/s. The addition by infiltrated surface water is thus "
+     "80%' (Tillskottet genom infiltrerat ytvatten är alltså 80 %).",
+     "SGU, K 220 Grundvattenmagasinet Nyköping-Stigtomta (rapport)", "https://resource.sgu.se/dokument/publikation/k/k220rapport/k220-rapport.pdf", "undated",
+     "artificial recharge from Yngaren counts as surface water; Högåsen supplies the towns of Nyköping and Oxelösund "
+     "(Nyköping VA strategy: https://nykoping.se/globalassets/nykoping.se/dokument/styrande-dokument/aktiverande/strategi-for-vatten-och-avlopp.pdf)",
+     "Yngaren"),
+    ("Oxelösund", "Surface water", "low",
+     "SGU K 220: Högåsen waterworks, owned jointly by Nyköping and Oxelösund (NOVF), produces about 180 l/s, 'of which "
+     "natural groundwater is about 40 l/s. The addition by infiltrated surface water is thus 80%'.",
+     "SGU, K 220 Grundvattenmagasinet Nyköping-Stigtomta (rapport)", "https://resource.sgu.se/dokument/publikation/k/k220rapport/k220-rapport.pdf", "undated",
+     "utility-level (Nyköping-Oxelösunds vattenverksförbund); artificial recharge from Yngaren counts as surface water",
+     "Yngaren"),
+    ("Gotland", "Groundwater", "low",
+     "Uppsala University, Blått Centrum Gotland: 'The supply of raw water for public drinking-water supply on Gotland "
+     "depends mainly on groundwater, as surface-water resources are limited' (Tillgången på råvatten för allmän "
+     "dricksvattenförsörjning på Gotland är i huvudsak beroende av grundvatten då ytvattentillgångarna är "
+     "begränsade).",
+     "Uppsala universitet, Blått Centrum Gotland, Fokusområde: Vattenförsörjning",
+     "https://www.uu.se/centrum/blatt-centrum-gotland/fokusomrade-vattenforsorjning", "2026",
+     "Region Gotland also uses Tingstäde träsk and desalination; SGU RR 2025:01 classes Gotland as dependent on both "
+     "(25-75% groundwater)", ""),
 ]
+SYD_CONFLICT = ("Sydvatten names the municipality among its 17 owners supplied from Bolmen and Vombsjön (surface "
+                "water), but SGU RR 2025:01 figure 8 classes it as almost wholly dependent on groundwater (95-100%), "
+                "so its own groundwater works may supply most people.")
 NEEDS_CHECK = [
-    ("Norrtälje",
-     "Norrtälje is a member of Norrvatten (Görväln works, Mälaren), but the Stockholm county plan says that some "
-     "municipalities still produce part of their own water and that former own sources in Norrtälje became reserve "
-     "sources; no share for the municipality found.",
-     "Region Stockholm, Regional vattenförsörjningsplan för Stockholms län", STOCKHOLM_PLAN, "2023",
-     "not confirmed that Norrvatten supplies most of the municipality (several own groundwater works and many private "
-     "wells)"),
+    ("Skurup", SYD_CONFLICT, "Sydvatten AB, Hållbarhets- och årsredovisning 2025", SYDVATTEN_2025, "2025",
+     "Sydvatten owner, conflicting with SGU class 5; share of Sydvatten water not found"),
+    ("Båstad", SYD_CONFLICT, "Sydvatten AB, Hållbarhets- och årsredovisning 2025", SYDVATTEN_2025, "2025",
+     "Sydvatten owner, conflicting with SGU class 5; share of Sydvatten water not found"),
 ]
 for n, cat, conf, ev, sn, url, yr, nt, wb in SINGLE:
     STATEMENTS.append(dict(names=[n], category=cat, confidence=conf, evidence=ev, source_name=sn, source_url=url,
@@ -274,6 +314,52 @@ for n, cat, conf, ev, sn, url, yr, nt, wb in SINGLE:
 for n, ev, sn, url, yr, nt in NEEDS_CHECK:
     STATEMENTS.append(dict(names=[n], category="", confidence="low", evidence=ev, source_name=sn, source_url=url,
                            year=yr, status="needs check", notes=nt, water_body=""))
+
+
+SGU_URL = "https://resource.sgu.se/dokument/publikation/rr/rr202501rapport/RR2501.pdf"
+SGU_NAME = "SGU, Rapport RR 2025:01, figur 8 (bedömning av grundvattenberoende för allmän vattenförsörjning)"
+# SGU table 4: class -> (Swedish label, calculated groundwater dependence)
+SGU_CLASS = {1: ("Helt eller nästan helt beroende av ytvatten", "0-5%"),
+             2: ("Till största del beroende av ytvatten", "5-25%"),
+             3: ("Beroende av både ytvatten och grundvatten", "25-75%"),
+             4: ("Till största del beroende av grundvatten", "75-95%"),
+             5: ("Helt eller nästan helt beroende av grundvatten", "95-100%")}
+MIN_SHARE = 0.75  # share of the kommun's pixels in the modal class; below it the read is left unused
+
+
+def sgu_rows(done):
+    """Region-wide pass: SGU's groundwater-dependence class per kommun (RR 2025:01, figure 8), read from the figure
+    by read_sgu_fig8.py into sgu_rr2501_fig8_classes.csv. SGU computes it from Vattentäktsarkivet abstraction volumes
+    plus transfers between kommuner, counting artificial groundwater as 50% groundwater. So classes 1-2 (at most 25%)
+    leave at least 75% surface or artificial water, a surface majority under the project rule; classes 4-5 (at least
+    75%) need natural groundwater over 50% even if all the rest is artificial recharge; class 3 has no majority."""
+    c = pd.read_csv(HERE / "sgu_rr2501_fig8_classes.csv", dtype={"lau_id": str})
+    rows = {}
+    for r in c.itertuples():
+        if r.lau_id in done:
+            continue
+        label, rng = SGU_CLASS.get(r.sgu_class, ("", ""))
+        read = (f"class read from the figure by script (SE/read_sgu_fig8.py; {r.class_share:.0%} of the kommun's "
+                f"pixels in this class); SGU warns that values for single kommuner are uncertain")
+        if not label or r.class_share < MIN_SHARE:
+            rows[r.lau_id] = dict(found_category="", confidence="", evidence="", source_name="", source_url="",
+                                  year="", status="no source found", water_body="",
+                                  notes="SGU RR 2025:01 figure 8 class unclear at the figure's scale; not searched "
+                                        "further (time box)")
+            continue
+        ev = (f"SGU's assessment of groundwater dependence for public water supply classes the kommun as '{label}' "
+              f"(calculated groundwater dependence {rng}; artificial groundwater counted as 50% groundwater).")
+        if r.sgu_class == 3:
+            rows[r.lau_id] = dict(found_category="", confidence="low", evidence=ev, source_name=SGU_NAME,
+                                  source_url=SGU_URL, year="2025", status="needs check", water_body="",
+                                  notes="SGU class 3 (both ground and surface water): no majority; " + read)
+            continue
+        cat = "Surface water" if r.sgu_class <= 2 else "Groundwater"
+        rows[r.lau_id] = dict(found_category=cat, confidence="low", evidence=ev, source_name=SGU_NAME,
+                              source_url=SGU_URL, year="2025", status="found", water_body="",
+                              notes=f"region-wide: SGU RR 2025:01 figure 8, class {r.sgu_class} ({rng} groundwater "
+                                    f"dependence); " + read)
+    return rows
 
 
 def main():
@@ -291,6 +377,7 @@ def main():
                          "confidence": s["confidence"], "evidence": s["evidence"], "source_name": s["source_name"],
                          "source_url": s["source_url"], "year": s["year"], "status": s["status"],
                          "notes": s["notes"], "water_body": s.get("water_body", "")}
+    rows.update(sgu_rows(set(rows)))
     out = []
     for r in m.itertuples():
         base = {"country": "SE", "lau_id": r.LAU_ID, "municipality": r.LAU_NAME,

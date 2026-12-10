@@ -5,89 +5,92 @@ Output: `data/search/SE.csv`, 290 rows, one per GISCO LAU 2021 kommun. Build: `p
 `SE/reuse.csv`.
 
 Before this file, Sweden on the map was 4 city statements plus the SCB county averages (`build_regional_average.py`).
+Second pass (2026-12-10): SGU's groundwater-dependence classes per kommun, and 5 more own statements.
 
 ## Result
 
 | Status | Count |
 |---|---|
-| found | 70 |
-| needs check | 1 (Norrtälje) |
-| no source found | 219 (all `not searched (time box)`) |
+| found | 247 |
+| needs check | 43 (41 SGU class 3 "both", Skurup, Båstad) |
+| no source found | 0 |
 
-Sourced population: **61%** of 10.38 M (target about 80%; stopped at the time box).
+Sourced population: **93%** (9.67 M of 10.38 M); sourced surface: **85%** of Sweden's area.
 
 | Category | high | medium | low | Total |
 |---|---|---|---|---|
-| Surface water | 5 | 9 | 44 | **58** |
-| Groundwater | 2 | 3 | 7 | **12** |
+| Surface water | 5 | 12 | 103 | **120** |
+| Groundwater | 2 | 3 | 122 | **127** |
 
-43 rows are region-wide (notes start with `region-wide:`; the map hatches them):
+215 rows are region-wide (notes start with `region-wide:`; the map hatches them):
 
+- **SGU groundwater-dependence class, 173 kommuner (59 surface, 114 groundwater).** SGU rapport RR 2025:01, figure 8,
+  classes every kommun by how much its public supply depends on groundwater (table 4: 0-5%, 5-25%, 25-75%, 75-95%,
+  95-100%), computed from abstraction volumes in Vattentäktsarkivet plus transfers between kommuner, with artificial
+  groundwater counted as 50% groundwater. Under the project rule (artificial recharge = surface water) classes 1-2
+  still mean a surface majority and classes 4-5 still mean natural groundwater above 50%, so they are typed; class 3 has
+  no majority and is `needs check`. The values are published only as a map: `SE/read_sgu_fig8.py` registers the figure
+  to the LAU polygons (SWEREF 99 TM) and takes the class held by most of each kommun's pixels
+  (`SE/sgu_rr2501_fig8_classes.csv`). The counts it reads (101 / 69 / 120) are the report's own counts. Confidence
+  `low`: SGU warns that values for single kommuner are uncertain. Used only where no own statement was found.
 - **Stockholm county, 26 kommuner (2.4 M people).** Regional vattenförsörjningsplan för Stockholms län (Region
-  Stockholm, 2023), section 8.1: all 26 municipalities (and Knivsta) get water from Norrvatten, Stockholm Vatten och
-  Avfall or Telge Nät, whose raw water is "predominantly" Östra Mälaren; Telge Nät's part is Mälaren water infiltrated
-  into an esker (artificial recharge = surface water). Surface water, `low`, utility-level.
-- **Sydvatten, 17 owner municipalities in western Skåne (about 1 M people).** Annual report 2025, p. 5: supplies the
-  17 owners from Bolmen and Vombsjön. Surface water, `low`, utility-level.
+  Stockholm, 2023), section 8.1: producers Norrvatten, Stockholm Vatten och Avfall and Telge Nät, raw water mainly
+  Östra Mälaren. Surface water, `low`, utility-level.
+- **Sydvatten, 15 owner municipalities in western Skåne.** Annual report 2025, p. 5: Bolmen and Vombsjön. Surface
+  water, `low`, utility-level. Skurup and Båstad (also owners) are `needs check`: SGU classes them 95-100% groundwater.
 
-The other 27 `found` rows are one municipality each: the municipality's or utility's own statement (water-services
-plan, utility page, council minutes, county plan). Göteborg repeats the city statement already in
-`places_cities_communes.csv`.
+The other 32 `found` rows are one municipality each: the municipality's or utility's own statement (water-services
+plan, utility page, council minutes, county plan, SGU aquifer report).
 
 ## Main datasets
 
 | Dataset | URL | Used for |
 |---|---|---|
+| SGU rapport RR 2025:01 (figure 8, groundwater dependence per kommun) | https://resource.sgu.se/dokument/publikation/rr/rr202501rapport/RR2501.pdf | 173 kommuner, 41 `needs check` |
 | Regional vattenförsörjningsplan för Stockholms län (2023) | https://www.regionstockholm.se/4a8912/siteassets/regional-utveckling/regional-utveckling/regional-vattenforsorjningsplan.pdf | 26 kommuner |
-| Sydvatten, Hållbarhets- och årsredovisning 2025 | https://sydvatten.se//app/uploads/2026/04/Sydvatten_Hallbarhets_Arsredovisning_2025_lankad.pdf | 17 kommuner |
-| Regional vattenförsörjningsplan för Gävleborgs län (2023) | https://www.lansstyrelsen.se/download/18.8cd5a1b19362fb4fc226d5/1732537499256/Regional%20vattenf%C3%B6rs%C3%B6rjningsplan%20f%C3%B6r%20G%C3%A4vleborgs%20l%C3%A4n.pdf | Gävle; tables B3-1/B4-1 list every municipality's current water bodies (no shares) for the next pass |
-| Municipal vattentjänstplaner | one per municipality (e.g. Uddevalla, Borås, Västerås) | gap pass |
+| Sydvatten, Hållbarhets- och årsredovisning 2025 | https://sydvatten.se//app/uploads/2026/04/Sydvatten_Hallbarhets_Arsredovisning_2025_lankad.pdf | 15 kommuner |
+| Municipal vattentjänstplaner and utility pages | one per municipality (e.g. Uddevalla, Borås, Västerås, Karlstad) | 32 kommuner |
 
-No open national register exists (see `SE/leads.md`): SGU's Vattentäktsarkivet and Svenskt Vatten's VASS need an
-account and would cover the whole country.
+SGU's Vattentäktsarkivet (behind figure 8) and Svenskt Vatten's VASS need an account and would give shares per
+waterworks.
 
 ## Merge warnings
 
-- **Esker groundwater with artificial infiltration.** Many Swedish towns pump esker groundwater that is "strengthened"
-  by infiltrating river or lake water. The project rule counts artificial recharge as surface water, but the sources
-  give no shares. These rows are typed **Groundwater, `low`**, because the source itself calls the supply groundwater,
-  and say so in `notes`: Eskilstuna, Gävle, Kungsbacka, Luleå, Umeå. Uppsala has shares (artificial infiltration
-  40–50% of production, so natural groundwater 50–60%): Groundwater, `low`, close to Mixed. Where the source says the
-  water comes from the lake or river (Västerås "mainly from Mälaren", Kungälv "Göta älv main source"), the row is
-  Surface water. The maintainer may want to treat the esker rows differently.
-- **Utility-level rows.** The 43 region-wide rows and Öckerö, Timrå and Skövde apply a bulk supplier's statement to
-  the municipalities it supplies. Some Stockholm and Sydvatten municipalities also run small own groundwater works
-  (named in the plans: Södertälje, Botkyrka, Värmdö, Haninge, Nynäshamn), so the share for those is not measured.
-- **Norrtälje** is `needs check`: a Norrvatten member, but with several own works and many private wells; no share
-  found.
-- **Strängnäs** is named in the Stockholm plan as receiving water from one of the producers, but it was left
-  unsearched: it also has its own works.
-- **Water bodies:** 57 of 58 surface rows name it. Uddevalla is blank: the plan does not name the lake. No coordinates
-  were added.
+- **SGU figure read by script.** The 173 SGU rows come from a map image, not a table. Small kommuner near Stockholm
+  and in Skåne cover a few dozen pixels; rows where less than 75% of the pixels share one class are not used. Five
+  random SGU rows (Vadstena, Norsjö, Strömsund, Bollnäs, Laxå) were checked by eye against the figure.
+- **Agreement with own statements.** Where both exist, SGU's decisive classes (1-2, 4-5) agree with 45 of 48 own
+  statements. The 3 that differ: Skurup and Båstad (Sydvatten owners, now `needs check`) and Falun (own statement
+  "groundwater" kept; SGU class 2, probably artificial recharge).
+- **Esker groundwater with artificial infiltration.** Eskilstuna, Gävle, Kungsbacka, Luleå, Umeå and Uppsala are typed
+  Groundwater, `low`, because their own sources call the supply groundwater; SGU puts all six in class 3 ("both"). The
+  maintainer may want to treat them differently. Where the source says the water comes from a lake or river
+  (Västerås, Kungälv, Karlstad, Nyköping 80% from Yngaren), the row is Surface water.
+- **Utility-level rows.** The Stockholm and Sydvatten rows, and Öckerö, Timrå, Skövde, Hammarö and Oxelösund apply a
+  bulk supplier's statement to the municipalities it supplies.
+- **Norrtälje** is now from SGU (class 1, surface), consistent with its Norrvatten membership.
+- **Water bodies:** named for the own-statement surface rows where the source names them; none for SGU rows. No
+  coordinates were added.
 
-## Not searched (time box)
+## Needs check
 
-219 municipalities, 4.07 M people. The largest: Jönköping, Karlstad, Kristianstad, Skellefteå, Varberg, Östersund,
-Gotland, Nyköping, Borlänge, Hässleholm, Enköping, Falkenberg, Trelleborg, Motala, Lerum, Piteå, Alingsås, Lidköping,
-Vänersborg, Sandviken, Härryda, Hudiksvall, Strängnäs, Västervik, Mark, Katrineholm, Värnamo, Falköping, Karlshamn,
-Ale, Nässjö, Ystad, Karlskoga, Gislaved, Ronneby, Ljungby, Boden, Mjölby, Vetlanda.
-
-Partial findings for the next pass:
-- **Jönköping:** Vättern (Häggeberg works) plus groundwater works; no share found.
-- **Borlänge:** Lennheden and Övre Tjärna groundwater, shared with Falun; no Borlänge statement found yet.
-- **Skövde's neighbours Skara and Falköping:** members of Skaraborgsvatten (Vättern), not confirmed as the majority
-  source.
-- **Östersund:** Minnesgärdet surface intake in Storsjön; needs the municipality's own statement.
-- **Gotland:** groundwater plus Tingstäde träsk and brackish-water desalination; needs shares.
-- **Nyköping and Oxelösund:** Högåsen works uses artificial groundwater recharge; no share found.
+43 kommuner (0.71 M people). The largest: Falkenberg, Hudiksvall, Strängnäs, Karlskoga, Ronneby, Mjölby, Vetlanda,
+Ludvika, Köping, Laholm, Kristinehamn, Kumla, Tranås, Sollefteå, Älmhult, Eksjö, Hallstahammar, Skurup, Hallsberg,
+Söderköping. Each needs the municipality's own statement (vattentjänstplan) with a share. Partial findings:
+Hudiksvall uses Hallstaåsen/Edstahög groundwater and Södra Dellen; Karlskoga and Kumla use artificial infiltration
+(Örebro county plan).
 
 ## Reuse terms
 
-All 28 source names are in `SE/reuse.csv` as `not checked`, so the 70 `found` rows rest on `not checked` terms. They
-are mostly Swedish public authorities' documents (county boards, municipalities, SGU) and municipal companies' reports.
-No `not allowed` source has been found yet.
+`SE/reuse.csv`: the two SGU sources are `allowed with conditions` (SGU information may be used in reports, credited
+"© Geological Survey of Sweden"; SGU asks for permission to use its illustrations and graphics, and the 173 SGU rows
+are read from figure 8: the figure is not republished, but the maintainer may want SGU's OK). The other 31 sources are
+`not checked`, so 72 `found` rows rest on `not checked` terms (175 on `allowed with conditions`). They are mostly Swedish public authorities' documents
+and municipal companies' pages. No `not allowed` source found.
 
 ## Checks
 
-`python data/search/validate_countries.py --require-leads SE`: ALL OK. Five random `found` rows (Malmö/Sydvatten,
-Borås, Göteborg, Örebro, Kalmar) were re-opened on 2026-12-10, and each quote was found on its page.
+`python data/search/validate_countries.py --require-leads SE`: ALL OK. First pass: five random `found` rows (Malmö,
+Borås, Göteborg, Örebro, Kalmar) re-opened on 2026-12-10, each quote found. Second pass: five random SGU rows (Vadstena,
+Norsjö, Strömsund, Bollnäs, Laxå) checked against figure 8 with the kommun outline drawn on it; each lies in one class,
+the one read.
