@@ -43,7 +43,7 @@ Brezoi, Băbeni), on the Tismana and Govora systems and on a few Gorj/Mehedinți
    https://dspolt.ro/wp-content/uploads/2025/02/RAPORT-CALITATE-APA-POTABILA-2024.pdf
    Every zone listed is `profunzime (captare prin foraje)` — deep boreholes. A 2025 edition with
    141 zones exists: https://dspolt.ro/wp-content/uploads/2026/03/RAPORT-CALITATE-APA-POTABILA-JUDETUL-OLT-2025.pdf
-   74 Olt rows rest on this report; the other 38 use the county master plan below.
+   70 Olt rows rest on this report; the other 42 use the county master plan below.
 2. **DSP Gorj, county drinking-water report 2024**:
    https://dsp-gorj.centruldecalcul.ro/wp-content/uploads/2025/03/Raport-Judetean-Calitatea-Apei-Potabile-2024.pdf
    The 7 large zones with their source (Târgu Jiu and Bumbești-Jiu "mixtă", Motru and Târgu
