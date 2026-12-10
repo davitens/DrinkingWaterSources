@@ -15,6 +15,12 @@ Shared by all Romanian regions. Discovery question: which datasets or registers 
 | DSP Bacău, 2013 report | https://www.aspjbacau.ro/index.php?option=com_content&view=article&id=418 | 2026-12-10 | partial | 80/20 surface/deep split for the central plants; not per commune. |
 | ANAR / data.gov.ro, “Captări de apă destinate potabilizării” | https://data.gov.ro/ | 2026-12-10 | wrong level | Protection-area proxy with no volumes; not usable as row evidence. |
 | INS TEMPO | http://statistici.insse.ro:8077/tempo-online/ | 2026-12-10 | no source type | National/regional abstraction volumes, no commune source type. |
+| DSP Alba, county drinking-water report 2024 | https://dspalba.ro/wp-content/uploads/2025/04/RAPORT-JUDETEAN-APA-2024.pdf | 2026-12-10 | usable | Supply zone → localities → source table for Alba county. |
+| Harghita regional water-project feasibility study 2025 | https://hargitamegye.ro/wp-content/uploads/2025/05/Anexa-1-.pdf | 2026-12-10 | usable | System → UATs → intake for Harghita county. |
+| Compania Apa Brașov, captarea apei brute | https://www.apabrasov.ro/servicii/captarea-apei-brute/ | 2026-12-10 | partial | Per-town source lines; Târlung lake >90% for the Brașov system, applied to listed customers. |
+| DSP Sibiu, county report 2024 | https://www.dspsibiu.ro/ | 2026-12-10 | partial | Six large supply zones; not all communes. |
+| AQUASERV Mureș, project area | https://www.aquaserv.ro/ | 2026-12-10 | partial | Company-wide surface-water statement applied to its UATs; full UAT list not published. |
+| ABA Olt, management plan Anexa 9.2 | https://www.abaolt.ro/ | 2026-12-10 | partial | Boreholes and surface intakes for a few Covasna towns. |
 | DSP București, drinking-water report 2025 | https://www.dspb.ro/pdf/sanatate-publica/monitorizare-calitate-apa/Raport%20calitate%20apa%20potabila%202025.pdf | 2026-12-10 | usable | Bucharest: 6 large ZAPs, "100% de suprafață – râurile Dâmbovița și Argeș"; 1.88 M consumers. |
 | DSP Ilfov, county drinking-water report 2022 | https://dspilfov.ro/assets/site/compartimente/evaluarea-factorilor-de-risc/raportcalitateapa2022.pdf | 2026-12-10 | usable | Per-ZAP (per-locality) source category for Ilfov: 12 large ZAPs with "categorie: profunzime / suprafață / mixtă" and the intake names and borehole counts; 23 small ZAPs, of which only Glina is surface. |
 | DSP Ilfov, water-safety plans 2023 (Otopeni, Chitila, Popești-Leordeni, Buftea, Corbeanca) | https://dspilfov.ro/compartimente/evaluarea-factorilor-de-risc | 2026-12-10 | usable | Per-system description: borehole fronts and the connection to the Apa Nova Bucharest network (Otopeni 13 wells, Popești-Leordeni 16 wells + 8 connections, Chitila 4 wells + DN400 reserve). |
@@ -26,14 +32,3 @@ Shared by all Romanian regions. Discovery question: which datasets or registers 
 | Euro Apavol, environmental assessment of the Ilfov–Giurgiu–Ialomița project | https://apavol.ro/wp-content/uploads/2022/09/STUDIU-DE-EVALUARE.pdf | 2026-12-10 | usable | Existing infrastructure per system: Berceni "front de captare apă brută subterană, 2 foraje" plus the planned Bucharest adduction. |
 | World Bank, Bucharest urban-development study, ch. 5 public utilities (2021) | https://documents1.worldbank.org/curated/en/099810306272233777/pdf/P1695770381d650e10bb870b13074fdc52c.pdf | 2026-12-10 | usable | Bucharest: the Bragadiru/Arcuda/Ulmi well fields are in conservation, "the main water sources of Bucharest City remain the Argeș and Dâmbovița rivers"; Arcuda ≈ 2/3, Roșu 25%, Crivina 8%. |
 | Apa Nova București website ("Producem apă potabilă") | https://www.apanovabucuresti.ro/despre-noi/cu-ce-ne-ocupam/producem-apa-potabila | 2026-12-10 | unreachable | Plant-by-plant source (Roșu – Argeș, Arcuda – Dâmbovița, Crivina – Argeș). Cloudflare returns HTTP 403 to non-browser clients; use the DSP București and World Bank documents instead. |
-
-## What this means for the search
-
-- No national per-commune register exists. County **master plans** and the county water operators' booklets are the
-  usable leads; Botoșani and Vaslui are the weakest because their rural locality lists were not found.
-- `RO_RO21.csv` uses the Bacău, APAVITAL, Neamț, Aquavas, Botoșani, DSP Suceava, ACET and DSP Bacău leads above.
-- **București-Ilfov (RO32) is the exception:** the two public-health directorates publish per-supply-zone source
-  categories (Bucharest 2025, Ilfov 2022). `RO_RO32.csv` is built from the DSP Ilfov ZAP register, the DSP București
-  report, the Ilfov regional-project documents (2016/2018/2023) and a few commune pages.
-- The Ilfov regional water project (Apă-Canal Ilfov / ADIA Ilfov / Euro Apavol) is the second-best source for RO32:
-  each system is described as Bucharest-connected, mixed, or own deep boreholes.
