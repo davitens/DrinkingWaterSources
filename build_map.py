@@ -61,17 +61,20 @@ def load_tables():
 
 
 def add_water_bodies(keep):
-    """Water body a surface-water value is taken from: the search file's own columns first, then data/water_bodies.csv,
-    which applies only when the map's value comes from the same table (its `table` column)."""
+    """Water body a surface-water value is taken from: the search file's own columns first, then the agents' files
+    data/search/water_bodies/<CC>.csv, then data/water_bodies.csv; the last two apply only when the map's value comes
+    from the same table (their `table` column)."""
     for c in ("water_body", "water_body_lat", "water_body_lon"):
         if c not in keep.columns:
             keep[c] = None
     keep["intake"] = None
-    wb_file = ROOT / "data" / "water_bodies.csv"
-    if wb_file.exists():
-        wb = pd.read_csv(wb_file, dtype=str, keep_default_na=False)
+    # agents' files (data/search/water_bodies/<CC>.csv) first, then the maintainer's table
+    wb_files = sorted((ROOT / "data" / "search" / "water_bodies").glob("*.csv")) + [ROOT / "data" / "water_bodies.csv"]
+    wb_files = [f for f in wb_files if f.exists()]
+    if wb_files:
+        wb = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False) for f in wb_files], ignore_index=True).fillna("")
         wb["GISCO_ID"] = wb["country"].replace({"GR": "EL"}) + "_" + wb["lau_id"]
-        wb = wb.set_index(["GISCO_ID", "table"])
+        wb = wb.drop_duplicates(["GISCO_ID", "table"]).set_index(["GISCO_ID", "table"])
         key = pd.MultiIndex.from_arrays([keep["GISCO_ID"], keep["table"]])
         for c in ("water_body", "water_body_lat", "water_body_lon", "intake"):
             v = pd.Series(wb[c].reindex(key).to_numpy(), index=keep.index).replace("", None)
@@ -80,8 +83,10 @@ def add_water_bodies(keep):
     print(f"surface, bank-filtration or mixed units with a sourced value: {int(surf.sum())} | water body named: "
           f"{int((surf & keep['water_body'].notna()).sum())} | intake only: "
           f"{int((surf & keep['water_body'].isna() & keep['intake'].notna()).sum())}")
-    gaps = keep[surf & keep["water_body"].isna()].sort_values("POP_2021", ascending=False)
-    gaps[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "table", "intake", "source_url"]].to_csv(
+    # France (plant-to-intake link not open) and district abstraction statistics cannot be named: not in the queue
+    queue = surf & keep["water_body"].isna() & keep["CNTR_CODE"].ne("FR") & ~keep["table"].str.contains("withdrawal")
+    gaps = keep[queue].sort_values("POP_2021", ascending=False).assign(lau_id=lambda d: d["GISCO_ID"].str[3:])
+    gaps[["GISCO_ID", "CNTR_CODE", "lau_id", "LAU_NAME", "POP_2021", "category", "table", "intake", "source_url"]].to_csv(
         ROOT / "data" / "water_body_gaps.csv", index=False)   # the to-do list for naming water bodies, largest first
     return keep
 
