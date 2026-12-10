@@ -10,7 +10,10 @@ that lau_id exists in the GISCO LAU 2021 list (lau_2021_list.csv) for countries 
 municipality list was saved in <STEM>/municipalities.csv (or <CC>/municipalities.csv), that every listed unit has a row.
 With --require-leads it also checks the country's leads file, <CC>/leads.md (CONTRIBUTING.md, "Leads first"): a
 Markdown table with the columns Lead | URL | Checked | Verdict | What it gives, at least 5 checked leads, each with an
-http URL and an allowed verdict. Exit code 1 if anything is wrong.
+http URL and an allowed verdict. The water_body columns (optional for older files) are checked: same number of
+items, decimal degrees inside Europe. If <CC>/reuse.csv exists (CONTRIBUTING.md, "Reuse terms") its columns and reuse
+values are checked; source names of found and needs-check rows missing from it are listed as a warning only.
+Exit code 1 if anything is wrong.
 """
 import sys
 from pathlib import Path
@@ -23,10 +26,13 @@ COLS = [
     "current_value_type", "found_category", "confidence", "evidence",
     "source_name", "source_url", "year", "status", "notes",
 ]
+WATER = ["water_body", "water_body_lat", "water_body_lon"]   # added 2026-12-10; files without them still pass
 CATEGORIES = {"", "Groundwater", "Surface water", "Mixed", "Bank filtration", "Desalinated seawater"}
 STATUS = {"found", "needs check", "no source found"}
 CONFIDENCE = {"", "high", "medium", "low"}
 
+REUSE_COLS = ["source_name", "terms_url", "reuse", "licence", "quote", "checked", "notes"]
+REUSE = {"allowed", "allowed with conditions", "not allowed", "not stated", "not checked"}
 VERDICTS = {"usable", "partial", "login", "no source type", "wrong level", "unreachable", "not checked"}
 args = sys.argv[1:]
 require_leads = "--require-leads" in args
@@ -45,6 +51,49 @@ def bad(msg, rows=None):
         print(rows.head(10).to_string(index=False))
 
 
+def check_water(d):
+    surf = d["status"].eq("found") & d["found_category"].isin(["Surface water", "Bank filtration", "Mixed"])
+    named = surf & d["water_body"].str.strip().ne("")
+    print(f"\nsurface-water, bank-filtration or mixed found rows: {surf.sum()} | water body named: {named.sum()} "
+          f"| with coordinates: {(surf & d['water_body_lat'].ne('')).sum()}")
+    for i, r in d[(d["water_body_lat"] != "") | (d["water_body_lon"] != "")].iterrows():
+        try:
+            lat = [float(x) for x in r["water_body_lat"].split(";")]
+            lon = [float(x) for x in r["water_body_lon"].split(";")]
+        except ValueError:
+            bad(f"water_body_lat/lon must be decimal degrees separated by '; ' ({r['lau_id']})")
+            continue
+        names = [x for x in r["water_body"].split(";") if x.strip()]
+        if len(lat) != len(lon) or len(lat) != len(names):
+            bad(f"water_body, water_body_lat and water_body_lon need the same number of '; '-separated items "
+                f"({r['lau_id']})")
+        elif not all(27 <= a <= 72 for a in lat) or not all(-32 <= o <= 45 for o in lon):
+            bad(f"water_body coordinates outside Europe (lat 27..72, lon -32..45; lat first) ({r['lau_id']})")
+
+
+def check_reuse(cc, d):
+    path = BASE / cc / "reuse.csv"
+    used = d.loc[d["status"].isin(["found", "needs check"]), "source_name"].str.strip()
+    used = used[used != ""]
+    if not path.exists():
+        print(f"\nWARNING no {path.relative_to(BASE)}: record the reuse terms of the {used.nunique()} sources used "
+              "(CONTRIBUTING.md, 'Reuse terms')")
+        return
+    r = pd.read_csv(path, dtype=str).fillna("")
+    if list(r.columns) != REUSE_COLS:
+        bad(f"{path.relative_to(BASE)} header must be exactly: {','.join(REUSE_COLS)}")
+        return
+    if not set(r["reuse"]) <= REUSE:
+        bad(f"reuse values outside {sorted(REUSE)}: {sorted(set(r['reuse']) - REUSE)}")
+    names = set(r["source_name"].str.strip())
+    missing = sorted(set(used) - names)
+    rows = d[d["status"].eq("found")].merge(r[["source_name", "reuse"]].drop_duplicates("source_name"),
+                                            on="source_name", how="left")
+    print(f"\nreuse terms of found rows:\n" + rows["reuse"].fillna("(not in reuse.csv)").value_counts().to_string())
+    if missing:
+        print(f"WARNING {len(missing)} source names not in {path.relative_to(BASE)}, first: {missing[:10]}")
+
+
 for stem in stems:
     path = BASE / f"{stem}.csv"
     print(f"\n=== {stem} ===")
@@ -54,9 +103,14 @@ for stem in stems:
     d = pd.read_csv(path, dtype=str).fillna("")
     print(f"rows: {len(d)} | unique lau_id: {d['lau_id'].nunique() if 'lau_id' in d else 0}")
 
-    if list(d.columns) != COLS:
-        bad(f"header must be exactly: {','.join(COLS)}")
+    if list(d.columns) not in (COLS, COLS + WATER):
+        bad(f"header must be exactly: {','.join(COLS + WATER)}")
         continue
+    if list(d.columns) == COLS:
+        print("WARNING old header: add the columns water_body,water_body_lat,water_body_lon (CONTRIBUTING.md, "
+              "'Surface water: name the water body')")
+    else:
+        check_water(d)
     cc = {"EL": "GR"}.get(stem[:2], stem[:2])   # Greek files may be named EL_..., rows use GR
     if set(d["country"].replace({"EL": "GR"})) != {cc}:
         bad(f"country column must be {cc} everywhere, found {sorted(set(d['country']))}")
@@ -88,6 +142,8 @@ for stem in stems:
         unknown = d[~d["lau_id"].isin(known)]
         if len(unknown):
             bad("lau_id not in lau_2021_list.csv (check leading zeros)", unknown[["lau_id", "municipality"]])
+
+    check_reuse(cc, d)
 
     lst = next((p for p in [BASE / stem / "municipalities.csv", BASE / cc / "municipalities.csv"] if p.exists()), None)
     if lst:

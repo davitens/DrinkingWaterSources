@@ -20,7 +20,7 @@ Only the maintainer (davitens) edits this file. Change it in its own small pull 
 | AL | Done (master search file) |
 | BE, BG, ME, MK, BA, SI, HR | Done (country files) |
 | AT | 182 of 2,095 done; the rest is in the davitens lane |
-| ES | SINAC read for all 52 provinces on 2026-12-10 (region-wide pass, hatched on the map): 4,847 municipalities typed, 50% of the population; 3,138 left with networks of several kinds or no intake rows |
+| ES | SINAC read for all 52 provinces on 2026-12-10 (region-wide pass, hatched on the map): 4,921 municipalities typed; 3,064 left with networks of several kinds or no intake rows |
 | RS | In progress (davitens) |
 | FR, DE, PL, NO, NL, DK, FI | Official per-municipality or per-zone datasets already in the map; no search needed |
 
@@ -74,7 +74,7 @@ Ordered by priority (people still on an average or on the Eurostat fallback). Wo
 | IT | davitens | 7,903 comuni, 85% on a regional average |
 | RO | davitens | 3,181 units, 86% on an average |
 | HU | davitens | 3,155 units, 80% on an average |
-| ES (rest) | davitens | 3,284 municipalities still on the average; see `ES/leads.md` (EIEL, operator statements) |
+| ES (rest) | davitens | 3,210 municipalities still on the average; see `ES/leads.md` (EIEL, operator statements) |
 | AT (rest) | davitens | 1,913 Gemeinden still on the national average |
 | CH (rest) | davitens | 1,725 municipalities without a trinkwasser.ch value |
 | XK | davitens | No LAU units and no Eurostat share; still grey |

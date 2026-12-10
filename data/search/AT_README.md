@@ -10,35 +10,37 @@ Built with `AT/build_at.py` (curated evidence table + the LAU list). Re-run with
 ## Result in one line
 
 Austria's public drinking water is groundwater or spring water everywhere —
-17 rows rest on a utility statement with a percentage, 40 on a utility or association
-statement without a municipality-specific share, 125 on a regional supplier's or water
-association's membership/delivery list. 1,913 municipalities have **no
+25 rows rest on a utility statement with a percentage, 46 on a utility or association
+statement without a municipality-specific share, 174 on a regional supplier's or water
+association's membership/delivery list. 1,850 municipalities have **no
 municipality-specific source**; there is no open Austrian register that types the supply
 of every municipality.
 
 | status | rows |
 |---|---|
-| found | 182 |
+| found | 245 |
 | needs check | 0 |
-| no source found | 1,913 |
+| no source found | 1,850 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 182 |
+| Groundwater | 245 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
-| high | 17 |
-| medium | 40 |
-| low | 125 |
+| high | 25 |
+| medium | 46 |
+| low | 174 |
 
-Population: 3.83 M of 8.93 M (42.9 %) sit in a municipality with a sourced value.
+Population: 4.17 M of 8.93 M (46.7 %) sit in a municipality with a sourced value.
 Median population of a `found` municipality: ~2,500.
 
-By province (found rows): Niederösterreich 77, Burgenland 67, Steiermark 20,
-Oberösterreich 5, Vorarlberg 5, Kärnten 3, Salzburg 2, Tirol 2, Wien 1.
+By province (found rows): Niederösterreich 80, Burgenland 86, Steiermark 55,
+Oberösterreich 7, Vorarlberg 6, Kärnten 4, Salzburg 3, Tirol 3, Wien 1. The second pass
+of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
+Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1 — see below.
 
 ## Dataset-first pass — what exists and what does not
 
@@ -60,7 +62,7 @@ register of the origin of drinking water. The registers that exist (WIS) are
 authority/laboratory extranets. The work therefore rests on utility and water-association
 statements.
 
-## What the 182 rows rest on
+## What the 245 rows rest on
 
 **Municipality-specific utility statements (high, 17).**
 Wien, Graz, Linz, Salzburg, Innsbruck, Klagenfurt, Villach, St. Pölten, Wels,
@@ -100,9 +102,44 @@ Rows built from a membership or delivery list are marked `low` and say so in `no
 the supplier's source is not a per-municipality measurement, and a municipality may also
 run its own wells.
 
+## Second pass, 2026-12-10 (63 more rows)
+
+Same two evidence types, searched largest population first, and the leads in `AT/leads.md`.
+
+**Own utility statement (14 rows).**
+
+| Municipality | What the utility says | Conf. |
+|---|---|---|
+| Amstetten | "drei regionale Trinkwasserfelder ... Etwa 85% des Gesamtwasserbedarfs werden aus diesen drei Werken gewonnen"; six works pumping spring or groundwater | high |
+| Saalfelden am Steinernen Meer | water "aus den Karstquellen des Steinernen Meeres" (Kalmbach, Lärchbach, Öfenbach), plus the Friedlbrunn spring | high |
+| Leoben | supply chain "von der Gewinnung des Grundwassers", checked "in den Brunneneinzugsgebieten" | high |
+| Traun | "drei Brunnen (Oedt, Traunau, Wagram) mit einer Gesamtförderleistung von 2.000.000 m³ pro Jahr" | medium |
+| Kapfenberg | "Die Brunnenanlagen Hafendorf und Schörgendorf decken zwei Drittel des Wasserbedarfs" | medium |
+| Bludenz | springs on the Muttersberg and Furkla, "10% wird vom Grundwasserpumpwerk Brunnenfeld eingespeist" | high |
+| Hall in Tirol | water caught in the "950 Meter langen Trinkwasserstollen Halltal ... direkt im Wettersteinkalk" | high |
+| Bruck an der Mur | "In Bruck stammt das Trinkwasser zu 100 Prozent aus Grund- und Quellwasser"; 21 springs, 3 wells | high |
+| Neunkirchen | "Das Trinkwasser in Neunkirchen stammt aus der 1. Wiener Hochquellenleitung (Wasserentnahme Stixenstein)" | high |
+| Gmunden | "aus dem Grundwasserbegleitstrom der Traun, aus dem Heiligen Bründl und aus dem Traunstein ... Quelle Unterm Stein" | high |
+| Leibnitz | "Im Leibnitzer Feld wird das Wasser aus 12 Brunnen gewonnen"; the HB Leibnitz report is valid for Leibnitz | medium |
+| Judenburg | "9 Quellen, 4 Hochbehälter, 2 Brunnenanlagen und 80 km Leitungen" | medium |
+| Langenlois | "Hauptsächlich Grundwasser vom Grundbegleitstrom des Kampflusses" | medium |
+| Völkermarkt | plants list "Quellen: 5 Brunnen: 2"; both kinds groundwater | medium |
+
+**Association member lists (49 rows).**
+
+* [Wasserverband Südliches Burgenland](https://wvsb.at/unser-verband/) — "Unser Trinkwasser
+  wird vom WVSB aus 20 Quellen und 25 Brunnen aus bis zu 300 Metern Tiefe gewonnen";
+  19 municipalities are listed as "Vollversorgte Gemeinden" and get the value. **19 rows.**
+  The 11 municipalities under "Teilversorgte Gemeinden" stay `no source found` (the share
+  the association covers is not published).
+* [Wasserverband Wasserversorgung Vulkanland](https://wasserversorgung.at/wasserqualitaet/)
+  — "Die Wasseraufbringung erfolgt über 16 Brunnen in 9 Wassergewinnungsgebieten", from the
+  Porengrundwasser of the Lower Mur valley; the association publishes the drinking-water
+  report of each member municipality's local network. **30 rows.**
+
 ## Remaining municipalities
 
-`AT/remaining_municipalities.txt` lists all 1,913 `no source found` rows
+`AT/remaining_municipalities.txt` lists all 1,850 `no source found` rows
 (`lau_id<TAB>name`). They are not "no water" — they are municipalities for which no
 public statement names the intake. Austria's national figure (groundwater, ~55 % wells
 and 45 % springs, plus ~7 % house wells) applies to them through
@@ -130,15 +167,16 @@ Practical routes left, in order of yield:
 
 * **Do not read `no source found` as "no supply".** The column means no
   municipality-specific statement was found.
-* **All 182 found values are Groundwater.** No Austrian municipality was found whose
+* **All 245 found values are Groundwater.** No Austrian municipality was found whose
   public supply is majority surface water. Rivers and lakes are used for industry,
   hydropower and irrigation, not for drinking water; the Vienna and Innsbruck systems
   are karst springs, not surface water.
 * **`low` rows are utility/association-level.** If the merge wants originals only,
-  filter `confidence in ('high','medium')` (57 rows). The `low` rows duplicate the
+  filter `confidence in ('high','medium')` (71 rows). The `low` rows duplicate the
   national average's category, so dropping them loses no map colour.
 * **Duplicated evidence is intentional:** the 66 Burgenland rows share one quote and
-  one URL, the 41 EVN rows share one, the 29 Triestingtal rows another. They are not
+  one URL, the 41 EVN rows share one, the 29 Triestingtal rows another, the 19
+  "Wasserverband Südliches Burgenland" rows one, the 30 Vulkanland rows one. They are not
   independent observations.
 * **`year` on EVN rows is the year of the district list** (2025 for Tulln and
   Waidhofen, 2020 for Gänserndorf), not of EVN's source statement.

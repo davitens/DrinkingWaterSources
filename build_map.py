@@ -36,9 +36,9 @@ NE = ROOT / "data" / "inputs" / "ne_admin1_europe.gpkg"
 POP = ROOT / "data" / "inputs" / "ghs_pop_2020_europe.tif"
 BOX = (-12, 34, 33, 72)            # lon0, lat0, lon1, lat1
 RES = 1 / 120                      # 30 arc-seconds, ~1 km
-COLOR = {"Groundwater": (44, 123, 182), "Bank filtration": (171, 217, 233), "Surface water": (215, 25, 28),
-         "Mixed": (253, 174, 97), "Desalinated seawater": (106, 61, 154)}
-NO_DATA = (225, 225, 225)
+COLOR = {"Groundwater": (38, 84, 124), "Bank filtration": (122, 190, 186), "Surface water": (214, 104, 72),
+         "Mixed": (236, 196, 112), "Desalinated seawater": (122, 92, 160)}
+NO_DATA = (228, 225, 219)
 EUROPE = {"AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR",
           "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "ME", "MD", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS",
           "SE", "SI", "SK", "UA", "XK"}
@@ -52,11 +52,35 @@ def load_tables():
     rank = lambda f: 4 if "national_average" in f.name else 3 if "average" in f.name else 2 if "withdrawal" in f.name \
         else 1 if "cities" in f.name else 0
     files = sorted((ROOT / "data").glob("places_*_communes.csv"), key=lambda f: (rank(f), f.name))
-    t = pd.concat([pd.read_csv(f, dtype={"lau_id": str}) for f in files], ignore_index=True)
+    t = pd.concat([pd.read_csv(f, dtype={"lau_id": str}).assign(table=f.name) for f in files], ignore_index=True)
+    t = t[t["category"].notna()]  # a row without a value (SINAC unresolved) must not block a lower-ranked one
     t["value_type"] = t["value_type"].fillna("original")
     t["averaging"] = t["averaging"].fillna("")
     t["GISCO_ID"] = t["country"].replace({"GR": "EL"}) + "_" + t["lau_id"]
     return t.drop_duplicates("GISCO_ID")
+
+
+def add_water_bodies(keep):
+    """Water body a surface-water value is taken from: the search file's own columns first, then data/water_bodies.csv,
+    which applies only when the map's value comes from the same table (its `table` column)."""
+    for c in ("water_body", "water_body_lat", "water_body_lon"):
+        if c not in keep.columns:
+            keep[c] = None
+    keep["intake"] = None
+    wb_file = ROOT / "data" / "water_bodies.csv"
+    if wb_file.exists():
+        wb = pd.read_csv(wb_file, dtype=str, keep_default_na=False)
+        wb["GISCO_ID"] = wb["country"].replace({"GR": "EL"}) + "_" + wb["lau_id"]
+        wb = wb.set_index(["GISCO_ID", "table"])
+        key = pd.MultiIndex.from_arrays([keep["GISCO_ID"], keep["table"]])
+        for c in ("water_body", "water_body_lat", "water_body_lon", "intake"):
+            v = pd.Series(wb[c].reindex(key).to_numpy(), index=keep.index).replace("", None)
+            keep[c] = keep[c].replace("", None).fillna(v) if c != "intake" else v
+    surf = keep["category"].isin(["Surface water", "Bank filtration", "Mixed"]) & keep["value_type"].eq("original")
+    print(f"surface, bank-filtration or mixed units with a sourced value: {int(surf.sum())} | water body named: "
+          f"{int((surf & keep['water_body'].notna()).sum())} | intake only: "
+          f"{int((surf & keep['water_body'].isna() & keep['intake'].notna()).sum())}")
+    return keep
 
 
 def load_zones():
@@ -97,9 +121,9 @@ def main():
     print("LAU units filled with the Eurostat national figure:", int(gap.sum()),
           cc[gap].value_counts().to_dict())
 
-    keep = g[g["category"].notna()]
-    keep[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "value_type", "averaging", "year", "basis",
-          "source_url", "geometry"]].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
+    keep = add_water_bodies(g[g["category"].notna()].copy())
+    keep[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "evidence", "value_type", "averaging", "year",
+          "basis", "source_url", "water_body", "intake", "water_body_lat", "water_body_lon", "geometry"]].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
 
     orig = g["value_type"].eq("original") & g["category"].notna()
     avg = g["value_type"].eq("average") & g["category"].notna()
