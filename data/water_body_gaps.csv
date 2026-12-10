@@ -253,8 +253,8 @@ NO_1119,NO,1119,Hå,18991.0,Surface water,places_no_communes.csv,,https://www.ss
 ES_15011,ES,15011,Boiro,18955.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15011)
 NO_1121,NO,1121,Time,18916.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 BE_41024,BE,41024,Haaltert,18900.0,Surface water,places_search_communes.csv,,https://vmm.vlaanderen.be/publicaties/strategisch-plan-waterbevoorrading-openbare-drinkwatervoorziening-2026-2032
-BE_46024,BE,46024,Stekene,18888.0,Surface water,places_search_communes.csv,,https://vmm.vlaanderen.be/publicaties/strategisch-plan-waterbevoorrading-openbare-drinkwatervoorziening-2026-2032
 BE_33029,BE,33029,Wervik,18888.0,Surface water,places_search_communes.csv,,https://vmm.vlaanderen.be/publicaties/strategisch-plan-waterbevoorrading-openbare-drinkwatervoorziening-2026-2032
+BE_46024,BE,46024,Stekene,18888.0,Surface water,places_search_communes.csv,,https://vmm.vlaanderen.be/publicaties/strategisch-plan-waterbevoorrading-openbare-drinkwatervoorziening-2026-2032
 ES_50272,ES,50272,Utebo,18856.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50272)
 ES_15082,ES,15082,Teo,18778.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15082)
 FI_992,FI,992,Äänekoski,18765.0,Surface water,places_fi_communes.csv,,https://api.ymparisto.fi/veeti/odata/
@@ -499,6 +499,7 @@ ES_15053,ES,15053,Muros,8399.0,Surface water,places_es_communes.csv,,https://sin
 IT_041014,IT,041014,Fermignano,8332.0,Mixed,places_search_communes.csv,San Silvestro (Fermignano),https://www.arpa.marche.it/images/pdf/pesaro/Libro-bianco-Pesaro-1.pdf
 NO_5029,NO,5029,Skaun,8325.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_15065,ES,15065,Padrón,8317.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15065)
+RO_130712,RO,130712,Brazi,8309.0,Surface water,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2026/06/Raport-jude_ean-calitate-apa-2025.docx
 BE_44064,BE,44064,Sint-Martens-Latem,8293.0,Surface water,places_search_communes.csv,Farys Ostend canal plant; purchases from Water-link and Vivaqua,https://vmm.vlaanderen.be/publicaties/strategisch-plan-waterbevoorrading-openbare-drinkwatervoorziening-2026-2032
 ES_39012,ES,39012,Cabezón de la Sal,8273.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39012)
 CH_CH0097,CH,CH0097,Rümlang,8233.0,Surface water,places_search_communes.csv,,https://gwf-wasser.ch/wasser/
@@ -543,8 +544,8 @@ ES_15092,ES,15092,Vimianzo,6925.0,Surface water,places_es_communes.csv,,https://
 BE_43014,BE,43014,Sint-Laureins,6913.0,Surface water,places_search_communes.csv,,https://vmm.vlaanderen.be/publicaties/strategisch-plan-waterbevoorrading-openbare-drinkwatervoorziening-2026-2032
 NO_3032,NO,3032,Gjerdrum,6890.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_25019,ES,25019,Almacelles,6875.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25019)
-CH_CH0743,CH,CH0743,Nidau,6872.0,Surface water,places_ch_communes.csv,,https://trinkwasser.ch/de/versorger/735/energie-service-biel-esb/3252
 ES_15087,ES,15087,Valdoviño,6872.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15087)
+CH_CH0743,CH,CH0743,Nidau,6872.0,Surface water,places_ch_communes.csv,,https://trinkwasser.ch/de/versorger/735/energie-service-biel-esb/3252
 NO_3053,NO,3053,Jevnaker,6852.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_13019,ES,13019,Argamasilla de Alba,6844.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 13019)
 IT_052009,IT,052009,Chianciano Terme,6843.0,Mixed,places_search_communes.csv,,https://nuoveacque.it/allegati/bilanci/bilancio-esercizio-integrato-05-05-2026-DEF.pdf
@@ -577,10 +578,12 @@ BE_45061,BE,45061,Wortegem-Petegem,6450.0,Surface water,places_search_communes.c
 ES_50219,ES,50219,"Puebla de Alfindén, La",6446.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50219)
 ES_05014,ES,05014,Arenas de San Pedro,6434.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5014)
 ES_34023,ES,34023,Venta de Baños,6399.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34023)
+RO_130614,RO,130614,Berceni,6383.0,Surface water,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2025/04/Raport-judetean-calitate-apa-2024.pdf
 BE_45064,BE,45064,Maarkedal,6368.0,Surface water,places_search_communes.csv,Farys Ostend canal plant; purchases from Water-link and Vivaqua,https://vmm.vlaanderen.be/publicaties/strategisch-plan-waterbevoorrading-openbare-drinkwatervoorziening-2026-2032
 CH_CH3024,CH,CH3024,Teufen (AR),6362.0,Mixed,places_ch_communes.csv,,https://trinkwasser.ch/de/versorger/1039/wasserversorgung-teufen/3492
 RO_114453,RO,114453,Sântana de Mureş,6331.0,Surface water,places_search_communes.csv,,https://aquaserv.ro/apa
 IT_051037,IT,051037,Subbiano,6328.0,Mixed,places_search_communes.csv,,https://nuoveacque.it/allegati/bilanci/bilancio-esercizio-integrato-05-05-2026-DEF.pdf
+RO_136107,RO,136107,Valea Doftanei,6306.0,Mixed,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2015/12/Raport-judetean-calitate-apa-2023-.pdf
 RO_114355,RO,114355,Cristeşti,6301.0,Surface water,places_search_communes.csv,,https://aquaserv.ro/apa
 NO_1837,NO,1837,Meløy,6288.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 CH_CH5861,CH,CH5861,Rolle,6249.0,Surface water,places_search_communes.csv,,https://sidere.ch/le-sidere
@@ -598,6 +601,7 @@ FI_834,FI,834,Tammela,6015.0,Bank filtration,places_fi_communes.csv,,https://api
 RO_118281,RO,118281,Oraş Miercurea Nirajului,6012.0,Surface water,places_search_communes.csv,,https://aquaserv.ro/apa
 ES_15004,ES,15004,Ares,5997.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15004)
 IT_051031,IT,051031,Poppi,5990.0,Mixed,places_search_communes.csv,,https://nuoveacque.it/allegati/bilanci/bilancio-esercizio-integrato-05-05-2026-DEF.pdf
+RO_131835,RO,131835,Gura Vitioarei,5955.0,Surface water,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2025/04/Raport-judetean-calitate-apa-2024.pdf
 NO_4214,NO,4214,Froland,5951.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 NO_1566,NO,1566,Surnadal,5920.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_15029,ES,15029,Coristanco,5878.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15029)
@@ -628,10 +632,12 @@ ES_27022,ES,27022,Guitiriz,5455.0,Surface water,places_es_communes.csv,,https://
 BE_37012,BE,37012,Ruiselede,5379.0,Surface water,places_search_communes.csv,Farys Ostend canal plant; purchases from Water-link and Vivaqua,https://vmm.vlaanderen.be/publicaties/strategisch-plan-waterbevoorrading-openbare-drinkwatervoorziening-2026-2032
 RO_119331,RO,119331,Oraş Sângeorgiu de Pădure,5372.0,Surface water,places_search_communes.csv,,https://aquaserv.ro/apa
 ES_15043,ES,15043,Malpica de Bergantiños,5332.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15043)
+RO_131577,RO,131577,Oraş Slănic,5322.0,Surface water,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2015/12/Raport-judetean-calitate-apa-2023-.pdf
 ES_47161,ES,47161,Simancas,5315.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 47161)
 ES_36027,ES,36027,Meaño,5314.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 36027)
 ES_47050,ES,47050,Cigales,5299.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 47050)
 IT_051006,IT,051006,Capolona,5280.0,Mixed,places_search_communes.csv,,https://nuoveacque.it/allegati/bilanci/bilancio-esercizio-integrato-05-05-2026-DEF.pdf
+RO_132896,RO,132896,Drajna,5273.0,Mixed,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2026/06/Raport-jude_ean-calitate-apa-2025.docx
 RO_5103,RO,5103,Jidvei,5254.0,Surface water,places_search_communes.csv,Sebeșel treatment plant,https://dspalba.ro/wp-content/uploads/2025/04/RAPORT-JUDETEAN-APA-2024.pdf
 ES_06006,ES,06006,Alburquerque,5245.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 6006)
 CH_CH5643,CH,CH5643,Préverenges,5239.0,Surface water,places_search_communes.csv,,https://www.lausanne.ch/vie-pratique/energies-et-eau/eau/qualite/reservoir-recherche.html
@@ -639,11 +645,12 @@ ES_15051,ES,15051,Mugardos,5226.0,Surface water,places_es_communes.csv,,https://
 ES_15016,ES,15016,Camariñas,5224.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15016)
 ES_27039,ES,27039,Outeiro de Rei,5216.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27039)
 CH_CH0009,CH,CH0009,Mettmenstetten,5200.0,Mixed,places_ch_communes.csv,,https://trinkwasser.ch/de/versorger/1419/wasserversorgungs-genossenschaft-rossau/1333
+RO_135789,RO,135789,Telega,5199.0,Surface water,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2015/12/Raport-judetean-calitate-apa-2023-.pdf
 IT_052026,IT,052026,Rapolano Terme,5180.0,Mixed,places_search_communes.csv,,https://www.fiora.it/azienda/acqua-e-territorio/qualita-dellacqua/
 NO_1517,NO,1517,Hareid,5175.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 NO_4644,NO,4644,Luster,5174.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
-CH_CH0197,CH,CH0197,Schwerzenbach,5170.0,Surface water,places_search_communes.csv,,http://www.schwerzenbach.ch/dienstleistungen/umwelt-und-bauen/wasserqualitaet/
 ES_15902,ES,15902,Oza-Cesuras,5170.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15902)
+CH_CH0197,CH,CH0197,Schwerzenbach,5170.0,Surface water,places_search_communes.csv,,http://www.schwerzenbach.ch/dienstleistungen/umwelt-und-bauen/wasserqualitaet/
 ES_37008,ES,37008,Alba de Tormes,5159.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37008)
 ES_36046,ES,36046,Ribadumia,5157.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 36046)
 ES_25050,ES,25050,Bellpuig,5151.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25050)
@@ -729,6 +736,7 @@ RO_117925,RO,117925,Livezeni,3892.0,Surface water,places_search_communes.csv,,ht
 NO_5047,NO,5047,Overhalla,3884.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_15020,ES,15020,Carnota,3854.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15020)
 RO_120487,RO,120487,Corunca,3837.0,Surface water,places_search_communes.csv,,https://aquaserv.ro/apa
+RO_134648,RO,134648,Poseşti,3813.0,Surface water,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2015/12/Raport-judetean-calitate-apa-2023-.pdf
 NO_3015,NO,3015,Skiptvet,3805.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_19105,ES,19105,Chiloeches,3797.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19105)
 ES_33023,ES,33023,"Franco, El",3780.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 33023)
@@ -745,6 +753,7 @@ CH_CH0116,CH,CH0116,Grüningen,3641.0,Surface water,places_ch_communes.csv,,http
 NO_4648,NO,4648,Bremanger,3629.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_13027,ES,13027,Calzada de Calatrava,3615.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 13027)
 CH_CH0101,CH,CH0101,Steinmaur,3609.0,Surface water,places_search_communes.csv,,https://gwf-wasser.ch/wasser/
+RO_131461,RO,131461,Dumbrăveşti,3601.0,Surface water,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2025/04/Raport-judetean-calitate-apa-2024.pdf
 NO_3013,NO,3013,Marker,3595.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_27058,ES,27058,"Saviñao, O",3589.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27058)
 ES_50204,ES,50204,Pedrola,3572.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50204)
@@ -757,8 +766,8 @@ NO_5419,NO,5419,Sørreisa,3464.0,Surface water,places_no_communes.csv,,https://w
 RO_109005,RO,109005,Strâmtura,3455.0,Surface water,places_search_communes.csv,am. Strâmtura,https://somes-tisa.rowater.ro/wp-content/uploads/2024/07/Sinteza-calitatii-CA-ABAST_2023.pdf
 ES_43060,ES,43060,Flix,3451.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43060)
 ES_22225,ES,22225,Tamarite de Litera,3449.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22225)
-ES_45061,ES,45061,Escalona,3441.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45061)
 ES_25034,ES,25034,Artesa de Segre,3441.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25034)
+ES_45061,ES,45061,Escalona,3441.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45061)
 ES_27014,ES,27014,"Corgo, O",3440.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27014)
 ES_22117,ES,22117,Graus,3434.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22117)
 ES_50235,ES,50235,San Mateo de Gállego,3415.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50235)
@@ -786,6 +795,7 @@ ES_14073,ES,14073,Villaviciosa de Córdoba,3191.0,Surface water,places_es_commun
 NO_4615,NO,4615,Fitjar,3189.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 CH_CH0088,CH,CH0088,Neerach,3175.0,Surface water,places_search_communes.csv,,https://gwf-wasser.ch/wasser/
 NO_5435,NO,5435,Nordkapp,3162.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
+RO_131988,RO,131988,Aluniş,3159.0,Surface water,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2026/06/Raport-jude_ean-calitate-apa-2025.docx
 ES_21058,ES,21058,Puebla de Guzmán,3154.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21058)
 ES_27050,ES,27050,Quiroga,3151.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27050)
 RO_108945,RO,108945,Săpânţa,3147.0,Surface water,places_search_communes.csv,capt. Comuna Săpânța,https://somes-tisa.rowater.ro/wp-content/uploads/2024/07/Sinteza-calitatii-CA-ABAST_2023.pdf
@@ -827,9 +837,9 @@ ES_21076,ES,21076,Villanueva de los Castillejos,2849.0,Surface water,places_es_c
 ES_10105,ES,10105,Jarandilla de la Vera,2843.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10105)
 NO_5411,NO,5411,Kvæfjord,2839.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_24209,ES,24209,Villafranca del Bierzo,2806.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 24209)
+NO_5424,NO,5424,Lyngen,2794.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_20039,ES,20039,Getaria,2794.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 20039)
 ES_26008,ES,26008,Aldeanueva de Ebro,2794.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 26008)
-NO_5424,NO,5424,Lyngen,2794.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_31019,ES,31019,Aoiz,2791.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31019)
 NO_1114,NO,1114,Bjerkreim,2787.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_31065,ES,31065,Caparroso,2784.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31065)
@@ -883,8 +893,8 @@ ES_23045,ES,23045,Huesa,2475.0,Surface water,places_es_communes.csv,,https://sin
 NO_1514,NO,1514,Sande,2461.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 RO_116867,RO,116867,Găleşti,2459.0,Surface water,places_search_communes.csv,,https://aquaserv.ro/apa
 ES_10113,ES,10113,Madroñera,2446.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10113)
-NO_3052,NO,3052,Nore og Uvdal,2439.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_31249,ES,31249,Valtierra,2439.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31249)
+NO_3052,NO,3052,Nore og Uvdal,2439.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_17039,ES,17039,Camprodon,2435.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17039)
 NO_4211,NO,4211,Gjerstad,2428.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_24015,ES,24015,Benavides,2426.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 24015)
@@ -898,8 +908,8 @@ ES_25048,ES,25048,Bell-lloc d'Urgell,2329.0,Surface water,places_es_communes.csv
 ES_21023,ES,21023,"Cerro de Andévalo, El",2320.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21023)
 ES_31032,ES,31032,Arguedas,2310.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31032)
 ES_05021,ES,05021,"Barco de Ávila, El",2298.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5021)
-ES_27001,ES,27001,Abadín,2297.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27001)
 NO_4635,NO,4635,Gulen,2297.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
+ES_27001,ES,27001,Abadín,2297.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27001)
 NO_1822,NO,1822,Leirfjord,2294.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 FI_918,FI,918,Vehmaa,2293.0,Surface water,places_fi_communes.csv,,https://api.ymparisto.fi/veeti/odata/
 ES_50165,ES,50165,Mequinenza,2292.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50165)
@@ -907,6 +917,7 @@ ES_46058,ES,46058,Benifairó de les Valls,2268.0,Surface water,places_es_commune
 ES_08246,ES,08246,Santa Eugènia de Berga,2259.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8246)
 ES_25052,ES,25052,Bellvís,2258.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25052)
 ES_31057,ES,31057,Buñuel,2238.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31057)
+RO_135618,RO,135618,Ştefeşti,2236.0,Surface water,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2026/06/Raport-jude_ean-calitate-apa-2025.docx
 RO_107154,RO,107154,Băiuţ,2231.0,Surface water,places_search_communes.csv,izvorul Alb Negru,https://somes-tisa.rowater.ro/wp-content/uploads/2024/07/Sinteza-calitatii-CA-ABAST_2023.pdf
 ES_27048,ES,27048,"Pontenova, A",2207.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27048)
 ES_25158,ES,25158,"Palau d'Anglesola, El",2205.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25158)
@@ -921,20 +932,20 @@ ES_39006,ES,39006,Arnuero,2144.0,Surface water,places_es_communes.csv,,https://s
 ES_25029,ES,25029,Arbeca,2141.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25029)
 ES_05187,ES,05187,Piedralaves,2136.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5187)
 ES_05163,ES,05163,Navaluenga,2135.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5163)
-ES_39011,ES,39011,Bareyo,2129.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39011)
 ES_27027,ES,27027,Lourenzá,2129.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27027)
+ES_39011,ES,39011,Bareyo,2129.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39011)
 ES_27009,ES,27009,Carballedo,2123.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27009)
 NO_4212,NO,4212,Vegårshei,2097.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_31105,ES,31105,Fitero,2081.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31105)
-IT_051011,IT,051011,Castiglion Fibocchi,2080.0,Mixed,places_search_communes.csv,,https://nuoveacque.it/allegati/bilanci/bilancio-esercizio-integrato-05-05-2026-DEF.pdf
 ES_39041,ES,39041,Mazcuerras,2080.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39041)
+IT_051011,IT,051011,Castiglion Fibocchi,2080.0,Mixed,places_search_communes.csv,,https://nuoveacque.it/allegati/bilanci/bilancio-esercizio-integrato-05-05-2026-DEF.pdf
 ES_24170,ES,24170,Torre del Bierzo,2079.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 24170)
 BE_34043,BE,34043,Spiere-Helkijn,2077.0,Surface water,places_search_communes.csv,,https://vmm.vlaanderen.be/publicaties/strategisch-plan-waterbevoorrading-openbare-drinkwatervoorziening-2026-2032
 NO_5426,NO,5426,Gáivuotna - Kåfjord - Kaivuono,2071.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 NO_5041,NO,5041,Snåase - Snåsa,2063.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_50152,ES,50152,Maella,2062.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50152)
-IT_041027,IT,041027,Mombaroccio,2056.0,Mixed,places_search_communes.csv,S. Lazzaro (Fossombrone),https://www.arpa.marche.it/images/pdf/pesaro/Libro-bianco-Pesaro-3.pdf
 ES_20016,ES,20016,Aia,2056.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 20016)
+IT_041027,IT,041027,Mombaroccio,2056.0,Mixed,places_search_communes.csv,S. Lazzaro (Fossombrone),https://www.arpa.marche.it/images/pdf/pesaro/Libro-bianco-Pesaro-3.pdf
 ES_31064,ES,31064,Cadreita,2045.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31064)
 NO_1851,NO,1851,Lødingen,2034.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 NO_5404,NO,5404,Vardø,2029.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
@@ -1010,8 +1021,8 @@ ES_22060,ES,22060,Binaced,1597.0,Surface water,places_es_communes.csv,,https://s
 RO_6930,RO,6930,Roşia de Secaş,1592.0,Surface water,places_search_communes.csv,Sebeșel treatment plant,https://dspalba.ro/wp-content/uploads/2025/04/RAPORT-JUDETEAN-APA-2024.pdf
 IT_052027,IT,052027,San Casciano dei Bagni,1571.0,Mixed,places_search_communes.csv,,https://www.fiora.it/azienda/acqua-e-territorio/qualita-dellacqua/
 NO_3426,NO,3426,Tolga,1562.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
-ES_09211,ES,09211,Melgar de Fernamental,1553.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 9211)
 ES_37170,ES,37170,Ledesma,1553.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37170)
+ES_09211,ES,09211,Melgar de Fernamental,1553.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 9211)
 ES_25113,ES,25113,Ivars d'Urgell,1553.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25113)
 ES_19245,ES,19245,Sacedón,1530.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19245)
 RO_116171,RO,116171,Coroisânmărtin,1526.0,Surface water,places_search_communes.csv,,https://aquaserv.ro/apa
@@ -1060,12 +1071,12 @@ NO_4637,NO,4637,Hyllestad,1328.0,Surface water,places_no_communes.csv,,https://w
 NO_3012,NO,3012,Aremark,1325.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_32022,ES,32022,Castrelo de Miño,1321.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 32022)
 IT_041025,IT,041025,Mercatello sul Metauro,1314.0,Mixed,places_search_communes.csv,Pian Marzolino (Mercatello sul Metauro),https://www.arpa.marche.it/images/pdf/pesaro/Libro-bianco-Pesaro-3.pdf
-ES_19021,ES,19021,Almoguera,1307.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19021)
 ES_22052,ES,22052,Belver de Cinca,1307.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22052)
+ES_19021,ES,19021,Almoguera,1307.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19021)
 RO_120343,RO,120343,Zagăr,1300.0,Surface water,places_search_communes.csv,,https://aquaserv.ro/apa
 ES_39022,ES,39022,Cillorigo de Liébana,1299.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39022)
-ES_50230,ES,50230,Sádaba,1294.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50230)
 ES_50203,ES,50203,Pastriz,1294.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50203)
+ES_50230,ES,50230,Sádaba,1294.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50230)
 NO_5438,NO,5438,Lebesby,1290.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_22234,ES,22234,Torrente de Cinca,1279.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22234)
 ES_45055,ES,45055,Cuerva,1277.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45055)
@@ -1079,9 +1090,9 @@ ES_15018,ES,15018,"Capela, A",1242.0,Surface water,places_es_communes.csv,,https
 ES_50107,ES,50107,Figueruelas,1239.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50107)
 ES_05041,ES,05041,Burgohondo,1231.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5041)
 IT_051035,IT,051035,Sestino,1230.0,Mixed,places_search_communes.csv,,https://nuoveacque.it/allegati/bilanci/bilancio-esercizio-integrato-05-05-2026-DEF.pdf
-NO_5434,NO,5434,Måsøy,1225.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
-ES_37240,ES,37240,Pelabravo,1225.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37240)
 ES_25047,ES,25047,Bellcaire d'Urgell,1225.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25047)
+ES_37240,ES,37240,Pelabravo,1225.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37240)
+NO_5434,NO,5434,Måsøy,1225.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_27055,ES,27055,Samos,1222.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27055)
 ES_34022,ES,34022,Baltanás,1219.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34022)
 NO_1836,NO,1836,Rødøy,1213.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
@@ -1102,13 +1113,13 @@ ES_10198,ES,10198,Valdefuentes,1147.0,Surface water,places_es_communes.csv,,http
 CH_CH5521,CH,CH5521,Etagnières,1144.0,Surface water,places_search_communes.csv,,https://www.lausanne.ch/vie-pratique/energies-et-eau/eau/qualite/reservoir-recherche.html
 ES_13068,ES,13068,Puebla de Don Rodrigo,1141.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 13068)
 ES_49065,ES,49065,Fermoselle,1136.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49065)
-NO_5439,NO,5439,Gamvik,1132.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_50137,ES,50137,Leciñena,1132.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50137)
+NO_5439,NO,5439,Gamvik,1132.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_26103,ES,26103,Nalda,1127.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 26103)
 ES_22007,ES,22007,Albalate de Cinca,1125.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22007)
 ES_50240,ES,50240,Sástago,1122.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50240)
-ES_09274,ES,09274,Pradoluengo,1120.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 9274)
 ES_50101,ES,50101,Escatrón,1120.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50101)
+ES_09274,ES,09274,Pradoluengo,1120.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 9274)
 ES_25912,ES,25912,Gimenells i el Pla de la Font,1118.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25912)
 ES_43125,ES,43125,Riba-roja d'Ebre,1117.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43125)
 ES_27061,ES,27061,Trabada,1114.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27061)
@@ -1122,16 +1133,16 @@ ES_45182,ES,45182,"Ventas con Peña Aguilera, Las",1084.0,Surface water,places_e
 NO_5420,NO,5420,Dyrøy,1083.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_15081,ES,15081,"Somozas, As",1076.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15081)
 ES_32014,ES,32014,"Bola, A",1075.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 32014)
-ES_10186,ES,10186,Torrecillas de la Tiesa,1075.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10186)
 ES_15025,ES,15025,Cerdido,1075.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 15025)
+ES_10186,ES,10186,Torrecillas de la Tiesa,1075.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10186)
 ES_21068,ES,21068,Santa Bárbara de Casa,1055.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21068)
 BE_33016,BE,33016,Mesen,1051.0,Surface water,places_search_communes.csv,,https://vmm.vlaanderen.be/publicaties/strategisch-plan-waterbevoorrading-openbare-drinkwatervoorziening-2026-2032
 ES_39084,ES,39084,Solórzano,1048.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39084)
 CH_CH4182,CH,CH4182,Wölflinswil,1042.0,Mixed,places_ch_communes.csv,,https://trinkwasser.ch/de/versorger/1206/wasserverband-oberhof-wolflinswil/2058
 NO_5415,NO,5415,Loabák - Lavangen,1034.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_47129,ES,47129,Quintanilla de Onésimo,1031.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 47129)
-ES_10045,ES,10045,Cañaveral,1024.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10045)
 ES_34098,ES,34098,Magaz de Pisuerga,1024.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34098)
+ES_10045,ES,10045,Cañaveral,1024.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10045)
 ES_01008,ES,01008,Arratzua-Ubarrundia,1017.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 1008)
 NO_1874,NO,1874,Moskenes,1015.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 IT_051003,IT,051003,Badia Tedalda,1009.0,Mixed,places_search_communes.csv,,https://nuoveacque.it/allegati/bilanci/bilancio-esercizio-integrato-05-05-2026-DEF.pdf
@@ -1145,8 +1156,8 @@ CH_CH5473,CH,CH5473,Boussens,991.0,Surface water,places_search_communes.csv,,htt
 ES_13010,ES,13010,Alhambra,989.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 13010)
 ES_27038,ES,27038,Ourol,984.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 27038)
 IT_051038,IT,051038,Talla,981.0,Mixed,places_search_communes.csv,,https://nuoveacque.it/allegati/bilanci/bilancio-esercizio-integrato-05-05-2026-DEF.pdf
-RO_3761,RO,3761,Cenade,979.0,Surface water,places_search_communes.csv,Sebeșel treatment plant,https://dspalba.ro/wp-content/uploads/2025/04/RAPORT-JUDETEAN-APA-2024.pdf
 CH_CH3603,CH,CH3603,Vals,979.0,Surface water,places_ch_communes.csv,,https://trinkwasser.ch/de/versorger/1312/zweckverband-wasserversorgung-region-kreuzlingen/3450
+RO_3761,RO,3761,Cenade,979.0,Surface water,places_search_communes.csv,Sebeșel treatment plant,https://dspalba.ro/wp-content/uploads/2025/04/RAPORT-JUDETEAN-APA-2024.pdf
 ES_25070,ES,25070,Castellserà,976.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25070)
 ES_50059,ES,50059,Bujaraloz,975.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50059)
 ES_39058,ES,39058,Rasines,971.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39058)
@@ -1160,6 +1171,7 @@ FI_304,FI,304,Kustavi,949.0,Surface water,places_fi_communes.csv,,https://api.ym
 ES_10142,ES,10142,Perales del Puerto,943.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10142)
 ES_17030,ES,17030,Cabanes,941.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17030)
 ES_22226,ES,22226,Tardienta,938.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22226)
+RO_132841,RO,132841,Cosminele,936.0,Surface water,places_search_communes.csv,,https://www.dspph.ro/wp-content/uploads/2025/04/Raport-judetean-calitate-apa-2024.pdf
 ES_25133,ES,25133,Maials,926.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25133)
 ES_39092,ES,39092,Valdeolea,922.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39092)
 IT_009044,IT,009044,Orco Feglino,919.0,Surface water,places_search_communes.csv,,https://ato.provincia.savona.it/sites/default/files/allegati/pagina/VOLUME%202%20PDA%20ATO%20CO%201.pdf
@@ -1185,13 +1197,13 @@ ES_21003,ES,21003,"Almendro, El",835.0,Surface water,places_es_communes.csv,,htt
 ES_34232,ES,34232,Villarramiel,833.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34232)
 ES_25225,ES,25225,Tornabous,826.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25225)
 ES_45083,ES,45083,Layos,810.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45083)
-ES_25062,ES,25062,Camarasa,807.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25062)
 ES_05182,ES,05182,Pedro Bernardo,807.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5182)
+ES_25062,ES,25062,Camarasa,807.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25062)
 NO_4636,NO,4636,Solund,802.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_22228,ES,22228,Tierz,800.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22228)
 ES_10178,ES,10178,Talaván,796.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10178)
-ES_20003,ES,20003,Aizarnazabal,795.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 20003)
 ES_22903,ES,22903,San Miguel del Cinca,795.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22903)
+ES_20003,ES,20003,Aizarnazabal,795.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 20003)
 ES_17074,ES,17074,Fortià,793.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17074)
 ES_25134,ES,25134,Menàrguens,789.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25134)
 ES_44068,ES,44068,Castelserás,789.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 44068)
@@ -1199,13 +1211,13 @@ CH_CH5853,CH,CH5853,Bursins,783.0,Surface water,places_search_communes.csv,,http
 ES_31009,ES,31009,Aibar,782.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31009)
 ES_25093,ES,25093,Fondarella,781.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25093)
 ES_25004,ES,25004,"Alamús, Els",773.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25004)
-ES_10192,ES,10192,Torremocha,770.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10192)
 ES_10181,ES,10181,Tejeda de Tiétar,770.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10181)
+ES_10192,ES,10192,Torremocha,770.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10192)
 ES_05161,ES,05161,Navalperal de Pinares,765.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5161)
 ES_39029,ES,39029,Escalante,762.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39029)
 ES_34029,ES,34029,Becerril de Campos,762.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34029)
-ES_17230,ES,17230,Vila-sacra,761.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17230)
 ES_25252,ES,25252,Vila-sana,761.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25252)
+ES_17230,ES,17230,Vila-sacra,761.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17230)
 ES_25205,ES,25205,Sidamon,755.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25205)
 ES_08055,ES,08055,Castellcir,753.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8055)
 ES_10172,ES,10172,Santibáñez el Bajo,748.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10172)
@@ -1217,38 +1229,38 @@ RO_120174,RO,120174,Veţca,741.0,Surface water,places_search_communes.csv,,https
 ES_29060,ES,29060,Igualeja,740.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 29060)
 ES_31164,ES,31164,Mélida,733.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31164)
 ES_21019,ES,21019,Campofrío,731.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21019)
-ES_17102,ES,17102,Maçanet de Cabrenys,729.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17102)
 ES_33043,ES,33043,Onís,729.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 33043)
+ES_17102,ES,17102,Maçanet de Cabrenys,729.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17102)
 ES_45151,ES,45151,San Martín de Montalbán,725.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45151)
 ES_39096,ES,39096,Vega de Liébana,718.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39096)
 ES_21015,ES,21015,Cabezas Rubias,716.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21015)
 ES_17035,ES,17035,Camós,711.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17035)
 ES_22222,ES,22222,Siétamo,710.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22222)
-IT_090060,IT,090060,Putifigari,709.0,Surface water,places_search_communes.csv,Temo treatment plant,https://www.abbanoa.it/Notizie/Notizie/PUTIFIGARI-COMPLETAMENTO-DEI-COLLEGAMENTI-PER-LA-NUOVA-RETE-IDRICA
 ES_50151,ES,50151,Luna,709.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50151)
+IT_090060,IT,090060,Putifigari,709.0,Surface water,places_search_communes.csv,Temo treatment plant,https://www.abbanoa.it/Notizie/Notizie/PUTIFIGARI-COMPLETAMENTO-DEI-COLLEGAMENTI-PER-LA-NUOVA-RETE-IDRICA
 ES_18183,ES,18183,Válor,705.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 18183)
 ES_08116,ES,08116,"Masies de Roda, Les",704.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8116)
 ES_09246,ES,09246,Palacios de la Sierra,702.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 9246)
 ES_45172,ES,45172,Torrico,696.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45172)
-ES_22172,ES,22172,Peñalba,692.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22172)
 ES_25068,ES,25068,Castellnou de Seana,692.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25068)
+ES_22172,ES,22172,Peñalba,692.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22172)
 ES_22022,ES,22022,Almunia de San Juan,689.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22022)
-ES_50241,ES,50241,Sabiñán,686.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50241)
 ES_22009,ES,22009,Albelda,686.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22009)
+ES_50241,ES,50241,Sabiñán,686.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50241)
 ES_10007,ES,10007,Albalá,681.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10007)
 ES_31178,ES,31178,Murillo el Cuende,673.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31178)
-ES_22167,ES,22167,Osso de Cinca,671.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22167)
 ES_39010,ES,39010,Bárcena de Pie de Concha,671.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39010)
+ES_22167,ES,22167,Osso de Cinca,671.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22167)
 ES_25168,ES,25168,"Poal, El",667.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25168)
 ES_31179,ES,31179,Murillo el Fruto,665.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31179)
 ES_31240,ES,31240,Urdiain,664.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31240)
 ES_25183,ES,25183,Rialp,658.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25183)
-ES_08129,ES,08129,Muntanyola,655.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8129)
 ES_25138,ES,25138,Montgai,655.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25138)
+ES_08129,ES,08129,Muntanyola,655.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8129)
 ES_10202,ES,10202,Valdeobispo,654.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10202)
 ES_21066,ES,21066,San Silvestre de Guzmán,653.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21066)
-ES_46052,ES,46052,Benavites,653.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 46052)
 ES_34237,ES,34237,Villaumbrales,653.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34237)
+ES_46052,ES,46052,Benavites,653.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 46052)
 ES_22099,ES,22099,Esplús,649.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22099)
 ES_25902,ES,25902,Sant Martí de Riucorb,649.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25902)
 ES_10185,ES,10185,Torrecilla de los Ángeles,648.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10185)
@@ -1264,42 +1276,42 @@ ES_17005,ES,17005,"Far d'Empordà, El",619.0,Surface water,places_es_communes.cs
 ES_08212,ES,08212,Sant Feliu Sasserra,617.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8212)
 ES_32066,ES,32066,Quintela de Leirado,614.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 32066)
 ES_31045,ES,31045,Barásoain,613.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31045)
-ES_10012,ES,10012,Aldea del Cano,610.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10012)
 ES_45152,ES,45152,San Martín de Pusa,610.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45152)
+ES_10012,ES,10012,Aldea del Cano,610.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10012)
 ES_49135,ES,49135,Muelas del Pan,607.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49135)
 ES_50123,ES,50123,Grisén,605.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50123)
 ES_47157,ES,47157,Sardón de Duero,602.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 47157)
 ES_25131,ES,25131,Massalcoreig,599.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25131)
 ES_25139,ES,25139,Montellà i Martinet,596.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25139)
 ES_33071,ES,33071,Taramundi,592.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 33071)
-ES_44241,ES,44241,Valdealgorfa,589.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 44241)
 ES_39033,ES,39033,Herrerías,589.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39033)
-ES_10005,ES,10005,Aceituna,587.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10005)
+ES_44241,ES,44241,Valdealgorfa,589.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 44241)
 ES_25244,ES,25244,Vilagrassa,587.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25244)
+ES_10005,ES,10005,Aceituna,587.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10005)
 ES_39013,ES,39013,Cabezón de Liébana,580.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39013)
-ES_22174,ES,22174,Peralta de Alcofea,576.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22174)
 ES_05082,ES,05082,Gavilanes,576.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5082)
+ES_22174,ES,22174,Peralta de Alcofea,576.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22174)
 ES_22150,ES,22150,Loporzano,574.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22150)
 ES_18117,ES,18117,Lanteira,571.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 18117)
 ES_22205,ES,22205,San Esteban de Litera,570.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22205)
 ES_10011,ES,10011,Aldeacentenera,568.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10011)
 ES_50206,ES,50206,Perdiguera,567.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50206)
 ES_50201,ES,50201,Paracuellos de Jiloca,567.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50201)
-ES_10194,ES,10194,Torrequemada,566.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10194)
 ES_19124,ES,19124,Fuentenovilla,566.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19124)
+ES_10194,ES,10194,Torrequemada,566.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10194)
 ES_13902,ES,13902,Ruidera,563.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 13902)
 ES_43102,ES,43102,Paüls,563.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43102)
 ES_04067,ES,04067,Ohanes,561.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 4067)
 ES_10003,ES,10003,Acebo,560.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10003)
 NO_5052,NO,5052,Leka,557.0,Mixed,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
-ES_10056,ES,10056,Casas de Millán,556.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10056)
 ES_02080,ES,02080,Villapalacios,556.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 2080)
+ES_10056,ES,10056,Casas de Millán,556.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10056)
 ES_50022,ES,50022,"Almolda, La",555.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50022)
 ES_25245,ES,25245,Vilaller,554.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25245)
 ES_10190,ES,10190,Torrejón el Rubio,550.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10190)
 NO_4633,NO,4633,Fedje,548.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
-ES_45179,ES,45179,Valdeverdeja,547.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45179)
 ES_08151,ES,08151,Oristà,547.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8151)
+ES_45179,ES,45179,Valdeverdeja,547.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45179)
 ES_10102,ES,10102,Ibahernando,540.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10102)
 ES_17091,ES,17091,Llanars,535.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17091)
 ES_49264,ES,49264,Villar del Buey,535.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49264)
@@ -1312,12 +1324,12 @@ ES_21037,ES,21037,"Granado, El",517.0,Surface water,places_es_communes.csv,,http
 NO_1144,NO,1144,Kvitsøy,517.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_43003,ES,43003,"Albiol, L'",515.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43003)
 ES_10090,ES,10090,Guijo de Granadilla,514.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10090)
-ES_49152,ES,49152,Pereruela,514.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49152)
 ES_05066,ES,05066,Cuevas del Valle,514.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5066)
+ES_49152,ES,49152,Pereruela,514.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49152)
 ES_45030,ES,45030,Calzada de Oropesa,513.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45030)
 ES_45049,ES,45049,Cervera de los Montes,504.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45049)
-ES_44147,ES,44147,Mazaleón,503.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 44147)
 ES_31114,ES,31114,Garínoain,503.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31114)
+ES_44147,ES,44147,Mazaleón,503.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 44147)
 ES_50092,ES,50092,Chiprana,503.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50092)
 ES_26023,ES,26023,Badarán,502.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 26023)
 NO_1856,NO,1856,Røst,498.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
@@ -1330,17 +1342,17 @@ ES_50064,ES,50064,Cabañas de Ebro,487.0,Surface water,places_es_communes.csv,,h
 ES_05227,ES,05227,Santa María del Tiétar,484.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5227)
 ES_22245,ES,22245,Velilla de Cinca,480.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22245)
 ES_19007,ES,19007,Albares,479.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19007)
-ES_29904,ES,29904,Serrato,473.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 29904)
-CH_CH5426,CH,CH5426,Bougy-Villars,473.0,Surface water,places_search_communes.csv,,https://sidere.ch/le-sidere
 CH_CH5852,CH,CH5852,Bursinel,473.0,Surface water,places_search_communes.csv,,https://sidere.ch/le-sidere
+CH_CH5426,CH,CH5426,Bougy-Villars,473.0,Surface water,places_search_communes.csv,,https://sidere.ch/le-sidere
+ES_29904,ES,29904,Serrato,473.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 29904)
 ES_10211,ES,10211,Villanueva de la Sierra,470.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10211)
 ES_19327,ES,19327,Yebra,465.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19327)
 ES_10040,ES,10040,Calzadilla,464.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10040)
 CH_CH5645,CH,CH5645,Romanel-sur-Morges,463.0,Surface water,places_search_communes.csv,,https://www.lausanne.ch/vie-pratique/energies-et-eau/eau/qualite/reservoir-recherche.html
-NO_1816,NO,1816,Vevelstad,462.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_37297,ES,37297,Santibáñez de Béjar,462.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37297)
-ES_02070,ES,02070,Salobre,461.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 2070)
+NO_1816,NO,1816,Vevelstad,462.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 NO_5043,NO,5043,Raarvihke - Røyrvik,461.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
+ES_02070,ES,02070,Salobre,461.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 2070)
 ES_10207,ES,10207,Villa del Campo,456.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10207)
 ES_19211,ES,19211,Pareja,455.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19211)
 ES_22023,ES,22023,Almuniente,454.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22023)
@@ -1350,11 +1362,11 @@ ES_37175,ES,37175,Machacón,446.0,Surface water,places_es_communes.csv,,https://
 ES_25164,ES,25164,Penelles,443.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25164)
 ES_43018,ES,43018,Arnes,441.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43018)
 ES_47179,ES,47179,Valbuena de Duero,436.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 47179)
+ES_45063,ES,45063,Espinoso del Rey,435.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45063)
 NO_1835,NO,1835,Træna,435.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
 ES_10152,ES,10152,Pozuelo de Zarzón,435.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10152)
-ES_45063,ES,45063,Espinoso del Rey,435.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45063)
-ES_33062,ES,33062,Santa Eulalia de Oscos,434.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 33062)
 ES_47116,ES,47116,Pesquera de Duero,434.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 47116)
+ES_33062,ES,33062,Santa Eulalia de Oscos,434.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 33062)
 ES_50296,ES,50296,"Zaida, La",432.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50296)
 ES_31130,ES,31130,Iturmendi,431.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31130)
 ES_05189,ES,05189,Poyales del Hoyo,428.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5189)
@@ -1371,15 +1383,15 @@ ES_49247,ES,49247,Villalcampo,405.0,Surface water,places_es_communes.csv,,https:
 ES_45103,ES,45103,Mohedas de la Jara,399.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45103)
 ES_22909,ES,22909,Vencillón,399.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22909)
 ES_43029,ES,43029,Blancafort,398.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43029)
-ES_26165,ES,26165,Viguera,397.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 26165)
 ES_39086,ES,39086,"Tojos, Los",397.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39086)
+ES_26165,ES,26165,Viguera,397.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 26165)
 ES_10137,ES,10137,Palomero,396.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10137)
 ES_22115,ES,22115,"Grado, El",393.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22115)
 ES_31217,ES,31217,San Martín de Unx,393.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31217)
-ES_25176,ES,25176,Preixana,391.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25176)
-ES_10098,ES,10098,Hinojal,391.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10098)
-ES_29057,ES,29057,Genalguacil,391.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 29057)
 ES_22187,ES,22187,"Puebla de Castro, La",391.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22187)
+ES_10098,ES,10098,Hinojal,391.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10098)
+ES_25176,ES,25176,Preixana,391.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25176)
+ES_29057,ES,29057,Genalguacil,391.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 29057)
 ES_50170,ES,50170,Monegrillo,389.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50170)
 ES_17224,ES,17224,Vilallonga de Ter,386.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17224)
 ES_21075,ES,21075,Villanueva de las Cruces,385.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21075)
@@ -1387,11 +1399,11 @@ ES_50105,ES,50105,Fayón,382.0,Surface water,places_es_communes.csv,,https://sin
 ES_21065,ES,21065,Sanlúcar de Guadiana,380.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21065)
 ES_50104,ES,50104,Farlete,378.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50104)
 ES_21028,ES,21028,Cumbres de San Bartolomé,374.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21028)
-ES_22018,ES,22018,Alcubierre,372.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22018)
 ES_14020,ES,14020,Conquista,372.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 14020)
-ES_50157,ES,50157,Malón,371.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50157)
-ES_10129,ES,10129,Morcillo,371.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10129)
+ES_22018,ES,22018,Alcubierre,372.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22018)
 ES_05105,ES,05105,Hoyos del Espino,371.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5105)
+ES_10129,ES,10129,Morcillo,371.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10129)
+ES_50157,ES,50157,Malón,371.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50157)
 ES_19036,ES,19036,Aranzueque,370.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19036)
 ES_22027,ES,22027,Angüés,370.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22027)
 ES_47212,ES,47212,Villalba de los Alcores,370.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 47212)
@@ -1402,25 +1414,25 @@ ES_19107,ES,19107,Driebes,361.0,Surface water,places_es_communes.csv,,https://si
 ES_34088,ES,34088,Husillos,358.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34088)
 ES_25079,ES,25079,Cubells,357.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25079)
 ES_50100,ES,50100,Erla,356.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50100)
-CH_CH5863,CH,CH5863,Vinzel,355.0,Surface water,places_search_communes.csv,,https://sidere.ch/le-sidere
 ES_34238,ES,34238,Villaviudas,355.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34238)
+CH_CH5863,CH,CH5863,Vinzel,355.0,Surface water,places_search_communes.csv,,https://sidere.ch/le-sidere
 ES_31044,ES,31044,Bakaiku,353.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31044)
 ES_49136,ES,49136,Muga de Sayago,350.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49136)
 ES_22905,ES,22905,Lupiñén-Ortilla,348.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22905)
 ES_17107,ES,17107,Molló,347.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17107)
 ES_48076,ES,48076,Sukarrieta,347.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 48076)
-ES_45155,ES,45155,Santa Ana de Pusa,346.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45155)
 ES_45174,ES,45174,Totanés,346.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45174)
-ES_22082,ES,22082,Castejón del Puente,345.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22082)
+ES_45155,ES,45155,Santa Ana de Pusa,346.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45155)
 ES_31207,ES,31207,Pueyo,345.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31207)
+ES_22082,ES,22082,Castejón del Puente,345.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22082)
 ES_49194,ES,49194,San Pedro de la Nave-Almendra,342.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49194)
 ES_43110,ES,43110,"Pobla de Massaluca, La",341.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43110)
-ES_22015,ES,22015,Alcalá del Obispo,337.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22015)
 ES_39072,ES,39072,San Roque de Riomiera,337.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39072)
+ES_22015,ES,22015,Alcalá del Obispo,337.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22015)
 ES_32080,ES,32080,"Teixeira, A",336.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 32080)
 ES_09309,ES,09309,Regumiel de la Sierra,336.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 9309)
-ES_43099,ES,43099,"Palma d'Ebre, La",334.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43099)
 ES_25212,ES,25212,Sunyer,334.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25212)
+ES_43099,ES,43099,"Palma d'Ebre, La",334.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43099)
 ES_22089,ES,22089,Castillonroy,333.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22089)
 ES_05262,ES,05262,Villarejo del Valle,332.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5262)
 ES_08275,ES,08275,Tavèrnoles,329.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8275)
@@ -1430,29 +1442,29 @@ ES_45130,ES,45130,Parrillas,325.0,Surface water,places_es_communes.csv,,https://
 ES_26054,ES,26054,Cornago,322.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 26054)
 ES_22035,ES,22035,Arén,318.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22035)
 ES_44080,ES,44080,"Codoñera, La",317.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 44080)
-ES_39093,ES,39093,Valdeprado del Río,316.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39093)
 ES_31155,ES,31155,Liédena,316.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31155)
+ES_39093,ES,39093,Valdeprado del Río,316.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39093)
 ES_17084,ES,17084,Isòvol,314.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17084)
 ES_08303,ES,08303,Vilanova de Sau,314.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8303)
 ES_21012,ES,21012,Berrocal,312.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21012)
 ES_25020,ES,25020,Almatret,310.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25020)
 ES_22201,ES,22201,Salas Altas,309.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22201)
-ES_22013,ES,22013,Alberuela de Tubo,306.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22013)
 ES_45073,ES,45073,Herreruela de Oropesa,306.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45073)
+ES_22013,ES,22013,Alberuela de Tubo,306.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22013)
 ES_22200,ES,22200,Sahún,302.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22200)
 ES_37339,ES,37339,Valero,302.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37339)
 ES_25014,ES,25014,Alfés,301.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25014)
 ES_25903,ES,25903,"Guingueta d'Àneu, La",300.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25903)
-ES_10013,ES,10013,"Aldea del Obispo, La",299.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10013)
 ES_19121,ES,19121,Fuentelencina,299.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19121)
+ES_10013,ES,10013,"Aldea del Obispo, La",299.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10013)
 ES_50043,ES,50043,Bárboles,297.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50043)
 ES_50192,ES,50192,Nuévalos,297.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50192)
-ES_25146,ES,25146,Navès,293.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25146)
 ES_37098,ES,37098,Cepeda,293.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37098)
+ES_25146,ES,25146,Navès,293.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25146)
 ES_22195,ES,22195,Quicena,291.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22195)
 ES_31261,ES,31261,Yesa,288.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31261)
-ES_37164,ES,37164,Huerta,287.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37164)
 ES_25216,ES,25216,Talavera,287.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25216)
+ES_37164,ES,37164,Huerta,287.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37164)
 ES_50244,ES,50244,Sierra de Luna,285.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50244)
 ES_49126,ES,49126,Moraleja de Sayago,283.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49126)
 ES_05100,ES,05100,"Hornillo, El",281.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5100)
@@ -1461,8 +1473,8 @@ ES_50234,ES,50234,San Martín de la Virgen de Moncayo,276.0,Surface water,places
 ES_08026,ES,08026,"Brull, El",275.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8026)
 ES_45005,ES,45005,Alcañizo,274.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45005)
 ES_05184,ES,05184,Peguerinos,273.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5184)
-ES_37177,ES,37177,"Maíllo, El",271.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37177)
 ES_08109,ES,08109,Lluçà,271.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8109)
+ES_37177,ES,37177,"Maíllo, El",271.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37177)
 ES_19176,ES,19176,Mazuecos,270.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19176)
 ES_39034,ES,39034,Lamasón,268.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39034)
 ES_19161,ES,19161,Lupiana,268.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19161)
@@ -1471,44 +1483,44 @@ ES_25180,ES,25180,Puiggròs,265.0,Surface water,places_es_communes.csv,,https://
 ES_48051,ES,48051,Lanestosa,261.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 48051)
 ES_22160,ES,22160,Naval,261.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22160)
 ES_49124,ES,49124,Moral de Sayago,259.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49124)
-ES_06017,ES,06017,Baterno,258.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 6017)
 ES_08078,ES,08078,"Espunyola, L'",258.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8078)
+ES_06017,ES,06017,Baterno,258.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 6017)
 ES_37054,ES,37054,"Bodón, El",256.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37054)
 ES_22058,ES,22058,Bierge,254.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22058)
-ES_22236,ES,22236,Torres de Barbués,251.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22236)
 ES_37371,ES,37371,Villasrubias,251.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37371)
+ES_22236,ES,22236,Torres de Barbués,251.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22236)
 ES_06009,ES,06009,Aljucén,250.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 6009)
 ES_10117,ES,10117,Marchagaz,247.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10117)
-ES_05233,ES,05233,Serranillos,245.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5233)
 ES_50013,ES,50013,Alcalá de Ebro,245.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50013)
 ES_37204,ES,37204,Morasverdes,245.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37204)
-ES_17151,ES,17151,Riumors,244.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17151)
+ES_05233,ES,05233,Serranillos,245.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5233)
 ES_25123,ES,25123,Lladorre,244.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25123)
+ES_17151,ES,17151,Riumors,244.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17151)
 ES_21036,ES,21036,"Granada de Río-Tinto, La",242.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21036)
 ES_50261,ES,50261,Torrellas,241.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50261)
+ES_19041,ES,19041,Armuña de Tajuña,240.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19041)
 ES_17112,ES,17112,Ogassa,240.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17112)
 ES_22908,ES,22908,Hoz y Costean,240.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22908)
-ES_19041,ES,19041,Armuña de Tajuña,240.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19041)
 ES_10214,ES,10214,Villar de Plasencia,239.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10214)
 ES_50167,ES,50167,Mezalocha,238.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50167)
 ES_49221,ES,49221,Torregamones,237.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49221)
 ES_37352,ES,37352,Villagonzalo de Tormes,237.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37352)
 ES_31048,ES,31048,Barillas,236.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31048)
-ES_22186,ES,22186,Pozán de Vero,234.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22186)
 ES_10170,ES,10170,Santiago del Campo,234.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10170)
+ES_22186,ES,22186,Pozán de Vero,234.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22186)
 ES_50060,ES,50060,Bulbuente,233.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50060)
 ES_45184,ES,45184,"Ventas de San Julián, Las",233.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45184)
 ES_49131,ES,49131,Moralina,232.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49131)
+ES_22014,ES,22014,Alcalá de Gurrea,230.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22014)
 ES_05239,ES,05239,Sotalbo,230.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5239)
 ES_25181,ES,25181,Puigverd d'Agramunt,230.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25181)
-ES_22014,ES,22014,Alcalá de Gurrea,230.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22014)
 ES_22124,ES,22124,Huerto,227.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22124)
 ES_22175,ES,22175,Peralta de Calasanz,226.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22175)
 ES_25044,ES,25044,Bassella,224.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25044)
 ES_22176,ES,22176,Peraltilla,224.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22176)
 ES_44027,ES,44027,Arens de Lledó,221.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 44027)
-ES_10151,ES,10151,Portezuelo,220.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10151)
 ES_08008,ES,08008,Argençola,220.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8008)
+ES_10151,ES,10151,Portezuelo,220.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10151)
 ES_22206,ES,22206,Sangarrén,219.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22206)
 ES_34018,ES,34018,Autilla del Pino,217.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34018)
 ES_34102,ES,34102,Mazariegos,217.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34102)
@@ -1523,25 +1535,25 @@ ES_31192,ES,31192,Olóriz,210.0,Surface water,places_es_communes.csv,,https://si
 ES_17096,ES,17096,"Llosses, Les",209.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17096)
 ES_05212,ES,05212,San Juan del Molinillo,206.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5212)
 ES_50030,ES,50030,Añón de Moncayo,205.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50030)
-ES_22906,ES,22906,Santa María de Dulcis,204.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22906)
 ES_22102,ES,22102,Estada,204.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22102)
+ES_22906,ES,22906,Santa María de Dulcis,204.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22906)
 ES_50278,ES,50278,Velilla de Ebro,203.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50278)
 ES_34130,ES,34130,Piña de Campos,203.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34130)
-ES_16206,ES,16206,Tinajas,201.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16206)
 ES_19111,ES,19111,Escariche,201.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19111)
-ES_43066,ES,43066,"Garidells, Els",198.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43066)
+ES_16206,ES,16206,Tinajas,201.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16206)
 NO_1151,NO,1151,Utsira,198.0,Surface water,places_no_communes.csv,,https://www.ssb.no/statbank/table/11786/
+ES_43066,ES,43066,"Garidells, Els",198.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43066)
 ES_10088,ES,10088,Guijo de Coria,197.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10088)
 ES_25157,ES,25157,Ossó de Sió,196.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25157)
 ES_22135,ES,22135,Laluenga,194.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22135)
 ES_22202,ES,22202,Salas Bajas,193.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22202)
-ES_34177,ES,34177,Soto de Cerrato,192.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34177)
 ES_25253,ES,25253,"Vilosell, El",192.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25253)
+ES_34177,ES,34177,Soto de Cerrato,192.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34177)
 ES_22063,ES,22063,Biscarrués,191.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22063)
 ES_45164,ES,45164,Sotillo de las Palomas,191.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45164)
+ES_04068,ES,04068,Olula de Castro,190.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 4068)
 ES_22003,ES,22003,Adahuesca,190.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22003)
 ES_50140,ES,50140,Litago,190.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50140)
-ES_04068,ES,04068,Olula de Castro,190.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 4068)
 ES_49240,ES,49240,Villadepera,189.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49240)
 ES_45169,ES,45169,Torralba de Oropesa,188.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45169)
 ES_25166,ES,25166,Pinell de Solsonès,188.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25166)
@@ -1552,58 +1564,58 @@ ES_05024,ES,05024,Becedas,183.0,Surface water,places_es_communes.csv,,https://si
 ES_25049,ES,25049,Bellmunt d'Urgell,182.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25049)
 ES_45042,ES,45042,Casasbuenas,182.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45042)
 ES_44230,ES,44230,Torrevelilla,180.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 44230)
-ES_08243,ES,08243,Santa Cecília de Voltregà,179.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8243)
 ES_22064,ES,22064,Blecua y Torres,179.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22064)
+ES_08243,ES,08243,Santa Cecília de Voltregà,179.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8243)
 ES_10052,ES,10052,Casas de Don Antonio,178.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10052)
 ES_17201,ES,17201,Toses,178.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17201)
 ES_09460,ES,09460,Villasandino,176.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 9460)
+ES_49037,ES,49037,Carbellino,175.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49037)
 ES_31235,ES,31235,Ujué,175.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31235)
 ES_08308,ES,08308,Viver i Serrateix,175.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8308)
-ES_49037,ES,49037,Carbellino,175.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49037)
 ES_49134,ES,49134,Muelas de los Caballeros,171.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49134)
 ES_16045,ES,16045,Canalejas del Arroyo,170.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16045)
 ES_34215,ES,34215,Villalcázar de Sirga,168.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34215)
 ES_19060,ES,19060,Campillo de Ranas,167.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19060)
-ES_05051,ES,05051,"Carrera, La",164.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5051)
+ES_22088,ES,22088,Castillazuelo,164.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22088)
 ES_13086,ES,13086,Valdemanco del Esteras,164.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 13086)
 ES_46088,ES,46088,Casas Bajas,164.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 46088)
-ES_22088,ES,22088,Castillazuelo,164.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22088)
+ES_05051,ES,05051,"Carrera, La",164.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5051)
 ES_25247,ES,25247,Vilamòs,164.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25247)
 ES_50257,ES,50257,Torralba de Ribota,163.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50257)
-ES_22220,ES,22220,Sesa,162.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22220)
 ES_22041,ES,22041,Azara,162.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22041)
-ES_31238,ES,31238,Unzué,160.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31238)
+ES_22220,ES,22220,Sesa,162.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22220)
 ES_47127,ES,47127,Quintanilla de Arriba,160.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 47127)
+ES_31238,ES,31238,Unzué,160.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31238)
 ES_49077,ES,49077,Fresno de Sayago,159.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49077)
 ES_25909,ES,25909,"Vansa i Fórnols, La",156.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25909)
 ES_10182,ES,10182,Toril,155.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10182)
-ES_45093,ES,45093,Marrupe,154.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45093)
 ES_34084,ES,34084,Herrera de Valdecañas,154.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34084)
-ES_50014,ES,50014,Alcalá de Moncayo,153.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50014)
+ES_45093,ES,45093,Marrupe,154.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45093)
 ES_10063,ES,10063,Cerezo,153.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 10063)
+ES_50014,ES,50014,Alcalá de Moncayo,153.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50014)
 ES_22214,ES,22214,Secastilla,149.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22214)
-ES_34072,ES,34072,Frechilla,148.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34072)
 ES_39070,ES,39070,San Miguel de Aguayo,148.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39070)
 ES_39089,ES,39089,Tudanca,148.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39089)
 ES_16094,ES,16094,Gascueña,148.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16094)
+ES_34072,ES,34072,Frechilla,148.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34072)
 ES_22142,ES,22142,Lascuarre,147.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22142)
 ES_19305,ES,19305,Valdepeñas de la Sierra,145.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19305)
 ES_49101,ES,49101,Luelmo,145.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49101)
-ES_34087,ES,34087,Hornillos de Cerrato,143.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34087)
 ES_49180,ES,49180,Roelos de Sayago,143.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49180)
+ES_34087,ES,34087,Hornillos de Cerrato,143.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34087)
 ES_37028,ES,37028,Almendra,140.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37028)
-ES_34155,ES,34155,Ribas de Campos,137.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34155)
 ES_22012,ES,22012,Albero Bajo,137.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22012)
 ES_49005,ES,49005,Alfaraz de Sayago,137.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49005)
-ES_34178,ES,34178,Tabanera de Cerrato,137.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34178)
 ES_22029,ES,22029,Antillón,137.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22029)
+ES_34178,ES,34178,Tabanera de Cerrato,137.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34178)
+ES_34155,ES,34155,Ribas de Campos,137.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34155)
 ES_31233,ES,31233,Tulebras,136.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31233)
-ES_31212,ES,31212,Sada,136.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31212)
 ES_08130,ES,08130,Montclar,136.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 8130)
 ES_25064,ES,25064,Castellar de la Ribera,136.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25064)
+ES_31212,ES,31212,Sada,136.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31212)
 ES_50276,ES,50276,Valpalmas,135.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50276)
-ES_40054,ES,40054,Cerezo de Arriba,134.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 40054)
 ES_50106,ES,50106,"Fayos, Los",134.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50106)
+ES_40054,ES,40054,Cerezo de Arriba,134.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 40054)
 ES_22020,ES,22020,Alfántega,133.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22020)
 ES_34019,ES,34019,Autillo de Campos,132.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34019)
 ES_25221,ES,25221,Tírvia,131.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25221)
@@ -1627,8 +1639,8 @@ ES_49265,ES,49265,Villardiegua de la Ribera,113.0,Surface water,places_es_commun
 ES_22126,ES,22126,Ibieca,113.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22126)
 ES_44026,ES,44026,Arcos de las Salinas,112.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 44026)
 ES_50012,ES,50012,Alborge,111.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50012)
-ES_19233,ES,19233,Renera,109.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19233)
 ES_22232,ES,22232,Torralba de Aragón,109.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22232)
+ES_19233,ES,19233,Renera,109.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19233)
 ES_22203,ES,22203,Salillas,107.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22203)
 ES_31094,ES,31094,Eslava,106.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31094)
 ES_50083,ES,50083,Cinco Olivas,105.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50083)
@@ -1638,8 +1650,8 @@ ES_22085,ES,22085,Castelflorite,103.0,Surface water,places_es_communes.csv,,http
 ES_50238,ES,50238,Santa Eulalia de Gállego,103.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50238)
 ES_31110,ES,31110,Gallipienzo,102.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31110)
 ES_09346,ES,09346,Santa Cruz del Valle Urbión,101.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 9346)
-ES_22239,ES,22239,Tramaced,100.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22239)
 ES_19043,ES,19043,Atanzón,100.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19043)
+ES_22239,ES,22239,Tramaced,100.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22239)
 ES_22050,ES,22050,Barbuñales,100.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22050)
 ES_45146,ES,45146,Retamoso de la Jara,97.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 45146)
 ES_17099,ES,17099,Meranges,97.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17099)
@@ -1649,22 +1661,22 @@ ES_50205,ES,50205,"Pedrosas, Las",96.0,Surface water,places_es_communes.csv,,htt
 ES_34210,ES,34210,Villahán,95.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34210)
 ES_09129,ES,09129,Fresneda de la Sierra Tirón,94.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 9129)
 ES_25061,ES,25061,Cabó,94.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25061)
-ES_50207,ES,50207,Piedratajada,93.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50207)
 ES_34103,ES,34103,Mazuecos de Valdeginate,93.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34103)
 ES_49088,ES,49088,Gamones,93.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49088)
+ES_50207,ES,50207,Piedratajada,93.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50207)
 ES_50135,ES,50135,Layana,92.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50135)
 ES_22139,ES,22139,Laperdiguera,92.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22139)
 ES_50902,ES,50902,Marracos,92.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50902)
-ES_22235,ES,22235,Torres de Alcanadre,91.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22235)
 ES_22049,ES,22049,Barbués,91.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22049)
-ES_43158,ES,43158,Vallclara,91.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43158)
 ES_34127,ES,34127,Perales,91.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34127)
+ES_22235,ES,22235,Torres de Alcanadre,91.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22235)
+ES_43158,ES,43158,Vallclara,91.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 43158)
 ES_49183,ES,49183,Salce,89.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 49183)
 ES_17014,ES,17014,"Vajol, La",88.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 17014)
 ES_31197,ES,31197,Orísoain,87.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31197)
 ES_25032,ES,25032,Arsèguel,85.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 25032)
-ES_50265,ES,50265,Trasmoz,82.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50265)
 ES_37319,ES,37319,"Tejado, El",82.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 37319)
+ES_50265,ES,50265,Trasmoz,82.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50265)
 ES_26178,ES,26178,Viniegra de Abajo,81.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 26178)
 ES_22087,ES,22087,Castigaleu,80.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22087)
 ES_50033,ES,50033,Ardisa,76.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50033)
@@ -1679,31 +1691,31 @@ ES_05058,ES,05058,Cepeda la Mora,70.0,Surface water,places_es_communes.csv,,http
 ES_42073,ES,42073,Cueva de Ágreda,67.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 42073)
 ES_05143,ES,05143,Muñotello,66.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5143)
 ES_22242,ES,22242,Valfarta,65.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22242)
-ES_19112,ES,19112,Escopete,64.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19112)
 ES_19308,ES,19308,Valfermoso de Tajuña,64.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19308)
+ES_19112,ES,19112,Escopete,64.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19112)
 ES_19252,ES,19252,Sayatón,64.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19252)
 ES_50019,ES,50019,Alforque,62.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50019)
 ES_34099,ES,34099,Manquillos,61.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34099)
 ES_05084,ES,05084,Gilbuena,60.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5084)
 ES_39088,ES,39088,Tresviso,59.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 39088)
-ES_34146,ES,34146,Reinoso de Cerrato,58.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34146)
 ES_34081,ES,34081,Guaza de Campos,58.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34081)
 ES_22164,ES,22164,Olvena,58.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22164)
 ES_34048,ES,34048,Castil de Vela,58.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34048)
+ES_34146,ES,34146,Reinoso de Cerrato,58.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34146)
 ES_34189,ES,34189,Valdeolmillos,57.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34189)
 ES_05170,ES,05170,Navatejares,55.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5170)
 ES_26093,ES,26093,Mansilla de la Sierra,54.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 26093)
 ES_21027,ES,21027,Cumbres de Enmedio,53.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 21027)
 ES_05217,ES,05217,San Miguel de Corneja,53.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5217)
 ES_44089,ES,44089,Cubla,52.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 44089)
-ES_19234,ES,19234,Retiendas,52.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19234)
 ES_34213,ES,34213,Villalaco,52.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34213)
+ES_19234,ES,19234,Retiendas,52.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19234)
 ES_16193,ES,16193,San Pedro Palmiches,50.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16193)
 ES_31151,ES,31151,Lerga,46.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31151)
-ES_34001,ES,34001,Abarca de Campos,45.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34001)
-ES_47170,ES,47170,Torre de Peñafiel,45.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 47170)
-ES_34101,ES,34101,Marcilla de Campos,45.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34101)
 ES_22218,ES,22218,Senés de Alcubierre,45.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22218)
+ES_47170,ES,47170,Torre de Peñafiel,45.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 47170)
+ES_34001,ES,34001,Abarca de Campos,45.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34001)
+ES_34101,ES,34101,Marcilla de Campos,45.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34101)
 ES_05199,ES,05199,San Bartolomé de Béjar,44.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5199)
 ES_31103,ES,31103,Ezprogui,43.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31103)
 ES_05081,ES,05081,Garganta del Villar,42.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 5081)
@@ -1711,14 +1723,14 @@ ES_19188,ES,19188,Mochales,42.0,Surface water,places_es_communes.csv,,https://si
 ES_22247,ES,22247,Viacamp y Litera,41.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 22247)
 ES_19301,ES,19301,Valdeconcha,38.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19301)
 ES_34009,ES,34009,Amayuelas de Arriba,36.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34009)
-ES_16079,ES,16079,Cueva del Hierro,35.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16079)
 ES_16162,ES,16162,Portalrubio de Guadamejud,35.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16162)
+ES_16079,ES,16079,Cueva del Hierro,35.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16079)
 ES_50186,ES,50186,Navardún,34.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 50186)
 ES_16038,ES,16038,Buciegas,32.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16038)
 ES_31146,ES,31146,Leache,32.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 31146)
 ES_16011,ES,16011,Alcohujate,29.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16011)
-ES_34024,ES,34024,Baquerín de Campos,26.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34024)
 ES_42216,ES,42216,Vizmanos,26.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 42216)
+ES_34024,ES,34024,Baquerín de Campos,26.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34024)
 ES_19210,ES,19210,Paredes de Sigüenza,24.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 19210)
 ES_34149,ES,34149,Requena de Campos,22.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 34149)
 ES_16140,ES,16140,Olmeda de la Cuesta,21.0,Surface water,places_es_communes.csv,,https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do (municipality 16140)
