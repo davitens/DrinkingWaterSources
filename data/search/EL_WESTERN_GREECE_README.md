@@ -23,9 +23,9 @@ unit, largest population first. Patras (168k) is the largest unit.
 - akrata.gr: HTTP 403. kalavryta.gr: 404 template page, no water content.
 
 ## Not searched
-Top 20 units: 13 not searched (Paralia, Ovria, Saravali, Vrachnaika, Agios Vasileios, Mintilogli, Elikistra, Aktaio, Krini Patron,
-Rododafni, Sagaiika, Metochi, and Rio): all Patras municipal units except Aigio-area units and Sagaiika/Metochi. Their utility is DEYAP
-(Patras) or DEYA Aigialeias, both unreachable from here.
+Top 20 units: 13 not searched: Paralia, Ovria, Saravali, Vrachnaika, Agios Vasileios, Mintilogli, Elikistra, Aktaio, Krini Patron,
+Rododafni, Sagaiika, Metochi, Rio. Most are Patras municipal units (utility DEYAP, unreachable); the utility for the others is not
+yet identified.
 
 ## Open leads
 - DEYAP sources and supply areas (once the site is reachable from another host).
