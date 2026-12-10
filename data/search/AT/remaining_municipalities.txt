@@ -208,7 +208,6 @@
 21008	St. Urban
 21009	Steindorf am Ossiacher See
 21010	Steuerberg
-30301	Waidhofen an der Ybbs
 30501	Allhartsberg
 30503	Ardagger
 30504	Aschbach-Markt
@@ -327,7 +326,6 @@
 31214	Langenzersdorf
 31224	Rußbach
 31228	Stetteldorf am Wagram
-31235	Gerasdorf bei Wien
 31301	Aggsbach
 31302	Albrechtsberg an der Großen Krems
 31303	Bergern im Dunkelsteinerwald
@@ -1013,7 +1011,6 @@
 50401	Altenmarkt im Pongau
 50402	Bad Hofgastein
 50403	Bad Gastein
-50404	Bischofshofen
 50405	Dorfgastein
 50407	Filzmoos
 50409	Forstau
@@ -1088,24 +1085,15 @@
 60350	Stainz
 60351	Wies
 60613	Gratkorn
-60618	Haselsdorf-Tobelbad
 60623	Kainbach bei Graz
-60626	Kumberg
 60628	Laßnitzhöhe
-60629	Lieboch
 60632	Peggau
 60639	Sankt Bartholomä
-60641	Sankt Oswald bei Plankenwarth
-60642	Sankt Radegund bei Graz
 60645	Semriach
 60646	Stattegg
 60647	Stiwoll
-60648	Thal
 60651	Übelbach
-60654	Weinitzen
 60659	Deutschfeistritz
-60661	Eggersdorf bei Graz
-60665	Hitzendorf
 61001	Allerheiligen bei Wildon
 61002	Arnfels
 61007	Empersdorf
@@ -1143,7 +1131,6 @@
 61116	Traboch
 61118	Vordernberg
 61119	Wald am Schoberpaß
-61120	Trofaiach
 61203	Aigen im Ennstal
 61204	Altaussee
 61205	Altenmarkt bei Sankt Gallen
@@ -1164,7 +1151,6 @@
 61256	Gaishorn am See
 61257	Irdning-Donnersbachtal
 61258	Landl
-61259	Liezen
 61260	Michaelerberg-Pruggern
 61261	Mitterberg-Sankt Martin
 61262	Öblarn
@@ -1187,8 +1173,6 @@
 61444	Scheifling
 61445	Stadl-Predlitz
 61446	Teufenbach-Katsch
-61611	Krottendorf-Gaisfeld
-61612	Ligist
 61615	Mooskirchen
 61618	Rosental an der Kainach
 61621	Sankt Martin am Wöllmißberg
@@ -1199,9 +1183,7 @@
 61628	Geistthal-Södingberg
 61629	Hirschegg-Pack
 61630	Kainach bei Voitsberg
-61631	Köflach
 61632	Maria Lankowitz
-61633	Söding-Sankt Johann
 61701	Albersdorf-Prebuch
 61708	Fischbach
 61710	Floing
@@ -1248,7 +1230,6 @@
 62131	Spital am Semmering
 62132	Stanz im Mürztal
 62138	Aflenz
-62141	Kindberg
 62142	Mariazell
 62144	Neuberg an der Mürz
 62145	Sankt Barbara im Mürztal
@@ -1269,17 +1250,13 @@
 62244	Sankt Johann in der Haide
 62245	Sankt Lorenzen am Wechsel
 62247	Schäffern
-62256	Stubenberg
 62262	Wenigzell
 62264	Bad Waltersdorf
 62265	Dechantskirchen
-62266	Feistritztal
 62267	Fürstenfeld
 62268	Grafendorf bei Hartberg
-62272	Kaindorf
 62273	Bad Loipersdorf
 62274	Neudau
-62275	Pöllau
 62276	Rohr bei Hartberg
 62277	Rohrbach an der Lafnitz
 62278	Vorau
@@ -1295,7 +1272,6 @@
 62389	Sankt Stefan im Rosental
 70201	Arzl im Pitztal
 70202	Haiming
-70203	Imst
 70204	Imsterberg
 70205	Jerzens
 70206	Karres
