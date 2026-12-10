@@ -395,6 +395,13 @@ for r in ROWS:
 print("unmatched evidence names:", unmatched)
 print("matched LAU rows:", len(matched), "of", len(municipalities))
 
+def pop(m):
+    try:
+        return str(int(float(m["POP_2021"])))
+    except (TypeError, ValueError):
+        return ""
+
+
 HEADER = ["country", "lau_id", "municipality", "population", "current_category",
           "current_value_type", "found_category", "confidence", "evidence",
           "source_name", "source_url", "year", "status", "notes"]
@@ -406,10 +413,10 @@ with OUT.open("w", newline="") as fh:
         r = matched.get(m["LAU_ID"])
         if r:
             e = r[0]
-            w.writerow(["RO", m["LAU_ID"], m["LAU_NAME"], m["POP_2021"], "", "",
+            w.writerow(["RO", m["LAU_ID"], m["LAU_NAME"], pop(m), "", "",
                         e["category"], e["confidence"], e["evidence"], e["source_name"],
                         e["url"], e["year"], "found", e["notes"]])
         else:
-            w.writerow(["RO", m["LAU_ID"], m["LAU_NAME"], m["POP_2021"], "", "", "", "",
+            w.writerow(["RO", m["LAU_ID"], m["LAU_NAME"], pop(m), "", "", "", "",
                         "", "", "", "", "no source found", "not searched (time box)"])
 print("wrote", OUT)
