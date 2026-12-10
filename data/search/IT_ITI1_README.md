@@ -185,8 +185,8 @@ Five `found` rows were reopened on 2026-12-10 and the URL, quote and category co
 | Massa (045010) | Groundwater | [GAIA bilancio 2025](https://www.gaia-spa.it/images/GESTORE/Bilanci/doc-pdf/Bilancio_2025/Bilancio_di_Sostenibilit%C3%A0_2025.pdf) | "997 sorgenti, 19 captazioni superficiali e 137 pozzi attivi ... il prelievo da sorgenti si attesta a circa il 46% del totale, mentre quello da pozzi al 52,3%" |
 | Cecina (049007) | Groundwater | [ASA territorio](https://www.asaspa.it/territorio-e-sostenibilita/territorio/) | Intake figures "329 Pozzi / 153 Sorgenti / 5 Captazioni superficiali" for the 32 comuni served |
 
-All 52 distinct non-`ajax` URLs in the CSV were requested on 2026-12-10: every Publiacqua, Fiora,
-Acque, GAIA, Geal and TTV URL returned HTTP 200. The 11 Publiacqua quality-service URLs
+All 41 distinct non-`ajax` URLs in the CSV were requested on 2026-12-10: every Publiacqua, Fiora,
+Acque, GAIA, Geal and TTV URL returned HTTP 200. The 13 Publiacqua quality-service URLs
 (`/ajax/qualita/get/scheda?comune=…`) were each called and returned HTTP 200 with the quoted zone
 sheet. The two `nuoveacque.it` and one `asaspa.it` addresses were loaded with a browser-side fetcher
 (the sites reset `curl`/`urllib` TLS connections from this machine); they are the pages quoted.
