@@ -132,8 +132,8 @@ Not done, in order of value for a later pass:
 - **Overlaps between systems.** Some comuni are listed under two systems (e.g. Serino's 10
   comuni also appear in Alto Calore). The first system is used and the others are named in
   `notes`.
-- **`current_category` / `current_value_type`.** They carry the existing pipeline value
-  (`Groundwater`, `average`) for all 550 comuni.
+- **`current_category` / `current_value_type`.** Left blank: this file contains no averages. The existing
+  ISTAT/PDA regional average is described above and is for the maintainer to apply.
 - **Population** is GISCO `POP_2021` for every row; no blanks.
 - **IDs** are GISCO LAU 2021 with leading zeros (`061001` … `065152`); 550 unique, all in
   `lau_2021_list.csv`.
