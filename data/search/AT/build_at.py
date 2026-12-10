@@ -1424,6 +1424,188 @@ for _n in ["Adlwang", "Bad Hall", "Pfarrkirchen bei Bad Hall", "Waldneukirchen",
         WBH_URL, "2026", WBH_NOTE)
 
 
+# ---------------------------------------------------------------------------
+# 7. Seventh pass (2026-12-10): the towns still named in the brief, and four
+#    Styrian water associations whose own pages state where their water comes
+#    from and which municipalities they serve. The Steirische
+#    Wasserversorgungsverband register was read again for this: the member
+#    detail pages carry a "Versorgungsgebiete" field, so members can be read
+#    from the register and the origin from each association's own site.
+# ---------------------------------------------------------------------------
+
+add("Gerasdorf bei Wien", "Groundwater", "low",
+    "Stadtgemeinde Gerasdorf bei Wien, \"Wasser\": \"Die Wasserzufuhr für die Stadtgemeinde "
+    "Gerasdorf bei Wien erfolgt durch EVN-Wasser.\" EVN Wasser states for Niederösterreich: "
+    "\"Jährlich werden rund 32 Millionen m³ quellfrisches Trinkwasser aus 38 Brunnenfeldern mit "
+    "100 Brunnen gefördert\" - wells, so groundwater.",
+    "Stadtgemeinde Gerasdorf bei Wien / EVN Wasser",
+    "https://www.gerasdorf-wien.gv.at/Wasser", "2026",
+    "utility-level: the municipality names EVN Wasser as its supplier and links to EVN; the "
+    "supplier's own statement (100 wells in 38 well fields) is groundwater. No "
+    "municipality-specific share. Origin statement: "
+    "https://www.evn.at/home/wasser/informationen-trinkwasserverordnung")
+
+add("Waidhofen an der Ybbs", "Groundwater", "high",
+    "Interreg CENTRAL EUROPE, pilot area Waidhofen/Ybbs (BoDEREC-CE, BOKU): \"5 different "
+    "springs originating from the Main Dolomite are exploited by the local water works for the "
+    "municipal drinking water supply of Waidhofen a.d. Ybbs, namely the Kerschbaum, Mitterlug, "
+    "Hinterlug, Glashütten and Hieslwirt spring. The Kerschbaum spring has the highest mean "
+    "discharge, 34 l/s, and represents the main source of freshwater. Moreover, a pumping well "
+    "(Forster well) is activated during droughts to sustain the water demand.\"",
+    "Interreg CENTRAL EUROPE (BoDEREC-CE) / BOKU",
+    "https://programme2014-20.interreg-central.eu/Content.Node/BoderecCE/AUS-Waidhfofen.html",
+    "undated",
+    "The springs are karst springs in the Main Dolomite (groundwater); the Forster well is a "
+    "drought reserve. waidhofen.at still refuses connections from this host, so the project "
+    "page is used instead of the town's own Wasser page.")
+
+add("Imst", "Groundwater", "high",
+    "Stadtwerke Imst, Daten & Fakten: \"Imst wird ausschließlich mit Quellwasser versorgt. ... "
+    "Das Imster Trinkwasser stammt aus 42 Quellfassungen und sammelt sich in 27 Quellstuben\"; "
+    "the 2024 plant figures list \"42 Quellfassungen 27 Quellstuben\" and 11,984 people served.",
+    "Stadtwerke Imst", "https://www.stwimst.at/wasser/daten-fakten", "2024",
+    "\"Ausschließlich\" (exclusively) spring water: a majority statement. The Alpeil springs in "
+    "Tarrenz feed the same network; the town also supplies Arzl, Karres and Imsterberg.")
+
+add("Bischofshofen", "Groundwater", "high",
+    "Stadtgemeinde Bischofshofen, \"Bischofshofen informiert\" 1/2021: \"Das Bischofshofener "
+    "Trinkwasser stammt aus dem Hochköniggebiet. Der Niederschlag versickert im Karst und "
+    "entspringt im Bereich der Höllnquellen.\" The same issue: \"Anfang der 60er Jahre wurden "
+    "im Höllntal zwei Quellstollen errichtet, um das Trinkwasser für die Gemeinden "
+    "Bischofshofen, Werfen und Pfarrwerfen zu sichern.\"",
+    "Stadtgemeinde Bischofshofen",
+    "https://www.bischofshofen.at/system/web/GetDocument.ashx?cts=1617811258&fileId=1470848",
+    "2021",
+    "Municipal magazine, pages 7-9 (\"Der Weg des Wassers\", \"Quellwasser vom "
+    "Hochkönigmassiv\"): the town's water is caught in two spring adits in the Höllntal; the "
+    "Moosberg springs are the emergency supply. Springs count as groundwater.")
+
+add("Liezen", "Groundwater", "high",
+    "AGES/AGROLAB inspection report (gem. TWV) for the municipal supply plant \"WVA "
+    "Stadtgemeinde Liezen - Frühjahr\", 1,800 m³/d and 8,000 persons served: \"Die WVA "
+    "Liezen-Weißenbach besteht aus den Anlagenteilen: 1 Quellfassungen (QF), 1 Brunnen, ... 7 "
+    "Hochbehälter (HB), keine Aufbereitungsanlagen (AB) und 5 Versorgungszonen (VZ)\"; the "
+    "well is a \"Bohrbrunnen | Tiefbrunnen, Tiefe 72 m\", the spring the \"Quellfassung "
+    "Rothkogelquelle\".",
+    "Stadtgemeinde Liezen / AGROLAB (AGES)",
+    "https://www.liezen.at/filedb/acf08c5f-ae3a-c358-e7ca-895e816e6b01/gutachten.pdf", "2025",
+    "The report covers the town's whole public supply plant (8,000 people): one spring "
+    "catchment plus one 72 m deep bore well, both groundwater. The town archive's older "
+    "description (Röth, Grünriesen and Rotkogel springs plus the deep well) is no longer "
+    "online at the URL the search index quotes.")
+
+add("Köflach", "Groundwater", "medium",
+    "Land Steiermark press folder on the Salla-Maria Lankowitz transport main: \"Die "
+    "Stadtwerke Köflach (Wasserwerk) betreiben in Salla 6 Quellen zur Trinkwasserversorgung "
+    "des Großraumes Köflach, inklusive Versorgungsverpflichtung nach Söding, Voitsberg und "
+    "Maria Lankowitz.\" The plant list gives \"Quellfassungen Salla: 6 Stück\" (Almbrücke, Plos "
+    "I, Stindljörg, Buchwald, Plos II, Sallaquelle) and \"Versorgungsgebiet: Gemeinde Köflach "
+    "u. Rosental\".",
+    "Land Steiermark / Stadtwerke Köflach",
+    "https://www.news.steiermark.at/cms/dokumente/12477907_29771102/42bf65a3/Pressemappe_Er%C3%B6ffnungsfeier.pdf",
+    "2016",
+    "Intake list rather than a share: six springs feed the network, no surface-water intake is "
+    "named, so groundwater. stadtwerke-koeflach.at now shows only a \"Website wird "
+    "überarbeitet\" placeholder (its Fair-Info magazine PDFs return that HTML page), so the "
+    "state press folder is cited instead; it also notes groundwater wells for emergencies.")
+
+add("Trofaiach", "Groundwater", "high",
+    "Stadtwerke Trofaiach, \"Weiterführende Informationen lt. Trinkwasserverordnung\" 2025: "
+    "\"Trofaiach: die Wassergewinnung wird durch 6 Quellfassungen sichergestellt. Dabei dient "
+    "eine Quelle als Notversorgung und ist derzeit nicht am Netz angeschlossen.\" The "
+    "inspection report adds: \"Die WVA besteht aus den Anlagenteilen: 11 Quellfassungen (QF), "
+    "2 Brunnen, ...\" - the two wells belong to St. Peter-Freienstein.",
+    "Stadtwerke Trofaiach GmbH",
+    "https://stadtwerke-trofaiach.at/wp-content/uploads/2025/01/Weiterfuehrende-Informationen-lt.-TWV-Ges-u.Geschw.pdf",
+    "2025",
+    "The municipal network is fed by six spring catchments (one of them a standby). The two "
+    "wells in the plant list are St. Peter-Freienstein's (\"die Wasserversorgung wird durch "
+    "zwei Brunnen ... sichergestellt\"), not Trofaiach's.")
+
+add("Kindberg", "Groundwater", "high",
+    "Stadtgemeinde Kindberg, Gemeindezeitung 3/2026, \"Der Bürgermeister informiert\": \"Mit "
+    "zwei Tiefbrunnen und 8 Quellfassungen ist die Stadtgemeinde Kindberg gut aufgestellt.\" "
+    "The 2026 drinking-water results list \"WVA Kindberg - Kindberg (Mischwasser)\" with the "
+    "sources Quellwasser Möstlinggraben, Grundwasser Kindtal, Quellwasser Hartergraben, "
+    "Grundwasser Allerheiligen and Grundwasser Mürzhofen.",
+    "Stadtgemeinde Kindberg",
+    "https://cdn.citiesapps.com/pages/60988125e429ed48584d6a96/page-file-system/1795183145254_Gemeindezeitung_3-2026_HP.pdf",
+    "2026",
+    "Two deep wells and eight spring catchments; the AGES test results for the same year name "
+    "spring and groundwater sources only, so groundwater. No surface-water intake is named.")
+
+# Wasserverband Steinberg: three member municipalities (Steirischer
+# Wasserversorgungsverband register) and four deep artesian wells (own site).
+WVS_URL = "https://www.wv-steinberg.at/"
+WVS_EV = ("Wasserverband Steinberg, \"Unsere Anlagen\": \"4 Artesische Brunnen - Sichere "
+          "Wasserversorgung durch vier Tiefbrunnen mit bis zu 350 m Tiefe und hoher "
+          "Förderleistung.\" The Steirische Wasserversorgungsverband register lists the "
+          "members: \"Den Wasserverband Steinberg bilden: Marktgemeinde Hitzendorf, Gemeinde "
+          "St. Oswald bei Plankenwarth, Marktgemeinde Thal\".")
+WVS_NOTE = ("utility-level: the association's own site states four deep artesian wells (up to "
+            "350 m) and 6,000 people supplied; the member list is the Styrian water "
+            "association register. No municipality-specific share is published. Member list: "
+            "https://www.stwv.at/verband/mitglieder/mitglieder-detail/415-wasserverband-steinberg-gu")
+for _n in ["Thal", "Sankt Oswald bei Plankenwarth"]:
+    add(_n, "Groundwater", "low", WVS_EV, "Wasserverband Steinberg", WVS_URL, "2026", WVS_NOTE)
+
+# Wasserverband Feistritztal: 45 spring catchments and 6 deep wells; six member
+# municipalities, read from its own member page.
+WFT_URL = "https://www.wasserverband-feistritztal.at/verbandsanlagen.2991.html"
+WFT_EV = ("Wasserverband Feistritztal, \"Verbandsanlagen\": \"45 Quellfassungen ... 6 "
+          "Tiefbrunnen (Arteser) Hartl, Kaindorf & West, Amhof I, Amhof II, Hirnsdorf II, "
+          "Hirnsdorf IV\". Its \"Mitgliedsgemeinden\" page names the member municipalities "
+          "with their cadastral villages: Feistritztal, Hartl, Kaindorf, Pischelsdorf am Kulm, "
+          "Pöllau and Stubenberg am See.")
+WFT_NOTE = ("utility-level: member municipality of the association, which supplies it from 45 "
+            "spring catchments and six deep wells - both groundwater. No municipality-specific "
+            "share is published, and local wells may add a share. Member list: "
+            "https://www.wasserverband-feistritztal.at/mitgliedsgemeinden.2992.html")
+for _n in ["Feistritztal", "Kaindorf", "Pöllau", "Stubenberg"]:
+    add(_n, "Groundwater", "low", WFT_EV, "Wasserverband Feistritztal", WFT_URL, "2026",
+        WFT_NOTE)
+
+# Wasserverband Söding-Lieboch: springs and deep wells; seven member
+# municipalities, with the part of each municipality it supplies.
+WSL_URL = "https://www.wv-soeding-lieboch.at/ueber-uns/mitgliedsgemeinden"
+WSL_EV = ("Wasserverband Söding-Lieboch, Mitgliedsgemeinden: \"Gemeinde Söding-Sankt Johann - "
+          "Versorgungsgebiet: Das gesamte Gemeindegebiet\", \"Gemeinde Haselsdorf-Tobelbad - "
+          "Das gesamte Gemeindegebiet\", \"Marktgemeinde Lieboch - Das gesamte "
+          "Gemeindegebiet\"; its home page: \"Mit einem weitverzweigten Leitungsnetz, eigenen "
+          "Quellen und Tiefbrunnen, Hochbehältern sowie regionalen Versorgungskooperationen "
+          "gewährleisten wir eine zuverlässige Trinkwasserversorgung\" (26,000 people in seven "
+          "member municipalities).")
+WSL_NOTE = ("utility-level: the association's own member page names the municipality (and, "
+            "where it is not the whole municipality, the Ortsteile it supplies); its water "
+            "comes from its own springs and deep wells, both groundwater. No "
+            "municipality-specific share is published. Origin statement: "
+            "https://www.wv-soeding-lieboch.at/")
+for _n in ["Söding-Sankt Johann", "Haselsdorf-Tobelbad", "Lieboch", "Hitzendorf",
+           "Krottendorf-Gaisfeld", "Ligist"]:
+    add(_n, "Groundwater", "low", WSL_EV, "Wasserverband Söding-Lieboch", WSL_URL, "2026",
+        WSL_NOTE + (" Supplies the whole municipality." if _n in
+                    ("Söding-Sankt Johann", "Haselsdorf-Tobelbad", "Lieboch") else
+                    " Supplies part of the municipality only (Ortsteile named on the page)."))
+# Stallhofen is listed with "Teile von Kalchberg" only and stays open.
+
+# Wasserverband Schöckl Alpenquell: four member municipalities, water from
+# spring catchments only (its own history page).
+WSA_URL = "https://wv-schoeckl.at/"
+WSA_EV = ("Wasserverband Schöckl Alpenquell: \"Unser Versorgungsgebiet umfasst die Gemeinden St. "
+          "Radegund, Weinitzen, Kumberg und Eggersdorf bei Graz.\" Its history page records "
+          "spring catchments only: \"Fassung einer Quelle\", \"Erschließungen der "
+          "Klammquellen\", \"die Schusterquelle, Margarethenquelle, Bankackerquelle, "
+          "Klammerquelle und die Rabnitzbergquellen\".")
+WSA_NOTE = ("utility-level: the association names the four municipalities it supplies; its "
+            "history page lists spring catchments only (Klammquellen, Schuster-, Margarethen-, "
+            "Bankacker-, Klammerquelle, Rabnitzbergquellen), i.e. groundwater. No "
+            "municipality-specific share is published. History: "
+            "https://wv-schoeckl.at/geschichte-des-wasserverbandes/")
+for _n in ["Eggersdorf bei Graz", "Kumberg", "Sankt Radegund bei Graz", "Weinitzen"]:
+    add(_n, "Groundwater", "low", WSA_EV, "Wasserverband Schöckl Alpenquell", WSA_URL, "2026",
+        WSA_NOTE)
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):

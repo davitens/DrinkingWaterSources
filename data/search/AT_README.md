@@ -11,37 +11,37 @@ Built with `AT/build_at.py` (curated evidence table + the LAU list). Re-run with
 
 Austria's public drinking water is groundwater or spring water everywhere —
 25 rows rest on a utility statement with a percentage in the first two passes, and 50 in
-total; 61 on a utility or association statement without a municipality-specific share,
-337 on a regional supplier's, water association's, audit report's or well-field's
-municipality list. 1,647 municipalities have **no municipality-specific source**; there is
+total; 65 on a utility or association statement without a municipality-specific share,
+357 on a regional supplier's, water association's, audit report's or well-field's
+municipality list. 1,623 municipalities have **no municipality-specific source**; there is
 no open Austrian register that types the supply of every municipality.
 
 | status | rows |
 |---|---|
-| found | 448 |
+| found | 472 |
 | needs check | 0 |
-| no source found | 1,647 |
+| no source found | 1,623 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 448 |
+| Groundwater | 472 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
-| high | 52 |
-| medium | 64 |
-| low | 332 |
+| high | 58 |
+| medium | 65 |
+| low | 349 |
 
-Population: 5.25 M of 8.93 M (58.8 %) sit in a municipality with a sourced value.
+Population: 5.39 M of 8.93 M (60.3 %) sit in a municipality with a sourced value.
 Median population of a `found` municipality: ~2,700.
 
-By province (found rows): Niederösterreich 175, Burgenland 86, Oberösterreich 70,
-Steiermark 66, Salzburg 20, Vorarlberg 16, Kärnten 7, Tirol 7, Wien 1. The second pass
+By province (found rows): Niederösterreich 177, Burgenland 86, Steiermark 86,
+Oberösterreich 70, Salzburg 21, Vorarlberg 16, Tirol 8, Kärnten 7, Wien 1. The second pass
 of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
 Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52, the
-fourth 62, the fifth 44 and the sixth 45 more — see below.
+fourth 62, the fifth 44, the sixth 45 and the seventh 24 more — see below.
 
 ## Dataset-first pass — what exists and what does not
 
@@ -345,9 +345,59 @@ no origin statements), Wasserverband Steinberg (3 members not named), Wasserverb
 Eferding (no origin text), and the WIS Wasserbuch search forms of Steiermark and Salzburg
 (event validation blocks any query; only single plant extracts by id are readable).
 
+## Seventh pass, 2026-12-10 (24 more rows)
+
+The towns the brief named first, then four Styrian water associations whose own pages state
+both the member municipalities and where the water comes from.
+
+**Own utility or official statement (8 rows).**
+
+| Municipality | What the source says | Conf. |
+|---|---|---|
+| Waidhofen an der Ybbs | Interreg BoDEREC-CE pilot page: "5 different springs ... are exploited by the local water works for the municipal drinking water supply of Waidhofen a.d. Ybbs"; "The Kerschbaum spring ... represents the main source of freshwater"; the Forster well is a drought reserve | high |
+| Imst | Stadtwerke Imst: "Imst wird ausschließlich mit Quellwasser versorgt ... Das Imster Trinkwasser stammt aus 42 Quellfassungen und sammelt sich in 27 Quellstuben" | high |
+| Bischofshofen | "Bischofshofen informiert" 1/2021: "Das Bischofshofener Trinkwasser stammt aus dem Hochköniggebiet ... entspringt im Bereich der Höllnquellen"; two spring adits in the Höllntal, Moosberg springs as the emergency supply | high |
+| Liezen | AGES/AGROLAB report for "WVA Stadtgemeinde Liezen – Frühjahr" (8,000 people): "1 Quellfassungen (QF), 1 Brunnen" — the Rothkogel spring and a 72 m bore well | high |
+| Köflach | Land Steiermark press folder: "Die Stadtwerke Köflach (Wasserwerk) betreiben in Salla 6 Quellen zur Trinkwasserversorgung des Großraumes Köflach"; six named springs, 50 l/s consent | medium |
+| Trofaiach | Stadtwerke Trofaiach, Trinkwasserverordnung 2025: "Trofaiach: die Wassergewinnung wird durch 6 Quellfassungen sichergestellt. Dabei dient eine Quelle als Notversorgung" | high |
+| Kindberg | Gemeindezeitung 3/2026: "Mit zwei Tiefbrunnen und 8 Quellfassungen ist die Stadtgemeinde Kindberg gut aufgestellt"; the 2026 AGES results name spring and groundwater sources only | high |
+| Gerasdorf bei Wien | "Die Wasserzufuhr für die Stadtgemeinde Gerasdorf bei Wien erfolgt durch EVN-Wasser"; EVN: "32 Millionen m³ ... aus 38 Brunnenfeldern mit 100 Brunnen" | low (utility-level) |
+
+**Water associations (16 rows, `low`).** Each rests on the association's own member list
+plus its own origin statement.
+
+* [Wasserverband Steinberg](https://www.wv-steinberg.at/) — "4 Artesische Brunnen …
+  vier Tiefbrunnen mit bis zu 350 m Tiefe"; members from the Styrian association register
+  (Hitzendorf, St. Oswald bei Plankenwarth, Thal). **2 new** (Thal, St. Oswald; Hitzendorf
+  is typed from the Söding-Lieboch list, which names its Ortsteile).
+* [Wasserverband Feistritztal](https://www.wasserverband-feistritztal.at/verbandsanlagen.2991.html)
+  — "45 Quellfassungen … 6 Tiefbrunnen (Arteser)"; its member page names six municipalities.
+  **4 new** (Feistritztal, Kaindorf, Pöllau, Stubenberg; Hartl and Pischelsdorf am Kulm
+  were already found).
+* [Wasserverband Söding-Lieboch](https://www.wv-soeding-lieboch.at/ueber-uns/mitgliedsgemeinden)
+  — "eigenen Quellen und Tiefbrunnen", 26,000 people in seven member municipalities; the
+  member page gives the part of each municipality supplied. **6 new** (Söding-Sankt Johann,
+  Haselsdorf-Tobelbad, Lieboch, Hitzendorf, Krottendorf-Gaisfeld, Ligist). Stallhofen (only
+  "Teile von Kalchberg") stays open.
+* [Wasserverband Schöckl Alpenquell](https://wv-schoeckl.at/) — "Unser Versorgungsgebiet
+  umfasst die Gemeinden St. Radegund, Weinitzen, Kumberg und Eggersdorf bei Graz"; the
+  history page records spring catchments only. **4 new.**
+
+Checked and left open in this pass (details in `AT/leads.md`): **Ebreichsdorf** (the town
+operates its own network but publishes only measured values; the Triestingtal list confirms
+it is a "Vertragsgemeinde … nur bei Bedarf", so that association's split does not apply) and
+**Velden am Wörther See** (the WVV Faaker-See supplies only the west of the municipality, the
+Wasserwerk Velden-Schiefling "den Großteil", and neither publishes its origin; the protocols
+name the Auenquelle and Schlossquelle without a share). Also left open: Wasserverband
+Eferding (still no origin text), Wasserverband Totes Gebirge (its domain now serves an empty
+WordPress blog), Wasserverband Eibiswald-Wies (members but no origin page), and the member
+associations Koralm, Lannach-St. Josef, Stainztal, Greisdorf, Floing-Puch and Oberes Raabtal
+(members only). The WIS Wasserbuch search forms of Steiermark and Salzburg are unchanged:
+only plant extracts by id can be read.
+
 ## Remaining municipalities
 
-`AT/remaining_municipalities.txt` lists all 1,647 `no source found` rows
+`AT/remaining_municipalities.txt` lists all 1,623 `no source found` rows
 (`lau_id<TAB>name`). They are not "no water" — they are municipalities for which no
 public statement names the intake. Austria's national figure (groundwater, ~55 % wells
 and 45 % springs, plus ~7 % house wells) applies to them through
@@ -379,12 +429,16 @@ Practical routes left, in order of yield:
 1. EVN Wasser's remaining page and press list — the nature-filter pages are exhausted;
    every EVN municipality they name is typed. What is left of the 219 is the district
    press series (fourth pass) and EVN's postcode water-values tool.
-2. The remaining water associations (Wolkersdorf/Pillichsdorf, the Salzburg and Carinthian
-   associations) — one member list plus one source sentence each. The Mühlviertel association
-   (sixth pass) is the worked example: 36 municipalities from one member page plus one origin
-   page. The Gemeindeverband Wasserversorgung Wolkersdorf/Pillichsdorf (postcodes 2120, 2211,
-   2122, site unser-wasser.at) is the next concrete lead; Wasserverband Steinberg and
-   Wasserverband Eferding name members but not the members' origin.
+2. The remaining water associations — one member list plus one source sentence each. Two
+   routes work: (a) the `Versorgungsgebiete` field of the Styrian association register
+   (`https://www.stwv.at/verband/mitglieder`) plus the association's own site, which is how the
+   seventh pass typed 16 municipalities of four associations; (b) the association's own member
+   page when it lists the part of each municipality supplied. Still unworked:
+   Gemeindeverband Wasserversorgung Wolkersdorf/Pillichsdorf (postcodes 2120, 2211, 2122,
+   site unser-wasser.at; the next concrete lead), Wasserverband Eferding, and the Styrian
+   associations that publish members but no origin (Koralm, Lannach-St. Josef, Stainztal,
+   Greisdorf, Floing-Puch, Oberes Raabtal, Eibiswald-Wies, Totes Gebirge — the last one's
+   domain is now an empty WordPress blog).
 3. Municipal websites one by one (works, but ~1 request per municipality and the site
    layouts are inconsistent). The AGES inspection reports that municipalities publish
    under §6 Trinkwasserverordnung are the quickest version of this: they give the number
@@ -400,10 +454,11 @@ used (EVN district articles and nature-filter pages, the Salzburg and Styrian wa
 registers, ZWHS, the Wagram and Rheintal associations, St. Veit, Lienz, Feldbach, Weiz,
 Götzis, Mistelbach, Zell am See, ORF Salzburg, Flachau, and in the sixth pass the
 Fernwasserverband Mühlviertel, the Wasserverband Kurbezirk Bad Hall, Seekirchen, Lauterach,
-Wolfurt and Laakirchen/AGES). The ~60 older sources are still listed as `not checked`; the
+Wolfurt and Laakirchen/AGES, and in the seventh pass the eight municipal/utility sources and
+the four Styrian associations). The ~60 older sources are still listed as `not checked`; the
 validator now reports only `not checked` for them, no missing names.
 
-Of the 448 `found` rows, the new ones rest on: 42 district-article rows (NÖN articles are
+Of the 472 `found` rows, the new ones rest on: 42 district-article rows (NÖN articles are
 `not allowed`; MeinBezirk articles are `not stated`), 34 EVN nature-filter rows
 (`not allowed`), 11 from the Land Salzburg water register (`not stated`), 5 from ZWHS
 (`not stated`), 3 from municipal pages (`not stated`/`not checked`), 2 from Rheintal
@@ -413,17 +468,23 @@ municipal pages (`not allowed`/`not checked`), 7 from the fifth-pass town source
 `not stated`, Gemeinde Flachau `not stated`), and in the sixth pass 35 from the
 Fernwasserverband Mühlviertel (`not allowed`) plus 10 municipal and association rows
 (Seekirchen and Wolfurt `not stated`; Lauterach, Laakirchen, Bad Hall `not allowed`; the
-Gratwein-Straßengel row rests on the Styrian Wasserbuch, `not stated`). The `not allowed`
-publishers are NÖN, EVN, the municipality of Mäder, the municipality of Götzis, the
+Gratwein-Straßengel row rests on the Styrian Wasserbuch, `not stated`). The seventh pass
+adds 24 rows: Bischofshofen and Kindberg `not stated`, Trofaiach and the Wasserverband
+Feistritztal `not allowed`, Gerasdorf `not stated`, Köflach and Liezen `not checked`, Imst
+`not checked`, Waidhofen an der Ybbs `not checked` (Interreg programme site), the
+Wasserverband Steinberg `not checked`, the Wasserverband Söding-Lieboch `not stated` (only
+the images are restricted) and the Wasserverband Schöckl Alpenquell `not stated`. The `not
+allowed` publishers are NÖN, EVN, the municipality of Mäder, the municipality of Götzis, the
 municipality of Fels am Wagram (seat of the Wagram association), the Zell am See-Kaprun
-tourism board, the Fernwasserverband Mühlviertel, and the municipalities of Lauterach and
-Laakirchen plus the Wasserverband Kurbezirk Bad Hall.
+tourism board, the Fernwasserverband Mühlviertel, the municipalities of Lauterach and
+Laakirchen, the Wasserverband Kurbezirk Bad Hall, Stadtwerke Trofaiach and the
+Wasserverband Feistritztal.
 
 ## Merge warnings
 
 * **Do not read `no source found` as "no supply".** The column means no
   municipality-specific statement was found.
-* **All 448 found values are Groundwater.** No Austrian municipality was found whose
+* **All 472 found values are Groundwater.** No Austrian municipality was found whose
   public supply is majority surface water. Rivers and lakes are used for industry,
   hydropower and irrigation, not for drinking water; the Vienna and Innsbruck systems
   are karst springs, not surface water.
@@ -435,7 +496,7 @@ Laakirchen plus the Wasserverband Kurbezirk Bad Hall.
   groundwater. If the merge wants Ranney and horizontal filter wells counted as bank
   filtration, these are the rows to change.
 * **`low` rows are utility/association-level.** If the merge wants originals only,
-  filter `confidence in ('high','medium')` (116 rows). The `low` rows duplicate the
+  filter `confidence in ('high','medium')` (123 rows). The `low` rows duplicate the
   national average's category, so dropping them loses no map colour.
 * **Duplicated evidence is intentional:** the 66 Burgenland rows share one quote and
   one URL, the 41 older EVN rows share one, the 29 Triestingtal rows another, the 19
