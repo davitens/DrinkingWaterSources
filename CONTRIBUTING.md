@@ -59,26 +59,49 @@ m.to_csv("data/search/PT_PT11/municipalities.csv", index=False)
   map.
 - Countries without LAU units (Kosovo, the UK) are in the maintainer's lane; you will not need them.
 
+### Search units (when the country has them)
+
+In some countries the LAU units are much smaller than the level that runs the water supply (Portugal: 3,092 freguesias,
+but water is run by 308 concelhos). If `data/search/units/<CC>.csv` exists, **search each unit once, not each LAU
+unit**:
+
+1. Write one row per unit to `data/search/<STEM>/units_result.csv`, with the same columns as the country files, but
+   `lau_id` = the `unit_id` (e.g. `PT-1312`) and `municipality` = the `unit_name` (e.g. `Porto`).
+2. Run `python data/search/expand_units.py <STEM>`. It writes `data/search/<STEM>.csv` with one row per LAU unit,
+   copies each unit's row to its LAU units, and notes "concelho-level value (Porto, PT-1312), applied to its LAU units".
+   Units you did not search become `not searched (time box)`.
+3. Work through the units by `unit_pop`, largest first. Never edit `<STEM>.csv` by hand; edit `units_result.csv` and
+   run the script again.
+
+If a source gives a value for a single freguesia that differs from its concelho, tell the user in the pull request
+instead of editing the file.
+
 ## 3. Search
 
 Follow the workflow in `BRIEF.md`:
 
+0. **Start from the known sources.** Read the section for your country in `potential_sources.md` and the notes in
+   `ASSIGNMENTS.md`. The maintainer lists the regulator tables, utility lists and reports found so far there; open
+   those first.
 1. **Dataset first (at most about 1 hour).** Look for one national or regional table that gives the source per
    municipality, supply zone or utility: the drinking-water regulator, the health ministry's drinking-water report, the
    statistical office, the environment agency, the open-data portal. Search in the country's language as well as in
    English. If you find one, map it to the municipalities and record the URL in the README.
-2. **Gap pass.** For the municipalities still empty, go one by one, **largest population first**: utility page,
-   municipality page, regulator report, water-quality report, local news that names the intake.
-3. **Time box.** Spend at most about 3 hours of work per pull request. When time runs out, write the rows you have,
-   mark the rest as described in step 4, and open the pull request anyway. A partial file with honest gaps is useful; a
-   country left half-done on a branch is not.
+2. **Gap pass.** For the municipalities (or search units) still empty, go one by one, **largest population first**:
+   utility page, municipality page, regulator report, water-quality report, local news that names the intake.
+3. **Stop at about 80% of the population.** The validator prints "sourced population: X% of the file's population".
+   Once it reaches about 80%, stop: the remaining small places keep the labelled average on the map, which is fine. Mark
+   them `not searched (time box)` and open the pull request.
+4. **Time box.** Spend at most about 3 hours of work per pull request, even if 80% is not reached. When time runs out,
+   write the rows you have, mark the rest as in step 3, and open the pull request (respecting the minimum below). A
+   partial file with honest gaps is useful; a country left half-done on a branch is not.
 
 ### Minimum work before a pull request
 
 A file where (almost) every row is `not searched (time box)` adds nothing to the map and blocks the region for others.
 Before you open a pull request:
 
-- Search the **20 most populous municipalities** of the file (all of them if fewer) **one by one**, each with at least
+- Search the **20 most populous municipalities or search units** of the file (all of them if fewer) **one by one**, each with at least
   its water utility's own site and the municipality's site. Record what you found or did not find for each.
 - **Search snippets do not count.** Open the page. If a page or PDF cannot be loaded (too large, 404), look for the same
   statement elsewhere: the utility's HTML pages, a smaller report, the annual water-quality report, a municipal plan.
@@ -152,8 +175,21 @@ rows you rechecked).
    not run `build_map.py` and never commit the map yourself. If that action fails, say so in a comment on your pull
    request.
 
-Then **go straight back to step 1** and claim the next region or country. Each new branch starts from the latest
-`main` (`git checkout main && git pull` first), not from your previous branch.
+**Check for new rules** after every pull request, before claiming the next one. The maintainer may change the rules
+while you work:
+
+```bash
+git checkout main
+git rev-parse HEAD > /tmp/rules_before      # where you were
+git pull
+git diff "$(cat /tmp/rules_before)" HEAD -- CONTRIBUTING.md data/search/BRIEF.md data/search/ASSIGNMENTS.md
+```
+
+If that shows any change, re-read the changed files completely and follow the new version from now on (including
+any instruction to redo earlier work). Tell the user in one line what changed.
+
+Then **go back to step 1** and claim the next region or country. Each new branch starts from this updated `main`, not
+from your previous branch.
 
 If the maintainer comments on a merged pull request, fix it in a new small pull request for the same file.
 

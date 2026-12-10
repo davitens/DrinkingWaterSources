@@ -129,3 +129,22 @@ Checked and not usable now: Mattilsynet `inntakspunkt.csv` (404 on 2026-12-10); 
 - Used: Serbia RZS table 25010101 (drinking water abstracted for public supply by NUTS-2 region, 2025) → regional average; North Macedonia MakStat table 630 (public water supply by water source, 2025) → national average; Romania INS TEMPO TGD0611 (water abstracted for the population, surface vs groundwater, 2025) → replaces the Danubis national figure.
 - Dead ends: CZ HEIS VÚV "Odběry povrchových/podzemních vod" (not downloadable, staff only on request); RO TEMPO GOS10x tables (no source split), Ministry of Health rural reports 2024/2025 (no source type); AL ERRU performance report (pumping vs gravity only), INSTAT PxWeb (no source split), Danubis note (no split); MK IPH report and MOEPP indicators (404).
 - Still to try: HU (county water-quality reports of the kormányhivatalok, NNGYK), SK (SHMÚ vodohospodárska bilancia), RO ANAR basin reports, BA/ME/XK need a boundary layer (no LAU).
+
+### Portugal leads for the search agents (2026-12-10, UNVERIFIED: open and check each before citing)
+
+Search per concelho (`data/search/units/PT.csv`, 308 units). Bulk ("alta") suppliers of the Águas de Portugal group
+publish the municipalities they serve ("municípios utilizadores") and their intakes ("captações"); one page can cover
+10–35 concelhos (use `confidence=low`, "utility-level" in notes, unless the page names the concelho's own source).
+
+- EPAL (Lisboa; bulk supplier to the Lisbon region): Castelo do Bode reservoir and the Tejo at Valada (surface), plus
+  groundwater wells. https://www.epal.pt/
+- Águas do Douro e Paiva (Porto and surroundings): Douro intake at Crestuma-Lever and the Paiva (surface).
+  https://www.addp.pt/
+- Águas do Algarve: Odeleite-Beliche, Odelouca, Funcho/Arade reservoirs (surface) and some groundwater.
+  https://www.aguasdoalgarve.pt/
+- Águas do Norte, Águas do Centro Litoral, Águas do Vale do Tejo, Águas Públicas do Alentejo (bulk suppliers), and the
+  municipal services (SMAS, "Serviços Municipalizados") of each concelho, whose pages often name wells or reservoirs.
+- ERSAR (regulator): annual RASARP report, volume 1, is over 10 MB; look for per-entity pages or smaller extracts on
+  https://www.ersar.pt/ . Each concelho's annual drinking-water quality notice (edital, "zonas de abastecimento")
+  sometimes states the water origin.
+- Açores and Madeira: mostly springs and wells; check the regional water companies and municipal services.

@@ -71,6 +71,11 @@ for stem in stems:
     if len(cat_not_found):
         print(f"note: {len(cat_not_found)} rows have a category but status is not 'found' (ignored by the merge)")
 
+    pop = pd.to_numeric(d["population"], errors="coerce").fillna(0)
+    share = pop[d["status"] == "found"].sum() / pop.sum() if pop.sum() else float("nan")
+    print("\nsourced population: no populations in the file" if share != share else
+          f"\nsourced population (status found): {share:.0%} of the file's population (target about 80%)")
+
     known = set(lau.loc[lau["CNTR_CODE"] == cc, "LAU_ID"])
     if known:
         unknown = d[~d["lau_id"].isin(known)]
