@@ -184,6 +184,42 @@ def check_leads(cc):
         bad(f"only {len(checked)} checked leads; check at least 5 before searching per municipality")
 
 
+WB_COLS = ["country", "lau_id", "table", "water_body", "intake", "water_body_lat", "water_body_lon", "quote",
+           "source_url", "checked"]
+
+
+def check_water_body_files():
+    """data/search/water_bodies/<CC>.csv (CONTRIBUTING.md, "Water-body pull requests")."""
+    tables = {f.name for f in (BASE.parent).glob("places_*_communes.csv")}
+    for path in sorted((BASE / "water_bodies").glob("*.csv")):
+        print(f"\n=== water bodies {path.relative_to(BASE)} ===")
+        w = pd.read_csv(path, dtype=str).fillna("")
+        if list(w.columns) != WB_COLS:
+            bad(f"header must be exactly: {','.join(WB_COLS)}")
+            continue
+        cc = path.stem[:2]
+        if set(w["country"].replace({"EL": "GR"})) - {{"EL": "GR"}.get(cc, cc)}:
+            bad(f"country column must be {cc} everywhere")
+        if w.duplicated(["lau_id", "table"]).any():
+            bad("duplicate lau_id + table", w[w.duplicated(["lau_id", "table"], keep=False)][["lau_id", "table"]])
+        if not set(w["table"]) <= tables:
+            bad(f"table must be one of the map's tables (the `table` column of data/water_body_gaps.csv): "
+                f"{sorted(set(w['table']) - tables)}")
+        empty = w[(w["water_body"].str.strip() == "") & (w["intake"].str.strip() == "")]
+        if len(empty):
+            bad("rows with neither water_body nor intake", empty[["lau_id"]])
+        noev = w[(w["quote"].str.strip() == "") | ~w["source_url"].str.startswith("http")]
+        if len(noev):
+            bad("every row needs the source's own words in quote and an http source_url", noev[["lau_id"]])
+        cl = lau.loc[lau["CNTR_CODE"] == {"EL": "GR"}.get(cc, cc), "LAU_ID"]
+        if len(cl) and not w["lau_id"].isin(set(cl)).all():
+            bad("lau_id not in lau_2021_list.csv", w.loc[~w["lau_id"].isin(set(cl)), ["lau_id"]])
+        check_water(w.assign(status="found", found_category="Surface water"))
+        print(f"rows: {len(w)} | water body named: {(w['water_body'] != '').sum()}")
+
+
+check_water_body_files()
+
 if require_leads:
     for cc in sorted({s[:2] for s in stems}):
         check_leads(cc)

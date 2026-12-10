@@ -106,6 +106,152 @@ trinkwasser.ch (SVGW) — supply-area page of Wiedlisbach,,not checked,,,2026-12
 SITG / SIG — Dureté du réseau d'eau potable SIG (SIG_EAU_POTABLE_DURETE),https://sitg.ge.ch/ressources/conditions-utilisation-donnees,allowed with conditions,"SITG open data, access level A - Accès libre (Open Data)","Vous devez obligatoirement indiquer la source (ex : « Données SITG », date/fréquence d'extraction) et, le cas échéant, les traitements effectués sur le jeu de données.",2026-12-10,"attribution required ('Données SITG', extraction date, treatments); private and commercial use allowed; the four zone polygons behind the 44 SIG rows of CH_GE.csv"
 Services industriels de Genève (SIG) — L'Eau de Genève,https://ww2.sig-ge.ch/mentions_legales,not allowed,,"Aucune reproduction d'une quelconque partie du site SIG ne peut être vendue ou distribuée à des fins commerciales, ni être modifiée ou incorporée à toute autre œuvre, publication ou tout autre site Internet.",2026-12-10,"cited in the notes of the CH_GE rows for the zone wording; the rows themselves cite the SITG layer, whose open licence allows reuse with attribution"
 République et canton de Genève (OCEau / SCAV) — L'eau potable à Genève,https://www.ge.ch/c/footer-ge-cgu,not allowed,,"La reproduction, la transmission, la modification ou l'utilisation à des fins publiques ou commerciales du contenu protégé par les droits d'auteur, y compris les codes sources, sont soumises à autorisation écrite préalable de l'Etat de Genève.",2026-12-10,"canton pages used for the zone definitions, the Céligny attribution and the cantonal 90/10 split"
+trinkwasser.ch (SVGW),https://trinkwasser.ch/impressum,not allowed,,"Where not otherwise noted in the legend, the copyright in the published images lies with the SVGW or was licensed for publication on this website. All further rights are reserved. [Urheberrechte … Alle weiteren Rechte bleiben vorbehalten.]",site Impressum; the supplier entries themselves are entered by the utilities,
+"trinkwasser.ch — Gemeindeverwaltung Widnau, Wasserversorgung",https://trinkwasser.ch/impressum,not allowed,,"Where not otherwise noted in the legend, the copyright in the published images lies with the SVGW or was licensed for publication on this website. All further rights are reserved. [Urheberrechte … Alle weiteren Rechte bleiben vorbehalten.]",site Impressum; the supplier entries themselves are entered by the utilities,
+trinkwasser.ch — Wasserkorporation Zuzwil,https://trinkwasser.ch/impressum,not allowed,,"Where not otherwise noted in the legend, the copyright in the published images lies with the SVGW or was licensed for publication on this website. All further rights are reserved. [Urheberrechte … Alle weiteren Rechte bleiben vorbehalten.]",site Impressum; the supplier entries themselves are entered by the utilities,
+trinkwasser.ch — Wasserversorgung Rebstein,https://trinkwasser.ch/impressum,not allowed,,"Where not otherwise noted in the legend, the copyright in the published images lies with the SVGW or was licensed for publication on this website. All further rights are reserved. [Urheberrechte … Alle weiteren Rechte bleiben vorbehalten.]",site Impressum; the supplier entries themselves are entered by the utilities,
+trinkwasser.ch — Wasserversorgung Andwil-Arnegg,https://trinkwasser.ch/impressum,not allowed,,"Where not otherwise noted in the legend, the copyright in the published images lies with the SVGW or was licensed for publication on this website. All further rights are reserved. [Urheberrechte … Alle weiteren Rechte bleiben vorbehalten.]",site Impressum; the supplier entries themselves are entered by the utilities,
+trinkwasser.ch — Wasserversorgung Marbach SG,https://trinkwasser.ch/impressum,not allowed,,"Where not otherwise noted in the legend, the copyright in the published images lies with the SVGW or was licensed for publication on this website. All further rights are reserved. [Urheberrechte … Alle weiteren Rechte bleiben vorbehalten.]",site Impressum; the supplier entries themselves are entered by the utilities,
+trinkwasser.ch — Eichberg,https://trinkwasser.ch/impressum,not allowed,,"Where not otherwise noted in the legend, the copyright in the published images lies with the SVGW or was licensed for publication on this website. All further rights are reserved. [Urheberrechte … Alle weiteren Rechte bleiben vorbehalten.]",site Impressum; the supplier entries themselves are entered by the utilities,
+trinkwasser.ch — Wasserkorporation Waldkirch,https://trinkwasser.ch/impressum,not allowed,,"Where not otherwise noted in the legend, the copyright in the published images lies with the SVGW or was licensed for publication on this website. All further rights are reserved. [Urheberrechte … Alle weiteren Rechte bleiben vorbehalten.]",site Impressum; the supplier entries themselves are entered by the utilities,
+Wasserkorporation Wittenbach — Wasser,https://wasser-wittenbach.ch/impressum/,not stated,,,2026-12-10,Impressum opened; it carries the address and no copyright or licence statement
+Werke Diepoldsau — Wasserversorgung,https://www.werke-diepoldsau.ch/services/impressum.html/163,not allowed,,"The copyright and all other rights in the contents, images, photos and other files on the website belong exclusively to the Gemeindewerke Diepoldsau … written consent must be obtained in advance for any reproduction. [Die Urheber- und alle anderen Rechte … gehören ausschliesslich der Gemeindewerke Diepoldsau …]",2026-12-10,Impressum
+Wasser- und Elektrizitätswerk Walenstadt (WEW) — Wasser,https://www.ew-walenstadt.ch/impressum.html,not stated,,,2026-12-10,"Impressum opened; address and liability text only, no copyright or licence statement"
+Technische Betriebe Grabs — Wasserqualität,https://www.tbgrabs.ch/Impressum,not allowed,,The copyright in all contents of this website lies with Technische Betriebe Grabs. [Das Copyright für sämtliche Inhalte dieser Website liegt bei Technische Betriebe Grabs],2026-12-10,Impressum
+Wasserwerk Mittelrheintal (WMR),https://wasserwerk-mittelrheintal.ch/impressum,not stated,,,2026-12-10,"Impressum opened; liability disclaimer and address only, no copyright or licence statement"
+Gemeinde Sargans — Wasserversorgung,https://www.sargans.ch/impressum,not allowed,,"The copyright and all other rights in these contents, images, photos and other files remain exclusively with us or the rights holders expressly named; written consent must be obtained in advance for any reproduction. [Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung der Urheberrechtsträger im Voraus einzuholen.]",2026-12-10,Impressum; read through a text reader because www.sargans.ch does not answer this machine
+Technische Betriebe Wil (TBW) — Wasser,,not checked,,,2026-12-10,"the site blocks non-Swiss IPs (IP2Location country blocker), so its Impressum could not be opened; the wording was read on a Wayback snapshot"
+"RWSG — Regionale Wasserversorgung St. Gallen AG, Geschäftsbericht 2025",https://rwsg.ch/impressum,not stated,,,2026-12-10,Impressum opened (address only); the annual report carries no licence statement
+Gemeinde Neckertal — Wasserversorgung,https://www.neckertal.ch/de/Impressum-&-Rechtshinweise,not stated,,,2026-12-10,the page is a data-protection notice; no copyright or licence statement found
+Gemeinde Steinach — Wasserversorgung,https://steinach.ch/impressum/,not allowed,,"The copyright and all other rights in contents, images, photos or other files on the website belong exclusively to the Gemeinde Steinach … written consent must be obtained in advance for any reproduction. [Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung der Urheberrechtsträger im Voraus einzuholen.]",2026-12-10,Impressum
+Gemeinde St. Margrethen — website,,not checked,,,2026-12-10,no Impressum page found under /impressum or /impressum.html (both 404)
+Kanton St. Gallen (sg.ch),https://www.sg.ch/f/impressum.html,not allowed,,"We or our licensors hold the copyright in the website and in the texts, images and other contents provided on it … apart from such statutory limits and exceptions you may use the contents only with the consent of the respective rights holder. [Wir oder unsere Lizenzgeber halten die Urheberrechte … nur mit Zustimmung des jeweiligen Rechteinhabers verwenden.]",2026-12-10,Impressum und rechtliche Hinweise
+Kanton St. Gallen — open data portal (daten.sg.ch),,not checked,,,2026-12-10,the portal footer links Nutzungs- und Geschäftsbedingungen; the page was not located in the time box
+"Gemeinde Dottikon, Wasserversorgung",,not checked,,,2026-12-10,terms not reviewed yet
+"Gemeinde Döttingen, Wasserversorgung",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Biberstein",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Brunnenmeisterdienste Regio Frick",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Dintikon",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), EW Rothrist AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Energie Wettingen AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Eniwa Wasser AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Fislisbach",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Full-Reuenthal",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Gemeinde Buttwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Gemeinde Böztal",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Gemeinde Jonen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Gemeinde Leuggern",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Gemeinde Mandach",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Gemeinde Oberwil-Lieli",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Gemeinde Olsberg",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Gemeinde Schafisheim",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Gemeinde Zurzach",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Gemeindewerke Villmergen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Habsburg",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Hausen AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), IKA Werkhof Birrfeld",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Leibstadt",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Mägenwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Oberentfelden",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), RTB Regionale Technische Betriebe",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), SWL Wasser AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), StWZ Wasser AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Stadt Bremgarten",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), TB Gränichen Wasser AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), TBS Wasser AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Technische Betriebe Oberes Suhrental",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Technische Betriebe Rupperswil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Technische Betriebe Würenlos",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Technische Werke Würenlingen TWW",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Unterentfelden",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), VWV Bözberg",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), VWV Oberlunkhofen Arni Islisberg",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), WV Bellikon",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), WV Bettwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), WV Hellikon",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), WV Schöftland",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), WV Zeiningen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), WV Zuzgen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), WVHolziken",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), WVO 5452 Oberrohrdorf",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserverband Oberhof-Wölflinswil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung 5522 Tägerig",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Auenstein",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Baden",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Bottenwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Brittnau",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Brugg",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Buchs AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Ehrendingen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Fahrwangen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Gemeinde Böttstein",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Gemeinde Kaisten",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Gemeinde Magden",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Gontenschwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Hallwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Hendschiken",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Hunzenschwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Klingnau",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Kölliken",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Laufenburg",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Meisterschwanden",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Merenschwand",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Mettauertal",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Muhen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Möhlin",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Münchwilen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Niederrohrdorf",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Niederwil und Fischbach-Göslikon",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Obersiggenthal",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Oeschgen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Oftringen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Othmarsingen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Reitnau",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Remetschwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Remigen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Rheinfelden",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Rottenschwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Schneisingen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Stadt Mellingen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Staufen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Stein AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Stetten",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Strengelbach",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Uerkheim",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Unterlunkhofen",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Untersiggenthal",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Waltenschwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Wiliberg",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Zetzwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgung Zufikon",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgungs-Genossenschaft Muri",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserversorgungsgenossenschaft Lengnau AG",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserwerk Mumpf – Wallbach",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wasserwerk Schinznach",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wegenstetten",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Windisch",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wohlenschwil",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), Wv Bergdietikon",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW), ibw",,not checked,,,2026-12-10,terms not reviewed yet
+"trinkwasser.ch (SVGW) — aquaregio ag, supply area Sursee",https://trinkwasser.ch/impressum,allowed with conditions,,Citing the documents and the website is allowed provided the source is correctly cited (“Unter der Voraussetzung einer korrekten Quellenangabe sind das Zitieren der Dokumente und Website sowie das Setzen von Links erlaubt”); all other rights reserved,2026-12-10,Attribution; the reading itself is entered by the utility
+"trinkwasser.ch (SVGW) — aquaregio ag, supply area Schenkon",https://trinkwasser.ch/impressum,allowed with conditions,,Same terms page: citing allowed with correct source citation; all other rights reserved,2026-12-10,Attribution
+"trinkwasser.ch (SVGW) — aquaregio ag, supply area Oberkirch",https://trinkwasser.ch/impressum,allowed with conditions,,Same terms page: citing allowed with correct source citation; all other rights reserved,2026-12-10,Attribution
+"trinkwasser.ch (SVGW) — aquaregio ag, supply area Nottwil (Hochzone and Tiefzone)",https://trinkwasser.ch/impressum,allowed with conditions,,Same terms page: citing allowed with correct source citation; all other rights reserved,2026-12-10,Attribution
+"trinkwasser.ch (SVGW) — aquaregio ag, supply area Hildisrieden",https://trinkwasser.ch/impressum,allowed with conditions,,Same terms page: citing allowed with correct source citation; all other rights reserved,2026-12-10,Attribution
+"trinkwasser.ch (SVGW) — aquaregio ag, supply area Sempach",https://trinkwasser.ch/impressum,allowed with conditions,,Same terms page: citing allowed with correct source citation; all other rights reserved,2026-12-10,Attribution
+"trinkwasser.ch (SVGW) — aquaregio ag, supply area Eich",https://trinkwasser.ch/impressum,allowed with conditions,,Same terms page: citing allowed with correct source citation; all other rights reserved,2026-12-10,Attribution
+"trinkwasser.ch (SVGW) — aquaregio ag, supply areas of Beromünster",https://trinkwasser.ch/impressum,allowed with conditions,,Same terms page: citing allowed with correct source citation; all other rights reserved,2026-12-10,Attribution
+"trinkwasser.ch (SVGW) — Gemeinde Ebikon, supply area Adligenswil/Buchrain/Dierikon/Ebikon",https://trinkwasser.ch/impressum,allowed with conditions,,Same terms page: citing allowed with correct source citation; all other rights reserved,2026-12-10,Attribution
+trinkwasser.ch (SVGW) — Genossenschaft Wasserversorgung Adligenswil,https://trinkwasser.ch/impressum,allowed with conditions,,Same terms page: citing allowed with correct source citation; all other rights reserved,2026-12-10,Attribution
+"trinkwasser.ch (SVGW) — Korporation Rothenburg, supply areas",https://trinkwasser.ch/impressum,allowed with conditions,,Same terms page: citing allowed with correct source citation; all other rights reserved,2026-12-10,Attribution
+Stadt Willisau — Information zum Trinkwasser 2026,https://willisau.ch/impressum/,not stated,,Impressum has liability and data-protection sections and a “© 2026 - Stadt Willisau” footer; no licence or reuse permission,2026-12-10,
+Wasserversorgung Buchrain Genossenschaft (WVBG) — Unser Wasser,https://www.wasser-buchrain.ch/legals,not stated,,Only a privacy statement on the site (“legals”); no copyright or reuse terms found,2026-12-10,
+Wasserversorgungsgenossenschaft Inwil-Dorf (Gemeinde Inwil),https://www.inwil.ch/Verwaltung/Impressum,not stated,,"Impressum only; “© 2026 Gemeinde Inwil” footer, no licence or reuse permission",2026-12-10,
+Wasserversorgung Ettiswil (Gemeinde Ettiswil),https://ettiswil.ch/impressum/,not allowed,,“Die Urheber- und alle anderen Rechte an diesen Inhalten … verbleiben jedoch ausschliesslich bei der Gemeinde oder den ausdrücklich genannten Rechtsinhabern” — no reuse without prior permission,2026-12-10,Copyright reserved by the municipality
+Wasserversorgung Flühli-Dorf (Gemeinde Flühli),https://fluehli.ch/impressum/,not stated,,"Impressum only; “© 2026 Gemeinde Flühli” footer, no licence or reuse terms",2026-12-10,
+Stadt Kriens — Wasserinformationen,https://www.stadt-kriens.ch/service-seiten/impressum.page/544,not allowed,,“Jede vom Urheberrechtsgesetz nicht zugelassene Verwendung bedarf vorheriger schriftlicher Zustimmung der Stadt Kriens” — reproduction needs written consent,2026-12-10,
+Gemeinde Reiden — Trinkwasserqualität Langnau-Richenthal 2026,https://www.reiden.ch/impressum.html/9,not allowed,,“Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung der Urheberrechtsträger im Voraus einzuholen” — written consent required,2026-12-10,
 Comune di Ascona — Azienda Acqua Potabile,https://www.ascona.ch/Azienda-Acqua-Potabile,not allowed,,© Tutti i diritti riservati – Borgo di Ascona,2026-12-10,footer of the page that carries the shares; no reuse permission
 Comune di Capriasca — Servizio approvvigionamento idrico,https://www.capriasca.ch/AAP,not allowed,,© www.capriasca.ch - Tutti i diritti riservati,2026-12-10,"footer line, no reuse permission"
 Comune di Gordola — Azienda Acqua Potabile,https://www.gordola.ch/Approvvigionamento-idrico-3b232300,not stated,,© www.gordola.ch,2026-12-10,"copyright sign only, no terms page or reuse licence found"
