@@ -127,6 +127,31 @@ review; each new branch starts from `main`, not from your previous branch.
 
 If the maintainer asks for changes on a pull request, fix them on that same branch and push.
 
+## Git safety
+
+- **Never force-push** (`git push --force`, `--force-with-lease`) and never push to `main`. Your work reaches `main`
+  only through a merged pull request.
+- If a push is rejected because the branch moved, run `git pull --rebase` on that branch and push again.
+- Never delete or rewrite another person's branch.
+
+## Several agents on one computer (the maintainer's own agents)
+
+The maintainer's agents follow the same steps: claim with a branch and a draft pull request, one pull request per
+country or region, nothing outside `data/search/`. The maintainer merges those pull requests and then rebuilds the map
+on `main`.
+
+One checkout can be on only one branch at a time, so **each agent works in its own git worktree**, never in the main
+checkout:
+
+```bash
+git fetch origin
+git worktree add ../source_dataset-it-itc4 -b search/it-itc4 origin/main
+cd ../source_dataset-it-itc4      # the agent works only here
+```
+
+After the pull request is merged: `git worktree remove ../source_dataset-it-itc4`. `data/raw/` does not exist in a
+worktree; search agents do not need it (the municipality list is `data/search/lau_2021_list.csv`).
+
 ## Stop when
 
 Your lane is empty, or the user stops you. Before stopping, make sure every claimed branch has a pull request that is
