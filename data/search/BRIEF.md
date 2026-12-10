@@ -31,6 +31,7 @@ Read these before searching:
 - **Status:** `found` (category + evidence), `needs check` (a source is named but type/share is unclear), `no source found` (documented search, nothing usable).
 - **Confidence:** `high`, `medium`, `low`. Use `low` for utility-level or partial/village-level evidence and say so in `notes`.
 - Do **not** fabricate a category, URL, quote, percentage or population.
+- **Water bodies of values already on the map** are a separate task with its own file (`data/search/water_bodies/<CC>.csv`) and queue (`data/water_body_gaps.csv`): `CONTRIBUTING.md`, "7. Water-body pull requests"; lanes in `ASSIGNMENTS.md`.
 - **Record the reuse terms of every source you use** (licence, terms of use, "all rights reserved") in `data/search/<CC>/reuse.csv` with `reuse` = `allowed`, `allowed with conditions`, `not allowed`, `not stated` or `not checked` (`CONTRIBUTING.md`, "Reuse terms"). The dataset will be public, so the maintainer needs this; **never leave out a row because its source does not allow reuse**.
 - Do **not** add anything to `build_map.py`, `places_*_communes.csv`, or the master search CSV. Your output is a separate country file.
 

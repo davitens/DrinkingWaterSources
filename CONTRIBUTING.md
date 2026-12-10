@@ -183,6 +183,8 @@ degrees WGS84, latitude first, one pair per water body in the same order, separa
 given, leave them blank. Write in `notes` where the coordinates come from (`coords: <URL>`) if it is not the row's
 `source_url`. Do not estimate coordinates by clicking on a map.
 
+For values already on the map without a water body, see "7. Water-body pull requests" below.
+
 The validator checks that the three columns have the same number of items and that the coordinates fall inside Europe.
 Files written before 2026-12-10 without these columns still pass with a warning; add the columns when you next edit
 such a file.
@@ -351,6 +353,46 @@ Then **go back to step 1** and claim the next region or country. Each new branch
 from your previous branch.
 
 If the maintainer comments on a merged pull request, fix it in a new small pull request for the same file.
+
+## 7. Water-body pull requests
+
+A second kind of task: name the river, lake or reservoir behind surface-water values that are already on the map.
+`data/water_body_gaps.csv` is the queue (rewritten after every merge): one row per municipality whose value is `Surface
+water`, `Bank filtration` or `Mixed` and has no water body yet, largest population first, with the `table` the value
+comes from, the `intake` place if one is already known, and the value's `source_url`.
+
+1. **Claim** a country from the "Water bodies" table in `data/search/ASSIGNMENTS.md`, as in step 1: branch
+   `waterbody/<cc>`, draft pull request titled `[<CC>] water bodies`. It counts as your one open claim.
+2. **Work largest first.** For each row (or each group of rows that share a source):
+   - re-open the row's `source_url` and look for the intake's name;
+   - if it names none, look for the operator's own statement of where its water comes from ("captación", "Herkunft
+     des Wassers", "provenienza dell'acqua", "sursa de apă"…), its annual or sustainability report, its supply-system
+     page, or the drinking-water register of the region;
+   - a bulk supplier's or operator's statement applies to a municipality only if the same source (or another official
+     page) names that municipality as served, as for categories. Say "utility-level" in `quote` if so.
+   - Do not change the category. If what you read contradicts it, note it in the pull request text instead.
+3. **Write `data/search/water_bodies/<CC>.csv`**, one per country (add rows, never delete others'):
+
+   ```csv
+   country,lau_id,table,water_body,intake,water_body_lat,water_body_lon,quote,source_url,checked
+   ES,41091,places_es_communes.csv,"Aracena, Zufre, La Minilla, El Gergal, Cala and Melonares reservoirs",EMASESA,,,"utility-level: 'los 6 embalses de los que disponemos'",https://www.emasesa.com/gestion-del-agua/instalaciones/embalses/,2026-12-10
+   ```
+
+   - `lau_id` and `table` exactly as in the queue (`lau_id` is `GISCO_ID` without the country prefix). The `table`
+     makes the name attach to the value the map shows.
+   - `water_body`, coordinates: as in "Surface water: name the water body" above (names as the source gives them, `; `
+     between several, main first; coordinates only from the source or an official register, never estimated).
+   - `intake`: the intake, plant or system the source names, when it names no water body (e.g. `Lustin (VIVAQUA)`);
+     a later row can then resolve it.
+   - `quote`: the source's own words naming the water body (translated, original in brackets if short).
+   - Record each new source's reuse terms in `<CC>/reuse.csv` ("Reuse terms").
+4. **Check** with `python data/search/validate_countries.py` (it checks every water-body file), open the pull request,
+   merge it when the check is green, as in step 6. The map and the queue are rebuilt after the merge.
+5. **Stop the country** when the remaining rows have no source that names the water body; list what you tried in the
+   pull request text, so the next claim does not repeat it.
+
+Not in the queue on purpose: France (the register's link from treatment plant to intake is not open data) and the
+district abstraction statistics of Germany and Poland (they cannot name a water body). Do not claim those.
 
 ## Git safety
 
