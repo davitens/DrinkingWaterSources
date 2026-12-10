@@ -47,7 +47,6 @@ WAGROM Wasserversorgung — geförderte Wassermenge,,not checked,,,2026-12-10,te
 Wasserverbund Kiesental (WAKI),,not checked,,,2026-12-10,terms not reviewed yet
 Wasserverbund Kiesental (WAKI) — Wasserproduktion / Geschichte,,not checked,,,2026-12-10,terms not reviewed yet
 Wasserverbund Region Bern AG (WVRB) — Versorgungsgebiet,,not checked,,,2026-12-10,terms not reviewed yet
-trinkwasser.ch (SVGW) — supply-area page,,not checked,,,2026-12-10,terms not reviewed yet
 trinkwasser.ch (SVGW) — supply-area page of Aarberg,,not checked,,,2026-12-10,terms not reviewed yet
 trinkwasser.ch (SVGW) — supply-area page of Aeschi-Spiez,,not checked,,,2026-12-10,terms not reviewed yet
 trinkwasser.ch (SVGW) — supply-area page of Arch,,not checked,,,2026-12-10,terms not reviewed yet
@@ -234,3 +233,10 @@ Kanton St. Gallen — open data portal (daten.sg.ch),,not checked,,,2026-12-10,t
 "trinkwasser.ch (SVGW), Wohlenschwil",,not checked,,,2026-12-10,terms not reviewed yet
 "trinkwasser.ch (SVGW), Wv Bergdietikon",,not checked,,,2026-12-10,terms not reviewed yet
 "trinkwasser.ch (SVGW), ibw",,not checked,,,2026-12-10,terms not reviewed yet
+trinkwasser.ch (SVGW) — supply-area page,https://trinkwasser.ch/impressum,not allowed,,"Where not otherwise noted in the legend, the copyright in the published images lies with the SVGW or was licensed for publication on this website. All further rights are reserved. [Urheberrechte … Alle weiteren Rechte bleiben vorbehalten.]",2026-12-10,"Impressum; the same platform runs eaupotable.ch, whose zone pages carry the Fribourg readings used in CH_FR.csv"
+IB-Murten (Industrielle Betriebe Murten) — Trinkwasserinformation 2025,https://www.ibmurten.ch/impressum,not allowed,,The structure and content of this website are protected by copyright; all rights are reserved. [Aufbau und Struktur dieser Website sind urheberrechtlich geschützt; alle Rechte sind vorbehalten.],2026-12-10,Impressum
+IB-Murten (Industrielle Betriebe Murten) — Wasser,https://www.ibmurten.ch/impressum,not allowed,,The structure and content of this website are protected by copyright; all rights are reserved. [Aufbau und Struktur dieser Website sind urheberrechtlich geschützt; alle Rechte sind vorbehalten.],2026-12-10,Impressum
+Association des eaux Broye-Vully (ABV) — information annuelle sur la qualité de l'eau 2025,https://a-b-v.ch/contact,not allowed,,© 2023 Association intercommunale pour l'alimentation en eau des communes vaudoises et fribourgeoises de la Broye et du Vully (ABV).,2026-12-10,footer copyright notice; no licence or terms page found (mentions-legales and impressum both 404)
+Commune de Mont-Vully — Information sur l'eau 2025,,not stated,,,2026-12-10,no mentions légales or impressum page found at the usual paths; the water page carries no licence statement
+"Commune de Marly — Qualité de l'eau potable, bilan 2025",,not stated,,,2026-12-10,no mentions légales or impressum page found at the usual paths; the PDF carries no licence statement
+Commune de Gibloux — Information annuelle sur la qualité de l'eau,,not stated,,,2026-12-10,no mentions légales or impressum page found at the usual paths; the PDF carries no licence statement
