@@ -1,4 +1,4 @@
-# Heraklion regional unit (EL_CRETE): drinking-water source search
+# Heraklion regional unit (EL_HERAKLION): drinking-water source search
 
 **Scope note:** the LAU prefix 71 is the Heraklion regional unit only (194 units, 0.31 M people). The rest of Heraklion regional unit is prefixes
 72 (Rethymno), 73 (Chania), 74 (Lasithi). The branch and file names say "Heraklion regional unit" but cover Heraklion only.
