@@ -71,7 +71,7 @@ Validate at the end with `python data/search/validate_countries.py <CC or CC_REG
 ## Workflow
 
 1. **Build the municipality list** and save it under `data/search/<CC>/municipalities.csv`.
-2. **Dataset-first pass.** Search for a national/regional open dataset with source type per municipality/utility. Check the country's statistical office, water regulator, environment agency, open-data portal, and EU/EEA sources.
+2. **Leads first.** Before any municipality, list and check at least 5 candidate datasets (regulator, health ministry report, utilities' association, largest utilities, open-data portal, river basin management plans, statistical office) and write them to `data/search/<CC>/leads.md` with a verdict each (`CONTRIBUTING.md`, "Leads first"; example `data/search/EL/leads.md`). The pull-request check requires it.
    - If a dataset covers all/most municipalities, map it carefully. Do not assume a utility-level value applies to a municipality unless the dataset/utility says so; if it is utility-level, set `confidence=low` and explain in `notes`.
 3. **Gap pass.** For municipalities not covered, search municipality by municipality:
    - official municipality site (search for `ujësjellës`/`wasser`/`eau`/`water`, `burim`/`Quelle`/`source`, `pus`/`put`/`Brunnen`, `liqen`/`See`/`lac`, `lum`/`Fluss`/`rivière`),
