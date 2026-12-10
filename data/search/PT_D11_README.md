@@ -7,8 +7,8 @@ Output: `data/search/PT_D11.csv`, 134 rows, one per GISCO LAU 2021 unit with `LA
 | Status | Count |
 |---|---|
 | found | 0 |
-| needs check | 4 (Cascais: all four units, low, utility-level) |
-| no source found | 130 |
+| needs check | 13 (Cascais 4; Loures 9; low, utility-level) |
+| no source found | 121 |
 
 No category is set for any freguesia. Not one municipality could be verified as EPAL-supplied from an opened page.
 
@@ -35,6 +35,13 @@ No category is set for any freguesia. Not one municipality could be verified as 
   Cascais é maioritariamente proveniente do sistema adutor da [EPAL]" (p. 24); "A maior parte desta água provém do
   sistema adutor da EPAL (82 a 91% no período 2013-2017)" (p. 26). Own sources about 15%. The report does not say whether
   EPAL water is surface or groundwater, so no category is set.
+
+- **Loures (9 units; Moscavide e Portela excluded):** SIMAR Loures-Odivelas quality report, 3rd quarter 2022, zone
+  LO1 (`https://www.cm-odivelas.pt/cmodivelas/uploads/document/file/9224/trimestrais_3t_2022_lo1.pdf`, opened, text
+  extracted locally). It lists the parishes served, and p. 2 names EPAL as bulk entity only for "EPAL - Zona 2". Origin
+  not stated, so no category.
+- **Oeiras, Amadora:** SIMAS Oeiras e Amadora serves Torneiro reservoir supply; no source linked it to EPAL or to an
+  intake. Left as no source found.
 
 ## Top 20 by population
 
