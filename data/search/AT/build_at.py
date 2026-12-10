@@ -1273,6 +1273,37 @@ add("Zell am See", "Groundwater", "low",
     "is not municipality-specific.")
 
 
+add("Sankt Johann im Pongau", "Groundwater", "medium",
+    "ORF Salzburg on the town's third drinking-water power station: \"Damit will die "
+    "Stadtgemeinde Strom aus den Marbach- und Gemeindequellen gewinnen\" - the town's water "
+    "comes from the Marbach spring of the Wasserverband Obere Enns and from its own municipal "
+    "springs. Springs count as groundwater.",
+    "Stadtgemeinde St. Johann im Pongau / ORF Salzburg",
+    "https://salzburg.orf.at/stories/3319216", "2025",
+    "Springs only (Marbach spring plus the town's own springs); the article does not give a "
+    "share, and it is a news report of the municipality's plan.")
+
+add("Flachau", "Groundwater", "low",
+    "Wasserverband Obere Enns (member page): \"Der Wasserverband Obere Enns bezieht das für "
+    "die Wasserversorgung benötigte Trinkwasser aus der Marbachquelle am Talausgang des "
+    "gleichnamigen Tales\"; the members are listed as \"Eben im Pongau, St. Johann im Pongau, "
+    "Flachau, Asfinag\". A spring, so groundwater.",
+    "Wasserverband Obere Enns / Gemeinde Flachau",
+    "https://www.flachau.salzburg.at/Startseite/Trinkwasser/Die_QuelleHerkunft_des_Wassers",
+    "undated", "utility-level: the municipality is a member of the association supplied from "
+                "the Marbach spring; the share it covers and any own sources are not stated.")
+
+add("Eben im Pongau", "Groundwater", "low",
+    "Wasserverband Obere Enns (member page): \"Der Wasserverband Obere Enns bezieht das für "
+    "die Wasserversorgung benötigte Trinkwasser aus der Marbachquelle am Talausgang des "
+    "gleichnamigen Tales\"; the members are listed as \"Eben im Pongau, St. Johann im Pongau, "
+    "Flachau, Asfinag\". A spring, so groundwater.",
+    "Wasserverband Obere Enns / Gemeinde Flachau",
+    "https://www.flachau.salzburg.at/Startseite/Trinkwasser/Die_QuelleHerkunft_des_Wassers",
+    "undated", "utility-level: the municipality is a member of the association supplied from "
+                "the Marbach spring; the share it covers and any own sources are not stated.")
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):

@@ -1057,9 +1057,7 @@
 50403	Bad Gastein
 50404	Bischofshofen
 50405	Dorfgastein
-50406	Eben im Pongau
 50407	Filzmoos
-50408	Flachau
 50409	Forstau
 50410	Goldegg
 50411	Großarl
@@ -1069,7 +1067,6 @@
 50415	Mühlbach am Hochkönig
 50416	Pfarrwerfen
 50417	Radstadt
-50418	Sankt Johann im Pongau
 50419	Sankt Martin am Tennengebirge
 50420	Sankt Veit im Pongau
 50421	Schwarzach im Pongau

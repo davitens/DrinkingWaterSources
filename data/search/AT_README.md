@@ -11,37 +11,37 @@ Built with `AT/build_at.py` (curated evidence table + the LAU list). Re-run with
 
 Austria's public drinking water is groundwater or spring water everywhere —
 25 rows rest on a utility statement with a percentage in the first two passes, and 50 in
-total; 60 on a utility or association statement without a municipality-specific share,
-290 on a regional supplier's, water association's, audit report's or well-field's
-municipality list. 1,695 municipalities have **no municipality-specific source**; there is
+total; 61 on a utility or association statement without a municipality-specific share,
+292 on a regional supplier's, water association's, audit report's or well-field's
+municipality list. 1,692 municipalities have **no municipality-specific source**; there is
 no open Austrian register that types the supply of every municipality.
 
 | status | rows |
 |---|---|
-| found | 400 |
+| found | 403 |
 | needs check | 0 |
-| no source found | 1,695 |
+| no source found | 1,692 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 400 |
+| Groundwater | 403 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
 | high | 50 |
-| medium | 60 |
-| low | 290 |
+| medium | 61 |
+| low | 292 |
 
-Population: 5.07 M of 8.93 M (56.8 %) sit in a municipality with a sourced value.
+Population: 5.09 M of 8.93 M (57.0 %) sit in a municipality with a sourced value.
 Median population of a `found` municipality: ~2,700.
 
 By province (found rows): Niederösterreich 175, Burgenland 86, Steiermark 65,
-Oberösterreich 29, Salzburg 16, Vorarlberg 14, Kärnten 7, Tirol 7, Wien 1. The second pass
+Oberösterreich 29, Salzburg 19, Vorarlberg 14, Kärnten 7, Tirol 7, Wien 1. The second pass
 of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
 Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52, the
-fourth 62 and the fifth 41 more — see below.
+fourth 62 and the fifth 44 more — see below.
 
 ## Dataset-first pass — what exists and what does not
 
@@ -246,7 +246,7 @@ bezieht das gesamte Trinkwasser vom Trinkwasserverband"; the association's three
 groundwater wells are in the Rhine foreland at Mäder (high). Götzis is a member but uses
 the association only for emergencies, so it was not typed.
 
-## Fifth pass, 2026-12-10 (41 more rows)
+## Fifth pass, 2026-12-10 (44 more rows)
 
 Largest remaining towns first, then EVN Wasser's own pages for its nature-filter plants,
 which name the municipalities each well field supplies. This is the district-list route of
@@ -288,6 +288,13 @@ EVN water comes from wells ("32 Millionen m³ ... aus 38 Brunnenfeldern mit 100 
 | Mistelbach | AGES inspection report: "Anzahl und Art von Wassergewinnungsstellen: 7 Brunnen" for 11,000 inhabitants | high |
 | Zell am See | Tourism board: "In Zell am See-Kaprun wird es aus fünf Quellen aus den Bergen gewonnen", plus the artesian well at Prielau | low |
 
+**Salzburg, Pongau (3 rows).** St. Johann im Pongau takes its water from the Marbach spring of
+the Wasserverband Obere Enns plus its own "Gemeindequellen"
+([ORF Salzburg](https://salzburg.orf.at/stories/3319216), medium). The same association's
+member page names its four members and the spring ("Der Wasserverband Obere Enns bezieht
+das ... Trinkwasser aus der Marbachquelle"), which types Flachau and Eben im Pongau at
+utility level (`low`).
+
 Tried and not usable in this pass (documented in `AT/leads.md`): Ebreichsdorf (water-quality
 page only; the town is a "Vertragsgemeinde" of the Triestingtal association, so the
 association's 53/47 split does not apply), Gerasdorf bei Wien (the Rechnungshof report only
@@ -297,7 +304,7 @@ now returns 404).
 
 ## Remaining municipalities
 
-`AT/remaining_municipalities.txt` lists all 1,695 `no source found` rows
+`AT/remaining_municipalities.txt` lists all 1,692 `no source found` rows
 (`lau_id<TAB>name`). They are not "no water" — they are municipalities for which no
 public statement names the intake. Austria's national figure (groundwater, ~55 % wells
 and 45 % springs, plus ~7 % house wells) applies to them through
@@ -345,16 +352,17 @@ Practical routes left, in order of yield:
 `AT/reuse.csv` was started in the fourth pass. It records the terms of the sources newly
 used (EVN district articles and nature-filter pages, the Salzburg and Styrian water
 registers, ZWHS, the Wagram and Rheintal associations, St. Veit, Lienz, Feldbach, Weiz,
-Götzis, Mistelbach, Zell am See). The ~60 sources behind the earlier `found` rows are not
+Götzis, Mistelbach, Zell am See, ORF Salzburg, Flachau). The ~60 sources behind the earlier `found` rows are not
 in it yet; the validator still warns about them.
 
-Of the 400 `found` rows, the new ones rest on: 42 district-article rows (NÖN articles are
+Of the 403 `found` rows, the new ones rest on: 42 district-article rows (NÖN articles are
 `not allowed`; MeinBezirk articles are `not stated`), 34 EVN nature-filter rows
 (`not allowed`), 11 from the Land Salzburg water register (`not stated`), 5 from ZWHS
 (`not stated`), 3 from municipal pages (`not stated`/`not checked`), 2 from Rheintal
 municipal pages (`not allowed`/`not checked`), and 7 from the fifth-pass town sources
 (Feldbach and Weiz `not stated`, Götzis and Zell am See `not allowed`, Deutschlandsberg
-`not stated`, Mistelbach `not stated`). The `not allowed` publishers are NÖN, EVN, the
+`not stated`, Mistelbach `not stated`) and 3 from the Pongau sources (ORF Salzburg
+`not stated`, Gemeinde Flachau `not stated`). The `not allowed` publishers are NÖN, EVN, the
 municipality of Mäder, the municipality of Götzis, the municipality of Fels am Wagram
 (seat of the Wagram association) and the Zell am See-Kaprun tourism board.
 
@@ -362,7 +370,7 @@ municipality of Mäder, the municipality of Götzis, the municipality of Fels am
 
 * **Do not read `no source found` as "no supply".** The column means no
   municipality-specific statement was found.
-* **All 400 found values are Groundwater.** No Austrian municipality was found whose
+* **All 403 found values are Groundwater.** No Austrian municipality was found whose
   public supply is majority surface water. Rivers and lakes are used for industry,
   hydropower and irrigation, not for drinking water; the Vienna and Innsbruck systems
   are karst springs, not surface water.
