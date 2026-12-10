@@ -122,7 +122,9 @@ bought-in water. That figure belongs in the README, not in a row.
    so `data/places_ch_communes.csv` currently types Oberrüti and Siglistorf from these two points (`Groundwater`).
    `CH_AG.csv` leaves both as `no source found` and says why. Filtering areas whose name starts with another
    municipality's name, or areas far from their supplier's other areas, would fix `build_ch.py`.
-7. **The `source_url` of a `region-wide` row is one supply area's page** (the newest one used). A municipality with
+7. **Year.** `year` is the year the supplier gave the reading. One supplier entered 2027 (Bremgarten) ahead of the
+   calendar; it is recorded as published, not corrected.
+8. **The `source_url` of a `region-wide` row is one supply area's page** (the newest one used). A municipality with
    several areas has all of them, with their shares and years, in `evidence`.
 
 ## Reproducing
