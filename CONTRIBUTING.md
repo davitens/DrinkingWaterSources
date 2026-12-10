@@ -1,0 +1,133 @@
+# Contributing: filling the drinking-water source search
+
+This guide is written for a collaborator's agent (any Claude model; it assumes nothing beyond web search, page
+fetching, Python with pandas, and git). Read it fully before you start, then work through it step by step.
+
+You fill **one country, or one region of a large country, at a time**. For each you write one CSV with the main
+drinking-water source of every municipality, open a pull request, and move on to the next country in your lane.
+
+## 0. Read first (in this order)
+
+1. `data/search/ASSIGNMENTS.md`: which countries are yours. **Only work on countries in your lane.**
+2. `data/search/BRIEF.md`: the row rules, the CSV columns and the workflow. Everything there applies.
+3. `README.md`: project rules (every value has a source; no buffers; no guessing; originals before averages).
+4. `potential_sources.md`: datasets already researched. Check it before searching.
+5. One finished example: `data/search/BE.csv` with `data/search/BE_README.md`, or `MK.csv` with `MK_README.md` for a
+   country with little structured data.
+
+## 1. Pick and claim a country
+
+```bash
+git checkout main && git pull
+```
+
+1. Take the **first** country in your lane in `data/search/ASSIGNMENTS.md` that:
+   - has no `data/search/<CC>.csv` on `main`,
+   - has no open pull request whose title starts with `[<CC>]` (check the repository's Pull requests tab, or
+     `gh pr list --state open`),
+   - has no remote branch `search/<cc>...` (`git ls-remote origin "refs/heads/search/*"`).
+2. Decide the size of the job:
+   - **Up to about 600 municipalities:** do the whole country in one pull request.
+   - **More than about 600:** split by region (NUTS 2 or NUTS 3, a province, or a code prefix of `LAU_ID`), and do one
+     region per pull request, largest population first. Name the region with a short code, e.g. `PT_PT11` or `EL_EL30`.
+3. **Claim it immediately, before any searching.** Create the branch, push it, and open a **draft** pull request:
+
+   ```bash
+   git checkout -b search/pt11          # search/<cc> or search/<cc>-<region>, lower case
+   git commit --allow-empty -m "[PT] claim: Norte (PT11)"
+   git push -u origin search/pt11
+   ```
+
+   Open a draft pull request from that branch to `main`, titled `[PT] Norte (PT11): drinking-water source search`.
+   From then on, nobody else works on it.
+4. If two claims collide (the other side opened one first), the older pull request keeps the country; close yours and
+   pick the next one.
+
+## 2. Build the municipality list
+
+`data/search/lau_2021_list.csv` holds every GISCO LAU 2021 unit (`CNTR_CODE, LAU_ID, LAU_NAME, POP_2021`).
+Greece is `EL` there, but write `GR` in your CSV's `country` column.
+
+```python
+import pandas as pd
+m = pd.read_csv("data/search/lau_2021_list.csv", dtype={"LAU_ID": str})
+m = m[m["CNTR_CODE"] == "PT"]                    # then filter to your region if you split
+m.to_csv("data/search/PT_PT11/municipalities.csv", index=False)
+```
+
+- `lau_id` in your CSV must be exactly `LAU_ID` from this file (same leading zeros). Otherwise the row never reaches the
+  map.
+- Countries without LAU units (Kosovo, the UK) are in the maintainer's lane; you will not need them.
+
+## 3. Search
+
+Follow the workflow in `BRIEF.md`:
+
+1. **Dataset first (at most about 1 hour).** Look for one national or regional table that gives the source per
+   municipality, supply zone or utility: the drinking-water regulator, the health ministry's drinking-water report, the
+   statistical office, the environment agency, the open-data portal. Search in the country's language as well as in
+   English. If you find one, map it to the municipalities and record the URL in the README.
+2. **Gap pass.** For the municipalities still empty, go one by one, **largest population first**: utility page,
+   municipality page, regulator report, water-quality report, local news that names the intake.
+3. **Time box.** Spend at most about 3 hours of work per pull request. When time runs out, write the rows you have,
+   mark the rest as described in step 4, and open the pull request anyway. A partial file with honest gaps is useful; a
+   country left half-done on a branch is not.
+
+### Rules you must not break
+
+- **Open every URL you put in the CSV, and check that the page says what your evidence says.** Never build a URL from a
+  pattern, never cite a search-result page, never cite a page you did not load.
+- **Quote the source's own words** in `evidence` (translated into English, original wording in brackets if short).
+- **Never invent** a category, URL, quote, share, year or population. If you are not sure, use `needs check` and say
+  why in `notes`.
+- **A utility statement applies to a municipality only if the utility serves it.** Then set `confidence=low` and say
+  "utility-level" in `notes`.
+- **Categories:** `Groundwater` (wells, boreholes, springs), `Surface water` (rivers, lakes, reservoirs, artificial
+  recharge), `Mixed` (no kind above 50%). Use `Bank filtration` or `Desalinated seawater` only when the source says so.
+- **No averages in this file.** National or regional figures go in the README, not in rows; the maintainer decides
+  whether to use them.
+- Do not use Eurostat as a source for a municipality.
+
+## 4. Write the files
+
+All inside `data/search/`, nowhere else:
+
+| File | Contents |
+|---|---|
+| `<CC>.csv` or `<CC>_<REGION>.csv` | The search table, header exactly as in `BRIEF.md`. One row per municipality of the country or region: `found`, `needs check` or `no source found`. Municipalities you did not reach: `no source found` with `notes` = `not searched (time box)` |
+| `<CC>_README.md` or `<CC>_<REGION>_README.md` | Counts by status, category and confidence; the main datasets (URLs); what was not searched; warnings for the merge (utility-level rows, ID problems) |
+| `<CC>/` or `<CC>_<REGION>/` | Your helper scripts and `municipalities.csv`. **Do not commit downloaded PDFs, spreadsheets or crawled pages** (they are git-ignored); put their URLs in the README instead |
+
+Do **not** edit `build_map.py`, `build_search.py`, `README.md`, `ASSIGNMENTS.md`, `data/places_*`, `data/coverage.csv`,
+or `output/`. The maintainer merges, rebuilds the map and updates them.
+
+## 5. Check
+
+```bash
+python data/search/validate_countries.py PT_PT11
+```
+
+Fix everything it reports: missing columns, duplicate `lau_id`, IDs not in the LAU list, `found` rows without URL or
+evidence, unknown categories or statuses, list municipalities missing from the CSV.
+
+Then re-open **five random `found` rows** and check URL, quote and category once more. Note in the pull request that
+you did this.
+
+## 6. Open the pull request, then continue
+
+```bash
+git add data/search/PT_PT11.csv data/search/PT_PT11_README.md data/search/PT_PT11/
+git commit -m "[PT] Norte (PT11): 86 municipalities, 61 found"
+git push
+```
+
+Mark the draft pull request **ready for review** and fill in the template (counts, datasets, what is left, the five
+rows you rechecked). Then **go straight back to step 1** and claim the next region or country. Do not wait for the
+review; each new branch starts from `main`, not from your previous branch.
+
+If the maintainer asks for changes on a pull request, fix them on that same branch and push.
+
+## Stop when
+
+Your lane is empty, or the user stops you. Before stopping, make sure every claimed branch has a pull request that is
+either ready for review or closed with a comment explaining why.

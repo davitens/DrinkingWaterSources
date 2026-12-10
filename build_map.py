@@ -5,6 +5,7 @@
 Every table has country, lau_id, category, source_url, value_type (original or average) and averaging. Municipalities are
 GISCO LAU 2021 polygons, rasterized to the 1 km (30 arc-second) grid. Land without a value stays grey. No buffers.
 Averages (value_type "average", from build_it_average.py and build_national_average.py) fill only where no original exists.
+Where nothing at all is known, the Eurostat national figure (build_eurostat_average.py) is the last fallback, also paler.
 
 Outputs: output/map_europe_lau.png, data/places_communes.gpkg (polygons with source and URL), data/coverage.csv.
 """
@@ -68,6 +69,17 @@ def main():
     lau = gpd.read_file(LAU)
     g = lau.merge(t, on="GISCO_ID", how="left")
     print("table rows:", len(t), "| matched to a polygon:", int(t["GISCO_ID"].isin(lau["GISCO_ID"]).sum()))
+    # last fallback: the Eurostat national figure (build_eurostat_average.py) on LAU units with no other value, except in
+    # countries with zone layers, where it fills only what the zones leave (outline fill below)
+    zones = load_zones()
+    zone_c = set(zones["country"]) if len(zones) else set()
+    eu = pd.read_csv(ROOT / "data" / "eurostat_national_average.csv").set_index("country")
+    cc = g["CNTR_CODE"].replace({"EL": "GR"})
+    gap = g["category"].isna() & cc.isin(eu.index) & ~cc.isin(zone_c)
+    for col in ["category", "evidence", "year", "basis", "source_url", "value_type", "averaging"]:
+        g.loc[gap, col] = cc[gap].map(eu[col]).to_numpy()
+    print("LAU units filled with the Eurostat national figure:", int(gap.sum()),
+          cc[gap].value_counts().to_dict())
 
     keep = g[g["category"].notna()]
     keep[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "value_type", "averaging", "year", "basis",
@@ -104,7 +116,6 @@ def main():
     codes = {k: i + 1 for i, k in enumerate(COLOR)}
     cat = features.rasterize(((geom, codes[c]) for geom, c in zip(keep.geometry, keep["category"])),
                              out_shape=shape, transform=tr, fill=0, dtype="uint8")
-    zones = load_zones()
     if len(zones):
         land |= features.rasterize(((geom, 1) for geom in zones.geometry), out_shape=shape, transform=tr, fill=0,
                                    dtype="uint8")
@@ -112,6 +123,15 @@ def main():
         zcat = features.rasterize(((geom, codes[c]) for geom, c in zip(z.geometry, z["category"])),
                                   out_shape=shape, transform=tr, fill=0, dtype="uint8")
         cat = np.where(cat == 0, zcat, cat)
+    # Eurostat on the country outline where the land has no value yet: countries without LAU units (GB outside the
+    # England zones, BA, ME) and the gaps between zones (DK, NL)
+    out_c = ne[ne.index.isin(eu.index) & ~ne.index.isin(OUT_OF_SCOPE)
+               & (~ne.index.isin(in_lau) | ne.index.isin(zone_c))]
+    ecat = features.rasterize(((geom, codes[eu.loc[k, "category"]]) for k, geom in zip(out_c.index, out_c.geometry)),
+                              out_shape=shape, transform=tr, fill=0, dtype="uint8")
+    efill = (cat == 0) & (ecat > 0) & (land == 1)
+    cat = np.where(efill, ecat, cat)
+    print("Eurostat outline fill:", sorted(out_c.index))
     pop = read_pop(shape)
     outside = features.rasterize(((geom, 1) for geom in ne[ne.index.isin(OUT_OF_SCOPE)].geometry), out_shape=shape,
                                  transform=tr, fill=0, dtype="uint8")
@@ -124,7 +144,10 @@ def main():
     grid_original = float(pop[(orig_cat == 1) & scope].sum() / pop[scope].sum())
     avg_cat = features.rasterize(((geom, 1) for geom in g[avg].geometry), out_shape=shape, transform=tr, fill=0,
                                  dtype="uint8")
-    averaged = (avg_cat == 1) & (orig_cat == 0) & (cat > 0)  # averages are drawn paler, so they read apart
+    averaged = ((avg_cat == 1) | efill) & (orig_cat == 0) & (cat > 0)  # averages are drawn paler, so they read apart
+    eu_lau = features.rasterize(((geom, 1) for geom in g[gap].geometry), out_shape=shape, transform=tr, fill=0,
+                                dtype="uint8")
+    eu_share = float(pop[((eu_lau == 1) & (orig_cat == 0) | efill) & scope].sum() / pop[scope].sum())
 
     img = np.full(shape + (3,), 255, np.uint8)
     img[land == 1] = NO_DATA
@@ -147,15 +170,18 @@ def main():
                  f"with a sourced value; {grid_share:.0%} with averages, shown paler)", loc="left", fontsize=9)
     fig.text(0.01, 0.02, "Municipalities (GISCO LAU 2021): France SISE-Eaux, Spain SINAC, Norway SSB KOSTRA 11786, "
              "Switzerland trinkwasser.ch, Finland SYKE VEETI 2024, Ireland EPA 2024 (17 areas named after a scheme),\n"
-             "large cities from utility statements, 6 Albanian bashki from utility, regulator or news statements; "
+             "large cities from utility statements; place-by-place search (utility, regulator and supply-area reports) "
+             "for AL, AT, BE, BG, ME and Spanish cities;\n"
              "by place of abstraction: Germany Regionaldatenbank 32211-01-02-4 (district), Poland GUS BDL P3928 (gmina).\n"
              "Averages, not measured per municipality (paler): Italy by region (ISTAT 2020), Sweden by county (SCB 2020), "
              "Czechia by kraj (ČSÚ 2025), Bulgaria by region (NSI 2024),\n"
              "Serbia by region (RZS 2025), Ireland by county (EPA 2024), Catalonia by comarca (ACA 2014); nationally or by "
              "region for AT, BE, CH, CY, EE, ES, FI, GR, HR, HU, IS, "
              "LT, LU, LV, MK, MT, PT, RO, SI, SK (each row's averaging column says how).\n"
+             f"Where nothing else is known ({eu_share:.0%} of population): Eurostat env_wat_abs national figure "
+             "(groundwater vs surface water abstracted for public supply, latest year), also paler.\n"
              "Zones: England water resource zones (Environment Agency), Denmark supply areas (Schullehner 2022), "
-             "Netherlands source areas (RIVM 2026).\n"
+             "Netherlands source areas (RIVM 2026), Montenegro opštine (geoBoundaries 2017).\n"
              "Population: GHS-POP 2020. Sources and value_type in data/places_communes.gpkg and data/places_*_zones.gpkg.",
              fontsize=6.5, color="#444444")
     out = ROOT / "output" / "map_europe_lau.png"
@@ -164,6 +190,7 @@ def main():
     print(f"population covered on the 1 km grid (dataset scope, UK included): {grid_share:.1%} "
           f"of {pop[scope].sum() / 1e6:.0f} M")
     print(f"population with an original (sourced) value: {grid_original:.1%}")
+    print(f"population on the Eurostat fallback: {eu_share:.1%}")
     cell_area = np.cos(np.radians(np.linspace(BOX[3] - RES / 2, BOX[1] + RES / 2, shape[0])))[:, None] * np.ones(shape)
     print(f"surface covered (area-weighted, dataset scope): {float((cell_area * ((cat > 0) & scope)).sum() / (cell_area * scope).sum()):.1%}")
     print("written:", out)
