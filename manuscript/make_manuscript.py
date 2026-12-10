@@ -1,4 +1,4 @@
-"""Figures, tables and numbers for the Scientific Data manuscript, from the current state of the repository.
+"""Figures, tables and numbers for the ESSD manuscript, from the current state of the repository.
 
     python manuscript/make_manuscript.py          # figures + numbers + manuscript.tex (+ manuscript.pdf if xelatex)
     python manuscript/make_manuscript.py --no-pdf
@@ -8,10 +8,12 @@ with the same precedence and records, for every 1 km cell, how its value was obt
 population and area shares are counted exactly as on the map.
 
 Inputs: the tables read by build_map.py, data/search/*.csv, data/eurostat_national_average.csv.
-Outputs (manuscript/): figures/fig*.pdf|png, numbers.json, tables/*.tex, manuscript.tex (from manuscript_template.tex).
+Outputs (manuscript/): figures/f01..f06 (.pdf, .png), numbers.json, tables/*, short_summary.txt, manuscript.tex (from
+manuscript_template.tex) and manuscript.pdf, built with the Copernicus class for ESSD (manuscript/copernicus/).
 Text that is not a number lives in manuscript_template.tex; placeholders are written <<name>>.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -223,7 +225,7 @@ def fig_workflow():
     ax.annotate("", xy=(29.5, 13.4), xytext=(29.5, 16.6), arrowprops=arrow)
     ax.text(1, 9, "Every value carries\nits evidence (quote,\nshares or intake\ncounts) and the URL\nit was read from.",
             fontsize=6.5, va="center", ha="left", style="italic", color="#333333")
-    save(fig, "fig1_workflow")
+    save(fig, "f01")
 
 
 def raster_map(img, legend_handles, name, title=None):
@@ -238,8 +240,9 @@ def raster_map(img, legend_handles, name, title=None):
     ax.set_axis_off()
     ax.legend(handles=legend_handles, loc="upper left", fontsize=7, handlelength=1.2, handleheight=1.0,
               frameon=True, facecolor="white", edgecolor="none", framealpha=1)
-    ax.text(0.99, 0.01, "Belarus, Moldova and Ukraine are outside the dataset's scope (white).", transform=ax.transAxes,
-            ha="right", va="bottom", fontsize=6, color="#555555")
+    ax.text(0.99, -0.005, "Belarus, Moldova and Ukraine: outside the dataset's scope (white).\n"
+            "Administrative boundaries: © EuroGeographics; country outlines: Natural Earth.",
+            transform=ax.transAxes, ha="right", va="top", fontsize=6, color="#555555", linespacing=1.4)
     if title:
         ax.set_title(title, loc="left")
     save(fig, name)
@@ -257,7 +260,7 @@ def fig_provenance(d):
         img[(d["cls"] == k) & (d["land"] == 1)] = rgb(col)
     handles = [Patch(fc=col, ec="none", label=lab) for lab, col in CLASSES.values()]
     handles.append(Patch(fc=NO_DATA, ec="none", label="No value"))
-    raster_map(img, handles, "fig2_provenance")
+    raster_map(img, handles, "f02")
 
 
 def fig_categories(d):
@@ -271,7 +274,7 @@ def fig_categories(d):
     handles = [Patch(fc=np.array(bm.COLOR[k]) / 255, ec="none", label=k) for k in present]
     handles.append(Patch(fc="white", ec="none", label="Paler: labelled average"))
     handles.append(Patch(fc=NO_DATA, ec="none", label="No value"))
-    raster_map(img, handles, "fig4_categories")
+    raster_map(img, handles, "f04")
 
 
 def shares_by_country(d):
@@ -315,7 +318,7 @@ def fig_coverage(sh):
     letter(axes[0], "a", x=-0.3)
     letter(axes[1], "b")
     axes[0].legend(loc="upper center", bbox_to_anchor=(1.04, -0.07), ncol=4, fontsize=6.5)
-    save(fig, "fig3_coverage")
+    save(fig, "f03")
 
 
 def fig_validation(d):
@@ -341,7 +344,7 @@ def fig_validation(d):
         rows.append({"country": k, "ours": ours, "eurostat": eu[k], "cover": cover})
     v = pd.DataFrame(rows).set_index("country")
     fig, ax = plt.subplots(figsize=(3.5, 3.3))
-    ax.plot([0, 1], [0, 1], color="#999999", lw=0.6, ls="--", zorder=0)
+    ax.plot([0, 1], [0, 1], color="#999999", lw=0.6, ls="--", zorder=0, label="1:1 line")
     sc = ax.scatter(v["eurostat"], v["ours"], s=12 + 60 * v["cover"], c=CLASSES[1][1], alpha=0.8, lw=0)
     # labels to the right of their point, pushed apart vertically where they would overlap
     placed = []
@@ -359,7 +362,7 @@ def fig_validation(d):
     for c in (0.5, 1.0):
         ax.scatter([], [], s=12 + 60 * c, c=CLASSES[1][1], alpha=0.8, lw=0, label=f"{c:.0%} with original value")
     ax.legend(loc="lower right", fontsize=6, handletextpad=0.3)
-    save(fig, "fig5_validation")
+    save(fig, "f05")
     r = np.corrcoef(v["eurostat"], v["ours"])[0, 1] if len(v) > 2 else float("nan")
     mad = float((v["ours"] - v["eurostat"]).abs().mean())
     return v, r, mad
@@ -417,7 +420,7 @@ def fig_search(s):
                    title_fontsize=6)
     letter(axes[0], "a", x=-0.28)
     letter(axes[1], "b")
-    save(fig, "fig6_search")
+    save(fig, "f06")
     return ct, conf
 
 
@@ -514,18 +517,39 @@ def fill(n):
     (HERE / "manuscript.tex").write_text(out, encoding="utf-8")
 
 
+SHORT_SUMMARY = (
+    "We list, for nearly every municipality in Europe, whether its drinking water comes mainly from groundwater, "
+    "rivers and lakes, or the sea, with the official page each value was read from. National supply registers and "
+    "statements by water utilities give a value for <<pop_original>> of Europeans; the rest carry a labelled national "
+    "or regional average. The data help studies of pollution exposure and drought risk.")
+
+
+def short_summary(n):
+    text = re.sub(r"<<(\w+)>>", lambda m: n[m.group(1)].replace("\\%", "%"), SHORT_SUMMARY)
+    if len(text) > 500:
+        raise SystemExit(f"short summary is {len(text)} characters; ESSD allows 500")
+    (HERE / "short_summary.txt").write_text(text + "\n", encoding="utf-8")
+
+
 def pdf():
-    exe = shutil.which("xelatex")
-    if not exe:
-        print("xelatex not found: manuscript.tex written, no PDF")
+    cop = HERE / "copernicus"
+    if not (cop / "copernicus.cls").exists():
+        print("manuscript/copernicus/copernicus.cls missing: download the Copernicus LaTeX package (README.md); no PDF")
         return
-    for _ in range(2):
-        r = subprocess.run([exe, "-interaction=nonstopmode", "-halt-on-error", "manuscript.tex"], cwd=HERE,
-                           capture_output=True, text=True)
-    if r.returncode:
+    env = dict(os.environ, TEXINPUTS=f"{cop}//:", BSTINPUTS=f"{cop}//:")
+    run = lambda *cmd: subprocess.run(cmd, cwd=HERE, env=env, capture_output=True, text=True)
+    steps = [("pdflatex", "-interaction=nonstopmode", "manuscript.tex"), ("bibtex", "manuscript"),
+             ("pdflatex", "-interaction=nonstopmode", "manuscript.tex"),
+             ("pdflatex", "-interaction=nonstopmode", "manuscript.tex")]
+    for cmd in steps:
+        r = run(*cmd)
+    if not (HERE / "manuscript.pdf").exists() or "Fatal error" in r.stdout or "Emergency stop" in r.stdout:
         print(r.stdout[-3000:])
-        raise SystemExit("xelatex failed")
-    for ext in ("aux", "log", "out"):
+        raise SystemExit("pdflatex failed")
+    undefined = sorted(set(re.findall(r"(?:Citation|Reference) `([^']+)' .*undefined", r.stdout)))
+    if undefined:
+        print("undefined references:", undefined)
+    for ext in ("aux", "log", "out", "bbl", "blg"):
         (HERE / f"manuscript.{ext}").unlink(missing_ok=True)
     print("written:", HERE / "manuscript.pdf")
 
@@ -548,6 +572,7 @@ def main():
     n = numbers(d, sh, v, r, mad, s, ct)
     print(json.dumps(n, indent=1, ensure_ascii=False))
     fill(n)
+    short_summary(n)
     if "--no-pdf" not in sys.argv:
         pdf()
 

@@ -12,3 +12,11 @@ data/search/**/*.xls
 data/search/**/*.log
 data/search/**/pages/
 data/search/**/crawl*.json
+# Copernicus LaTeX package (download it yourself, see manuscript/README.md)
+manuscript/copernicus/
+# LaTeX intermediates
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
