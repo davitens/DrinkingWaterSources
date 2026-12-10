@@ -1,4 +1,4 @@
-# Central Macedonia (EL_CENTRAL_MACEDONIA): drinking-water source search
+# Thessaloniki regional unit (EL_THESSALONIKI): drinking-water source search
 
 Region: prefix 07 of the 2021 LAU list, 127 units, 1.11 M people. Greece has no per-unit file, so the search is per LAU unit,
 largest population first. Thessaloniki (EYATH) is the anchor.
