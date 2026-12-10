@@ -22,10 +22,6 @@ Shared by all Romanian regions. Discovery question: which datasets or registers 
   usable leads; Botoșani and Vaslui are the weakest because their rural locality lists were not found.
 - `RO_RO21.csv` uses the Bacău, APAVITAL, Neamț, Aquavas, Botoșani, DSP Suceava, ACET and DSP Bacău leads above.
 
-### Centru (RO12) leads added 2026-12-10
-
-| Lead | URL | Checked | Verdict | What it gives |
-|---|---|---|---|---|
 | DSP Alba, county drinking-water report 2024 | https://dspalba.ro/wp-content/uploads/2025/04/RAPORT-JUDETEAN-APA-2024.pdf | 2026-12-10 | usable | Supply zone → localities → source table for Alba county. |
 | Harghita regional water-project feasibility study 2025 | https://hargitamegye.ro/wp-content/uploads/2025/05/Anexa-1-.pdf | 2026-12-10 | usable | System → UATs → intake for Harghita county. |
 | Compania Apa Brașov, captarea apei brute | https://www.apabrasov.ro/servicii/captarea-apei-brute/ | 2026-12-10 | partial | Per-town source lines; Târlung lake >90% for the Brașov system, applied to listed customers. |
