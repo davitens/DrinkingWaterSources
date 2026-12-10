@@ -46,7 +46,7 @@ shortlist actually searched.
 |---|---|
 | found | 114 |
 | needs check | 2 (Lully, Les Montets) |
-| no source found (10 of them `not searched (time box)`, 8 documented) | 18 |
+| no source found (6 of them `not searched (time box)`, 12 documented) | 18 |
 
 | Category (found rows) | Rows |
 |---|---|
@@ -160,7 +160,7 @@ snapshot or the `r.jina.ai` text proxy, and every note says which.
 
 ## What was not searched
 
-18 communes are `no source found`. 10 of them carry `not searched (time box)` and 8 were searched and
+18 communes are `no source found`. 6 of them carry `not searched (time box)` and 12 were searched and
 recorded as documented negatives. Two more are `needs check` (Lully and Les Montets). The largest that were
 tried and could not be read are:
 
@@ -180,7 +180,8 @@ tried and could not be read are:
 | Autigny | 796 | the 2026 SAAV analysis report gives chemistry only, no provenance line |
 | Châtel-sur-Montsalvens | 295 | the Entente Crésuz–Châtel-sur-Montsalvens is named by the canton, but no document of the entente gives an origin |
 | Greng | 173 | "Die Gemeinde bezieht das Trinkwasser von der Gemeinde Courgevaux und IB-Murten" — two suppliers, neither type nor share |
-| Surpierre, Châtillon, Ménières, Montet (Glâne), Cheiry, Prévondavaux | < 750 each | `not searched (time box)` — small Broye/Glâne communes; their sites have no water page or were not reached |
+| Surpierre | 725 | "Eau & épuration" page lists the water-protection zones, plans and regulations only; no origin |
+| Châtillon, Ménières, Montet (Glâne), Cheiry, Prévondavaux | < 500 each | `not searched (time box)` — small Broye/Glâne communes; their sites have no water page or were not reached |
 
 Also not usable as a per-commune source: the cantonal **AquaFri** cadastre (infrastructure GIS, no public
 origin data), the **PSIEau** annexes (A2.2 = deficit/surplus maps, A3 = catchments without served areas), the

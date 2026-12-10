@@ -293,6 +293,38 @@ ROWS = {
               "mix, not La Roche's. Coords not given.",
         water_body="", lat="", lon="",
     ),
+    "CH2301": dict(  # Rechthalten
+        found_category="", confidence="",
+        evidence="", source_name="", source_url="", year="", status="no source found",
+        notes="Searched 2026-12-10: rechthalten.ch has no water page in its sitemap; its water is operated "
+              "jointly with St. Ursen (\u00ab Trinkwasserversorgung Rechthalten - St. Ursen \u00bb, notice of "
+              "6 March 2026), and neither commune publishes an origin. No source found.",
+        water_body="", lat="", lon="",
+    ),
+    "CH2300": dict(  # Plasselb
+        found_category="", confidence="",
+        evidence="", source_name="", source_url="", year="", status="no source found",
+        notes="Searched 2026-12-10: plasselb.ch \u00ab Wasserversorgung \u00bb gives the waterwart, contacts and a "
+              "hardness range (approx. 19-22 \u00b0fH) only; no origin. Its intakes are in PSIEau (abstraction, "
+              "not supply). No source found.",
+        water_body="", lat="", lon="",
+    ),
+    "CH2177": dict(  # Ch\u00e9nens
+        found_category="", confidence="",
+        evidence="", source_name="", source_url="", year="", status="no source found",
+        notes="Searched 2026-12-10: chenens.ch has a \u00ab Services techniques > Eau \u00bb page with SAAV "
+              "analysis reports only (chemistry, no provenance line); the AESO's 2025 report gives Ch\u00e9nens "
+              "only an \u00ab approvisionnement exceptionnel d'un secours \u00bb of about 13,000 m3. No origin "
+              "statement found.",
+        water_body="", lat="", lon="",
+    ),
+    "CH2044": dict(  # Surpierre
+        found_category="", confidence="",
+        evidence="", source_name="", source_url="", year="", status="no source found",
+        notes="Searched 2026-12-10: surpierre-fr.ch \u00ab Eau & \u00e9puration \u00bb lists the water-protection "
+              "zones, plans and regulations only; no origin statement.",
+        water_body="", lat="", lon="",
+    ),
     "CH2050": dict(  # Les Montets
         found_category="", confidence="low",
         evidence=(
