@@ -28,3 +28,22 @@ Shared by all Romanian regions. Discovery question: which datasets or registers 
 | DSP Sibiu, county report 2024 | https://www.dspsibiu.ro/ | 2026-12-10 | partial | Six large supply zones; not all communes. |
 | AQUASERV Mureș, project area | https://www.aquaserv.ro/ | 2026-12-10 | partial | Company-wide surface-water statement applied to its UATs; full UAT list not published. |
 | ABA Olt, management plan Anexa 9.2 | https://www.abaolt.ro/ | 2026-12-10 | partial | Boreholes and surface intakes for a few Covasna towns. |
+
+### Sud-Vest Oltenia (RO41) leads, 2026-12-10
+| DSP Olt, county drinking-water report 2024 | https://dspolt.ro/wp-content/uploads/2025/02/RAPORT-CALITATE-APA-POTABILA-2024.pdf | 2026-12-10 | usable | 113 supply zones (ZAP), each with „Sursa de apă: profunzime (captare prin foraje)”; every zone in Olt is groundwater. A 2025 edition exists at https://dspolt.ro/wp-content/uploads/2026/03/RAPORT-CALITATE-APA-POTABILA-JUDETUL-OLT-2025.pdf |
+| DSP Gorj, county drinking-water report 2024 | https://dsp-gorj.centruldecalcul.ro/wp-content/uploads/2025/03/Raport-Judetean-Calitatea-Apei-Potabile-2024.pdf | 2026-12-10 | usable | 7 large zones with source (Târgu Jiu and Bumbești-Jiu „mixtă”, Rovinari from the Izvarna main) plus 31 small zones with „profunzime: n foraje” or a named stream. |
+| DSP Mehedinți, county report 2025 | https://www.dspmh.ro/data_files/content/raport-calitate-apa-potabila/files/raport-judetean-calitatea-apei-potabile-2025-mehedinti.pdf | 2026-12-10 | usable | 37 zones with „profunzime – put forat”, Eșelnița and Dubova surface; large zones Drobeta (surface) and Orșova (deep). The 2023 edition (…/raport-judetean-apa-2023-mehedinti.pdf) has 56 zones with the field „suprafață/adâncime”. |
+| Compania de Apă Oltenia, UAT table „Situația existentă” | https://www.apaoltenia.ro/wp-content/uploads/2022/07/apa.pdf | 2026-12-10 | usable | 27 Dolj (and one Gorj) UATs, each with „Sursa de apă (captari, nr. foraje)”: Jiu at Ișalnița, the Izvarna spring adduction, Gioroc/Marica drains, the Danube at Calafat and Poiana Mare, borehole counts elsewhere. |
+| Dolj PATJ, environmental report | https://cjdolj.ro/portal/siteweb/documente%202020/Raport%20de%20mediu%20PATJ.pdf | 2026-12-10 | usable | Per-town sources (Craiova, Calafat, Băilești, Filiași, Segarcea, Bechet, Dăbuleni) and the county statement that the rural systems draw groundwater from medium/deep boreholes and drains. |
+| Dolj county strategy 2021-2027 | https://www.cjdolj.ro/dm_dolj/site.nsf/atasament/CB36DC3E091B7628422587D5003C21AD/$FILE/SDJ18.01.2022.pdf?Open= | 2026-12-10 | partial | Names the 35 communes without a water system in 2020 (so the other 69 have one); no sources. |
+| Vâlcea county strategy 2023-2030 | https://cjvalcea.ro/images/cjvalcea/anunturi/2024/SIDD_RO_JudValcea.pdf | 2026-12-10 | usable | Chapter 6.2.2.1 lists APAVIL's sources and the UATs each serves: Brădișor/Brezoi, Horezu, Băile Govora, Păușești-Otăsău, Bălcești, Nicolae Bălcescu, Vlădești, Bunești, Perișani, Voineasa, Drăgășani. |
+| APAVIL, environmental balance (via ANPM) | https://anmap.gov.ro/documents/29243/49073707/raport%20la%20bilant.pdf | 2026-12-10 | usable | Râmnicu Vâlcea: „98% din sursa de suprafata pr. Lotru—Ac. Bradisor”; describes the Olănești drain at Vlădești. |
+| DSP Vâlcea, county report 2024 | https://www.aspjvalcea.ro/pdf/rapoarte-calitate-apa/RAPORT-JUDETEAN-APA-POTABILA-2024.pdf | 2026-12-10 | partial | Only 3 zones named (Bărbătești, Glăvile, Glăvile Olteanca); county split „sursa de suprafata pentru 4 ZAP si sursa subterana pentru 1 ZAP” of the 5 large zones. |
+| Olt county master plan, cap. II | https://www.cjolt.ro/pozearticole/documente/9458.pdf | 2026-12-10 | partial | „apa bruta ... 100% din volumul total de apa captata” is groundwater (county-level); a table of capture fronts per agglomeration (Caracal 64 boreholes, Slatina 118, etc.). |
+
+## What this means for RO41
+
+- The five county **DSP drinking-water reports** are the region's register: each non-compliant supply zone is listed with its source, which gives commune-level evidence for most of Olt, Gorj and Mehedinți.
+- Vâlcea is the weak county: its DSP report names only 3 zones, so only the county strategy and APAVIL's balance could type a fifth of it.
+
+
