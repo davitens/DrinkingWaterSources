@@ -228,10 +228,12 @@ def main():
                     if cat:
                         row["evidence"] = (
                             f"ARPAM's 2003 book on drinking water in the province of {PROV_NAME[prov]}, "
-                            f"sheet for {sheet['name']}: the supply sheet refers to the comune of "
-                            f"{xr[0][1]['name']} ('Riguardo alla qualità dell'acqua erogata, vedi Comune di "
-                            f"{xr[0][1]['name']}'), whose main aqueduct '{xr[0][1]['acquedotto_principale']}' is "
-                            f"ticked {', '.join(repr(x) for x in tick_list(xr[0][1]['ticks']))}.")
+                            f"sheet for {sheet['name']}: main aqueduct '{sheet['acquedotto_principale']}' "
+                            f"(manager '{sheet['gestore']}'); no box is ticked and the sheet refers to the comune of "
+                            f"{xr[0][1]['name']} for the water quality ('Riguardo alla qualità dell'acqua erogata, "
+                            f"vedi Comune di {xr[0][1]['name']}'), whose main aqueduct "
+                            f"'{xr[0][1]['acquedotto_principale']}' is ticked "
+                            f"{', '.join(repr(x) for x in tick_list(xr[0][1]['ticks']))}.")
                         row["source_url"] = FILE_URL[sheet.get("file", "")]
                         row["source_name"] = "ARPA Marche, Libro bianco sulle acque potabili"
                         row["year"] = "2002"
