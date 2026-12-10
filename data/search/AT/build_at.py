@@ -166,14 +166,17 @@ add("Gerersdorf", "Groundwater", "medium",
     "undated", "Utility-level attribution (delivery agreement named on the city page).")
 
 add("Klosterneuburg", "Groundwater", "high",
-    "Wasserversorgung Klosterneuburg: \"Aus sieben Brunnen ... fördert die "
-    "Wasserversorgung Klosterneuburg 99 % des benötigten Wassers für Klosterneuburg. "
-    "1 % des Wasserbedarfes wird aus dem Wasserleitungsnetz der EVN Wasser, sowie der "
-    "Marktgemeinde St. Andrä Wördern gedeckt.\" The WIS Niederösterreich extract confirms "
-    "groundwater from the municipal wells in the Kritzendorfer Au.",
+    "Wasserversorgung Klosterneuburg: \"Mit 8 Brunnen, 15 Hochbehältern, 275 Kilometern an "
+    "Wasserleitungen ... hat Klosterneuburg eines der besten und sichersten Versorgungsnetze "
+    "des Landes. Selbst lange Trockenperioden halten die Brunnen, allesamt in den Augebieten "
+    "gelegen, durch.\" Only in an emergency is water taken from Vienna. The WIS "
+    "Niederösterreich extract confirms groundwater from the municipal wells in the "
+    "Kritzendorfer Au.",
     "Stadtgemeinde Klosterneuburg / WIS Niederösterreich",
     "https://www.klosterneuburg.at/Wasser", "undated",
-    "99% own wells; the 1% (Weidlingbach, Scheiblingstein) comes from EVN.")
+    "Eight own wells in the Danube floodplain (Augebiete); Vienna's mains only as an "
+    "emergency reserve. The page was re-worded since the first pass (it then said 99 % from "
+    "seven wells); the quote above is the version of 2026-12-10.")
 
 add("Krems an der Donau", "Groundwater", "high",
     "Stadt Krems: \"Rund 97 Prozent stammen aus Grundwasser, drei [Prozent ...]\"; the "
@@ -1082,6 +1085,192 @@ add("Mäder", "Groundwater", "high",
     "Gemeinde Mäder / Trinkwasserverband Rheintal",
     "https://maeder.at/standort/netzwerke-kooperationen/trinkwasserverband-rheintal/",
     "2022", "Whole municipality supplied by the association's three groundwater wells.")
+
+
+# ---------------------------------------------------------------------------
+# 5. Fifth pass (2026-12-10): EVN Wasser's own pages for its nature-filter
+#    plants, which name the municipalities each well field supplies, and one
+#    utility statement for each of the largest remaining towns.
+# ---------------------------------------------------------------------------
+EVN_WELLS = ("EVN Wasser draws its water from wells: \"Jährlich werden rund 32 Millionen m³ "
+             "quellfrisches Trinkwasser aus 38 Brunnenfeldern mit 100 Brunnen gefördert\" "
+             "(https://www.evn.at/home/wasser/informationen-trinkwasserverordnung).")
+
+EVN_NOTE = ("utility-level: EVN Wasser names the municipality as supplied from this well "
+            "field; no municipality-specific share is published, and local wells may add a "
+            "small share.")
+
+add("Bockfließ", "Groundwater", "low",
+    "EVN Wasser, Naturfilteranlage Obersiebenbrunn: \"Das weiche Wasser bietet also "
+    "entscheidende Vorteile, von denen durch die Naturfilteranlage Obersiebenbrunn folgende "
+    "Gemeinden profitieren\"; the list of \"direkt versorgte Gemeinden\" (supplied right into "
+    "the household) includes \"Wendlingerhof (Bockfließ)\". The plant filters the water of the "
+    "Obersiebenbrunn well field. " + EVN_WELLS,
+    "EVN Wasser (Naturfilteranlagen)",
+    "https://www.evn.at/home/presse/naturfilteranlage-obersiebenbrunn-feiert-10-geburtstag",
+    "2025", EVN_NOTE + " Listed through its part Wendlingerhof.")
+
+add("Groß-Enzersdorf", "Groundwater", "low",
+    "EVN Wasser, Naturfilteranlage Obersiebenbrunn: the \"vollversorgte Gemeinden\" (fully "
+    "supplied municipalities) of the plant include Groß-Enzersdorf. The plant filters the "
+    "water of the Obersiebenbrunn well field. " + EVN_WELLS,
+    "EVN Wasser (Naturfilteranlagen)",
+    "https://www.evn.at/home/presse/naturfilteranlage-obersiebenbrunn-feiert-10-geburtstag",
+    "2025", EVN_NOTE)
+
+add("Gänserndorf", "Groundwater", "low",
+    "EVN Wasser, Naturfilteranlage Obersiebenbrunn: Gänserndorf is one of the "
+    "\"teilversorgte Gemeinden\" (partly supplied municipalities) of the plant, whose water "
+    "comes from the Obersiebenbrunn well field. " + EVN_WELLS,
+    "EVN Wasser (Naturfilteranlagen)",
+    "https://www.evn.at/home/presse/naturfilteranlage-obersiebenbrunn-feiert-10-geburtstag",
+    "2025", EVN_NOTE + " Only partly supplied; the rest of the town is not covered by this "
+                       "statement.")
+
+add("Schönkirchen-Reyersdorf", "Groundwater", "low",
+    "EVN Wasser, Naturfilteranlage Obersiebenbrunn: Schönkirchen-Reyersdorf is one of the "
+    "\"teilversorgte Gemeinden\" (partly supplied municipalities) of the plant, whose water "
+    "comes from the Obersiebenbrunn well field. " + EVN_WELLS,
+    "EVN Wasser (Naturfilteranlagen)",
+    "https://www.evn.at/home/presse/naturfilteranlage-obersiebenbrunn-feiert-10-geburtstag",
+    "2025", EVN_NOTE + " Only partly supplied; the rest of the municipality is not covered by "
+                       "this statement.")
+
+# EVN Wasser, Naturfilteranlage Drösing: "Von der Naturfilteranlage Drösing profitieren die
+# Gemeinden Altlichtenwarth, Bernhardsthal, Drösing, Dürnkrut, Großkrut, Hausbrunn,
+# Jedenspeigen, Neusiedl/Zaya, Palterndorf-Dobermannsdorf, Ringelsdorf-Niederabsdorf und
+# Schrattenberg"; the plant softens "das kalkreiche Grundwasser des Weinviertels".
+add("Altlichtenwarth", "Groundwater", "low",
+    "EVN Wasser, 10 years of the Drösing nature-filter plant: \"Von der Naturfilteranlage "
+    "Drösing profitieren die Gemeinden Altlichtenwarth, Bernhardsthal, Drösing, Dürnkrut, "
+    "Großkrut, Hausbrunn, Jedenspeigen, Neusiedl/Zaya, Palterndorf-Dobermannsdorf, "
+    "Ringelsdorf-Niederabsdorf und Schrattenberg\"; the plant treats \"das kalkreiche "
+    "Grundwasser des Weinviertels\" (the calcareous groundwater of the Weinviertel).",
+    "EVN Wasser (Naturfilteranlagen)",
+    "https://www.evn.at/home/presse/uber-10-jahre-naturfilteranlage-drosing", "2026",
+    EVN_NOTE)
+
+for _n in ("Bernhardsthal", "Großkrut", "Hausbrunn", "Neusiedl an der Zaya",
+           "Ringelsdorf-Niederabsdorf", "Schrattenberg"):
+    add(_n, "Groundwater", "low",
+        "EVN Wasser, 10 years of the Drösing nature-filter plant: \"Von der Naturfilteranlage "
+        "Drösing profitieren die Gemeinden Altlichtenwarth, Bernhardsthal, Drösing, Dürnkrut, "
+        "Großkrut, Hausbrunn, Jedenspeigen, Neusiedl/Zaya, Palterndorf-Dobermannsdorf, "
+        "Ringelsdorf-Niederabsdorf und Schrattenberg\"; the plant treats \"das kalkreiche "
+        "Grundwasser des Weinviertels\" (the calcareous groundwater of the Weinviertel).",
+        "EVN Wasser (Naturfilteranlagen)",
+        "https://www.evn.at/home/presse/uber-10-jahre-naturfilteranlage-drosing", "2026",
+        EVN_NOTE)
+
+# EVN Wasser, opening of the eighth nature-filter plant at the Reisenberg well field:
+# "Rund 20.000 Einwohnerinnen und Einwohner in sieben Gemeinden werden ab sofort mit deutlich
+# weicherem Wasser versorgt."
+REISENBERG_EV = ("EVN Wasser, opening of the eighth nature-filter plant: \"Am Brunnenfeld "
+                 "Reisenberg eröffnete die EVN ihre achte Naturfilteranlage ... Rund 20.000 "
+                 "Einwohnerinnen und Einwohner in sieben Gemeinden werden ab sofort mit "
+                 "deutlich weicherem Wasser versorgt\"; the seven municipalities listed are "
+                 "Reisenberg, Enzersdorf an der Fischa, Götzendorf, Mitterndorf an der Fischa, "
+                 "Seibersdorf, Sommerein and Trautmannsdorf an der Leitha. The plant filters "
+                 "water from the Reisenberg well field. " + EVN_WELLS)
+
+for _n in ("Reisenberg", "Seibersdorf", "Mitterndorf an der Fischa",
+           "Götzendorf an der Leitha", "Enzersdorf an der Fischa",
+           "Trautmannsdorf an der Leitha", "Sommerein"):
+    add(_n, "Groundwater", "low", REISENBERG_EV,
+        "EVN Wasser (Naturfilteranlagen)",
+        "https://www.evn.at/home/presse/evn-eroffnet-achte-naturfilteranlage-in-reisenberg",
+        "2026", EVN_NOTE)
+
+# EVN Wasser, Naturfilteranlage Bisamberg (read on the archived copy; the live page now
+# returns 404): "Folgende Gemeinden profitieren von der Inbetriebnahme der Naturfilteranlage
+# Bisamberg"; the plant stands at the Bisamberg well field.
+BISAMBERG_EV = ("EVN Wasser, Naturfilteranlage Bisamberg: \"Folgende Gemeinden profitieren "
+                "von der Inbetriebnahme der Naturfilteranlage Bisamberg:\" - the list names the "
+                "municipality; the plant was built \"am Brunnenfeld Bisamberg\" (at the "
+                "Bisamberg well field) for the Rußbachtal supply system. " + EVN_WELLS)
+BISAMBERG_NOTE = (EVN_NOTE + " Read on the Internet Archive copy of 2026-02-13; EVN's live "
+                  "page /home/wasser/aktuelles/nfa-bisamberg returned 404 when re-checked on "
+                  "2026-12-10.")
+
+for _n in ("Bisamberg", "Enzersfeld im Weinviertel", "Ernstbrunn", "Großebersdorf",
+           "Großmugl", "Großrußbach", "Hagenbrunn", "Harmannsdorf", "Hochleithen", "Kreuttal",
+           "Kreuzstetten", "Ladendorf", "Niederleis", "Stetten",
+           "Ulrichskirchen-Schleinbach", "Wolkersdorf im Weinviertel"):
+    add(_n, "Groundwater", "low", BISAMBERG_EV,
+        "EVN Wasser (Naturfilteranlagen)",
+        "http://web.archive.org/web/20260213045618/https://www.evn.at/home/wasser/aktuelles/"
+        "nfa-bisamberg", "2023", BISAMBERG_NOTE)
+
+add("Feldbach", "Groundwater", "high",
+    "Stadtgemeinde Feldbach, town newspaper September 2022: \"Die Wasserversorgung der "
+    "Stadtgemeinde Feldbach wird derzeit aus vier Brunnen gespeist: 'Mühldorf 2' (Tiefe 55 m, "
+    "Entnahme 5 l/sec), 'Mühldorf 3' (Tiefe 104 m), 'Sportplatz 4' (Tiefe 89 m) und "
+    "Zehenthofer-Brunnen (Tiefe 110 m)\"; the outer villages Auersbach, Gossendorf, "
+    "Leitersdorf and Mühldorf are supplied with \"Trinkwasser der Wasserversorgung "
+    "Vulkanland\", which also draws groundwater.",
+    "Stadtgemeinde Feldbach",
+    "https://feldbach.gv.at/wp-content/uploads2022/FB-Zeitung-2022-September-DRUCK-Web1.pdf",
+    "2022", "Four deep wells for the main town (Feldbach, Gniebing-Weißenbach, Raabau); the "
+            "other village parts come from the Vulkanland water association, whose water is "
+            "groundwater.")
+
+add("Weiz", "Groundwater", "high",
+    "Stadtgemeinde Weiz: \"Zusammen mit der 'Paarquelle' (20 l/s) verfügt das Wasserwerk der "
+    "Stadt Weiz über eine behördlich genehmigte Konsensmenge von 125 l/s\"; the water is "
+    "filtered \"aus dem Wasser der 'Baumühlquelle'\" (105 l/s) - two spring catchments supply "
+    "the town. Springs count as groundwater.",
+    "Stadtgemeinde Weiz",
+    "https://kommunal-impuls.at/sites/default/files/2019-06/Pressemitteilung_Stadt_Weiz.pdf",
+    "2019", "Two springs (Baumühlquelle, Paarquelle); springs count as groundwater. Weiz also "
+            "passes water on to the Oberes Raabtal association.")
+
+add("Gleisdorf", "Groundwater", "low",
+    "Stadtgemeinde Weiz: the water of its two springs is used to supply \"die Stadt Weiz "
+    "selbst sowie der Wasserverband Oberes Raabtal (Gleisdorf, Albersdorf-Prebuch, "
+    "St.Ruprecht/R., Mitterdorf)\" with drinking water. Springs count as groundwater.",
+    "Stadtgemeinde Weiz",
+    "https://kommunal-impuls.at/sites/default/files/2019-06/Pressemitteilung_Stadt_Weiz.pdf",
+    "2019", "utility-level: the municipality is named as a member of the Oberes Raabtal "
+            "association supplied from Weiz's springs; the town may also run its own sources.")
+
+add("Götzis", "Groundwater", "high",
+    "Marktgemeinde Götzis, Wasserwerk: \"Heute wird der Großteil des Trinkwassers für die "
+    "Marktgemeinde aus dem Grundwasser im Mösle gewonnen. Das Pumpwerk liefert täglich rd. "
+    "1.250 m³ Wasser\"; the springs (Örfla, Götzner Moos, Stieg) add smaller volumes.",
+    "Marktgemeinde Götzis", "https://goetzis.at/standort/bauen-sanieren/wasseranschluss",
+    "2026", "Majority from the Mösle groundwater works (the source says \"der Großteil\"); "
+            "the Trinkwasserverband Rheintal is kept for emergencies only.")
+
+add("Deutschlandsberg", "Groundwater", "high",
+    "Wasserbuch Steiermark, plant extract of the Stadtgemeinde Deutschlandsberg: \"Gewässer: "
+    "Hauptgewässer: Quellwasser\"; the water \"kommt von Wasserverband Koralm 3/933, "
+    "Wasserverband Stainztal 3/1395\", and the note reads \"Versorgung mit Trink- und "
+    "Nutzwasser mit Wasserbezug aus dem Wassernetzwerk Weststeiermark (WV Koralm, WV "
+    "Stainztal)\". Spring water counts as groundwater.",
+    "Land Steiermark, Wasserbuch (WIS)",
+    "https://wis.stmk.gv.at/wisonlineext/wbo_wb_auszug.aspx?ANL_ID=M10596602", "2026",
+    "Spring water (Quellwasser) from the Koralm and Stainztal associations; the town's own "
+    "Höllbachquelle on the Koralpe feeds the same system.")
+
+add("Mistelbach", "Groundwater", "high",
+    "AGES inspection report for the Mistelbach water supply (commissioned by the "
+    "Stadtgemeinde): \"Anzahl und Art von Wassergewinnungsstellen: 7 Brunnen (neu Brunnen "
+    "Hüttendorf, Brunnen Paasdorf)\" for \"Anzahl der versorgten Einwohner: 11 000\"; the "
+    "report describes Bohrbrunnen at the town park, Hörersdorf and Hüttendorf.",
+    "Stadtgemeinde Mistelbach / AGES",
+    "https://www.mistelbach.at/fileadmin/bilder/vielservice/ARA__Kanal__Wasser/Ages_-_Bericht"
+    "_fuer_Auftrag_25020508__WVA_Mistelbach_17.02.2025.pdf", "2025",
+    "Seven wells (Bohrbrunnen) supply the municipal network; no surface-water intake.")
+
+add("Zell am See", "Groundwater", "low",
+    "Zell am See-Kaprun tourism board, \"Wasser\": \"In Zell am See-Kaprun wird es aus fünf "
+    "Quellen aus den Bergen gewonnen\"; \"Die Quelle in Prielau speist sich aus einem "
+    "artesischen Brunnen\". Five mountain springs plus an artesian well - both groundwater.",
+    "Zell am See-Kaprun Tourismus",
+    "https://www.zellamsee-kaprun.com/de/nachhaltigkeit/oekologie/wasser", "undated",
+    "utility-level: the region's tourism board describes the supply of Zell am See-Kaprun "
+    "(two municipalities); the town's own Stadtwerke page states no source, and the statement "
+    "is not municipality-specific.")
 
 
 def norm(s):

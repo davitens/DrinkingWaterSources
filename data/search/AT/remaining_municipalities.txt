@@ -245,17 +245,12 @@
 30607	Ebreichsdorf
 30613	Heiligenkreuz
 30616	Klausen-Leopoldsdorf
-30621	Mitterndorf an der Fischa
 30626	Pottendorf
-30629	Reisenberg
-30633	Seibersdorf
 30701	Au am Leithaberge
 30702	Bad Deutsch-Altenburg
 30703	Berg
 30704	Bruck an der Leitha
-30706	Enzersdorf an der Fischa
 30708	Göttlesbrunn-Arbesthal
-30709	Götzendorf an der Leitha
 30710	Hainburg a.d.Donau
 30711	Haslau-Maria Ellend
 30712	Höflein
@@ -266,8 +261,6 @@
 30719	Prellenkirchen
 30721	Rohrau
 30722	Scharndorf
-30724	Sommerein
-30726	Trautmannsdorf an der Leitha
 30728	Wolfsthal
 30729	Ebergassing
 30730	Fischamend
@@ -286,8 +279,6 @@
 30808	Deutsch-Wagram
 30813	Eckartsau
 30814	Engelhartstetten
-30817	Gänserndorf
-30821	Groß-Enzersdorf
 30824	Groß-Schweinbarth
 30825	Haringsee
 30826	Hauskirchen
@@ -295,10 +286,7 @@
 30834	Mannsdorf an der Donau
 30835	Marchegg
 30838	Matzen-Raggendorf
-30841	Neusiedl an der Zaya
 30844	Orth an der Donau
-30850	Ringelsdorf-Niederabsdorf
-30852	Schönkirchen-Reyersdorf
 30860	Weikendorf
 30863	Zistersdorf
 30865	Weiden an der March
@@ -335,18 +323,10 @@
 31119	Röhrenbach
 31121	Rosenburg-Mold
 31123	St. Bernhard-Frauenhofen
-31201	Bisamberg
-31202	Enzersfeld im Weinviertel
-31203	Ernstbrunn
-31204	Großmugl
-31205	Großrußbach
-31206	Hagenbrunn
-31207	Harmannsdorf
 31208	Hausleiten
 31214	Langenzersdorf
 31224	Rußbach
 31228	Stetteldorf am Wagram
-31229	Stetten
 31235	Gerasdorf bei Wien
 31301	Aggsbach
 31302	Albrechtsberg an der Großen Krems
@@ -430,41 +410,26 @@
 31551	Texingtal
 31552	Yspertal
 31553	Emmersdorf an der Donau
-31601	Altlichtenwarth
 31603	Asparn an der Zaya
-31604	Bernhardsthal
-31605	Bockfließ
 31606	Drasenhofen
 31608	Falkenstein
 31609	Fallbach
 31611	Gaubitsch
 31612	Gaweinstal
 31613	Gnadendorf
-31614	Großebersdorf
 31615	Großengersdorf
 31616	Großharras
-31617	Großkrut
-31620	Hausbrunn
 31621	Herrnbaumgarten
-31622	Hochleithen
-31627	Kreuttal
-31628	Kreuzstetten
 31629	Laa an der Thaya
-31630	Ladendorf
-31633	Mistelbach
 31634	Neudorf im Weinviertel
-31636	Niederleis
 31642	Pillichsdorf
 31644	Poysdorf
 31645	Rabensburg
-31646	Schrattenberg
 31649	Staatz
 31650	Stronsdorf
-31651	Ulrichskirchen-Schleinbach
 31652	Unterstinkenbrunn
 31653	Wildendürnbach
 31654	Wilfersdorf
-31655	Wolkersdorf im Weinviertel
 31658	Ottenthal
 31709	Gumpoldskirchen
 31714	Laab im Walde
@@ -1153,7 +1118,6 @@
 50625	Viehhofen
 50626	Wald im Pinzgau
 50627	Weißbach bei Lofer
-50628	Zell am See
 60305	Frauental an der Laßnitz
 60318	Lannach
 60323	Pölfing-Brunn
@@ -1161,7 +1125,6 @@
 60326	Sankt Josef (Weststeiermark)
 60329	Sankt Peter im Sulmtal
 60341	Wettmannstätten
-60344	Deutschlandsberg
 60345	Eibiswald
 60346	Groß Sankt Florian
 60347	Sankt Martin im Sulmtal
@@ -1303,11 +1266,9 @@
 61756	Anger
 61757	Birkfeld
 61758	Fladnitz an der Teichalm
-61760	Gleisdorf
 61761	Gutenberg-Stenzengreith
 61763	Passail
 61765	Sankt Ruprecht an der Raab
-61766	Weiz
 62007	Fohnsdorf
 62008	Gaal
 62010	Hohentauern
@@ -1375,7 +1336,6 @@
 62332	Kapfenstein
 62343	Mettersdorf am Saßbach
 62376	Bad Radkersburg
-62379	Feldbach
 62381	Kirchbach-Zerlach
 62385	Pirching am Traubenberg
 62389	Sankt Stefan im Rosental
@@ -1719,7 +1679,6 @@
 80405	Frastanz
 80406	Fraxern
 80407	Göfis
-80408	Götzis
 80409	Klaus
 80410	Koblach
 80411	Laterns
