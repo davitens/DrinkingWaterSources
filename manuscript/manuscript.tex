@@ -41,10 +41,10 @@ the European GISCO 2021 layer and for 2,783 supply zones, in 37 countries. Value
 national drinking-water supply registers, from utility and regulator statements found through a documented search, and
 from abstraction statistics; where none exists, a labelled regional or national average is given. Every value carries
 the evidence it rests on and the address of the page, table or document it was read from, and states whether it is an
-original value or an average. Original values cover 74.9\% of the population in scope and 58.9\%
+original value or an average. Original values cover 76.6\% of the population in scope and 60.5\%
 of its area; supply registers alone cover 32.1\% of the population. Aggregated to countries, the population share
 supplied mainly with groundwater correlates with the groundwater share of abstraction for public supply reported to
-Eurostat ($r$ = 0.80, 21 countries). The dataset is versioned and will grow as registers and
+Eurostat ($r$ = 0.81, 22 countries). The dataset is versioned and will grow as registers and
 statements are added, first where values still rest on national averages. It is available at
 \todo{https://doi.org/10.5281/zenodo.XXXXXXX} \citep{dataset}.
 \end{abstract}
@@ -142,9 +142,9 @@ regulator's reports and water-quality reports, until about 80\,\% of the populat
 limit is reached. A statement by a bulk or regional supplier is applied to the municipalities it names as served, with
 low confidence. Every row records the category, a quotation or paraphrase of the evidence with the original wording
 where short, the source name and address, the year, a status (found, needs check, no source found) and a confidence
-level (high, medium, low). The search files hold 12,387 rows in 32 files for
-11 countries, of which 8,069 are found, citing 798 distinct documents on
-233 web domains.
+level (high, medium, low). The search files hold 15,642 rows in 41 files for
+12 countries, of which 9,185 are found, citing 882 distinct documents on
+303 web domains.
 
 Most searches were carried out by large language model agents (Anthropic Claude, and models run by the second author
 \todo{name the models and versions}) working under this protocol. Each agent's output was a pull request to the
@@ -225,20 +225,20 @@ GB & EA water resource zones + company WRMP24 & Water resource zone & Utility pl
 DE & Regionaldatenbank 32211-01-02-4 & District (Kreis) & Abstraction statistics & 10,881 \\
 PL & GUS Bank Danych Lokalnych P3928 & Gmina & Abstraction statistics & 2,341 \\
 DE & Utility statements, 80 large cities & Municipality & Utility statement & 80 \\
-17 countries & Municipality-by-municipality search (this work) & Municipality or zone & Utility, municipal or regulator statement & 8,068 \\
-20 countries & City utility statements & Municipality & Utility statement & 134 \\
+17 countries & Municipality-by-municipality search (this work) & Municipality or zone & Utility, municipal or regulator statement & 9,184 \\
+20 countries & City utility statements & Municipality & Utility statement & 130 \\
 \bottomhline
 \end{tabularx}
 \end{table}
 
 \subsection{Coverage}
 Figure~\ref{fig:provenance} shows how each area's value was obtained, and Fig.~\ref{fig:coverage} the share of
-population and area under each kind of source per country. Original values cover 74.9\% of the population in
-scope (32.1\% from supply registers, 27.0\% from utility or municipal statements and 15.8\% from
-abstraction statistics) and 58.9\% of the area. Regional and national averages cover a further
-20.5\% and the Eurostat fallback 4.2\%. Of the 98,188 LAU units, 62,351 have an
-original value, 35,034 a regional or national average and 338 the Eurostat fallback. Original
-values cover at least half of the population in 19 countries.
+population and area under each kind of source per country. Original values cover 76.6\% of the population in
+scope (32.1\% from supply registers, 28.7\% from utility or municipal statements and 15.8\% from
+abstraction statistics) and 60.5\% of the area. Regional and national averages cover a further
+18.9\% and the Eurostat fallback 4.2\%. Of the 98,188 LAU units, 63,463 have an
+original value, 33,922 a regional or national average and 338 the Eurostat fallback. Original
+values cover at least half of the population in 20 countries.
 
 \begin{figure}[htbp]
 \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/f02.pdf}
@@ -274,24 +274,24 @@ five random found rows were re-opened and their address, quotation and category 
 that every register record is matched to a unit and report unclassified intake labels.
 
 \subsection{Consistency with national statistics}
-For the 21 countries where original values cover at least 40\,\% of the population, the population share
+For the 22 countries where original values cover at least 40\,\% of the population, the population share
 in units classed as groundwater was compared with the groundwater share of abstraction for public supply reported to
 Eurostat (Fig.~\ref{fig:validation}). The two measures differ by construction (a majority class per unit weighted by
 population, against a volume share for the whole country), so they are not expected to be equal, but they should rank
-countries alike. Their correlation is $r$ = 0.80 and the mean absolute difference 10 percentage points.
+countries alike. Their correlation is $r$ = 0.81 and the mean absolute difference 10 percentage points.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.6\textwidth]{figures/f05.pdf}
 \caption{Population share in units with an original value classed as groundwater, against Eurostat's groundwater share
-of abstraction for public water supply, for the 21 countries where original values cover at least
+of abstraction for public water supply, for the 22 countries where original values cover at least
 40\,\% of the population.}
 \label{fig:validation}
 \end{figure}
 
 \subsection{Search outcome and confidence}
 Figure~\ref{fig:search} shows, per country, the share of units found, needing a check, with no source or not reached,
-and the confidence of the found rows (731 high, 1,792 medium, 5,546
+and the confidence of the found rows (824 high, 2,533 medium, 5,828
 low). Low confidence marks utility-level statements applied to the municipalities a utility serves, and partial or
 village-level evidence.
 
@@ -308,7 +308,7 @@ statement. Abstraction statistics in Germany and Poland type a district or munic
 it, not the water delivered to it; a unit that imports its water is typed by its own intakes unless a supply statement
 overrides it. Utility-level statements are applied to every municipality a utility names as served. The years of the
 sources range over about a decade, and municipal reforms after 2021 are not reflected. Averages cover
-20.5\% of the population and say only that a unit lies in a region or country with the stated majority.
+18.9\% of the population and say only that a unit lies in a region or country with the stated majority.
 
 \section{Usage notes}
 Filter on \texttt{value\_type = original} for analyses at the municipal scale. Join other data through
@@ -330,7 +330,7 @@ with their candidate-dataset lists and \texttt{coverage.csv} (Sect.~\ref{sec:dat
 Python scripts in the repository \url{https://github.com/davitens/DrinkingWaterSources} (\texttt{build\_*.py} for each
 country or source, \texttt{build\_search.py}, \texttt{build\_map.py}, and \texttt{manuscript/make\_manuscript.py} for
 the figures and numbers in this paper), using geopandas, pandas, numpy, rasterio and matplotlib; each script states
-its input files and where they come from. This version was generated from commit \texttt{54c9b88} on 10 December 2026.
+its input files and where they come from. This version was generated from commit \texttt{c77d168} on 10 December 2026.
 \todo{Archive the code with a DOI and state the code licence.}}
 
 \appendix
