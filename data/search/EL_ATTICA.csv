@@ -1,0 +1,103 @@
+country,lau_id,municipality,population,current_category,current_value_type,found_category,confidence,evidence,source_name,source_url,year,status,notes
+EL,45010000,Ψευδοκοινοτητα Αθηναιων,664046,,,,low,"EYDAP sources page: ""Η ΕΥΔΑΠ προμηθεύεται ακατέργαστο νερό, κυρίως από επιφανειακούς υδατικούς πόρους (Μαραθώνας, Υλίκη, Μόρνος, Εύηνος)."" [EYDAP procures raw water mainly from surface resources: Marathonas, Yliki, Mornos, Evinos.] The page names no municipality.",EYDAP sources page (no year shown),https://www.eydap.gr/TheCompany/Water/WaterSources/,,needs check,"Needs check: EYDAP supplies Attica (homepage: 'τροφοδοτεί την Αττική'), but no statement names the Athens municipality. cityofathens.gr returned HTTP 403; athens.gr returned an empty page. Mix not per municipality; category not set."
+EL,45020000,Ψευδοκοινοτητα Βυρωνος,61308,,,,,,,,,no source found,Vyronas: domain did not resolve (DNS); not read.
+EL,45030000,Ψευδοκοινοτητα Γαλατσιου,59345,,,,,,,,,no source found,not searched (time box)
+EL,45040101,Κοινότητα Δάφνης,22913,,,,,,,,,no source found,not searched (time box)
+EL,45040201,Κοινότητα Υμηττού,10715,,,,,,,,,no source found,not searched (time box)
+EL,45050000,Ψευδοκοινοτητα Ζωγραφου,71026,,,,,,,,,no source found,Zografou: no water supplier or source on the site (2 pages read).
+EL,45060000,Ψευδοκοινοτητα Ηλιουπολεως,78153,,,,,,,,,no source found,Ilioupoli: no water statement (technical and cleaning services pages read).
+EL,45070000,Ψευδοκοινοτητα Καισαριανης,26458,,,,,,,,,no source found,not searched (time box)
+EL,45080101,Κοινότητα Νέας Φιλαδελφείας,25734,,,,,,,,,no source found,not searched (time box)
+EL,45080201,Κοινότητα Νέας Χαλκηδόνος,9822,,,,,,,,,no source found,not searched (time box)
+EL,46010000,Ψευδοκοινοτητα Αμαρουσιου,72333,,,,,,,,,no source found,Amarousio: domain amaroussio.gr did not resolve (DNS); not read.
+EL,46020000,Ψευδοκοινοτητα Αγιας Παρασκευης,59704,,,,,,,,,no source found,not searched (time box)
+EL,46030000,Ψευδοκοινοτητα Βριλησσιων,30741,,,,,,,,,no source found,not searched (time box)
+EL,46040000,Ψευδοκοινοτητα Ηρακλειου,49642,,,,,,,,,no source found,not searched (time box)
+EL,46050101,Κοινότητα Κηφισιάς,47332,,,,,,,,,no source found,not searched (time box)
+EL,46050201,Κοινότητα Εκάλης,5889,,,,,,,,,no source found,not searched (time box)
+EL,46050301,Κοινότητα Νέας Ερυθραίας,18038,,,,,,,,,no source found,not searched (time box)
+EL,46060101,Κοινότητα Πεύκης,21415,,,,,,,,,no source found,not searched (time box)
+EL,46060201,Κοινότητα Λυκοβρύσεως,9738,,,,,,,,,no source found,not searched (time box)
+EL,46070000,Ψευδοκοινοτητα Μεταμορφωσεως,29891,,,,,,,,,no source found,not searched (time box)
+EL,46080000,Ψευδοκοινοτητα Νεας Ιωνιας,67134,,,,,,,,,no source found,Nea Ionia: no water statement (3 pages read).
+EL,46090101,Κοινότητα Χολαργού,30840,,,,,,,,,no source found,not searched (time box)
+EL,46090201,Κοινότητα Παπάγου,13699,,,,,,,,,no source found,not searched (time box)
+EL,46100101,Κοινότητα Μελισσίων,22741,,,,,,,,,no source found,not searched (time box)
+EL,46100201,Κοινότητα Νέας Πεντέλης,7198,,,,,,,,,no source found,not searched (time box)
+EL,46100301,Κοινότητα Πεντέλης,4995,,,,,,,,,no source found,not searched (time box)
+EL,46110101,Κοινότητα Ψυχικού,9529,,,,,,,,,no source found,not searched (time box)
+EL,46110201,Κοινότητα Νέου Ψυχικού,10137,,,,,,,,,no source found,not searched (time box)
+EL,46110301,Κοινότητα Φιλοθέης,7302,,,,,,,,,no source found,not searched (time box)
+EL,46120000,Ψευδοκοινοτητα Χαλανδριου,74192,,,,,,,,,no source found,Chalandri: only a sewer-related EYDAP certificate; no drinking-water statement.
+EL,47010000,Ψευδοκοινοτητα Περιστεριου,139981,,,,,,,,,no source found,Peristeri municipal site and useful-information page: no water supplier or source named.
+EL,47020000,Ψευδοκοινοτητα Αγιας Βαρβαρας,26550,,,,,,,,,no source found,not searched (time box)
+EL,47030101,Κοινότητα Αγίων Αναργύρων,34168,,,,,,,,,no source found,not searched (time box)
+EL,47030201,Κοινότητα Καματερού,28361,,,,,,,,,no source found,not searched (time box)
+EL,47040000,Ψευδοκοινοτητα Αιγαλεω,69946,,,,,,,,,no source found,Egaleo: site redirects to aigaleo.gr; no water statement (2 pages read).
+EL,47050000,Ψευδοκοινοτητα Ιλιου,84793,,,,,,,,,no source found,Ilion: environment page lists water-use permits for municipal boreholes and wells; not a drinking-supply statement; no supplier named.
+EL,47060000,Ψευδοκοινοτητα Πετρουπολεως,58979,,,,,,,,,no source found,not searched (time box)
+EL,47070000,Ψευδοκοινοτητα Χαϊδαριου,46897,,,,,,,,,no source found,not searched (time box)
+EL,48010000,Ψευδοκοινοτητα Καλλιθεας,100641,,,,,,,,,no source found,Kallithea: no water statement on homepage or useful-information page (page 407 not opened).
+EL,48020000,Ψευδοκοινοτητα Αγιου Δημητριου,71294,,,,,,,,,no source found,Agios Dimitrios: domain did not resolve (DNS); not read.
+EL,48030000,Ψευδοκοινοτητα Αλιμου,41720,,,,,,,,,no source found,not searched (time box)
+EL,48040000,Ψευδοκοινοτητα Γλυφαδας,87305,,,,,,,,,no source found,Glyfada: no water supplier or source on the site (2 pages read).
+EL,48050101,Κοινότητα Αργυρούπολης,34097,,,,,,,,,no source found,not searched (time box)
+EL,48050201,Κοινότητα Ελληνικού,17259,,,,,,,,,no source found,not searched (time box)
+EL,48060101,Κοινότητα Μοσχάτου,25441,,,,,,,,,no source found,not searched (time box)
+EL,48060201,Κοινότητα Ταύρου,14972,,,,,,,,,no source found,not searched (time box)
+EL,48070000,Ψευδοκοινοτητα Νεας Σμυρνης,73076,,,,,,,,,no source found,Nea Smyrni: only sewer connection fees paid to the municipality or EYDAP; no drinking-water statement.
+EL,48080000,Ψευδοκοινοτητα Παλαιου Φαληρου,64021,,,,,,,,,no source found,Palaio Faliro: domain did not resolve (DNS); not read.
+EL,49010101,Κοινότητα Αχαρνών,100743,,,,,,,,,no source found,Acharnes: project page on the Varympompi water network; no supplier or source named.
+EL,49010201,Κοινότητα Θρακομακεδόνων,6200,,,,,,,,,no source found,not searched (time box)
+EL,49020101,Κοινότητα Βούλας,28364,,,,,,,,,no source found,not searched (time box)
+EL,49020201,Κοινότητα Βάρης,15855,,,,,,,,,no source found,not searched (time box)
+EL,49020301,Κοινότητα Βουλιαγμένης,4180,,,,,,,,,no source found,not searched (time box)
+EL,49030101,Κοινότητα Αγίου Στεφάνου,10015,,,,,,,,,no source found,not searched (time box)
+EL,49030201,Κοινότητα Ανοίξεως,6510,,,,,,,,,no source found,not searched (time box)
+EL,49030301,Κοινότητα Διονύσου,6458,,,,,,,,,no source found,not searched (time box)
+EL,49030401,Κοινότητα Δροσιάς,7186,,,,,,,,,no source found,not searched (time box)
+EL,49030501,Κοινότητα Κρυονερίου,5040,,,,,,,,,no source found,not searched (time box)
+EL,49030601,Κοινότητα Ροδοπόλεως,2078,,,,,,,,,no source found,not searched (time box)
+EL,49030701,Κοινότητα Σταμάτας,2906,,,,,,,,,no source found,not searched (time box)
+EL,49040000,Ψευδοκοινοτητα Κρωπιας,30307,,,,,,,,,no source found,not searched (time box)
+EL,49050101,Κοινότητα Λαυρεωτικής,9611,,,,,,,,,no source found,not searched (time box)
+EL,49050201,Κοινότητα Αγίου Κωνσταντίνου,728,,,,,,,,,no source found,not searched (time box)
+EL,49050301,Κοινότητα Κερατέας,14763,,,,,,,,,no source found,not searched (time box)
+EL,49060101,Κοινότητα Μαραθώνος,12849,,,,,,,,,no source found,not searched (time box)
+EL,49060201,Κοινότητα Βαρνάβα,2081,,,,,,,,,no source found,not searched (time box)
+EL,49060301,Κοινότητα Γραμματικού,1823,,,,,,,,,no source found,not searched (time box)
+EL,49060401,Κοινότητα Νέας Μάκρης,16670,,,,,,,,,no source found,not searched (time box)
+EL,49070000,Ψευδοκοινοτητα Μαρκοπουλου Μεσογαιας,20040,,,,,,,,,no source found,not searched (time box)
+EL,49080101,Κοινότητα Παιανίας,15619,,,,,,,,,no source found,not searched (time box)
+EL,49080201,Κοινότητα Γλυκών Νερών,11049,,,,,,,,,no source found,not searched (time box)
+EL,49090101,Κοινότητα Γέρακα,29939,,,,,,,,,no source found,not searched (time box)
+EL,49090201,Κοινότητα Ανθούσας,2132,,,,,,,,,no source found,not searched (time box)
+EL,49090301,Κοινότητα Παλλήνης,22344,,,,,,,,,no source found,not searched (time box)
+EL,49100101,Κοινότητα Ραφήνας,13091,,,,,,,,,no source found,not searched (time box)
+EL,49100201,Κοινότητα Πικερμίου,7175,,,,,,,,,no source found,not searched (time box)
+EL,49110101,Κοινότητα Καλυβίων Θορικού,14424,,,,,,,,,no source found,not searched (time box)
+EL,49110201,Κοινότητα Αναβύσσου,6202,,,,,,,,,no source found,not searched (time box)
+EL,49110301,Κοινότητα Κουβαρά,2008,,,,,,,,,no source found,not searched (time box)
+EL,49110401,Κοινότητα Παλαιάς Φωκαίας,3436,,,,,,,,,no source found,not searched (time box)
+EL,49110501,Κοινότητα Σαρωνίδος,2932,,,,,,,,,no source found,not searched (time box)
+EL,49120101,Κοινότητα Σπάτων - Λούτσας,12333,,,,,,,,,no source found,not searched (time box)
+EL,49120201,Κοινότητα Αρτέμιδας,21488,,,,,,,,,no source found,not searched (time box)
+EL,49130101,Κοινότητα Σκάλας Ωρωπού,2052,,,,,,,,,no source found,not searched (time box)
+EL,49130102,Κοινότητα Νέων Παλατίων,3573,,,,,,,,,no source found,not searched (time box)
+EL,49130103,Κοινότητα Ωρωπού,1504,,,,,,,,,no source found,not searched (time box)
+EL,49130104,Κοινότητα Χαλκουτσίου,2094,,,,,,,,,no source found,not searched (time box)
+EL,49130201,Κοινότητα Αυλώνος,5895,,,,,,,,,no source found,not searched (time box)
+EL,49130301,Κοινότητα Αφιδνών,3642,,,,,,,,,no source found,not searched (time box)
+EL,49130401,Κοινότητα Καλάμου,3728,,,,,,,,,no source found,not searched (time box)
+EL,49130501,Κοινότητα Καπανδριτίου,4213,,,,,,,,,no source found,not searched (time box)
+EL,49130601,Κοινότητα Μαλακάσης,1049,,,,,,,,,no source found,not searched (time box)
+EL,49130701,Κοινότητα Μαρκοπούλου Ωρωπού,2798,,,,,,,,,no source found,not searched (time box)
+EL,49130801,Κοινότητα Πολυδενδρίου,1608,,,,,,,,,no source found,not searched (time box)
+EL,49130901,Κοινότητα Συκαμίνου,1613,,,,,,,,,no source found,not searched (time box)
+EL,51010000,Ψευδοκοινοτητα Πειραιως,163688,,,,,,,,,no source found,Piraeus municipal homepage: placeholder page ('No front page content'); no water statement.
+EL,51020101,Κοινότητα Κερατσινίου,77077,,,,,,,,,no source found,Keratsini-Drapetsona: no water statement (technical services and environment pages read).
+EL,51020201,Κοινότητα Δραπετσώνας,13968,,,,,,,,,no source found,not searched (time box)
+EL,51030000,Ψευδοκοινοτητα Κορυδαλλου,63445,,,,,,,,,no source found,Korydallos: site returned HTTP 404; not read.
+EL,51040101,Κοινότητα Νικαίας,89380,,,,,,,,,no source found,Nikaia: domain dimosnikaias.gr did not resolve (DNS); not read.
+EL,51040201,Κοινότητα Αγίου Ιωάννου Ρέντη,16050,,,,,,,,,no source found,not searched (time box)
+EL,51050000,Ψευδοκοινοτητα Περαματος,25389,,,,,,,,,no source found,not searched (time box)
