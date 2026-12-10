@@ -8,7 +8,8 @@ Averages (value_type "average", from build_it_average.py and build_national_aver
 Where nothing at all is known, the Eurostat national figure (build_eurostat_average.py) is the last fallback, also paler.
 
 Municipalities listed in data/region_pass.csv (filled from one region-wide database or statement rather than searched
-place by place) get a thin dark hatch, so that pass can be told apart on the map.
+place by place) get a thin dark hatch, so that pass can be told apart on the map; so do rows of the search files
+data/search/<CC>*.csv whose notes start with "region-wide:".
 
 Outputs: output/map_europe_lau.png, data/places_communes.gpkg (polygons with source and URL), data/coverage.csv.
 """
@@ -171,8 +172,14 @@ def main():
     img[averaged] = (img[averaged] * 0.5 + 127).astype(np.uint8)
     rp_file = ROOT / "data" / "region_pass.csv"
     region_pass = 0
-    if rp_file.exists():
-        rp = pd.read_csv(rp_file, dtype={"lau_id": str})
+    rp_parts = [pd.read_csv(rp_file, dtype={"lau_id": str})[["country", "lau_id"]]] if rp_file.exists() else []
+    # search files: rows whose notes start with "region-wide:" came from one database read for the whole region
+    for f in sorted((ROOT / "data" / "search").glob("[A-Z][A-Z]*.csv")):
+        s = pd.read_csv(f, dtype=str, keep_default_na=False)
+        if {"country", "lau_id", "notes"} <= set(s.columns):
+            rp_parts.append(s.loc[s["notes"].str.lower().str.startswith("region-wide:"), ["country", "lau_id"]])
+    if rp_parts:
+        rp = pd.concat(rp_parts)
         rp_ids = set(rp["country"].replace({"GR": "EL"}) + "_" + rp["lau_id"])
         rp_r = features.rasterize(((geom, 1) for geom in g[g["GISCO_ID"].isin(rp_ids) & g["category"].notna()].geometry),
                                   out_shape=shape, transform=tr, fill=0, dtype="uint8")

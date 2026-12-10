@@ -133,7 +133,40 @@ down what you checked so nobody checks it again.
 
    `data/search/EL/leads.md` is a complete example. The pull-request check fails if the country of your file has no
    `leads.md` with at least 5 checked leads.
-4. **Then search municipality by municipality**, starting from the `usable` and `partial` leads.
+4. **Read a usable lead for the whole region at once** (see "Region-wide pass" below) before searching any
+   municipality.
+5. **Then search municipality by municipality**, only the ones still empty, starting from the `partial` leads.
+
+### Region-wide pass
+
+The fastest results come from one database or statement read for a whole region, not from municipality pages. Spain is
+the worked example: the health ministry's register (SINAC) lists every supply network per municipality with its
+intakes by type; reading all 52 provinces with one script typed 4,847 municipalities (half the population) in one
+session, where months of municipality searches had typed about 2,000.
+
+1. **Look for the register behind the reports.** Health ministries and regulators usually keep a register of supply
+   zones or networks with their intakes (SINAC in Spain, YDOR in Greece, ERSAR in Portugal, drinking-water registers
+   under the EU Drinking Water Directive). Check whether this repository already has a copy or a reader for it
+   (`build_*.py`, `data/search/<CC>/`) before downloading it again.
+2. **Read it with a script**, once for the whole region, into your search file. Save the script in `data/search/<CC>/`
+   so it can be re-run; do not commit the downloaded pages.
+3. **Apply the reading rules in the script, not by eye:**
+   - a network or zone whose intakes are all of one kind takes that kind;
+   - a network with several kinds and no shares stays unresolved, unless the operator's own statement gives a majority
+     (below);
+   - a municipality takes a kind when networks of that kind serve more than 50% of its supplied population, counting
+     the unresolved ones in the total; otherwise `needs check`.
+4. **Large operators and bulk suppliers next.** For networks with several kinds, look for the 3 to 5 largest operators'
+   own statements ("more than 90% of the water comes from our reservoirs"): annual report, sustainability report,
+   "where our water comes from" page. Apply a statement only to the networks that operator runs (as the register names
+   it) and only where that network has an intake of the stated kind; `confidence=low`, "utility-level" in `notes`.
+5. **Mark every row filled this way**: start its `notes` with `region-wide: <dataset name>`, e.g.
+   `region-wide: SINAC network intakes 2026; 2 of 2 networks groundwater`. The map hatches these municipalities, so the
+   region-wide pass can be told apart from the place-by-place search. Rows you searched one by one do not get the mark.
+6. **Then the gap pass** for what is left, largest first.
+
+Each `found` row still needs its own `source_url`: the register's page for that municipality or network if there is
+one, otherwise the register's entry page plus the network name in `evidence`.
 
 ### Minimum work before a pull request
 
