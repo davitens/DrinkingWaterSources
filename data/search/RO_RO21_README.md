@@ -273,7 +273,7 @@ line.
   people drank only from their own wells in 2018; the strategy's own chapter says that a further 44 UATs were to
   join the operator's area and that 78 new boreholes were planned. The rows say they are a two-step reading and
   that a network may have been commissioned since. `Cozmești` was `needs check` (annex 10 records no source for
-  the zone) and is now `Groundwater`; the earlier evidence is kept in the note.
+  the zone) and is now `Groundwater`; the annex-10 finding is repeated in the note.
 - Fifth pass, Bacău: `Gura Văii` is typed `Surface water` as a customer of the Dărmănești system (Lake Poiana
   Uzului), `confidence=low`, utility-level; `Tamași` is `needs check` because the Gioseni system's three intakes
   are not typed in the plan.
