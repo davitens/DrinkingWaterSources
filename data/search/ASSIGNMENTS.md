@@ -51,6 +51,30 @@ Agents: list new ones in your pull request text; the maintainer adds them here.
 |---|---|---|---|---|
 | EL | EDEYA YDOR (https://ydor.edeya.gr/dashboard) | Supply zones and sources of about 90 municipal utilities, behind a sign-in | davitens | not asked yet |
 
+## Water bodies (CONTRIBUTING.md, "7. Water-body pull requests")
+
+Naming the river, lake or reservoir behind surface-water values already on the map. The queue is
+`data/water_body_gaps.csv`. After each merged search pull request, if a country below in your lane still has rows in
+the queue, take one water-body claim before the next search claim. Counts as of 2026-12-10.
+
+| Country | Owner | Rows in the queue | Where the values come from |
+|---|---|---|---|
+| ES | davitens | 1,032 (6.7 M people) | SINAC networks; look for the operators' statements (Aqualia, Aquara, Viaqua, Aquona, Gestagua, Logroño…) |
+| CH | davitens | 82 (1.3 M) | trinkwasser.ch ("lake" without a name) and the cantonal searches |
+| IT | davitens | 62 (0.8 M) | regional searches and city statements |
+| RO | davitens | 65 (0.7 M) | regional searches (e.g. Aquaserv Mureș) |
+| RS | davitens | 7 | search file |
+| DE | davitens | 3 | city statements ("Talsperren" without names) |
+| NO | Polvi8 | 244 (4.8 M) | SSB KOSTRA (type only): the municipality's or IKS's "vannverk" page, Mattilsynet |
+| BE | Polvi8 | 144 (2.9 M) | Flemish supply areas (De Watergroep, Farys): production centres per area |
+| FI | Polvi8 | 47 (2.7 M) | VEETI (shares only): the utility's "raakavesi" page |
+| IE | Polvi8 | 13 | EPA schemes named after an area |
+| BG | Polvi8 | 7 | search file |
+| PL | Polvi8 | 6 | city statements |
+| MK, AL | Polvi8 | 7 | search files |
+
+Not to claim: FR (not open data) and the German and Polish district abstraction statistics.
+
 ## Lanes
 
 Ordered by priority (people still on an average or on the Eurostat fallback). Work top to bottom.

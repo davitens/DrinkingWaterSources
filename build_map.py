@@ -52,12 +52,43 @@ def load_tables():
     rank = lambda f: 4 if "national_average" in f.name else 3 if "average" in f.name else 2 if "withdrawal" in f.name \
         else 1 if "cities" in f.name else 0
     files = sorted((ROOT / "data").glob("places_*_communes.csv"), key=lambda f: (rank(f), f.name))
-    t = pd.concat([pd.read_csv(f, dtype={"lau_id": str}) for f in files], ignore_index=True)
+    t = pd.concat([pd.read_csv(f, dtype={"lau_id": str}).assign(table=f.name) for f in files], ignore_index=True)
     t = t[t["category"].notna()]  # a row without a value (SINAC unresolved) must not block a lower-ranked one
     t["value_type"] = t["value_type"].fillna("original")
     t["averaging"] = t["averaging"].fillna("")
     t["GISCO_ID"] = t["country"].replace({"GR": "EL"}) + "_" + t["lau_id"]
     return t.drop_duplicates("GISCO_ID")
+
+
+def add_water_bodies(keep):
+    """Water body a surface-water value is taken from: the search file's own columns first, then the agents' files
+    data/search/water_bodies/<CC>.csv, then data/water_bodies.csv; the last two apply only when the map's value comes
+    from the same table (their `table` column)."""
+    for c in ("water_body", "water_body_lat", "water_body_lon"):
+        if c not in keep.columns:
+            keep[c] = None
+    keep["intake"] = None
+    # agents' files (data/search/water_bodies/<CC>.csv) first, then the maintainer's table
+    wb_files = sorted((ROOT / "data" / "search" / "water_bodies").glob("*.csv")) + [ROOT / "data" / "water_bodies.csv"]
+    wb_files = [f for f in wb_files if f.exists()]
+    if wb_files:
+        wb = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False) for f in wb_files], ignore_index=True).fillna("")
+        wb["GISCO_ID"] = wb["country"].replace({"GR": "EL"}) + "_" + wb["lau_id"]
+        wb = wb.drop_duplicates(["GISCO_ID", "table"]).set_index(["GISCO_ID", "table"])
+        key = pd.MultiIndex.from_arrays([keep["GISCO_ID"], keep["table"]])
+        for c in ("water_body", "water_body_lat", "water_body_lon", "intake"):
+            v = pd.Series(wb[c].reindex(key).to_numpy(), index=keep.index).replace("", None)
+            keep[c] = keep[c].replace("", None).fillna(v) if c != "intake" else v
+    surf = keep["category"].isin(["Surface water", "Bank filtration", "Mixed"]) & keep["value_type"].eq("original")
+    print(f"surface, bank-filtration or mixed units with a sourced value: {int(surf.sum())} | water body named: "
+          f"{int((surf & keep['water_body'].notna()).sum())} | intake only: "
+          f"{int((surf & keep['water_body'].isna() & keep['intake'].notna()).sum())}")
+    # France (plant-to-intake link not open) and district abstraction statistics cannot be named: not in the queue
+    queue = surf & keep["water_body"].isna() & keep["CNTR_CODE"].ne("FR") & ~keep["table"].str.contains("withdrawal")
+    gaps = keep[queue].sort_values("POP_2021", ascending=False).assign(lau_id=lambda d: d["GISCO_ID"].str[3:])
+    gaps[["GISCO_ID", "CNTR_CODE", "lau_id", "LAU_NAME", "POP_2021", "category", "table", "intake", "source_url"]].to_csv(
+        ROOT / "data" / "water_body_gaps.csv", index=False)   # the to-do list for naming water bodies, largest first
+    return keep
 
 
 def load_zones():
@@ -98,9 +129,9 @@ def main():
     print("LAU units filled with the Eurostat national figure:", int(gap.sum()),
           cc[gap].value_counts().to_dict())
 
-    keep = g[g["category"].notna()]
+    keep = add_water_bodies(g[g["category"].notna()].copy())
     keep[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "evidence", "value_type", "averaging", "year",
-          "basis", "source_url", "geometry"]].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
+          "basis", "source_url", "water_body", "intake", "water_body_lat", "water_body_lon", "geometry"]].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
 
     orig = g["value_type"].eq("original") & g["category"].notna()
     avg = g["value_type"].eq("average") & g["category"].notna()

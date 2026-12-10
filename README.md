@@ -129,9 +129,11 @@ All tables use GISCO LAU 2021 municipality codes (`country` + `lau_id`, joined a
 | `data/places_national_average_communes.csv` | National or regional averages for the countries in the table above, `value_type = average` |
 | `data/places_*_zones.gpkg` | Supply-zone polygons (GB, DK, NL) with the same fields |
 | `data/coverage.csv` | Municipalities and population with an original value, and with an average, per country |
+| `data/water_bodies.csv` | For surface-water, bank-filtration and mixed values: the river, lake or reservoir (`water_body`) or intake place (`intake`) named in that value's own evidence, keyed by municipality and source table; applied only when the map uses that table's value. Search files can carry the same in their own `water_body` columns, which take precedence |
+| `data/water_body_gaps.csv` | Surface-water, bank-filtration and mixed values with no water body named yet, largest population first (rewritten by `build_map.py`) |
 | `output/map_europe_lau.png` | The map; averages are drawn in paler shades of their category colour |
 
-`build_map.py` also writes `data/places_communes.gpkg`, every typed municipality with its polygon and source. It is not
+`build_map.py` also writes `data/places_communes.gpkg`, every typed municipality with its polygon, source and, where known, water body. It is not
 in the repository because of its size.
 
 ## Reproducing
