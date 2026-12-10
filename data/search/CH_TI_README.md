@@ -7,34 +7,53 @@ areas (`Lago di Lugano (ohne Campione, I)`, `Lago Maggiore`). Municipality list:
 
 ## Result in one line
 
-**35 of 115 rows are `found` (123,092 people, 35 % of the file's population)**, 34 of them **Groundwater**
-and one **Mixed**; 8 rows are `needs check` (19,244 people) and 72 are `no source found`, of which 62 were
+**47 of 115 rows are `found` (150,074 people, 43 % of the file's population)**, 41 of them **Groundwater**
+and 6 **Mixed**; 6 rows are `needs check` (12,376 people) and 62 are `no source found`, of which 52 were
 not searched inside the time box.
 
 | status | rows | people |
 |---|---|---|
-| found | 35 | 123,092 |
-| needs check | 8 | 19,244 |
-| no source found | 72 (62 `not searched (time box)`, 10 documented: 4 searched, 6 with an existing trinkwasser.ch value) | 209,155 |
+| found | 47 | 150,074 |
+| needs check | 6 | 12,376 |
+| no source found | 62 (52 `not searched (time box)`, 10 documented: 4 searched, 6 with an existing trinkwasser.ch value) | 189,041 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 34 |
-| Mixed | 1 |
+| Groundwater | 41 |
+| Mixed | 6 |
 | Surface water / Bank filtration | 0 |
 
 | confidence | rows |
 |---|---|
-| high | 17 |
-| medium | 14 |
-| low | 4 |
+| high | 25 |
+| medium | 17 |
+| low | 5 |
 
 Nothing in Ticino was typed from a national or cantonal average; every `found` row rests on the
 municipality's, its utility's or the canton's own statement. **The file is still partial**: Ticino has ~110
 small municipal water utilities, each publishing its own label, and the one cantonal register that holds
 the data per comune (the PCAI comprensorio reports) is not online.
 
-### This pass (search/ch-ti2, 2026-12-10)
+### This pass (search/ch-ti3, 2026-12-10)
+
+The second pass closed at 35 found (123,092 people, 35 %) with 8 `needs check`. This third pass added
+**12 `found` rows (+26,982 people, 35 % → 43 %)** and cut `needs check` from 8 to 6:
+
+* **New `found` rows:** Torricella-Taverne, Cugnasco-Gerra, Riva San Vitale, Maggia, Magliaso, Porza,
+  Cureglia, Alto Malcantone, Pollegio, Massagno, Morcote, Savosa (12 rows, 26,982 people).
+* **`needs check` → `found`:** Massagno (Mixed) and Morcote (Mixed), both from AIL's 2024 analysis.
+  Muzzano stays `needs check` with better evidence (its own supply is 100 % bought water).
+* **The decisive new source** is **AIL SA, «Analisi annuali 2024 dell'acqua potabile distribuita dalle AIL
+  SA»**, which publishes, per *bacino*, the four-way split «da sorgenti / da falda / da lago e fiumi /
+  acquistata». It is the closest thing Ticino has to a structured per-comune register, and it is what
+  makes the two Mixed rows defensible.
+* **The second decisive pattern** is the **OPPD art. 5 label** that most comuni publish as a PDF or a GOViS
+  page with a line «Provenienza» or «Origine dell'acqua» (spring / groundwater / lake / mixture). It typed
+  Torricella-Taverne, Cugnasco-Gerra, Riva San Vitale, Magliaso, Alto Malcantone, Pollegio. It is the
+  method to continue with; the labels are found by site search (`/it/ricerca?cerca=etichettatura`) or by a
+  web search for «etichetta acqua potabile <comune>».
+
+### Second pass (search/ch-ti2, 2026-12-10)
 
 The first pass reached 21 found (56,433 people, 16 %) with 9 `needs check`. This follow-up closed the
 largest gaps and cut the `needs check` set to 8:
@@ -78,7 +97,16 @@ leads for Switzerland in total). The useful ones:
 
 | Source | URL | What it gave |
 |---|---|---|
-| **Gran Consiglio — Rapporto 8617 R (30.10.2025)** | https://www4.ti.ch/fileadmin/POTERI/GC/allegati/rapporti/29491_8617%20R.pdf | **New in this pass.** LEA «si occupa della produzione e distribuzione dell'acqua potabile ai Comuni di Locarno, Losone e Muralto»; its Morettina wells «captano l'acqua dallo strato superiore della falda freatica» and are «l'indispensabile fonte di approvvigionamento». Typed Locarno, Losone, Muralto (and Orselina in part). |
+| **Gran Consiglio — Rapporto 8617 R (30.10.2025)** | https://www4.ti.ch/fileadmin/POTERI/GC/allegati/rapporti/29491_8617%20R.pdf | LEA «si occupa della produzione e distribuzione dell'acqua potabile ai Comuni di Locarno, Losone e Muralto»; its Morettina wells «captano l'acqua dallo strato superiore della falda freatica» and are «l'indispensabile fonte di approvvigionamento». Typed Locarno, Losone, Muralto (and Orselina in part). |
+| **AIL SA — Analisi annuali 2024 (PDF)** | https://www.ail.ch/dam/jcr:f7a7a5f7-2dee-4413-a50f-1d7082867aca/2024%20Analisi%20Acqua.pdf | **New in this pass.** Per-*bacino* shares «Origine da sorgenti / da falda / da lago e fiumi / acquistata». Lugano Integrata (Massagno included) 26/30/39/5, Morcote 43/0/0/57, Muzzano 0/0/0/100, Arogno 100/0/0/0, Cadempino 0/0/0/100, Manno 44/0/0/56, Pura 52/0/0/48. Typed Massagno and Morcote; these are the only published percentages in the canton. |
+| **AIM — Etichettatura and per-comune consumer information** | https://www.aim.mendrisio.ch/web/acqua/qualita_sicurezza_consumi/etichettatura.html | **New.** One OPPD label per zone 2026, and for Riva San Vitale a one-pager «Origine dell'acqua: 100% acqua di falda (Pozzi Lümaghera)». Typed Riva San Vitale. |
+| **Comune di Cugnasco-Gerra — Etichetta acqua 2025** | https://www.cugnasco-gerra.ch/Etichetta-acqua-2025-70f3a600?G2cid=527&i=1 | **New.** Both zones «Provenienza: Acqua di sorgente (100%)» (image-only PDF, read by rendering/OCR). |
+| **Comune di Maggia — Acqua potabile, «Le nostre sorgenti»** | https://www.maggia.ch/it/acqua-potabile | **New.** One spring per frazione for the seven municipal aqueducts (Monte del Piano, Selva, Selva Al Ört, Ronchi, Galleria Ofima, Valeggia, Ronchini/Valegg Canigg). |
+| **Comune di Magliaso — Etichetta 2025** | https://www.magliaso.ch/Informazini-sulla-qualita-dell-acqua-2019-849c6900 | **New.** «Origine dell'acqua: Acqua di falda». |
+| **Comune di Porza / Comune di Cureglia — Etichetta 2025 (AQUATI 2.0)** | https://www.porza.ch/010625-Etichetta-qualita-acqua-Aquati-20-fd837300?i=1 | **New.** The two comuni republish AIL's mix with the percentages: «26% da sorgenti, 30% da falda, 39% da lago e da fiumi, 5% acquistata». Typed Porza and Cureglia `Mixed`. |
+| **Comune di Torricella-Taverne — Territorio / Servizio acqua potabile** | https://www.torricella-taverne.ch/territorio | **New.** «L'ACQUA DEI NOSTRI MONTI sgorga da 16 sorgenti» plus AIL's Cusello springs in dry periods. |
+| **Comune di Pollegio — Qualità dell'acqua 2026** | https://www.pollegio.ch/Qualit-dell-acqua-erogata-dal-Comune-di-Pollegio-2026-aa589800?i=1 | **New.** «Provenienza: Acqua sorgiva». |
+| **Comune di Alto Malcantone — Qualità dell'acqua (2018 label)** | https://www.altomalcantone.ch/Qualit-dell-acqua-potabile-erogata-anno-2018-48313800 | **New.** «Provenienza: Acqua sorgiva» in both zones; the service page adds own springs + CAIM springs. |
 | **Gran Consiglio — Rapporto 8611 R (30.10.2025)** | https://www4.ti.ch/fileadmin/POTERI/GC/allegati/rapporti/29488_8611%20R.pdf | **New.** Tenero-Contra: the Valle dei Mulini springs feed the upper network, the intercommunal Brere wells the lower one. Typed Tenero-Contra. |
 | **Corriere del Ticino, 22.07.2026** — «Da dove arriva l'acqua del Mendrisiotto?» | https://www.cdt.ch/news/ticino/da-dove-arriva-lacqua-del-mendrisiotto-un-labirinto-sotto-i-piedi-434759 | **New.** The only text found that names the intake per comune, quoting the operators: Mendrisio (Prati Maggi wells, Paolaccio springs), Coldrerio (water from Novazzano and Stabio), Stabio (its own well), Chiasso (Rovagina spring supported by the Prà Tiro well). Typed Mendrisio and Coldrerio. |
 | **Comune di Val Mara — MM 9-26 (29.10.2026)** | https://www.valmara.ch/MM-09-26-Approvazione-convenzione-Acquedotto-Regionale-del-Mendrisiotto-3406ac00?MasterId=g1_229&i=1&vis=3 | **New.** «L'approvvigionamento idrico di Val Mara si fonda sul pozzo di captazione di Sovaglia, sulle sorgenti di Rovio e Melano e … sul pozzo di Maroggia». Typed Melano, Rovio, Maroggia (low: the statement is per merged comune). |
@@ -104,46 +132,54 @@ leads for Switzerland in total). The useful ones:
 
 **No region-wide register exists in the open.** Unlike Geneva (one operator, four origin zones) or Vaud
 (one commune → distributor table), Ticino publishes its origin data comune by comune in ~110 labels, and
-the cantonal plan that holds the data per comune is not online. The best remaining structured source is
-the **Gran Consiglio's subsidy reports**, one per subsidised supply work, which name the producer and the
-kind (see "What is left").
+the cantonal plan that holds the data per comune is not online. The best structured source found is
+**AIL's 2024 annual analysis** (one share table per bacino, for the comuni inside the Lugano network);
+after it come the **OPPD art. 5 labels** (one per comune) and the **Gran Consiglio's subsidy reports**,
+one per subsidised supply work (see "What is left").
 
 ## Method
 
 1. Municipality list by spatial join (`CH_TI/build_municipalities.py`).
-2. Leads first (24 rows in `CH/leads.md`), then the operators: AIL, AGE/SIBM, AMB, LEA, AAT index.
+2. Leads first (31 rows in `CH/leads.md`), then the operators: AIL, AGE/SIBM, AIM, AMB, LEA, AAT index.
 3. Gap pass, largest population first: the comune's own website (or its utility's), looking for
    `etichettatura`, `provenienza dell'acqua`, `sorgenti`, `falda`, `pozzi`, `captazione a lago`.
 4. Reading rules applied as in `CONTRIBUTING.md`: springs and wells are **Groundwater**; a share above
    50 % (or "perlopiù"/"esclusivamente") gives that kind; a list of several kinds with no share is
    **`needs check`**, not `Mixed`.
-5. `needs check` where several kinds are named without shares (Massagno, Muzzano, Morcote, Melide,
-   Vico Morcote, Ollon-like cases), or the operator is known but part of the supply is undocumented
-   (Orselina), or three kinds are listed (Riviera, Agno).
+5. `needs check` where several kinds are named without shares (Muzzano, Melide, Vico Morcote), or the
+   operator is known but part of the supply is undocumented (Orselina), or three kinds are listed
+   (Riviera, Agno).
 
 ## What is left
 
-* **62 comuni `not searched (time box)`**, largest first: Torricella-Taverne (3,104), Cadenazzo (2,942),
-  Cugnasco-Gerra (2,782), Riva San Vitale (2,654), Terre di Pedemonte (2,625), Maggia (2,609),
-  Savosa (2,199), Serravalle (2,075), Comano (2,047), Ponte Capriasca (1,907), Vezia (1,877),
-  Sorengo (1,835), Acquarossa (1,813) … then everything smaller.
-* **8 `needs check`** (19,244 people): Massagno, Agno, Riviera, Melide, Muzzano, Orselina, Morcote,
-  Vico Morcote. Each names its operator and its sources, but no share (or, for Orselina, only part of the
-  supply is documented).
+* **52 comuni `not searched (time box)`**, largest first: Cadenazzo (2,942), Terre di Pedemonte (2,625),
+  Serravalle (2,075), Comano (2,047), Ponte Capriasca (1,907), Vezia (1,877), Sorengo (1,835),
+  Acquarossa (1,813), Blenio (1,770), Lamone (1,727), Bedano (1,545), Lavertezzo (1,200), Centovalli
+  (1,134), Quinto (1,020) … then everything smaller.
+* **6 `needs check`** (12,376 people): Agno, Riviera, Melide, Muzzano, Orselina, Vico Morcote. Each names
+  its operator and its sources, but no share (or, for Orselina, only part of the supply is documented).
 * **4 comuni searched with no usable statement**: Minusio, Biasca, Gambarogno, Arbedo-Castione (their
   water pages describe the service, the regulations and the fees, never the origin). Six further
   `no source found` rows are the comuni that already carry a trinkwasser.ch value (Lugano, Bellinzona,
   Collina d'Oro, Monteceneri, Novazzano, Brissago), recorded but not re-researched.
 * **The cantonal register is still closed**: the PCAI comprensorio reports (spring yields, groundwater and
   surface-water concessions per comune) exist but are not published; asking UPAAI remains the single
-  highest-value action. The SVGW *Wasserstatistik* is behind a members' login.
-* **Next method that works**: search `www4.ti.ch/fileadmin/POTERI/GC/allegati/rapporti/` for the Gran
-  Consiglio report of each subsidised work (they are numbered R-8xxx): every report describes the
-  comune's sources, the frazioni they feed and often the volumes. The same holds for the comuni's own
-  "messaggi municipali" (Losone 055, Val Mara 9-26, Riviera 4/2017, Paradiso 11/2020 and others).
+  highest-value action. This pass re-opened the UPAAI «Documentazione» index (no document at all) and the
+  «Sussidi» page (no list of the subsidised works) — both dead ends. The SVGW *Wasserstatistik* is behind
+  a members' login.
+* **Next method that works** (in this order): (1) the comune's **OPPD art. 5 label**, usually a PDF or a
+  GOViS page with a «Provenienza» / «Origine dell'acqua» line — the pattern that typed ten rows in this
+  pass; (2) **AIL's annual analyses**, one block per bacino, for the comuni inside an AIL network;
+  (3) the comuni's own **messaggi municipali** and the **Gran Consiglio reports** (R-8xxx) for the
+  subsidised works. Note that `www4.ti.ch` answers a bot challenge to browser user agents: the PDFs open
+  with a plain `curl`.
+* **Cadenazzo, Terre di Pedemonte, Serravalle and Comano publish only analytical reports** (sampling
+  points such as «Pozzo Comunella», «Sorgenti Capoli», «Prestinaio», «Mantino», «Sassone») with no
+  «Provenienza» line; their labels still have to be found in the albo comunale.
 * **The Mendrisiotto lake plant changes the answer from 2027**: ARM's intake at Riva San Vitale will
   supply up to 60 % of the district, and Coldrerio, Castel San Pietro and Breggia will then be supplied
-  entirely or mostly by lake water (CdT 10.11.2026). The rows record today's sources.
+  entirely or mostly by lake water (CdT 10.11.2026). The rows record today's sources — Riva San Vitale is
+  still 100 % groundwater from the Lümaghera wells.
 
 ## Merge warnings
 
@@ -154,11 +190,14 @@ kind (see "What is left").
    conflict is written into its `notes`.
 2. **Lugano is `Mixed` in trinkwasser.ch and would not be better from AIL.** AIL's labels give a
    four-kind mixture with no shares, so a fresh search would land on `needs check`, not on a category.
-3. **Paradiso is the only `Mixed` row**, and it is `low`: the shares come from the commune's 2009
-   production volumes (lake 50.5 %, springs 43.3 %, AIL 6.2 %) and the lake plant was replaced in 2024.
-   If the maintainer prefers 2026 data only, it should go back to `needs check`.
+3. **Paradiso, Porza, Cureglia, Massagno, Morcote and Savosa are `Mixed`.** Paradiso is `low` (2009
+   volumes: lake 50.5 %, springs 43.3 %, AIL 6.2 %; the lake plant was replaced in 2024). Porza and
+   Cureglia are `high`: their own labels publish AIL's split 26/30/39/5, so no kind is above half.
+   Massagno is `high`: AIL's 2024 analysis gives the same split for the Lugano Integrata bacino, which
+   explicitly includes Massagno. Morcote is `medium`: 43 % own spring water plus 57 % bought from AIL,
+   read from the same table. Savosa is `low` and `utility-level` (supplied by Paradiso's utility).
 4. **Utility-level rows.** Locarno, Losone, Muralto (LEA), Mendrisio (AIM), Tenero-Contra, Caslano,
-   Melano/Rovio/Maroggia (whole Val Mara) and the AGE rows rest on the operator's or the canton's
+   Melano/Rovio/Maroggia (whole Val Mara), the AGE rows and Savosa rest on the operator's or the canton's
    statement, not on a per-comune share; `notes` say `utility-level` where that applies.
 5. **The Val Mara trio is `low`**: the statement covers the merged comune, and the LAU units Melano,
    Rovio and Maroggia predate the merger.
@@ -175,33 +214,35 @@ kind (see "What is left").
 
 | reuse | found rows (validator count) |
 |---|---|
-| not allowed | 19 |
-| not stated | 14 |
+| not allowed | 24 |
+| not stated | 21 |
 | allowed with conditions | 1 (Losone MM 055: non-commercial + attribution) |
 | not checked | 1 (Castel San Pietro: its footer rendered as binary, terms not read) |
 
-Sources behind `found` rows that are **not allowed**: **AIL SA** (ail.ch, "All Rights Reserved"),
-**AGE SA** (age-sa.ch, «TUTTI I DIRITTI RISERVATI»), the **Cantone Ticino** (ti.ch legal notice: reuse
-only on prior written request), the **Corriere del Ticino** («Riproduzione riservata»), and the comuni
-of Ascona, Capriasca, Airolo, Lumino, Mergoscia, Aranno, Vacallo, Coldrerio and Paradiso, whose footers
-say «tutti i diritti riservati». Comuni with only a bare © or no line at all (Gordola, Cevio, Faido,
-Canobbio, Manno, Vernate, Melide, Bioggio, Stabio, Agno, Breggia, Sant'Antonino, Riviera, Val Mara) are
-`not stated`. The facts (a category derived from a published label) are recorded;
+Sources behind `found` rows that are **not allowed**: **AIL SA** (ail.ch, "All Rights Reserved", including
+the 2024 analysis), **AGE SA** (age-sa.ch, «TUTTI I DIRITTI RISERVATI»), the **Cantone Ticino** (ti.ch
+legal notice: reuse only on prior written request), the **Corriere del Ticino** («Riproduzione
+riservata»), and the comuni of Ascona, Capriasca, Airolo, Lumino, Mergoscia, Aranno, Vacallo, Coldrerio,
+Paradiso, **Alto Malcantone, Pollegio and Savosa**, whose footers say «tutti i diritti riservati». Comuni
+with only a bare © or no line at all (Gordola, Cevio, Faido, Canobbio, Manno, Vernate, Melide, Bioggio,
+Stabio, Agno, Breggia, Sant'Antonino, Riviera, Val Mara, **Torricella-Taverne, Cugnasco-Gerra, Maggia,
+Magliaso, Porza, Cureglia, Riva San Vitale/AIM**) are `not stated`. The facts (a category derived from a
+published label) are recorded;
 republishing the wording needs the maintainer's decision.
 
-## Five rechecked `found` rows (2026-12-10, second pass)
+## Five rechecked `found` rows (2026-12-10, third pass)
 
 Each URL was re-opened after the file was written and the quoted wording compared with the live page
-(PDFs re-downloaded and re-parsed, the scanned Val Mara message re-OCR'd).
+(PDFs re-downloaded and re-parsed, the image-only Cugnasco-Gerra label re-rendered and re-OCR'd).
 
 | lau_id | municipality | category | What was checked | Result |
 |---|---|---|---|---|
-| CH5113 | Locarno | Groundwater | 8617 R PDF — «falda freatica», «Locarno, Losone e Muralto», «l'indispensabile fonte di approvvigionamento» | ✔ all three present |
-| CH5254 | Mendrisio | Groundwater | cdt.ch article — «Prati Maggi», «Paolaccio», «Arzo, Tremona e Besazio» | ✔ |
-| CH5266 | Stabio | Groundwater | amstabio.ch/acqua/qualita — «Pozzo Santa Margherita», «acqua di falda» | ✔ |
-| CH5171 | Caslano | Groundwater | bioggio.ch MM 2012-05 (PCAI-MAL) — «falda del delta della Magliasina», «Caslano, Magliaso, Ponte Tresa e Pura» | ✔ |
-| CH5197 | Melano | Groundwater | valmara.ch MM 9-26 (scanned, re-OCR) — «Sovaglia», «sorgenti di Rovio e Melano» | ✔ |
-| CH5108 | Gordola (first-pass row) | Groundwater | gordola.ch «Approvvigionamento idrico» — «Tutta l'acqua erogata proviene dalle sorgenti» | ✔ (text unchanged, 12 springs in Valle del Carcale, ~450,000 m³/yr) |
+| CH5227 | Torricella-Taverne | Groundwater | torricella-taverne.ch/territorio — «16 sorgenti», «Demanio di Cusello», «450'000 m3/anno» | ✔ all present |
+| CH5138 | Cugnasco-Gerra | Groundwater | Etichetta acqua 2025 PDF (OCR, 2 pages) — «Provenienza / Acqua di sorgente (100%)» in both zones | ✔ |
+| CH5196 | Massagno | Mixed | AIL 2024 PDF — «Comune di Massagno» in the bacino, «da sorgenti 26% … da lago e fiumi 39%» | ✔ |
+| CH5091 | Ascona | Groundwater | ascona.ch/Azienda-Acqua-Potabile — «8 sorgenti», «Mulino del Brumo», «Boscioredo», «850'000mc» | ✔ |
+| CH5113 | Locarno (second-pass row) | Groundwater | 8617 R PDF — «falda freatica», «Locarno, Losone e Muralto», «indispensabile fonte» | ✔ |
+| CH5263 | Riva San Vitale | Groundwater | rivasanvitale.ch PDF (AIM, 29.06.2026) — «100% acqua di falda (Pozzi Lümaghera)» | ✔ |
 
 ## Files
 
@@ -212,5 +253,5 @@ Each URL was re-opened after the file was written and the quoted wording compare
 | `data/search/CH_TI/build_municipalities.py` | builds the municipality list |
 | `data/search/CH_TI/build_ch_ti.py` | writes the CSV from the evidence collected below |
 | `data/search/CH_TI/crawl_municipal_sites.py` | the crawler (homepage + one nav level + sitemap) that found the water pages of 91 comuni; it writes to `/tmp`, no page is committed |
-| `data/search/CH/leads.md` | 24 Ticino leads appended (232 checked leads for Switzerland in total) |
-| `data/search/CH/reuse.csv` | 12 rows added in this pass (41 Ticino rows in total) |
+| `data/search/CH/leads.md` | 31 Ticino leads appended (239 checked leads for Switzerland in total) |
+| `data/search/CH/reuse.csv` | 13 rows added in this pass (54 Ticino rows in total) |
