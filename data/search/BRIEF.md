@@ -64,6 +64,8 @@ Helper scripts/files go in `data/search/<CC>/`. Do not write outside your countr
 - **Bosnia and Herzegovina (BA):** the 2021 GISCO LAU file does not include BA. Use a stable municipality list such as geoBoundaries `BIH ADM2` (`https://www.geoboundaries.org/api/current/gbOpen/BIH/ADM2/`) or Wikipedia's list of municipalities. Record the list source and ID in `notes`.
 - **Montenegro (ME):** same approach; geoBoundaries `MNE ADM1`/`ADM2` or the official list of 25 opština. Record the list source and ID in `notes`.
 
+If `data/search/units/<CC>.csv` exists, search per unit (concelho, municipality, utility area) and expand with `data/search/expand_units.py` (see `CONTRIBUTING.md`, "Search units"). Aim for about 80% of the population with a sourced value, largest places first.
+
 Validate at the end with `python data/search/validate_countries.py <CC or CC_REGION>`: every municipality in the list appears exactly once.
 
 ## Workflow
