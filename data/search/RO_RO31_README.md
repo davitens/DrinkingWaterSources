@@ -8,24 +8,24 @@ The municipality list was built with a spatial join of the GISCO LAU 2021 repres
 
 `RO_RO31/counties.csv` maps every `lau_id` to its NUTS-3 county (RO311 Argeș … RO317 Teleorman), built with the same spatial join against the NUTS 2021 level-3 polygons.
 
-## Counts (after the fourth pass)
+## Counts (after the sixth pass, branch `search/ro-ro31f`)
 
 - Rows: **567** (one per LAU unit)
-- `found`: **338** (271 before this pass; **67 added here**, carrying **229,005** people)
-- `needs check`: **7** (Blejoi, Izvoarele and Secăria resolved here; Adunați and Șotrile added; Măneciu, Moroeni, Buciumeni, Pietroșița and Moțăieni unchanged)
-- `no source found`: **222** (18 of them carry a documented negative instead of "not searched", 9 of the 18 written in this pass)
-- Sourced population: **2,412,827 = 77.0%** of the file's population (third pass: 2,183,822 = 69.7%).
+- `found`: **420** (398 before this pass; **22 added here**, carrying **121,830** people)
+- `needs check`: **10** (Nucșoara resolved here to `found`; Băbana moved from `no source found` to `needs check`; Măneciu, Rucăr, Moroeni, Buciumeni, Șotrile, Pietroșița, Domnești, Adunați and Moțăieni unchanged)
+- `no source found`: **137** (all marked "not searched (time box)" unless stated otherwise in `notes`)
+- Sourced population: **2,657,663 = 84.9%** of the file's population (fifth pass: 2,585,833 = 82.6%; fourth pass: 2,412,827 = 77.0%).
 
 | Category | high | medium | low | total |
 |---|---|---|---|---|
-| Groundwater | 83 | 165 | 31 | 279 |
+| Groundwater | 98 | 232 | 31 | 361 |
 | Surface water | 3 | 41 | 10 | 54 |
 | Mixed | 0 | 4 | 1 | 5 |
-| **Total** | **86** | **210** | **42** | **338** |
+| **Total** | **101** | **277** | **42** | **420** |
 
-By county (found / units, % of the county's population): Argeș 31/102 (65.6%), Călărași 24/55 (60.6%), Dâmbovița 65/89 (81.6%), Giurgiu 19/54 (55.5%), Ialomița 54/66 (88.7%), Prahova 95/104 (95.7%), Teleorman 50/97 (70.6%).
+By county (found / units, % of the county's population): Argeș 92/102 (93.5%), Călărași 29/55 (66.8%), Dâmbovița 66/89 (82.8%), Giurgiu 23/54 (63.2%), Ialomița 54/66 (88.7%), Prahova 95/104 (95.7%), Teleorman 61/97 (77.5%).
 
-**42 rows are utility-, system- or zone-level** (`confidence = low` and "utility-level" in `notes`). **71 rows are marked `region-wide: …`** (the Ialomița master-plan system sheets and the two documents read for a whole county in this pass, below); the map hatches them.
+**42 rows are utility-, system- or zone-level** (`confidence = low` and "utility-level" in `notes`). **131 rows are marked `region-wide: …`** (the Ialomița master-plan system sheets and the county documents read for a whole county); the map hatches them. The 22 rows of this pass are commune-by-commune and carry no `region-wide` mark.
 
 ## Main datasets used
 
@@ -55,32 +55,41 @@ By county (found / units, % of the county's population): Argeș 31/102 (65.6%), 
    https://apagiurgiu.ro/wp-content/uploads/2022/05/03102016-Cap.2-Analiza-situatiei-existente1.pdf (index: https://apagiurgiu.ro/master-plan/)
    Sections 2.10.1–2.10.19, one per locality of the operator's area, each with a "Captarea" paragraph.
 10. **Argeș, Călărași, Slobozia, Alexandria (first/second passes, unchanged)**: the ADI Apa Dâmbovița monitoring report, the Călărași county strategy, the Argeș PATJ (urban systems and the county count of 145 boreholes, 32 spring intakes, 31 dug wells, 9 drains and 2 bank intakes), the Slobozia SIDU, the Alexandria PUG environmental report, the Giurgiu town strategy, Apa Canal 2000's board profile, the Curtea de Argeș SIDU 2023 and the Argeș regional-project environmental impact report.
+11. **The ANMAP county environment agencies (DJM Teleorman, Giurgiu, Călărași, Dâmbovița, Argeș) — their per-commune media libraries** (22 rows, the whole gain of this pass):
+   https://djmtr.anmap.gov.ro/ , https://djmgr.anmap.gov.ro/ , https://djmcl.anmap.gov.ro/ , https://djmdb.anmap.gov.ro/ , https://djmag.anmap.gov.ro/
+   Each agency posts, per commune, the documents filed under Law 292/2018. Two kinds carry the source statement: the **environmental permit** (`…-AM-…`, whose «Dotări» block reads «A. Sursa de apă: 3 puțuri forate cu H = 70 m»), and the **memoriu de prezentare / DEI / PUG environmental report**, whose «Descrierea situației actuale» inventories the built system («Sursa de apă – apă subterană din stratele de Frătești captată prin două puțuri forate, cu H = 80 m»; «Alimentarea cu apa a comunei Năsturelu se face in exclusivitate din panza freatica»). Queried commune by commune through each site's WordPress media search (`/wp-json/wp/v2/media?search=<commune>`, which lists the uploaded files directly) for all 159 empty communes; about a fifth have such a file, skewed to the larger communes. Rows: Teleorman 11 (Scrioaștea, Cervenia, Conțești, Troianul, Uda-Clocociov, Putineiu, Crângu, Năsturelu, Siliștea-Gumești, Nenciulești, Drăcșenei), Giurgiu 4 (Ulmi, Bolintin-Deal, Băneasa, Mihai Bravu), Călărași 5 (Roșeți, Vâlcelele, Valea Argovei, Ulmeni, Mitreni), Dâmbovița 1 (Cornești), Argeș 1 (Nucșoara, which resolves a `needs check`) and 1 `needs check` (Băbana). No file is committed.
 
-Helper scripts: `RO_RO31/build_municipalities.py`, `build_csv.py`, `apply_prahova.py` (passes 1–2), `apply_ro31c.py` (third pass) and `apply_ro31d.py` (this pass; edit `ROWS`/the `tr()`/`ph()` calls and re-run — it never overwrites a `found` row). `RO_RO31/counties.csv` is the lau_id → NUTS-3 map. No PDFs or crawled pages are committed.
+Helper scripts: `RO_RO31/build_municipalities.py`, `build_csv.py`, `apply_prahova.py` (passes 1–2), `apply_ro31c.py` (third pass), `apply_ro31d.py` (fourth pass) and `apply_ro31f.py` (this pass; a `ROWS` list of dicts keyed by `lau_id`, re-runnable — it never overwrites a `found` row and accepts `needs_check=True` for a documented unclear case). `RO_RO31/counties.csv` is the lau_id → NUTS-3 map. No PDFs or crawled pages are committed.
 
 ## What was not searched (time box)
 
-- **Argeș (11 units left)**: Țițești, Schitu Golești, Lerești, Valea Mare Pravăț, Budeasa, Bughea de Jos, Bughea de Sus and Băbana do not appear in annex 2.10.1 (the annex covers 76 rural systems), and their supply is not described in cap. 2 either; Rucăr, Domnești and Nucșoara are `needs check` (see the warnings). DSP Argeș publishes no county drinking-water report and its new site hides the document index behind a JS API (see `RO/leads.md`), so these eight need a commune-by-commune search.
+- **Argeș (10 units left)**: Țițești, Schitu Golești, Lerești, Valea Mare Pravăț, Budeasa, Bughea de Jos and Bughea de Sus do not appear in annex 2.10.1 (the annex covers 76 rural systems), and their supply is not described in cap. 2 either; Rucăr and Domnești stay `needs check`, and Băbana is now `needs check` (it is fed by three own boreholes plus water bought from APA CANAL 2000, whose kind for this delivery is not stated). Nucșoara was resolved to `found` from its own project file (all four village systems take the phreatic aquifer). DSP Argeș publishes no county drinking-water report and its new site hides the document index behind a JS API (see `RO/leads.md`), so the rest need a commune-by-commune search.
 - **Teleorman (47 of 97 units)**: the 2010 master plan covers 50 agglomerations; the communes without a section (Botoroaga, Buzescu, Cervenia, Conțești, Izvoarele, Mereni, Nanov, Olteni, Scrioaștea, Smârdioasa, Trivalea-Moșteni, Vârtoape, Vitănești …) have neither a section in the plan nor a source in the DSP workbooks, whose small-zone annexes carry no source column. The 2023 DSP «Raport mediu PN V» ties ZAP names to villages but gives no kind. County averages were not used: the plan states «Resursele de apa subterana … reprezinta aproximativ 70% din volumul total de apa captata», which is a county figure for the README only.
 - **Prahova (9 units)**: Vărbilău, Râfov, Lapoș, Salcia, Provița de Jos and Provița de Sus are the six of the report's 12 units «aprovizionate exclusiv din surse locale» (documented negatives); Măneciu, Adunați and Șotrile stay `needs check` (the 2019 table and the 2025 report or the report's own summary disagree — see the warnings).
-- **Dâmbovița communes** whose zone is only "foraje in derulare" in the 2017 plan (Corbii Mari, Cornești, Runcu, Costeștii din Vale, Bărbulețu, Uliești, Pucheni, Mogoșani, Nucet, Odobești, Cojasca, Bilciurești) — a borehole under construction is a project, not a source — and those outside the ADI (Iedera, Bezdead, Vârfuri, Brezoaele, Finta, Dobra, Malu cu Flori, Valea Lungă, Vișinești, Bucșani, Răscăeți, Tătărani, Lucieni, Niculesti). The 2025 DSP report has no non-conformity and therefore no zone source.
-- **Rural Călărași and Giurgiu** outside the operators' documented area (31 and 35 units). The ECOAQUA study covers only the systems of the operator's own branches; the other communes' systems were built by PNDL/AFIR and no county document lists their intakes. DSP Călărași and DSP Giurgiu publish no water report.
+- **Dâmbovița communes** whose zone is only "foraje in derulare" in the 2017 plan (Corbii Mari, Runcu, Costeștii din Vale, Bărbulețu, Uliești, Pucheni, Mogoșani, Nucet, Odobești, Cojasca, Bilciurești) — a borehole under construction is a project, not a source (Cornești was resolved in this pass from the RAJA project file for its existing 150 m well field) — and those outside the ADI (Iedera, Bezdead, Vârfuri, Brezoaele, Finta, Dobra, Malu cu Flori, Valea Lungă, Vișinești, Bucșani, Răscăeți, Tătărani, Lucieni, Niculesti). The 2025 DSP report has no non-conformity and therefore no zone source.
+- **Rural Călărași and Giurgiu** outside the operators' documented area (26 and 31 units; five Călărași and four Giurgiu communes were typed in this pass from their DJM files). The ECOAQUA study covers only the systems of the operator's own branches; the other communes' systems were built by PNDL/AFIR and no county document lists their intakes. DSP Călărași and DSP Giurgiu publish no water report, and the county strategies carry project lists only (the 2024–2034 Giurgiu strategy is a 552-page scan with no text layer).
+- **Ialomița (12 units)**: Bărbulești, Bărcănești, Jilavele, Sinești, Movilița, Adâncata, Axintele, Andrășești, Armășești, Platonești, Drăgoești and Ciocârlia. The 2023 master plan names their operators («S.C. EUROAPAVOL SA Voluntari opereaza 6 UAT-uri: Armășești, Bărcănești, Jilavele, Movilița, Roșiori și Sinești»; the UATs «in curs de aderare» to Urban S.A. Slobozia include Adâncata, Ciocârlia, Drăgoești and Platonești; «Operatori locali UAT-urile: Axintele, Bărbulești …») but its system sheets give no built source for them, and the DJM Ialomița files found for them are photovoltaic or other private projects that say nothing about the commune's supply. **Next lead for these twelve: S.C. Euro Apavol's environmental assessment of the Ilfov–Giurgiu–Ialomița project** (already in `RO/leads.md`), which describes the existing system of each UAT of that project.
 
-### Fifth-pass rechecks (2026-12-10)
+### Sixth-pass rechecks (2026-12-10)
+
+Five `found` rows re-opened (URL, quote and category checked again; two written in this pass, three from earlier passes):
 
 | Municipality | Category | Source | Check |
 |---|---|---|---|
-| Comuna Călinești (Argeș, new) | Groundwater / medium | APA Canal 2000 Argeș master plan, annex 2.10.1 | Re-extracted the annex from the archive: the row reads «Călinești 10.511 4.400 … 130÷150 8 3» (H=130÷150 m, Q=8 l/s, three boreholes) and cap. 2 says rural supply is «din surse subterane». Boreholes = Groundwater. |
-| Comuna Pietroșani (Argeș, new) | Groundwater / medium | APA Canal 2000 Argeș master plan, annex 2.10.1 | Re-extracted: «Pietroșani 5.699 5.633 … 9 foraje, H=10-32 m, Q=42,34 l/s». Nine boreholes = Groundwater. |
-| Oraș Bolintin-Vale (Giurgiu, earlier pass) | Groundwater / high | APA SERVICE Giurgiu master plan, cap. 2 | Re-opened the PDF (4.5 MB): «Sursa de apă a localităţii Bolintin Vale este formată din 6 puţuri de medie adâncime – 2 vechi (forajele P1 şi P2)» and «6 puţuri … 4 foraje noi». Wells = Groundwater. |
-| Municipiul Pitești (Argeș, earlier pass) | Surface water / medium | Apa Canal 2000 board profile 2023 | Re-opened the PDF: «Pentru municipiul Piteşti cerinţa de apă se asigură din surse de suprafaţă şi subterane … Sursa principală de apă … este lacul Budeasa». Lake = Surface water. |
-| Municipiul Ploiești (Prahova, earlier pass) | Groundwater / high | Apa Nova Ploiești, Wayback capture 2025-07-13 | Re-opened the capture: «Sursele subterane au trei fronturi de captare cu un total de 40 de foraje … aproximativ 85% din populația orașului» and «nodul hidrotehnic Movila Vulpii … aproximativ 15%». 85% = Groundwater. |
+| Comuna Scrioaștea (Teleorman, new) | Groundwater / high | DJM Teleorman, «DEI – Comuna Scrioaștea» (2026) | Re-downloaded the PDF and re-read §3.1.2: «Sistemul de alimentare cu apă existent este compus din: Sursa de apă – apă subterană din stratele de Frătești captată prin două puțuri forate, cu H = 80 m, fiecare». Boreholes = Groundwater. |
+| Comuna Vâlcelele (Călărași, new) | Groundwater / high | DJM Călărași, «Memoriu 5E – extindere sistem de canalizare» (2026) | Re-opened: «Conform Autorizatiei de gospodarire a apelor nr. 26/17.03.2026 … Captarea – compusa din 2 foraje cu adancimi de 80 m adancime (forajul F1 … forajul F2 … in padurea Floroaica)». Two boreholes = Groundwater. |
+| Comuna Buturugeni (Giurgiu, earlier pass) | Groundwater / high | APA SERVICE Giurgiu master plan, cap. 2 | Re-opened the 148-page chapter, §2.10.8.1.1: «Captarea este formată din două foraje (W 1 şi W 2), debitul necesar a fi preluat din sursă este de 8,76 l/s» and «2 foraje de 234 m adâncime». Boreholes = Groundwater. |
+| Comuna Lunca (Teleorman, earlier pass) | Groundwater / medium | Teleorman county master plan 2010, cap. 2 | Re-opened §2.10.1.28.1: «Sursa: Subteran, 6 puturi forate de medie adancime, paraul Siu, mal stang, amplasate in partea de est a satului Lunca». Six boreholes = Groundwater. |
+| Comuna Izvoarele (Prahova, earlier pass) | Surface water / medium | DSP Prahova, «Raport județean apa potabilă 2019», tabelul 1 | Re-opened the table: «Izvoarele-Schiulesti / ZAA-IZV-SCHI / 3800 / S / 188», «Cernesti / CERN / 300 / S / 29», «Homoraciu / ZAA-HOM / 1915 / P / 455», «Malul Vanat / ZAA-MAVA / 820 / M / 191» — 4,100 of 6,835 residents on surface zones = 60%, majority Surface water. |
 
 ## Merge warnings
 
-- **RO31 vs branch name**: the CSV, README and folder are `RO_RO31`; the branches were `search/ro-ro21`, `search/ro-ro31b`, `search/ro-ro31c` and `search/ro-ro31d`. The PR title/body need the RO31 correction.
+- **RO31 vs branch name**: the CSV, README and folder are `RO_RO31`; the branches were `search/ro-ro21`, `search/ro-ro31b`, `search/ro-ro31c`, `search/ro-ro31d`, `search/ro-ro31e` and this follow-up `search/ro-ro31f`. The PR title/body need the RO31 correction.
 - **Utility-/system-/zone-level rows (42)**: they rest on an operator, system or zone statement, not on a commune-specific source (`confidence=low`, "utility-level" in `notes`).
 - **Argeș `needs check` (3)**: Rucăr's annex row lists «3 captări drenuri, 2 captări izvoare de suprafață, 2 captări de mal» with no main one; Domnești and Nucșoara list a spring capture but record no served population in 2012, so it is unclear whether the system works.
+- **The 22 rows of this pass rest on environmental files, not on a water register.** An environmental permit or a project memoriu describes the system at the date it was filed (2025–2026); it is the commune's own system and names the capture, but it does not give the served share, so a commune whose network covers part of its villages is still typed from the intake that feeds the network. Where the document describes a *project* (Ulmeni, Mitreni) the row says so in `notes` and is `medium`.
+- **Băbana** moved from `no source found` to `needs check`: its project memoriu says the commune is fed by «trei foraje» **and** by water bought from APA CANAL 2000, whose kind for that delivery is not stated, so no kind reaches a known majority.
+- **Cobia (Dâmbovița) stays `no source found`** although its PUG names a front of three 200 m boreholes plus an adduction from Hulubești of unstated kind; listing both without a share is not a majority (the rule would allow `needs check`, but the PUG's own sentence is ambiguous about which dominates — worth a decision before publication).
 - **The Argeș master plan inventory is from 2012.** Annex 2.10.1 is «situația actuală 2012», carried over unchanged into the 2017 revision of the plan; a rural system rebuilt under PNDL or POIM since then may differ. The rows say so in `notes`.
 - **The Argeș master plan is a 401 MB RAR archive.** The `source_url` of the 58 new rows points at the archive, and `notes` name the file inside it («Anexa 2.10.1 - Situatia actuala rural - apa.pdf»). Anyone re-checking must download and unpack it.
 - **The Teleorman master plan is from 2010.** Its per-agglomeration sections describe the systems as they were then; the 2024 operator RIM confirms the six large systems but a rural system may have been rebuilt since. The rows say so only where the plan itself hedges.
@@ -103,7 +112,7 @@ Helper scripts: `RO_RO31/build_municipalities.py`, `build_csv.py`, `apply_prahov
 
 | reuse | `found` rows |
 |---|---|
-| `not stated` (DSP Prahova reports 2019–2025 and the 2019 workbook; Curtea de Argeș SIDU; APA SERV Teleorman RIM; CJ Ialomița master plan; ADI Apa Dâmbovița master plan; APA Canal 2000 Argeș master plan 2017) | 229 |
+| `not stated` (DSP Prahova reports 2019–2025 and the 2019 workbook; Curtea de Argeș SIDU; APA SERV Teleorman RIM; CJ Ialomița master plan; ADI Apa Dâmbovița master plan; APA Canal 2000 Argeș master plan 2017; the five ANMAP county environment agencies) | 253 |
 | `not checked` (first-pass sources, and the Teleorman master plan, whose host site would not load) | 133 |
 | `not allowed` (Apa Nova Ploiești, Primăria Băicoi, Primăria Oltenița, APA SERVICE Giurgiu) | 34 |
 
