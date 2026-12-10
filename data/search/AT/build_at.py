@@ -1606,6 +1606,244 @@ for _n in ["Eggersdorf bei Graz", "Kumberg", "Sankt Radegund bei Graz", "Weinitz
         WSA_NOTE)
 
 
+# ---------------------------------------------------------------------------
+# 8. Eighth pass (2026-12-10): the open cases of the brief and the Styrian
+#    water associations whose own page (or the Land Steiermark water-supply
+#    plan) states where their water comes from, read together with the
+#    member list of the Styrian water association register.
+# ---------------------------------------------------------------------------
+
+# Wasserverband Eibiswald-Wies: 100 % spring water on its own "Wasser" page
+# (2024 figures). The one groundwater well is a standby source.
+EWW_URL = "https://wasserverband.com/wasser/wasser"
+EWW_EV = ("Wasserverband Eibiswald-Wies, \"Wasser\": \"Der Wasserverband Eibiswald-Wies "
+          "lieferte 2024 an seine Endkunden ca. 891.000 m3 Trinkwasser. Dieses Trinkwasser "
+          "wird zu 100% aus Quellwasser gewonnen. Der Wasserverband Eibiswald-Wies ist "
+          "Eigentümer von insgesamt 92 Trinkwasserquellen.\" Its \"Technik\" page lists \"92 "
+          "Quellfassungen ... 1 Grundwasserbrunnen (nur Notversorgung)\".")
+EWW_NOTE = ("utility-level: the association names its four member municipalities and states "
+            "that all of its water is spring water; the single well is explicitly a standby "
+            "source and does not count. Its current page counts properties \"in drei von vier "
+            "Mitgliedsgemeinden\" without saying which, so no municipality-specific share is "
+            "published. Member list: the Styrian water association register "
+            "(https://www.stwv.at/verband/mitglieder/mitglieder-detail/402-wasserverband-eibiswald-wies-dl); "
+            "the 2018 anniversary article names all four member municipalities as supplied "
+            "(https://www.meinbezirk.at/deutschlandsberg/c-lokales/60-jahre-wasserverband-eibiswald-wies_a2705795). "
+            "Standby well: https://wasserverband.com/technik")
+for _n in ["Eibiswald", "Wies", "Sankt Martin im Sulmtal", "Gleinstätten"]:
+    add(_n, "Groundwater", "low", EWW_EV, "Wasserverband Eibiswald-Wies", EWW_URL, "2024",
+        EWW_NOTE)
+
+# Wasserverband Stainztal: 62 spring catchments, no well, on its own site.
+WST_URL = "https://www.wv-stainztal.at/der-wasserverband/ueber-uns"
+WST_EV = ("Wasserverband Stainztal, \"Über uns\": \"Der Wasserverband Stainztal wurde im Jahr "
+          "1965 gegründet und liefert der Marktgemeinde Groß Sankt Florian, Ortsteile der "
+          "Marktgemeinde Stainz, sowie Ortsteile der Stadtgemeinde Deutschlandsberg, "
+          "einwandfreies Trink- und Nutzwasser\"; \"Betriebsdaten: 62 Quellfassungen ... 2 "
+          "Pumpwerke\".")
+WST_NOTE = ("utility-level: the association's own operating data list 62 spring catchments "
+            "and no well, so groundwater. It names Groß St. Florian as a whole municipality "
+            "and Stainz and Deutschlandsberg only in part (Ortsteile); Deutschlandsberg is "
+            "already typed from its own Wasserbuch plant extract. No municipality-specific "
+            "share is published. Members: "
+            "https://www.wv-stainztal.at/der-wasserverband/mitgliedsgemeinden")
+for _n in ["Groß Sankt Florian", "Stainz"]:
+    add(_n, "Groundwater", "low", WST_EV, "Wasserverband Stainztal", WST_URL, "2026", WST_NOTE)
+
+# Wasserverband Lannach-St. Josef: five wells with protection zones (own site).
+WLJ_URL = "https://www.wv-lannach.at/page/2/ueber-uns"
+WLJ_EV = ("Wasserverband Lannach - St. Josef, \"Über uns\", \"Der Wasserverband im "
+          "Überblick\": \"Der derzeitige Ausbaustand umfasst: 5 Brunnen mit Schutzgebieten, "
+          "... 3 Hochbehälteranlagen mit Drucksteigerungsanlagen\"; \"Unsere Brunnenleistung "
+          "beträgt rund 330.000 m3 jährlich\" of the roughly 400.000 m3 fed into the network "
+          "each year.")
+WLJ_NOTE = ("utility-level: five wells with protection zones supply about 330,000 of the "
+            "400,000 m3 fed into the network each year; the rest is bought from the "
+            "neighbouring Wasserverband Umland Graz, which also draws from wells. Members per "
+            "the association: Lannach, St. Josef (Weststeiermark) and the Stainztal part of "
+            "Stainz (https://www.wv-lannach.at/page/8/mitgliedsgemeinden). No "
+            "municipality-specific share is published.")
+for _n in ["Lannach", "Sankt Josef (Weststeiermark)"]:
+    add(_n, "Groundwater", "low", WLJ_EV, "Wasserverband Lannach - St. Josef", WLJ_URL, "2022",
+        WLJ_NOTE)
+
+# Marktgemeinde Frauental an der Laßnitz: its own newsletter names the Koralm
+# spring catchments in the Bärental and its share in the Wasserverband Koralm.
+KOR_URL = "https://www.gde-frauental.at/uploads/documents/6a1590032165b_2011.pdf"
+KOR_EV = ("Marktgemeinde Frauental an der Laßnitz, Gemeindenachrichten (Dezember 2011), "
+          "\"Wasserversorgung/Abwasserbeseitigung\": \"Das Trinkwasser wird über "
+          "Transportleitungen von den Quellfassungen auf der Koralm (Bärental) nach "
+          "Deutschlandsberg und Frauental und weiter über die Ortsleitungsnetze zu den "
+          "Liegenschaften gefördert.\" The same article: \"Die Marktgemeinde Frauental ist im "
+          "Wasserverband 'Koralm' mit knapp 26 % beteiligt!\"")
+add("Frauental an der Laßnitz", "Groundwater", "medium", KOR_EV,
+    "Marktgemeinde Frauental an der Laßnitz", KOR_URL, "2011",
+    "The municipality's own newsletter names the spring catchments on the Koralm (Bärental) "
+    "as the source of its tap water; springs count as groundwater. The member list is the "
+    "Styrian association register (only Deutschlandsberg and Frauental): "
+    "https://www.stwv.at/verband/mitglieder/mitglieder-detail/407-wasserverband-koralm-dl. "
+    "The Land Steiermark water-supply plan 2002 describes the same association: \"Der "
+    "Wasserverband gewinnt sein Trinkwasser aus 28 Quellen auf der Koralpe am Fuße der "
+    "Brandhöhe bzw. des Großen Speikkogels\"")
+
+# Land Steiermark, Wasserversorgungsplan 2002 (Kurzfassung): the sections on the
+# individual associations name their abstraction plants.
+WVP_URL = ("https://www.wasserwirtschaft.steiermark.at/cms/dokumente/12971295_4660005/"
+           "e5f28edf/Wasserversorgungsplan_2002.pdf")
+WVP_NOTE = ("utility-level: statement from the Land Steiermark water-supply plan (Kurzfassung, "
+            "2002), section on this association; the member municipalities are the current "
+            "list in the Styrian water association register. No municipality-specific share is "
+            "published, and a local well or cooperative may add a share.")
+
+# Floing-Puch: 60 % from its own wells and springs, the rest bought.
+add("Anger", "Groundwater", "low",
+    "Land Steiermark, Wasserversorgungsplan 2002, Wasserverband Floing-Puch: \"60 % des "
+    "Jahresbedarfes des Wasserverbandes werden aus den verbandseigenen Brunnen und Quellen "
+    "gewonnen, der Rest wird von den Naintscher Talkumwerken bezogen.\" The plant table lists "
+    "14 springs and one artesian well; the association's members are Anger, Floing and Puch "
+    "bei Weiz.",
+    "Land Steiermark (Wasserversorgungsplan) / Wasserverband Floing-Puch", WVP_URL, "2002",
+    WVP_NOTE + " 60 % of the annual demand comes from the association's own wells and springs "
+    "(both groundwater), which is a majority; the remaining 40 % from the Naintsch talc works "
+    "has no published source type. Mitglieder: "
+    "https://www.stwv.at/verband/mitglieder/mitglieder-detail/418-wasserverband-floing-puch-wz")
+add("Floing", "Groundwater", "low",
+    "Land Steiermark, Wasserversorgungsplan 2002, Wasserverband Floing-Puch: \"60 % des "
+    "Jahresbedarfes des Wasserverbandes werden aus den verbandseigenen Brunnen und Quellen "
+    "gewonnen, der Rest wird von den Naintscher Talkumwerken bezogen.\" The plant table lists "
+    "14 springs and one artesian well; the association's members are Anger, Floing and Puch "
+    "bei Weiz.",
+    "Land Steiermark (Wasserversorgungsplan) / Wasserverband Floing-Puch", WVP_URL, "2002",
+    WVP_NOTE + " 60 % of the annual demand comes from the association's own wells and springs "
+    "(both groundwater), which is a majority; the remaining 40 % from the Naintsch talc works "
+    "has no published source type. Mitglieder: "
+    "https://www.stwv.at/verband/mitglieder/mitglieder-detail/418-wasserverband-floing-puch-wz")
+
+# Oberes Raabtal: the association owns no source and buys all water from Weiz,
+# whose springs in the Weizbachklamm are already documented in this file.
+ORA_EV = ("Land Steiermark, Wasserversorgungsplan 2002, Wasserverband Oberes Raabtal: \"Im "
+          "Besitz des Wasserverbandes liegen weder eigene Quellen und Brunnen noch "
+          "Speicheranlagen. Das gesamte Wasser wird von der Stadt Weiz (Quellen in der "
+          "Weizbachklamm) bezogen und an die 6 Mitgliedsgemeinden über eine ca. 12,5 km lange "
+          "Transportleitung (DN 250) verteilt.\"")
+ORA_NOTE = (WVP_NOTE + " Every drop comes from the town of Weiz's springs in the "
+            "Weizbachklamm (springs = groundwater); Weiz itself is typed from its own press "
+            "release. Mitglieder: "
+            "https://www.stwv.at/verband/mitglieder/mitglieder-detail/421-wasserverband-oberes-raabtal-wz")
+for _n in ["Albersdorf-Prebuch", "Mitterdorf an der Raab", "Sankt Ruprecht an der Raab"]:
+    add(_n, "Groundwater", "low", ORA_EV,
+        "Land Steiermark (Wasserversorgungsplan) / Wasserverband Oberes Raabtal", WVP_URL,
+        "2002", ORA_NOTE)
+
+# Wasserverband Wasserversorgung Vulkanland: the member municipalities still
+# open. Origin as in the second pass ("16 Brunnen in 9 Wassergewinnungsgebieten").
+VUL_URL = "https://wasserversorgung.at/anlagen/"
+VUL_EV = ("Wasserverband Wasserversorgung Vulkanland, \"Anlagen\": \"Die Wasseraufbringung "
+          "erfolgt über 16 Brunnen in 9 Wassergewinnungsgebieten\", taken \"aus dem ergiebigen "
+          "Porengrundwasservorkommen des Unteren Murtales\".")
+VUL_NOTE = ("utility-level: member municipality of the association (Styrian water association "
+            "register and the association's own \"Wasserqualität\" list of supply zones: "
+            "https://wasserversorgung.at/wasserqualitaet/); its water comes from 16 wells in 9 "
+            "well fields, i.e. groundwater. No municipality-specific share is published.")
+for _n in ["Bad Radkersburg", "Mettersdorf am Saßbach"]:
+    add(_n, "Groundwater", "low", VUL_EV, "Wasserverband Wasserversorgung Vulkanland", VUL_URL,
+        "2026", VUL_NOTE)
+
+# Stadtgemeinde Fürstenfeld: its own waterworks and wells, named in the
+# district press; it is also a member of the Vulkanland association.
+add("Fürstenfeld", "Groundwater", "medium",
+    "MeinBezirk Hartberg-Fürstenfeld on the town's water supply: \"Seit 1905 gibt es in "
+    "Fürstenfeld eine moderne öffentliche Wasserversorgung, von drei Brunnen damals sind noch "
+    "zwei aktiv. Erweitert wurde ab 1994 in Altenmarkt und Übersbach. Die Anlage Söchau wird "
+    "seit 2001 betrieben.\" The article describes the waterworks on the B 319 and the falling "
+    "groundwater level; the Land Steiermark's 2026 water-right notices for the town concern "
+    "new \"artesische Filterrohrbrunnen\" (Brunnen Fürstenfeld XIV, Übersbach III).",
+    "Stadtgemeinde Fürstenfeld / MeinBezirk Hartberg-Fürstenfeld",
+    "https://meinbezirk.at/hartberg-fuerstenfeld/c-lokales/wichtiges-lebenselixier-aus-den-tiefen_a8793876",
+    "2026",
+    "The town runs its own waterworks and is supplied from wells (Brunnen) only: two historic "
+    "wells, the Altenmarkt and Übersbach wells and the Söchau plant; no spring or surface "
+    "intake is named. No share is published. Fürstenfeld is also a member of the "
+    "Wasserverband Vulkanland (https://www.stwv.at/verband/mitglieder/mitglieder-detail/405-wasserverband-vulkanland-so), "
+    "whose water is groundwater as well.")
+
+# Stadtgemeinde Ebreichsdorf: the NÖ water-right record of EVN Wasser's
+# Industrieviertel plant lists Ebreichsdorf's supply plant among the plants it
+# feeds, and gives its well fields and "GR Grundwasser".
+EBR_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N1220465R3"
+EBR_EV = ("NÖ Wasserbuch extract for \"WVA EVN Wasser, An der Leitha BL-837\" (EVN Wasser "
+          "GmbH): \"Typ: Versorgungsanlage - Trinkwasser\", \"Gewässer: GR Grundwasser\"; the "
+          "plant description names the well fields Petronell, Mitterndorf, Moosbrunn and "
+          "Reisenberg (\"Brunnenfeld Petronell: 2 Brunnen ... BRUNNENFELD MITTERNDORF: Brunnen "
+          "I und II\"), and under \"liefert Wasser an\" it lists \"WVA Ebreichsdorf "
+          "(Triestingtaler WLV) BN-2530\".")
+add("Ebreichsdorf", "Groundwater", "low", EBR_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    EBR_URL, "2026",
+    "utility-level: the water-right record documents that EVN Wasser's Industrieviertel well "
+    "fields (groundwater) feed the Ebreichsdorf supply plant, and the 2018-2022 \"Anschluss "
+    "Ebreichsdorf\" construction appears in the same record. The town publishes only measured "
+    "values (https://www.ebreichsdorf.at/Trinkwasserqualitaet) and no intake of its own; it is "
+    "a contract customer of the Wasserleitungsverband der Triestingtal- und Südbahngemeinden "
+    "(water on demand only, https://www.traiskirchen.gv.at/suche/beste-wasserguete-fuer-ihre-gesundheit), "
+    "so that association's 53/47 split is not applied. Every source named for the town "
+    "(EVN wells, the association's wells and springs) is groundwater.")
+
+# Wasserverband Eferding und Umgebung: two well fields, seven municipalities.
+WEF_URL = "https://wasserverband-eferding.at/wasserverband/"
+WEF_EV = ("Wasserverband Eferding und Umgebung, \"Verbandsanlagen\": \"Kräftige Pumpen ... "
+          "fördern das Wasser aus 21 Metern Tiefe aus den Brunnen in der Schaunburgleiten und "
+          "dem Brunnen Deinham.\" The same page: \"Neben den sechs Mitgliedsgemeinden - "
+          "Eferding, Fraham, Hinzenbach, Pupping, Scharten und Stroheim wird auch die Gemeinde "
+          "Hartkirchen mit unserem frischen Trinkwasser beliefert.\"")
+WEF_NOTE = ("utility-level: the association names the municipalities it supplies and states "
+            "that its water is pumped from two well fields 21 m deep, i.e. groundwater. No "
+            "municipality-specific share is published.")
+for _n in ["Eferding", "Fraham", "Hinzenbach", "Pupping", "Scharten", "Stroheim",
+           "Hartkirchen"]:
+    add(_n, "Groundwater", "low", WEF_EV, "Wasserverband Eferding und Umgebung", WEF_URL,
+        "2026", WEF_NOTE)
+
+# Stadtwerke Voitsberg: five groundwater wells (own site).
+add("Voitsberg", "Groundwater", "high",
+    "Stadtwerke Voitsberg, \"Wasser\": \"Wir versorgen Voitsberg und Randgebiete von Bärnbach "
+    "und Rosental mit frischem, klarem, naturbelassenem Trinkwasser.\" \"Unsere zertifizierten "
+    "Wassermeister betreuen die Anlagen: 8 Hochbehälter, 5 Grundwasserbrunnen und 120 km "
+    "Leitungen\"; the facts box: \"5 Grundwasserbrunnen sind das Herzstück.\"",
+    "Stadtwerke Voitsberg GmbH", "https://www.stadtwerke-voitsberg.at/versorgung/wasser",
+    "2026",
+    "The town's own utility for Voitsberg (and the edge areas of Bärnbach and Rosental) names "
+    "five groundwater wells as its only abstraction plants. The 2026 drinking-water values are "
+    "published per well (Voitsberg, Lobming, Gößnitz, GKB).")
+
+# Stadtgemeinde St. Andrä: 74 spring catchments (own site).
+add("Sankt Andrä", "Groundwater", "high",
+    "Stadtgemeinde St. Andrä, \"Wasser & Kanal\": \"Die Wasserversorgungsanlage der "
+    "Stadtgemeinde St. Andrä umfasst derzeit 74 Quellfassungen, 14 Hochbehälter mit einem "
+    "Fassungsvermögen von zirka 2.400 m3 und ca. 158 km Hauptleitungen. Durch die öffentliche "
+    "Wasserversorgungsanlage werden derzeit ca. 78 % der Bevölkerung mit Trinkwasser "
+    "versorgt.\" Its 2026 municipal magazine: the mains are \"überwiegend aus Bergquellen "
+    "gespeist\".",
+    "Stadtgemeinde St. Andrä", "https://st-andrae.gv.at/buergerservice/wasser-kanal", "2026",
+    "74 spring catchments and no well in the plant list; springs count as groundwater. The "
+    "municipality added a deep well for peak demand in 2023, which changes no category. 78 % of "
+    "the population is on the public network, the rest on cooperatives or single supplies.")
+
+# Stadtgemeinde Purkersdorf: the regional press reports that the whole region,
+# Purkersdorf included, was switched from Vienna's high-spring water to EVN.
+add("Purkersdorf", "Groundwater", "low",
+    "NÖN, \"Region Purkersdorf kämpft mit Dürre und steigender Waldbrandgefahr\" (12 August "
+    "2026): \"Vergangene Woche wurde die Wasserversorgung in allen Gemeinden der Region vom "
+    "Wiener Hochquellwasser auf die EVN umgestellt.\"",
+    "Stadtgemeinde Purkersdorf / NÖN", 
+    "https://www.noen.at/wienerwald/buergermeister-berichten-region-purkersdorf-kaempft-mit-duerre-und-steigender-waldbrandgefahr-a4419460",
+    "2026",
+    "utility-level: a regional statement covering \"all municipalities of the region\", not a "
+    "municipality-specific one - it is applied to Purkersdorf alone, the town that names the "
+    "region. Both named sources are groundwater: Vienna's Hochquellleitungen are karst springs "
+    "and EVN delivers well water. The town publishes no intake of its own.")
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):

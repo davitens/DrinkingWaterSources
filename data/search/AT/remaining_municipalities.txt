@@ -196,7 +196,6 @@
 20909	Lavamünd
 20911	Preitenegg
 20912	Reichenfels
-20913	Sankt Andrä
 20914	St. Georgen im Lavanttal
 20918	St. Paul im Lavanttal
 21001	Albeck
@@ -241,7 +240,6 @@
 30544	Zeillern
 30601	Alland
 30602	Altenmarkt an der Triesting
-30607	Ebreichsdorf
 30613	Heiligenkreuz
 30616	Klausen-Leopoldsdorf
 30626	Pottendorf
@@ -512,7 +510,6 @@
 31949	Gablitz
 31950	Mauerbach
 31951	Pressbaum
-31952	Purkersdorf
 31953	Tullnerbach
 31954	Wolfsgraben
 32001	Gaming
@@ -650,16 +647,9 @@
 40445	Überackern
 40446	Weng im Innkreis
 40502	Aschach an der Donau
-40503	Eferding
-40504	Fraham
 40505	Haibach ob der Donau
-40506	Hartkirchen
-40507	Hinzenbach
 40508	Prambachkirchen
-40509	Pupping
 40510	St. Marienkirchen an der Polsenz
-40511	Scharten
-40512	Stroheim
 40602	Grünbach
 40603	Gutau
 40605	Hirschbach im Mühlkreis
@@ -1070,20 +1060,12 @@
 50625	Viehhofen
 50626	Wald im Pinzgau
 50627	Weißbach bei Lofer
-60305	Frauental an der Laßnitz
-60318	Lannach
 60323	Pölfing-Brunn
 60324	Preding
-60326	Sankt Josef (Weststeiermark)
 60329	Sankt Peter im Sulmtal
 60341	Wettmannstätten
-60345	Eibiswald
-60346	Groß Sankt Florian
-60347	Sankt Martin im Sulmtal
 60348	Sankt Stefan ob Stainz
 60349	Bad Schwanberg
-60350	Stainz
-60351	Wies
 60613	Gratkorn
 60623	Kainbach bei Graz
 60628	Laßnitzhöhe
@@ -1112,7 +1094,6 @@
 61033	Sankt Nikolai im Sausal
 61043	Tillmitsch
 61045	Wagna
-61051	Gleinstätten
 61052	Heiligenkreuz am Waasen
 61055	Sankt Georgen an der Stiefing
 61057	Schwarzautal
@@ -1177,20 +1158,16 @@
 61618	Rosental an der Kainach
 61621	Sankt Martin am Wöllmißberg
 61624	Stallhofen
-61625	Voitsberg
 61626	Bärnbach
 61627	Edelschrott
 61628	Geistthal-Södingberg
 61629	Hirschegg-Pack
 61630	Kainach bei Voitsberg
 61632	Maria Lankowitz
-61701	Albersdorf-Prebuch
 61708	Fischbach
-61710	Floing
 61711	Gasen
 61727	Ludersdorf-Wilfersdorf
 61728	Miesenbach bei Birkfeld
-61729	Mitterdorf an der Raab
 61730	Mortantsch
 61731	Naas
 61741	Ratten
@@ -1199,12 +1176,10 @@
 61745	Sankt Kathrein am Offenegg
 61750	Strallegg
 61751	Thannhausen
-61756	Anger
 61757	Birkfeld
 61758	Fladnitz an der Teichalm
 61761	Gutenberg-Stenzengreith
 61763	Passail
-61765	Sankt Ruprecht an der Raab
 62007	Fohnsdorf
 62008	Gaal
 62010	Hohentauern
@@ -1253,7 +1228,6 @@
 62262	Wenigzell
 62264	Bad Waltersdorf
 62265	Dechantskirchen
-62267	Fürstenfeld
 62268	Grafendorf bei Hartberg
 62273	Bad Loipersdorf
 62274	Neudau
@@ -1265,8 +1239,6 @@
 62314	Eichkögl
 62330	Jagerberg
 62332	Kapfenstein
-62343	Mettersdorf am Saßbach
-62376	Bad Radkersburg
 62381	Kirchbach-Zerlach
 62385	Pirching am Traubenberg
 62389	Sankt Stefan im Rosental
