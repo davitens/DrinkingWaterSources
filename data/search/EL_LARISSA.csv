@@ -1,5 +1,5 @@
 country,lau_id,municipality,population,current_category,current_value_type,found_category,confidence,evidence,source_name,source_url,year,status,notes
-EL,22010100,Ψευδοκοινοτητα Λαρισαιων,144934,,,,low,"DEYAL activity page (deyal.gr): supply facilities named as ""στον εκσυγχρονισμό των υφισταμένων εγκαταστάσεων ( γεωτρήσεις, δεξαμενές και αντλιοστάσια)"" [modernisation of existing facilities (boreholes, tanks, pumping stations)]. No share or source split is stated.",DEYAL activity page,https://www.deyal.gr/el/deyal/drastiriotita,,needs check,"Needs check: DEYAL is the supplier; boreholes are named as supply facilities, but no share of supply or source mix is stated. Ministry circular (2023) mentions boreholes, springs and reservoirs (not opened)."
+EL,22010100,Ψευδοκοινοτητα Λαρισαιων,144934,,,,low,"DEYAL activity page (deyal.gr): supply facilities named as ""στον εκσυγχρονισμό των υφισταμένων εγκαταστάσεων ( γεωτρήσεις, δεξαμενές και αντλιοστάσια)"" [modernisation of existing facilities (boreholes, tanks, pumping stations)]. No share or source split is stated.",DEYAL activity page,https://www.deyal.gr/el/deyal/drastiriotita,,needs check,"Needs check: DEYAL is the supplier; boreholes are named as supply facilities, but no share of supply or source mix is stated. DEYAL analyses page and Ministry circular 11786 (2023, PDF read) give no source for this unit."
 EL,22010105,Κοινότητα Τερψιθέας,1992,,,,,,,,,no source found,not searched (time box): top-20 unit
 EL,22010201,Κοινότητα Γιάννουλης,7885,,,,,,,,,no source found,Giannoulis: named only as a supplied area in DEYAL outage notice (03/12/2026); no source for this unit.
 EL,22010202,Κοινότητα Φαλάννης,4611,,,,,,,,,no source found,not searched (time box): top-20 unit
@@ -10,7 +10,7 @@ EL,22010304,Κοινότητα Κουτσοχέρου,327,,,,,,,,,no source foun
 EL,22010305,Κοινότητα Λουτρού Λαρίσης,332,,,,,,,,,no source found,not searched (time box)
 EL,22010306,Κοινότητα Μάνδρας,512,,,,,,,,,no source found,not searched (time box)
 EL,22010307,Κοινότητα Ραχούλας,514,,,,,,,,,no source found,not searched (time box)
-EL,22020101,Κοινότητα Αγιάς,3169,,,,,,,,,no source found,not searched (time box): top-20 unit
+EL,22020101,Κοινότητα Αγιάς,3169,,,,,,,,,no source found,Agia: agia.gr did not resolve (DNS).
 EL,22020102,Κοινότητα Αετολόφου,323,,,,,,,,,no source found,not searched (time box)
 EL,22020103,Κοινότητα Ανάβρας,678,,,,,,,,,no source found,not searched (time box)
 EL,22020104,Κοινότητα Γερακαρίου,266,,,,,,,,,no source found,not searched (time box)
@@ -32,7 +32,7 @@ EL,22020401,Κοινότητα Σωτηρίτσης,346,,,,,,,,,no source found,
 EL,22020402,Κοινότητα Μελιβοίας,1173,,,,,,,,,no source found,not searched (time box)
 EL,22020403,Κοινότητα Σκήτης,523,,,,,,,,,no source found,not searched (time box)
 EL,22020404,Κοινότητα Σκλήθρου,153,,,,,,,,,no source found,not searched (time box)
-EL,22030101,Κοινότητα Ελασσόνος,7750,,,,,,,,,no source found,not searched (time box): top-20 unit
+EL,22030101,Κοινότητα Ελασσόνος,7750,,,,,,,,,no source found,Elassona: elassona.gr read; names DEYA Elassonas (news 09-12-2026) and its water infrastructure; no source named.
 EL,22030102,Κοινότητα Βαλανίδας,559,,,,,,,,,no source found,not searched (time box)
 EL,22030103,Κοινότητα Γαλανόβρυσης,428,,,,,,,,,no source found,not searched (time box)
 EL,22030104,Κοινότητα Δρυμού,586,,,,,,,,,no source found,not searched (time box)
