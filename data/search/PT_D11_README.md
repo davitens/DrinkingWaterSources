@@ -7,8 +7,8 @@ Output: `data/search/PT_D11.csv`, 134 rows, one per GISCO LAU 2021 unit with `LA
 | Status | Count |
 |---|---|
 | found | 0 |
-| needs check | 13 (Cascais 4; Loures 9; low, utility-level) |
-| no source found | 121 |
+| needs check | 37 (Lisboa city 24, Loures 9, Cascais 4; low, utility-level) |
+| no source found | 97 |
 
 No category is set for any freguesia. Not one municipality could be verified as EPAL-supplied from an opened page.
 
@@ -42,6 +42,12 @@ No category is set for any freguesia. Not one municipality could be verified as 
   not stated, so no category.
 - **Oeiras, Amadora:** SIMAS Oeiras e Amadora serves Torneiro reservoir supply; no source linked it to EPAL or to an
   intake. Left as no source found.
+
+- **Lisboa city (24 units):** APRH paper, 1998 (data 1997), p. 1 abstract: the water "proveniente dos subsistemas de
+  Castelo do Bode, do Tejo e do Alviela" is compared "à entrada de Lisboa". P. 2: the EPAL system "é actualmente
+  alimentado essencialmente por águas de origem superficial". No Lisbon-specific share; the Alviela subsystem is springs
+  (groundwater under CONTRIBUTING), so no category is set.
+- **Sintra, Vila Franca de Xira, Mafra:** searched, no opened source links the concelho to an intake. Left as no source found.
 
 ## Top 20 by population
 
