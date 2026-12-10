@@ -2,8 +2,9 @@
 
     python build_map.py
 
-Every table has country, lau_id, category, source_url. Municipalities are GISCO LAU 2021 polygons, rasterized to the
-1 km (30 arc-second) grid. Land without a value stays grey. No buffers, no national averages.
+Every table has country, lau_id, category, source_url, value_type (original or average) and averaging. Municipalities are
+GISCO LAU 2021 polygons, rasterized to the 1 km (30 arc-second) grid. Land without a value stays grey. No buffers.
+Averages (value_type "average", from build_it_average.py and build_national_average.py) fill only where no original exists.
 
 Outputs: output/map_europe_lau.png, data/places_communes.gpkg (polygons with source and URL), data/coverage.csv.
 """
@@ -37,10 +38,15 @@ OUT_OF_SCOPE = {"BY", "MD", "UA"}  # drawn, but not in the dataset's scope (EU27
 
 
 def load_tables():
-    # a supply register wins over a single-city statement, which wins over withdrawal-by-location statistics
-    rank = lambda f: 2 if "withdrawal" in f.name else 1 if "cities" in f.name else 0
-    files = sorted((ROOT / "data").glob("places_*_communes.csv"), key=rank)
+    # a supply register wins over a single-city statement, which wins over withdrawal-by-location statistics,
+    # which wins over a regional average, which wins over a national average (value_type "average", used only where
+    # nothing else is known); ties are broken by file name so the order does not depend on the filesystem
+    rank = lambda f: 4 if "national_average" in f.name else 3 if "average" in f.name else 2 if "withdrawal" in f.name \
+        else 1 if "cities" in f.name else 0
+    files = sorted((ROOT / "data").glob("places_*_communes.csv"), key=lambda f: (rank(f), f.name))
     t = pd.concat([pd.read_csv(f, dtype={"lau_id": str}) for f in files], ignore_index=True)
+    t["value_type"] = t["value_type"].fillna("original")
+    t["averaging"] = t["averaging"].fillna("")
     t["GISCO_ID"] = t["country"].replace({"GR": "EL"}) + "_" + t["lau_id"]
     return t.drop_duplicates("GISCO_ID")
 
@@ -64,23 +70,34 @@ def main():
     print("table rows:", len(t), "| matched to a polygon:", int(t["GISCO_ID"].isin(lau["GISCO_ID"]).sum()))
 
     keep = g[g["category"].notna()]
-    keep[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "year", "basis", "source_url", "geometry"]
-         ].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
+    keep[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "value_type", "averaging", "year", "basis",
+          "source_url", "geometry"]].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
 
-    cov = (g.assign(has=g["category"].notna(), pop=g["POP_2021"].fillna(0))
+    orig = g["value_type"].eq("original") & g["category"].notna()
+    avg = g["value_type"].eq("average") & g["category"].notna()
+    cov = (g.assign(orig=orig, avg=avg, pop=g["POP_2021"].fillna(0))
            .groupby("CNTR_CODE").apply(lambda d: pd.Series({
-               "communes": len(d), "with_source": int(d["has"].sum()),
-               "population": d["pop"].sum(), "population_with_source": d.loc[d["has"], "pop"].sum()}),
+               "communes": len(d), "with_source": int(d["category"].notna().sum()),
+               "original": int(d["orig"].sum()), "average": int(d["avg"].sum()),
+               "population": d["pop"].sum(),
+               "population_original": d.loc[d["orig"], "pop"].sum(),
+               "population_average": d.loc[d["avg"], "pop"].sum()}),
                include_groups=False))
     cov.loc["ALL"] = cov.sum()
-    cov["population_share"] = (cov["population_with_source"] / cov["population"]).round(3)
+    cov["population_original_share"] = (cov["population_original"] / cov["population"]).round(3)
+    cov["population_with_average_share"] = ((cov["population_original"] + cov["population_average"])
+                                            / cov["population"]).round(3)
     cov.to_csv(ROOT / "data" / "coverage.csv")
 
     shape = (round((BOX[3] - BOX[1]) / RES), round((BOX[2] - BOX[0]) / RES))
     tr = from_origin(BOX[0], BOX[3], RES, RES)
     ne = gpd.read_file(NE).dissolve("iso_a2")
     ne = ne[ne.index.isin(EUROPE)]
-    land = features.rasterize(((geom, 1) for geom in ne.geometry), out_shape=shape, transform=tr, fill=0,
+    # land is drawn from the LAU polygons where a country has them, so the coast matches the municipalities and no
+    # sliver between two coastlines stays grey; Natural Earth only for countries without LAU units
+    in_lau = set(lau["CNTR_CODE"].replace({"EL": "GR"}))
+    ne_only = ne[~ne.index.isin(in_lau)]
+    land = features.rasterize(((geom, 1) for geom in ne_only.geometry), out_shape=shape, transform=tr, fill=0,
                               dtype="uint8")
     land |= features.rasterize(((geom, 1) for geom in lau.geometry), out_shape=shape, transform=tr, fill=0,
                                dtype="uint8")
@@ -96,14 +113,24 @@ def main():
                                   out_shape=shape, transform=tr, fill=0, dtype="uint8")
         cat = np.where(cat == 0, zcat, cat)
     pop = read_pop(shape)
-    scope = features.rasterize(((geom, 1) for geom in ne[~ne.index.isin(OUT_OF_SCOPE)].geometry), out_shape=shape,
-                               transform=tr, fill=0, dtype="uint8") == 1
+    outside = features.rasterize(((geom, 1) for geom in ne[ne.index.isin(OUT_OF_SCOPE)].geometry), out_shape=shape,
+                                 transform=tr, fill=0, dtype="uint8")
+    scope = (land == 1) & (outside == 0)
     grid_share = float(pop[(cat > 0) & scope].sum() / pop[scope].sum())
+    orig_cat = features.rasterize(((geom, 1) for geom in g[orig].geometry), out_shape=shape, transform=tr, fill=0,
+                                  dtype="uint8")
+    if len(zones):  # zone layers are sourced statements, so they count as original
+        orig_cat = orig_cat | (zcat > 0).astype("uint8")
+    grid_original = float(pop[(orig_cat == 1) & scope].sum() / pop[scope].sum())
+    avg_cat = features.rasterize(((geom, 1) for geom in g[avg].geometry), out_shape=shape, transform=tr, fill=0,
+                                 dtype="uint8")
+    averaged = (avg_cat == 1) & (orig_cat == 0) & (cat > 0)  # averages are drawn paler, so they read apart
 
     img = np.full(shape + (3,), 255, np.uint8)
     img[land == 1] = NO_DATA
     for name, code in codes.items():
         img[cat == code] = COLOR[name]
+    img[averaged] = (img[averaged] * 0.5 + 127).astype(np.uint8)
 
     fig, ax = plt.subplots(figsize=(9, 9))
     ax.imshow(img, extent=(BOX[0], BOX[2], BOX[1], BOX[3]), interpolation="nearest", origin="upper")
@@ -116,20 +143,29 @@ def main():
     handles = [Patch(facecolor=np.array(COLOR[k]) / 255, edgecolor="none", label=k) for k in present]
     handles.append(Patch(facecolor=np.array(NO_DATA) / 255, edgecolor="none", label="No data yet"))
     ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=8)
-    ax.set_title(f"Main drinking-water source by municipality or supply zone ({grid_share:.0%} of population "
-                 "covered)", loc="left", fontsize=9)
+    ax.set_title(f"Main drinking-water source by municipality or supply zone ({grid_original:.0%} of population "
+                 f"with a sourced value; {grid_share:.0%} with averages, shown paler)", loc="left", fontsize=9)
     fig.text(0.01, 0.02, "Municipalities (GISCO LAU 2021): France SISE-Eaux, Spain SINAC, Norway SSB KOSTRA 11786, "
-             "Switzerland trinkwasser.ch, large cities from utility statements;\n"
+             "Switzerland trinkwasser.ch, Finland SYKE VEETI 2024, Ireland EPA 2024 (17 areas named after a scheme),\n"
+             "large cities from utility statements, 6 Albanian bashki from utility, regulator or news statements; "
              "by place of abstraction: Germany Regionaldatenbank 32211-01-02-4 (district), Poland GUS BDL P3928 (gmina).\n"
+             "Averages, not measured per municipality (paler): Italy by region (ISTAT 2020), Sweden by county (SCB 2020), "
+             "Czechia by kraj (ČSÚ 2025), Bulgaria by region (NSI 2024),\n"
+             "Serbia by region (RZS 2025), Ireland by county (EPA 2024), Catalonia by comarca (ACA 2014); nationally or by "
+             "region for AT, BE, CH, CY, EE, ES, FI, GR, HR, HU, IS, "
+             "LT, LU, LV, MK, MT, PT, RO, SI, SK (each row's averaging column says how).\n"
              "Zones: England water resource zones (Environment Agency), Denmark supply areas (Schullehner 2022), "
              "Netherlands source areas (RIVM 2026).\n"
-             "Population: GHS-POP 2020. Sources in data/places_communes.gpkg and data/places_*_zones.gpkg.",
+             "Population: GHS-POP 2020. Sources and value_type in data/places_communes.gpkg and data/places_*_zones.gpkg.",
              fontsize=6.5, color="#444444")
     out = ROOT / "output" / "map_europe_lau.png"
     fig.savefig(out, dpi=300, bbox_inches="tight")
     print(cov.loc[cov["with_source"] > 0].to_string())
     print(f"population covered on the 1 km grid (dataset scope, UK included): {grid_share:.1%} "
           f"of {pop[scope].sum() / 1e6:.0f} M")
+    print(f"population with an original (sourced) value: {grid_original:.1%}")
+    cell_area = np.cos(np.radians(np.linspace(BOX[3] - RES / 2, BOX[1] + RES / 2, shape[0])))[:, None] * np.ones(shape)
+    print(f"surface covered (area-weighted, dataset scope): {float((cell_area * ((cat > 0) & scope)).sum() / (cell_area * scope).sum()):.1%}")
     print("written:", out)
 
 

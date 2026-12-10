@@ -188,6 +188,89 @@ CITIES = [
      "https://www.cile.be/sites/default/files/2025-08/ZCILE1%20-%20Captages%20de%20Hesbaye.pdf"),
     ("AT", "Salzburg", "name", "Salzburg", G, "90% groundwater from the St. Leonhard and Glanegg works, rest springs",
      "https://www.stadt-salzburg.at/fileadmin/landingpages/stadtplanung/rek2007/n5.10_trinkwasserversorgung.pdf"),
+    # Round 4: read on the page (pp. 27-28, 'La gestione dell'acquedotto')
+    ("IT", "Brescia", "name", "Brescia", G,
+     "The aqueduct is fed by 41 wells tapping deep aquifers (up to 200 m) and 3 springs (Mompiano, Cogozzo)",
+     "https://www.comune.brescia.it/s3/906/allegati/docpubbl/amb/osservatorio-acqua-bene-comune/secondo-rapporto-osservatorio-acqua-bene-comune.pdf"),
+    # Round 5: Silesian cities without own abstraction, from GPW (the regional bulk supplier). Routes from GPW's own
+    # article on its ring system (silesia24.pl, 25 March 2021, written by GPW); station sources read on GPW's station
+    # pages (gpw.katowice.pl): Goczałkowice, Czaniec/Kobiernice (Soła), Strumień (Vistula), Kozłowa Góra (reservoir),
+    # Maczki (Sztoła river and Kanał Centralny) and Będzin (Czarna Przemsza) are surface water; Bibiela, Miedary,
+    # Zawada and Łazy are deep wells. GPW overall: surface water about 80% of production.
+    ("PL", "Katowice", "id", "1001241486901", S,
+     "GPW: supplied through the Mikołów and Murcki reservoirs from Dziećkowice, Goczałkowice and Kobiernice, and from "
+     "Maczki; all surface-water stations",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Ruda Śląska", "id", "1001241487201", S,
+     "GPW: supplied through the Mikołów and Murcki reservoirs from Dziećkowice, Goczałkowice and Kobiernice "
+     "(surface-water stations)",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Siemianowice Śląskie", "id", "1001241487401", S,
+     "GPW: supplied through the Mikołów and Murcki reservoirs from Dziećkowice, Goczałkowice and Kobiernice "
+     "(surface-water stations)",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Chorzów", "id", "1001241486301", M,
+     "GPW: the Mikołów-Murcki ring (surface water) plus Bibiela (deep wells) and Kozłowa Góra (reservoir); no shares",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Bytom", "id", "1001241456201", M,
+     "GPW: Bibiela and Miedary (deep wells); GPW's Kozłowa Góra page (reservoir) also lists Bytom; no shares",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Radzionków", "id", "1001241451303", M,
+     "GPW: Bibiela and Miedary (deep wells); GPW's Kozłowa Góra page (reservoir) also lists Radzionków; no shares",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Świętochłowice", "id", "1001241487601", M,
+     "GPW: Bibiela and Miedary (deep wells); GPW's Kozłowa Góra page (reservoir) also lists Świętochłowice; no shares",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Piekary Śląskie", "id", "1001241457101", M,
+     "GPW: Bibiela (deep wells) and Kozłowa Góra (reservoir); no shares",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Sosnowiec", "id", "1001241507501", S,
+     "GPW: Maczki (Sztoła river and Kanał Centralny) and Będzin (Czarna Przemsza), both surface-water stations",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Mysłowice", "id", "1001241487001", S,
+     "GPW: the Maczki station (Sztoła river and Kanał Centralny, surface water) supplies Mysłowice",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Jastrzębie-Zdrój", "id", "1001241496701", S,
+     "GPW: Goczałkowice and Strumień (surface water) and the Mikołów-Pszów reservoirs",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Wodzisław Śląski", "id", "1001241491504", S,
+     "GPW: Goczałkowice and Strumień (surface water) and the Mikołów-Pszów reservoirs",
+     "https://silesia24.pl/niezawodni-w-dostawach-wody-czyli-jak-dziala-uklad-pierscieniowy-gpw-sa"),
+    ("PL", "Pszczyna", "id", "1001241511005", S,
+     "GPW: the Goczałkowice plant (Goczałkowice reservoir and Soła at Czaniec, surface water) lists Pszczyna among the "
+     "places it supplies",
+     "https://www.gpw.katowice.pl/nasze-uslugi/zaopatrzenie-w-wode/system-zaopatrzenia-w-wode/zaklady-uzdatniania-wody/"
+     "zaklad-uzdatniania-wody-goczalkowice"),
+    # Round 6 (wording from the search result, not yet checked on the page)
+    ("PL", "Białystok", "id", "1006201376101", M,
+     "Wodociągi Białostockie run the Jurowce groundwater intake, the Supraśl river surface intake and the Wasilków "
+     "infiltration intake (NIK audit); no shares",
+     "https://nik.gov.pl/kontrole/wyniki-kontroli-nik/pobierz,lbi~p_16_045_201604221115451461323745~id0~01,typ,kj.pdf"),
+    ("PL", "Głogów", "id", "1003021020301", G,
+     "PWiK Głogów: drinking water is not from the Odra but from 18 deep wells at Serby, 40-60 m deep",
+     "https://miedziowefakty.pl/?p=47445"),
+    ("DE", "Rosenheim", "id", "09163000", G,
+     "Stadtwerke Rosenheim: about 90% from wells in the lower Mangfall valley near Willing, plus a well near Ellmosen",
+     "https://www.swro.de/sites/default/files/documents/2021-02/2020-07.pdf"),
+    ("DE", "Passau", "id", "09262000", G,
+     "Stadtwerke Passau: wells on the Soldatenau island, groundwater accompanying the Inn",
+     "https://energie.stadtwerke-passau.de/files/dateien/energie/daten/wasser/Dokument_Trinkasser-Analyseergebnisse.pdf"),
+    ("DE", "Emden", "id", "03402000", G,
+     "Stadtwerke Emden: Tergast waterworks, wells of the Tergast and Simonswolde well fields (protection-zone ordinance)",
+     "https://landkreis-aurich.de/fileadmin/dateiablage/66-kreisstrassen/PDF/WSG_VO_Tergast.pdf"),
+    ("DE", "Amberg", "id", "09361000", G,
+     "Stadtwerke Amberg: water from deep wells (Tiefbrunnen), Engelsdorf waterworks",
+     "https://www.ropf.bayern.de/mam/allgemein/aktiongrundwasserschutzveranstaltungen/"
+     "2019_07_wf_2_prechtl_sw_amberg_sichere_wasserversorgung.pdf"),
+    ("DE", "Landkreis Wesermarsch", "id", "03461", G,
+     "OOWV supplies the Wesermarsch from the Großenkneten waterworks by a main pipeline to Nordenham; OOWV drinking water "
+     "is 100% groundwater",
+     "https://oowv.de/assets/media/pressemitteilungen/2024/81-2024-pm-neue-schellen-fur-die-haupttrinkwasserleitung-der-wesermarsch.pdf"),
+    ("DE", "Bernburg", "id", "15089030", M,
+     "Bernburg gets Fernwasser of FWV Elbaue-Ostharz through the MIDEWA network; FWV water comes from the Rappbode "
+     "reservoir and the Elbe floodplain wells at Torgau; no shares",
+     "https://lau.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MLU/LAU/Wasser/Wassertechnik_downloads/"
+     "Dateien_Ber_2021/Jahresbericht_OeffWV_2021_Mai_2023_IW.pdf"),
 ]
 
 
