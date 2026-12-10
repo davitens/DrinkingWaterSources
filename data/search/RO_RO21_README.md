@@ -105,10 +105,13 @@ source, no commune); the national synthesis of the 2024 county reports (insp.gov
 - Second pass: the county reports are read as supply evidence only where they name the commune (a ZAP's
   "subzonele (sistemele) componente" list, a zone named after the commune, or the localities a system serves).
   Rows filled from a zone list are `confidence=medium` and say "zone-level" or "utility-level" in `notes`.
-- Second pass: zones that blend two kinds with no share were **not** forced into a category. The 15 Iași
-  communes of ZAP Timișești (Timișești drains + Moldova river) and of the Prut/Timișești blend, the Neamț
-  communes fed from the Apavital adduction, and Răchiți (Botoșani), which has both the Bucecea surface zone and
-  its own Costești wells, are `needs check` with the quote that creates the ambiguity.
+- Second pass: zones that blend two kinds with no share were **not** forced into a category. The 21
+  `needs check` rows are exactly those conflicts, each with the quotes that create them: 15 Iași communes of ZAP
+  Timișești (Timișești drains + Moldova river) and of the Prut/Timișești blend; 3 Neamț communes fed from the
+  Apavital Iași adduction (Păstrăveni, Bira, Rediu); and 3 Botoșani communes where the county report and the
+  master plan give different sources (Răchiți: Bucecea surface zone + its own Costești wells; Hlipiceni: a borehole
+  in the plan, the Ștefănești surface zone in the 2024 report; Prăjeni: local drains in the plan, the Hălceni/Prut
+  surface mix in the 2025 report).
 - Botoșani's 2024 and 2025 reports are scans without a text layer. They were read by OCR (Tesseract); the
   quotes in `evidence` are the reports' wording with the diacritics restored, and no figure was taken from a
   doubtful OCR token.
