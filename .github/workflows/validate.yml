@@ -1,0 +1,21 @@
+name: Validate search files
+
+on:
+  pull_request:
+    paths: ["data/search/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas
+      - name: Only data/search/ may change
+        run: |
+          git fetch --depth=1 origin "${{ github.base_ref }}"
+          other=$(git diff --name-only FETCH_HEAD HEAD | grep -v '^data/search/' || true)
+          if [ -n "$other" ]; then echo "Files outside data/search/ changed:"; echo "$other"; exit 1; fi
+      - run: python data/search/validate_countries.py

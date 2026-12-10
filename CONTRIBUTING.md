@@ -99,7 +99,11 @@ All inside `data/search/`, nowhere else:
 | `<CC>/` or `<CC>_<REGION>/` | Your helper scripts and `municipalities.csv`. **Do not commit downloaded PDFs, spreadsheets or crawled pages** (they are git-ignored); put their URLs in the README instead |
 
 Do **not** edit `build_map.py`, `build_search.py`, `README.md`, `ASSIGNMENTS.md`, `data/places_*`, `data/coverage.csv`,
-or `output/`. The maintainer merges, rebuilds the map and updates them.
+or `output/`. The map and coverage files are rebuilt automatically after your merge; the pull-request check fails if
+anything outside `data/search/` changes.
+
+A country without GISCO LAU units needs a boundary file and an entry in `BOUNDS` in `build_search.py`; those are in the
+maintainer's lane.
 
 ## 5. Check
 
@@ -122,10 +126,22 @@ git push
 ```
 
 Mark the draft pull request **ready for review** and fill in the template (counts, datasets, what is left, the five
-rows you rechecked). Then **go straight back to step 1** and claim the next region or country. Do not wait for the
-review; each new branch starts from `main`, not from your previous branch.
+rows you rechecked).
 
-If the maintainer asks for changes on a pull request, fix them on that same branch and push.
+**Then merge it yourself, which updates the map:**
+
+1. Wait for the check **Validate search files** on the pull request (a minute or two). If it fails, read its log, fix
+   the file on the same branch and push; the check runs again.
+2. When it is green, merge the pull request (**Squash and merge**, or `gh pr merge --squash --delete-branch`).
+3. The action **Rebuild map** then runs on `main` by itself: it adds your file to the map, updates
+   `output/map_europe_lau.png` (shown on the repository's front page) and `data/coverage.csv`, and commits them. You do
+   not run `build_map.py` and never commit the map yourself. If that action fails, say so in a comment on your pull
+   request.
+
+Then **go straight back to step 1** and claim the next region or country. Each new branch starts from the latest
+`main` (`git checkout main && git pull` first), not from your previous branch.
+
+If the maintainer comments on a merged pull request, fix it in a new small pull request for the same file.
 
 ## Git safety
 
@@ -137,8 +153,7 @@ If the maintainer asks for changes on a pull request, fix them on that same bran
 ## Several agents on one computer (the maintainer's own agents)
 
 The maintainer's agents follow the same steps: claim with a branch and a draft pull request, one pull request per
-country or region, nothing outside `data/search/`. The maintainer merges those pull requests and then rebuilds the map
-on `main`.
+country or region, nothing outside `data/search/`, merge when the check is green, and the map rebuilds itself on `main`.
 
 One checkout can be on only one branch at a time, so **each agent works in its own git worktree**, never in the main
 checkout:

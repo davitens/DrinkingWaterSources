@@ -5,6 +5,9 @@ value. Where no source exists for a municipality, the value is a labelled nation
 
 ![Map](output/map_europe_lau.png)
 
+The map is rebuilt automatically each time a country is merged (GitHub Action *Rebuild map*). To help fill it, see
+[CONTRIBUTING.md](CONTRIBUTING.md) and [data/search/ASSIGNMENTS.md](data/search/ASSIGNMENTS.md).
+
 Each area gets one of five categories:
 
 | Category | Meaning |
@@ -161,9 +164,9 @@ Shared inputs, also not in the repository:
 
 | Path | Source |
 |---|---|
-| `data/raw/gisco_lau/LAU_RG_01M_2021_4326.shp` | [Eurostat GISCO, Local Administrative Units 2021](https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units) |
-| `data/external/ne10m_admin1/` | [Natural Earth 1:10m admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), used for the land mask and borders |
-| `data/external/GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0.tif` | [JRC GHS-POP R2023A, 2020, 30 arc-seconds](https://human-settlement.emergency.copernicus.eu/download.php?ds=pop) |
+| `data/raw/gisco_lau/LAU_RG_01M_2021_4326.shp` (downloaded by `build_map.py` when missing) | [Eurostat GISCO, Local Administrative Units 2021](https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units) |
+| `data/inputs/ne_admin1_europe.gpkg` (in the repository, European countries only) | [Natural Earth 1:10m admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), used for the land mask and borders |
+| `data/inputs/ghs_pop_2020_europe.tif` (in the repository, cut to the map extent, float32) | [JRC GHS-POP R2023A, 2020, 30 arc-seconds](https://human-settlement.emergency.copernicus.eu/download.php?ds=pop) |
 | `data/external/points_dk_jupiter.parquet` | Active waterworks with GW/SW water type from the [GEUS Jupiter](https://www.geus.dk/produkter-ydelser-og-faciliteter/data-og-kort/national-boringsdatabase-jupiter) WFS |
 | `data/raw/de_regionalstatistik/32211-01-02-4_2022.txt` | Transcribed from the Regionaldatenbank page above; the table download needs an account |
 | `data/raw/it_istat/Istat_Tavole_Censimento_acque_2020-21122022.xlsx` | [ISTAT Censimento delle acque per uso civile 2020](https://www.istat.it/tavole-di-dati/censimento-delle-acque-per-uso-civile-anno-2020/) |

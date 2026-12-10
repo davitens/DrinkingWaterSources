@@ -18,10 +18,10 @@ Only the maintainer (davitens) edits this file. Change it in its own small pull 
 | Country | State |
 |---|---|
 | AL | Done (master search file) |
-| BE, BG, ME, MK, BA | Done (country files) |
+| BE, BG, ME, MK, BA, SI, HR | Done (country files) |
 | AT | 182 of 2,095 done; the rest is in the davitens lane |
 | ES | Largest cities done; SINAC covers 2,176 municipalities |
-| SI, HR | In progress (davitens) |
+| RS | In progress (davitens) |
 | FR, DE, PL, NO, NL, DK, FI | Official per-municipality or per-zone datasets already in the map; no search needed |
 
 ## Lanes
@@ -50,6 +50,5 @@ Ordered by priority (people still on an average or on the Eurostat fallback). Wo
 | ES (rest) | davitens | 5,945 municipalities without SINAC intakes |
 | AT (rest) | davitens | 1,913 Gemeinden still on the national average |
 | CH (rest) | davitens | 1,725 municipalities without a trinkwasser.ch value |
-| RS | davitens | 169 units |
 | XK | davitens | No LAU units and no Eurostat share; still grey |
 | GB (Scotland, Northern Ireland, missing English and Welsh zones) | davitens | Zone layer, not LAU units |

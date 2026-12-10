@@ -10,7 +10,7 @@ pages and local news. A row is kept only if its status is "found" with a categor
 source found" rows are left out. Confidence and notes go into the evidence column (many rows are utility-level, see
 the country READMEs).
 
-Countries with GISCO LAU units join on LAU_ID. Countries without (Montenegro) are written as polygons from the
+Countries with GISCO LAU units join on LAU_ID. Countries without (Montenegro, Bosnia and Herzegovina) are written as polygons from the
 boundary layer the search used (BOUNDS), so build_map.py draws them like the zone layers.
 
 Outputs: data/places_search_communes.csv (value_type original), data/places_<cc>_search_zones.gpkg
@@ -24,8 +24,13 @@ ROOT = Path(__file__).resolve().parent
 SEARCH = [ROOT / "data" / "municipality_source_search.csv", *sorted((ROOT / "data" / "search").glob("??.csv")),
           *sorted((ROOT / "data" / "search").glob("??_*.csv"))]   # country and region files (CONTRIBUTING.md)
 LAU = ROOT / "data" / "raw" / "gisco_lau" / "LAU_RG_01M_2021_4326.shp"
-# countries without LAU units: boundary file of the search and its column holding lau_id
-BOUNDS = {"ME": (ROOT / "data" / "search" / "ME" / "gb_mne_adm1.geojson", "shapeISO")}  # geoBoundaries MNE ADM1 2017
+# countries without LAU units: boundary file of the search, its ID column, and (if lau_id is not that ID) the
+# municipality list that maps lau_id to it
+BOUNDS = {
+    "ME": (ROOT / "data" / "search" / "ME" / "gb_mne_adm1.geojson", "shapeISO", None),  # geoBoundaries MNE ADM1 2017
+    "BA": (ROOT / "data" / "search" / "BA" / "bih_adm3.geojson", "shapeID",               # geoBoundaries BIH ADM3
+           ROOT / "data" / "search" / "BA" / "municipalities.csv"),
+}
 
 
 def rows(t):
@@ -47,9 +52,14 @@ def main():
     lau = gpd.read_file(LAU, ignore_geometry=True)[["CNTR_CODE", "LAU_ID", "LAU_NAME"]]
     lau["country"] = lau["CNTR_CODE"].replace({"EL": "GR"})
 
-    for cc, (path, key) in BOUNDS.items():
+    for cc, (path, key, idmap) in BOUNDS.items():
         z = t[t["country"] == cc]
-        b = gpd.read_file(path)[[key, "geometry"]].rename(columns={key: "lau_id"})
+        b = gpd.read_file(path)[[key, "geometry"]]
+        if idmap:
+            m = pd.read_csv(idmap, dtype=str)[["lau_id", f"geo_{key}"]].dropna()
+            b = b.merge(m, left_on=key, right_on=f"geo_{key}")[["lau_id", "geometry"]]
+        else:
+            b = b.rename(columns={key: "lau_id"})
         z = b.merge(rows(z), on="lau_id", how="inner")
         print(f"{cc}: {len(z)} polygons written; rows without a polygon:",
               sorted(set(t.loc[t["country"] == cc, "municipality"]) - set(z["name"])))

@@ -25,8 +25,11 @@ from rasterio.windows import from_bounds
 
 ROOT = Path(__file__).resolve().parent
 LAU = ROOT / "data" / "raw" / "gisco_lau" / "LAU_RG_01M_2021_4326.shp"
-NE = ROOT / "data" / "external" / "ne10m_admin1" / "ne_10m_admin_1_states_provinces.shp"
-POP = ROOT / "data" / "external" / "GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0.tif"
+LAU_URL = "https://gisco-services.ec.europa.eu/distribution/v2/lau/shp/LAU_RG_01M_2021_4326.shp.zip"
+# small copies kept in the repository so the map can be rebuilt anywhere (GitHub Actions): Natural Earth 10m admin 1
+# for the European countries, and GHS-POP 2020 30ss cut to BOX, float32 rounded to 0.1 person
+NE = ROOT / "data" / "inputs" / "ne_admin1_europe.gpkg"
+POP = ROOT / "data" / "inputs" / "ghs_pop_2020_europe.tif"
 BOX = (-12, 34, 33, 72)            # lon0, lat0, lon1, lat1
 RES = 1 / 120                      # 30 arc-seconds, ~1 km
 COLOR = {"Groundwater": (44, 123, 182), "Bank filtration": (171, 217, 233), "Surface water": (215, 25, 28),
@@ -64,8 +67,17 @@ def read_pop(shape):
     return np.where(pop > 0, pop, 0)
 
 
+def fetch_lau():
+    if not LAU.exists():
+        import io, urllib.request, zipfile
+        LAU.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(LAU_URL) as r:
+            zipfile.ZipFile(io.BytesIO(r.read())).extractall(LAU.parent)
+
+
 def main():
     t = load_tables()
+    fetch_lau()
     lau = gpd.read_file(LAU)
     g = lau.merge(t, on="GISCO_ID", how="left")
     print("table rows:", len(t), "| matched to a polygon:", int(t["GISCO_ID"].isin(lau["GISCO_ID"]).sum()))
@@ -168,10 +180,12 @@ def main():
     ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=8)
     ax.set_title(f"Main drinking-water source by municipality or supply zone ({grid_original:.0%} of population "
                  f"with a sourced value; {grid_share:.0%} with averages, shown paler)", loc="left", fontsize=9)
+    search_cc = sorted(set(pd.read_csv(ROOT / "data" / "places_search_communes.csv")["country"])
+                       | {f.name.split("_")[1].upper() for f in (ROOT / "data").glob("places_*_search_zones.gpkg")})
     fig.text(0.01, 0.02, "Municipalities (GISCO LAU 2021): France SISE-Eaux, Spain SINAC, Norway SSB KOSTRA 11786, "
              "Switzerland trinkwasser.ch, Finland SYKE VEETI 2024, Ireland EPA 2024 (17 areas named after a scheme),\n"
              "large cities from utility statements; place-by-place search (utility, regulator and supply-area reports) "
-             "for AL, AT, BE, BG, ME and Spanish cities;\n"
+             f"for {', '.join(search_cc)};\n"
              "by place of abstraction: Germany Regionaldatenbank 32211-01-02-4 (district), Poland GUS BDL P3928 (gmina).\n"
              "Averages, not measured per municipality (paler): Italy by region (ISTAT 2020), Sweden by county (SCB 2020), "
              "Czechia by kraj (ČSÚ 2025), Bulgaria by region (NSI 2024),\n"
@@ -181,7 +195,7 @@ def main():
              f"Where nothing else is known ({eu_share:.0%} of population): Eurostat env_wat_abs national figure "
              "(groundwater vs surface water abstracted for public supply, latest year), also paler.\n"
              "Zones: England water resource zones (Environment Agency), Denmark supply areas (Schullehner 2022), "
-             "Netherlands source areas (RIVM 2026), Montenegro opštine (geoBoundaries 2017).\n"
+             "Netherlands source areas (RIVM 2026), Montenegro and Bosnia and Herzegovina municipalities (geoBoundaries).\n"
              "Population: GHS-POP 2020. Sources and value_type in data/places_communes.gpkg and data/places_*_zones.gpkg.",
              fontsize=6.5, color="#444444")
     out = ROOT / "output" / "map_europe_lau.png"

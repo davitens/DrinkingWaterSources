@@ -91,11 +91,12 @@ add("BA-FBIH-ORASJE", "Groundwater", "medium",
     "Vodovod i odvodnja Orašje", "https://vodovod-orasje.ba/", "undated", "found",
     "Wellfield source; no share given.")
 
-add("BA-FBIH-BANOVICI", "Groundwater", "medium",
-    "Vodovod Banovići had to shut \"izvorište Krabašnica\" out of the supply system during a mud incident - the "
-    "municipal supply is fed from a named spring.",
-    "Vodovod Banovići (via Balans)", "https://balans.co.ba/banovici-iz-cesme-peti-dan-mulj-a-vodovod-se-ograduje-dopisima/",
-    "2026", "found", "")
+add("BA-FBIH-BANOVICI", "Mixed", "low",
+    "Vodovod Banovići shut \"izvorište Krabašnica\" out of the supply after a mud incident (a spring), while the "
+    "municipal project list includes reconstruction of the old \"vodozahvata (brana), urađenih na otvorenim "
+    "vodotocima\" on the Kunina system - spring plus open-stream intakes, no share published.",
+    "Vodovod Banovići (via Balans); Općina Banovići", "https://balans.co.ba/banovici-iz-cesme-peti-dan-mulj-a-vodovod-se-ograduje-dopisima/",
+    "2026", "found", "Both a spring and surface intakes are documented; no split, so Mixed with low confidence.")
 
 add("BA-FBIH-CELIC", "Groundwater", "medium",
     "JKP Čistoća: ceremonial commissioning of \"izvorište 'Brana'\" for the Čelić water supply.",
@@ -260,7 +261,7 @@ add("BA-FBIH-KONJIC", "", "", "", "", "", "", "needs check",
 add("BA-FBIH-MOSTAR", "Groundwater", "medium",
     "Vodovod Mostar's \"Izvorišta\" page defines protection zones around the springs (\"vrela\", e.g. Ljubovija) and "
     "the \"zahvatnih objekata (bunara)\" - the city is supplied from karst springs and wells, both groundwater.",
-    "Vodovod d.o.o. Mostar", "https://vodovод-mostar-rj2.ba/index.php/informacije/izvorista/".replace("вод", "vod"),
+    "Vodovod d.o.o. Mostar", "https://vodovod-mostar-rj2.ba/index.php/informacije/izvorista/",
     "undated", "found", "Springs plus wells; no share published.")
 
 add("BA-FBIH-NEUM", "", "", "", "", "", "", "no source found",
