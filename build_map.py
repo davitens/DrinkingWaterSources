@@ -98,9 +98,12 @@ def main():
     print("LAU units filled with the Eurostat national figure:", int(gap.sum()),
           cc[gap].value_counts().to_dict())
 
-    keep = g[g["category"].notna()]
+    keep = g[g["category"].notna()].copy()
+    for c in ("water_body", "water_body_lat", "water_body_lon"):   # named surface-water bodies (search files)
+        if c not in keep.columns:
+            keep[c] = None
     keep[["GISCO_ID", "CNTR_CODE", "LAU_NAME", "POP_2021", "category", "evidence", "value_type", "averaging", "year",
-          "basis", "source_url", "geometry"]].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
+          "basis", "source_url", "water_body", "water_body_lat", "water_body_lon", "geometry"]].to_file(ROOT / "data" / "places_communes.gpkg", layer="communes", driver="GPKG")
 
     orig = g["value_type"].eq("original") & g["category"].notna()
     avg = g["value_type"].eq("average") & g["category"].notna()

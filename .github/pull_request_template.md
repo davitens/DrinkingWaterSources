@@ -16,6 +16,8 @@
 
 **Left to do:**
 
+**Reuse terms** (`found` rows per value in `<CC>/reuse.csv`: allowed / with conditions / not allowed / not stated; name the `not allowed` sources):
+
 **Merge warnings** (utility-level rows, IDs, anything unusual):
 
 - [ ] `python data/search/validate_countries.py <FILE>` passes
