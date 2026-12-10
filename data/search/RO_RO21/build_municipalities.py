@@ -4,7 +4,7 @@
 Romanian LAU_ID values in data/search/lau_2021_list.csv are SIRUTA-based and their
 leading digits do not encode the county, so the region has to be cut spatially.
 
-    python data/search/RO_RO11/build_municipalities.py
+    python data/search/RO_RO21/build_municipalities.py
 
 Inputs (not in the worktree / not committed):
   * GISCO LAU 2021 polygons
@@ -14,7 +14,7 @@ Inputs (not in the worktree / not committed):
     https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_01M_2021_4326_LEVL_2.geojson
 
 A LAU unit belongs to the region when the representative point of its polygon falls
-inside the region polygon. Output: data/search/RO_RO11/municipalities.csv
+inside the region polygon. Output: data/search/RO_RO21/municipalities.csv
 (CNTR_CODE, LAU_ID, LAU_NAME, POP_2021), the same columns as lau_2021_list.csv.
 
 NOTE ON THE CODE: NUTS 2021 puts Nord-Est at RO21 and Nord-Vest at RO11. This file was

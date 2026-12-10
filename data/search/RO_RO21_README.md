@@ -1,19 +1,19 @@
 # Romania — Nord-Est (NUTS 2): drinking-water source search
 
-Search file: `data/search/RO_RO11.csv` — one row per GISCO LAU 2021 unit of the six counties
+Search file: `data/search/RO_RO21.csv` — one row per GISCO LAU 2021 unit of the six counties
 Bacău, Botoșani, Iași, Neamț, Suceava and Vaslui.
 
 ## Code warning for the merge (read first)
 
 **The region in this file is Nord-Est, which GISCO NUTS 2021 codes as `RO21`. `RO11` is Nord-Vest**
 (Bihor, Bistrița-Năsăud, Cluj, Maramureș, Satu Mare, Sălaj). The task named "RO11" together with the six
-Nord-Est counties; the county list was followed and the file is named `RO_RO11.csv` as instructed, but the
+Nord-Est counties; the county list was followed and the file is named `RO_RO21.csv` as instructed, but the
 NUTS code in the file name does not match the NUTS layer. Rename to `RO_RO21.*` (and to `data/search/RO_RO21/`)
 if the region code matters for the build.
 
 ## Municipality list
 
-Built with `data/search/RO_RO11/build_municipalities.py`:
+Built with `data/search/RO_RO21/build_municipalities.py`:
 
 - LAU 2021 polygons (`LAU_RG_01M_2021_4326.shp`, GISCO) filtered to `CNTR_CODE = RO`;
 - representative point of each LAU joined to the NUTS 2021 level-2 polygon (`NUTS_ID = RO21`);
@@ -103,7 +103,6 @@ A per-commune source for those two needs the county water operator's own list of
 
 ## Merge warnings
 
-- Region code mismatch: the file is `RO_RO11` but the region is NUTS `RO21` (see the warning above).
 - `population` is the GISCO `POP_2021` value, which is higher than the recent census figures for the region.
 - Municipality names carry the GISCO prefix (`Municipiul …`, `Oraş …`), as in `lau_2021_list.csv`.
 - Place-name collisions across counties (Deleni, Vlădeni, Dumești, Cristești, Dărmănești, Comănești,

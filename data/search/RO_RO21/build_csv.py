@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Build data/search/RO_RO11.csv from the evidence collected for Nord-Est (RO21).
+"""Build data/search/RO_RO21.csv from the evidence collected for Nord-Est (RO21).
 
 Every entry below comes from a document that was downloaded and read in full; the
 quote is the source's own wording (English translation, short Romanian original in
 brackets). Places not listed stay status="no source found", notes="not searched
 (time box)".
 
-    python data/search/RO_RO11/build_csv.py
+    python data/search/RO_RO21/build_csv.py
 """
 import csv
 import unicodedata
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[3]
-OUT = BASE / "data/search/RO_RO11.csv"
-POP = BASE / "data/search/RO_RO11/municipalities.csv"
+OUT = BASE / "data/search/RO_RO21.csv"
+POP = BASE / "data/search/RO_RO21/municipalities.csv"
 
 APAVITAL = "https://www.apavital.ro/uploads/pages/438089/BROSURA%20APAVITAL.pdf"
 BACAU_MP = "https://adibacau.ro/wp-content/uploads/bsk-pdf-manager/2022/03/Cap_2_Rev1.pdf"
@@ -378,7 +378,7 @@ def key(s):
     return "".join(c for c in s if c.isalnum())
 
 
-municipalities = list(csv.DictReader((BASE / "data/search/RO_RO11/municipalities.csv").open()))
+municipalities = list(csv.DictReader((BASE / "data/search/RO_RO21/municipalities.csv").open()))
 by_key = {}
 for m in municipalities:
     by_key.setdefault(key(m["LAU_NAME"]), []).append(m)
