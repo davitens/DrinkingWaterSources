@@ -13,6 +13,7 @@ data/search/<CC>*.csv whose notes start with "region-wide:".
 
 Outputs: output/map_europe_lau.png, data/places_communes.gpkg (polygons with source and URL), data/coverage.csv.
 """
+import re
 from pathlib import Path
 
 import geopandas as gpd
@@ -109,6 +110,18 @@ def fetch_lau():
         LAU.parent.mkdir(parents=True, exist_ok=True)
         with urllib.request.urlopen(LAU_URL) as r:
             zipfile.ZipFile(io.BytesIO(r.read())).extractall(LAU.parent)
+
+
+def write_readme_progress(area_original, pop_original):
+    """Rewrite the progress line in README.md (between the area-done markers) after every rebuild."""
+    readme = ROOT / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    line = (f"<!-- area-done -->**Europe done: {area_original:.0%} of the surface** has a sourced value "
+            f"({pop_original:.0%} of the population); the rest shows a labelled average or no data yet. "
+            "Updated automatically after every merged region.<!-- /area-done -->")
+    new = re.sub(r"<!-- area-done -->.*?<!-- /area-done -->", line, text, flags=re.S)
+    if new != text:
+        readme.write_text(new, encoding="utf-8")
 
 
 def main():
@@ -263,6 +276,9 @@ def main():
     print(f"population on the Eurostat fallback: {eu_share:.1%}")
     cell_area = np.cos(np.radians(np.linspace(BOX[3] - RES / 2, BOX[1] + RES / 2, shape[0])))[:, None] * np.ones(shape)
     print(f"surface covered (area-weighted, dataset scope): {float((cell_area * ((cat > 0) & scope)).sum() / (cell_area * scope).sum()):.1%}")
+    area_original = float((cell_area * ((orig_cat == 1) & scope)).sum() / (cell_area * scope).sum())
+    print(f"surface with an original (sourced) value: {area_original:.1%}")
+    write_readme_progress(area_original, grid_original)
     print("written:", out)
 
 

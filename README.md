@@ -3,6 +3,8 @@
 The main source of drinking water for each municipality or supply zone in Europe, with the official source behind every
 value. Where no source exists for a municipality, the value is a labelled national or regional average.
 
+<!-- area-done -->**Europe done: 62% of the surface** has a sourced value (78% of the population); the rest shows a labelled average or no data yet. Updated automatically after every merged region.<!-- /area-done -->
+
 ![Map](output/map_europe_lau.png)
 
 The map is rebuilt automatically each time a country is merged (GitHub Action *Rebuild map*). To help fill it, see

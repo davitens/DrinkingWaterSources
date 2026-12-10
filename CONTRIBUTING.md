@@ -335,6 +335,12 @@ rows you rechecked).
    `output/map_europe_lau.png` (shown on the repository's front page) and `data/coverage.csv`, and commits them. You do
    not run `build_map.py` and never commit the map yourself. If that action fails, say so in a comment on your pull
    request.
+4. **Update the progress line.** The same action rewrites the line under the first paragraph of `README.md`
+   ("Europe done: N% of the surface has a sourced value"). When it has finished, open `README.md` on `main` and check
+   that the figure changed with your region (`git pull`, then read the line, or look at the repository's front page).
+   Do not edit that line by hand: it sits between `<!-- area-done -->` markers and is overwritten on every rebuild. If
+   it did not change although your region added `found` rows, say so in a comment on your pull request, with the
+   number before and after.
 
 **Check for new rules** after every pull request, before claiming the next one. The maintainer may change the rules
 while you work:
