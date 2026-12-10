@@ -9,10 +9,10 @@ built by geometry, not by ID prefix.
 | Status | Rows | Population |
 |---|---|---|
 | `found` | 70 | 515,640 (64.0% of the file's population) |
-| `no source found` | 246 | 260,645 |
-| of which: already has a trinkwasser.ch original (not re-researched) | 6 | 14,923 |
+| `no source found` | 246 | 290,645 |
+| of which: already has a trinkwasser.ch original (not re-researched) | 6 | 15,388 |
 | of which: lake area, no supply of its own | 4 | 0 |
-| of which: not searched (time box) | 236 | 245,722 |
+| of which: not searched (time box) | 236 | 275,257 |
 
 | `found_category` | Rows |
 |---|---|
