@@ -1,7 +1,6 @@
-# Portugal, Lisboa district (LAU_ID prefix 11): main drinking-water source per freguesia
+# Portugal, Lisboa district (LAU_ID prefix 11): main drinking-water source per freguesia (redo)
 
-Output: `data/search/PT_D11.csv`, 134 rows, one per GISCO LAU 2021 unit with `LAU_ID` starting `11`
-(the district code is the first two digits of `LAU_ID`; region split by district, largest population first).
+Output: `data/search/PT_D11.csv`, 134 rows, one per GISCO LAU 2021 unit with `LAU_ID` starting `11`.
 
 ## Result
 
@@ -11,28 +10,31 @@ Output: `data/search/PT_D11.csv`, 134 rows, one per GISCO LAU 2021 unit with `LA
 | needs check | 0 |
 | no source found | 134 |
 
-No category, confidence or evidence is recorded for any freguesia in this file.
+No category is set for any freguesia. Not one municipality could be verified as EPAL-supplied from an opened page.
 
-## What was searched
+## What was checked
 
-- **ERSAR RASARP (annual water sector report).** The national report is the most likely source for per-entity water
-  origin. Volume 1 (`https://www.cm-murca.pt/cmmurca/uploads/document/file/2463/rasarp2019_volume1.pdf`) could not be read:
-  the fetch failed with "maxContentLength size of 10485760 exceeded" (file over 10 MB). Volume 2 (quality control, by
-  concelho) was not opened. No per-municipality origin table has been seen or verified.
-- **INE / PORDATA.** Search results only show national water-quality and connection indicators. No municipal
-  groundwater/surface-water breakdown was found.
-- **EPAL (Lisbon metropolitan supply).** Search snippets (not opened) describe Castelo do Bode and the Tejo at Valada as
-  its main intakes and name some Grande Lisboa municipalities as supplied from it. This is utility-level context only.
-  No official list of supplied concelhos was verified, so no row uses it.
+- **EPAL paper, 1998 (APRH congress, `https://www.aprh.pt/congressoagua98/files/com/143.pdf`, opened; text extracted locally).**
+  Quote (translated): the EPAL system "supplies directly and indirectly about 2 300 000 inhabitants living in 22
+  municipalities, is currently fed essentially by water of surface origin, though the groundwater intakes remain an
+  indispensable resource" [O Sistema de Abastecimento gerido pela EPAL, que abastece de modo directo e indirecto cerca de
+  2 300 000 habitantes residentes em 22 Municípios, é actualmente alimentado essencialmente por águas de origem superficial].
+  Data is from 1997. The paper names neither the 22 municipalities nor any Lisboa-district concelho, so it applies to
+  no row.
+- **Decree-Law 190/81 (diariodarepublica.pt):** page opened, returned empty text.
+- **Ordem dos Engenheiros EPAL presentation (PDF):** HTTP 403.
+- **ICS outreach PDF (repositorio.ulisboa.pt):** HTTP 403.
+- **EPAL's own site (epal.pt):** not reached; no page URL came up in search.
+- **Search snippets (not opened, not used):** Castelo do Bode about 83% of EPAL production (2015); Alviela springs;
+  Tejo at Valada.
 
-## What was not searched
+## Top 20 by population
 
-- Municipality by municipality (time box). Every row is marked `not searched (time box)`.
-- Individual utility pages and the RASARP Volume 2 tables.
+The 20 most populous units are marked in their `notes`. For these, no opened page for the freguesia or its
+concelho was found, so none is verified under the CONTRIBUTING minimum-work rule.
 
 ## Notes for the merge
 
-- The file records a documented negative, not a finished source list. It adds no colour to the map; the district stays
-  grey.
-- If the RASARP Volume 1 can be obtained in a smaller extract (specific pages), the origin tables should be checked
-  before any row is filled.
+- This is a documented negative. The Lisboa district stays grey on the map.
+- To move rows to `found`, a source is needed that names each concelho served by EPAL, or a municipal characterisation
+  report (as for Valongo in Porto district) that gives the intake for each concelho.
