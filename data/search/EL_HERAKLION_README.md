@@ -1,7 +1,7 @@
 # Heraklion regional unit (EL_CRETE): drinking-water source search
 
-**Scope note:** the LAU prefix 71 is the Heraklion regional unit only (194 units, 0.31 M people). The rest of Crete is prefixes
-72 (Rethymno), 73 (Chania), 74 (Lasithi). The branch and file names say "Crete" but cover Heraklion only.
+**Scope note:** the LAU prefix 71 is the Heraklion regional unit only (194 units, 0.31 M people). The rest of Heraklion regional unit is prefixes
+72 (Rethymno), 73 (Chania), 74 (Lasithi). The branch and file names say "Heraklion regional unit" but cover Heraklion only.
 
 **Result: 0 found; 3 needs check (Heraklion city, Nea Alikarnassos, Hersonisos); 191 no source found. Stays a draft: fewer than 5 found,
 and the top-20 rule is not met: 3 of the 20 most populous were searched.**
@@ -29,4 +29,4 @@ Krousonas, Zaros, Mochos, Agia Varvara, Elaia, Rodia, Kallithea, and the Hersoni
 ## Open leads
 - Full Hersonisos water press release (borehole project), linked from the 10/12/2026 headline.
 - Heraklion's 20 supply zones: which zones take which sources.
-- Chania, Rethymno and Lasithi regional units (prefixes 73, 72, 74), if the Crete lane is meant to cover the whole island.
+- Chania, Rethymno and Lasithi regional units (prefixes 73, 72, 74), if the Heraklion regional unit lane is meant to cover the whole island.
