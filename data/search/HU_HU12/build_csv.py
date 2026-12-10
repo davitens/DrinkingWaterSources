@@ -10,6 +10,9 @@ Inputs (not committed, download them yourself):
     https://www.vizmuvek.hu/hu/tarsasagunk/tarsasagunk/szolgaltatasaink/szolgaltatasi-teruletunk
   * DMRV Zrt. vízbázis pages (Pap-sziget names the 16 settlements the right-bank network serves)
     https://www.dmrvzrt.hu/hu/pap-szigeti-vizbazis , https://www.dmrvzrt.hu/hu/vizbazis-vedelem
+  * DMRV Zrt. üzletszabályzat v23, Annex 32 ("Víziközmű-fejlesztési hozzájárulás – Ivóvízellátás")
+    https://www.dmrvzrt.hu/static/internet/download/Uzletszab_v23_MEKH_jovahagyott.pdf
+    -> the 44 Pest settlements of DMRV's drinking-water service area
   * ÉDV Zrt.: "Dunaharaszti ... a Fővárosi Vízművektől átvett partiszűrésű vízzel"
     https://edv.hu/szolgaltatasaink/vizellatas
 
@@ -29,7 +32,43 @@ FV_URL = ("https://www.vizmuvek.hu/hu/tarsasagunk/tarsasagunk/szolgaltatasaink/"
           "szolgaltatasi-teruletunk")
 DMRV_PAP_URL = "https://www.dmrvzrt.hu/hu/pap-szigeti-vizbazis"
 DMRV_PROT_URL = "https://www.dmrvzrt.hu/hu/vizbazis-vedelem"
+DMRV_USZ_URL = ("https://www.dmrvzrt.hu/static/internet/download/"
+                "Uzletszab_v23_MEKH_jovahagyott.pdf")
 EDV_URL = "https://edv.hu/szolgaltatasaink/vizellatas"
+
+# DMRV Zrt.'s own majority statement for its whole service area (Vízbázisvédelem page).
+DMRV_STATEMENT = ("Víztermelésünk jelentősebb hányada a Duna jobb- és bal partján található "
+                  "partiszűrésű vízbázisokról, kisebb része karsztvíz-, rétegvíz- és "
+                  "talajvízbázisokról történik.")
+DMRV_STATEMENT_EN = ("the larger part of our water production comes from the bank-filtered bases "
+                     "on the right and left banks of the Danube, a smaller part from karst, "
+                     "confined (deep) and shallow groundwater bases")
+
+# Settlements of DMRV's drinking-water service area in Pest county, read from the
+# üzletszabályzat v23, Annex 32, table "Ivóvízellátás" (settlements outside Pest are dropped).
+DMRV_AREA = {
+    "Acsa", "Csomád", "Csömör", "Csörög", "Csővár", "Dömös", "Erdőkertes", "Fót",
+    "Galgagyörk", "Göd", "Gödöllő", "Ipolydamásd", "Ipolytölgyes", "Kemence", "Kismaros",
+    "Kisnémedi", "Kosd", "Kóspallag", "Letkés", "Mogyoród", "Márianosztra", "Nagymaros",
+    "Nagybörzsöny", "Penc", "Perőcsény", "Pilismarót", "Püspökhatvan", "Püspökszilágy",
+    "Rád", "Szada", "Szob", "Szokolya", "Sződ", "Sződliget", "Tésa", "Veresegyház",
+    "Verőce", "Visegrád", "Vác", "Vácduka", "Váchartyán", "Vácrátót", "Vámosmikola",
+    "Zebegény", "Őrbottyán",
+}
+
+# Settlements whose own karst wells are DMRV bases inside the same regional system that
+# supplies them (Budakalászi, Pilisborosjenői and Pilisszántó-Pilisvörösvári vízbázis pages):
+# the town does not have a separate local supply, so DMRV's majority statement applies.
+KARST_IN_REGIONAL = {"Budakalász", "Pilisborosjenő", "Pilisvörösvár"}
+
+# Settlements that have no base of their own but whose water comes from a base whose own name
+# lists them (the register files the base under the first settlement).  name -> base settlement
+BASE_NAME_LINK = {
+    "Bag": "Aszód",
+    "Iklad": "Aszód",
+    "Kerepes": "Kistarcsa",
+    "Vácszentlászló": "Valkó",
+}
 
 TYPE_EN = {
     "P": "parti szűrés / bank filtration",
@@ -41,18 +80,31 @@ TYPE_EN = {
 TYPE_CAT = {"P": "Bank filtration", "R": "Groundwater", "T": "Groundwater",
             "K": "Groundwater", "E": "Groundwater"}
 
+# Sites opened on 2026-12-10 (commune websites, crawled to ~40 pages each) that carry no
+# statement about where the water comes from: name -> (url, what was looked at).
+CHECKED_SITES = {
+    "Tárnok": ("https://tarnok.hu/", "the commune's website"),
+    "Nagykovácsi": ("https://nagykovacsi.hu/", "the commune's website (it tenders out the "
+                                              "operation of its water system)"),
+    "Páty": ("https://paty.hu/", "the commune's website"),
+    "Kartal": ("https://kartal.hu/", "the commune's website"),
+    "Zsámbék": ("https://zsambek.hu/", "the town's website"),
+    "Telki": ("https://telki.hu/", "the commune's website"),
+    "Ecser": ("https://ecser.hu/", "the commune's website"),
+    "Sóskút": ("https://soskut.hu/", "the commune's website (names ÉTV as the utility, no "
+                                     "source kind)"),
+    "Remeteszőlős": ("https://www.vizmuvek.hu/hu/tarsasagunk/tarsasagunk/szolgaltatasaink/"
+                     "szolgaltatasi-teruletunk",
+                     "Fővárosi Vízművek's service table, which marks drinking-water supply for "
+                     "Remeteszőlős as 'nem' (it only provides the non-sewered wastewater "
+                     "service there); ÉTV operates the village's water system"),
+}
+
+
 # Municipalities where both the utility's and the municipality's pages were opened and
-# nothing on the source kind was found.
+# nothing on the source kind was found.  (Fót and Veresegyház moved to the DMRV area rule:
+# their supplier's own settlement list and majority statement are now used.)
 CHECKED_NOTHING = {
-    "Fót": ("Fót is listed in DMRV's service area (üzletszabályzat, Annex 32) and DMRV's Göd "
-            "and Gödöllő base pages describe only protection zones, not the settlements "
-            "served; the town's own site gives the supplier and the water tariff, not the "
-            "origin.",
-            "https://www.dmrvzrt.hu/hu/vizbazis-vedelem", "DMRV Duna Menti Regionális Vízmű Zrt."),
-    "Veresegyház": ("Veresegyház is in DMRV's service area (üzletszabályzat, Annex 32); the "
-                    "town's news and its environmental report name DMRV and the Gödöllő-area "
-                    "supply system but give no source type.",
-                    "https://www.dmrvzrt.hu/hu/vizbazis-vedelem", "DMRV Duna Menti Regionális Vízmű Zrt."),
     "Törökbálint": ("ÉTV Kft. serves the town and publishes network data and the amount of "
                     "water produced and taken over, but not the kind of water; ÉTV's own "
                     "Érd bases are rétegvíz and it also buys bank-filtered water, so the "
@@ -96,20 +148,40 @@ def main():
         if (len(own) and name in DMRV_SERVED
                 and own["type"].iloc[0] not in ("P",) and own["type"].iloc[0] in TYPE_CAT):
             t = own["type"].iloc[0]
-            row.update(status="needs check", found_category="", confidence="",
-                       evidence=(f"Two sources of different kinds are documented for {name}. "
-                                 f"The VGT3 register lists its own operating base "
+            row.update(status="found", found_category="Bank filtration", confidence="low",
+                       evidence=(f"Two kinds are documented for {name}, both operated by DMRV "
+                                 f"Zrt.: the register lists the settlement's own operating base "
                                  f"'{own['Vízbázis név'].iloc[0]}' with water-type code {t} "
-                                 f"({TYPE_EN[t]}), {own['prod'].iloc[0]:,.0f} m3/day; DMRV's "
-                                 f"Pap-sziget page names {name} among the 16 settlements in "
-                                 f"which the bank-filtered right-bank regional network "
-                                 f"'részt vesz' (takes part). Neither source gives a share."),
-                       source_name=("VGT3 2-1/b + DMRV Pap-sziget base page"),
-                       source_url="https://www.dmrvzrt.hu/hu/pap-szigeti-vizbazis",
-                       year="2022/undated",
-                       notes=("Conflicting kinds: own karst base in the VGT3 register and "
-                              "bank-filtered regional water from DMRV; shares not published. "
-                              "VGT3 row: " + VGT3_URL))
+                                 f"({TYPE_EN[t]}), {own['prod'].iloc[0]:,.0f} m3/day, and DMRV's "
+                                 f"Pap-sziget page names {name} among the settlements supplied "
+                                 f"through the bank-filtered right-bank regional network "
+                                 f"('részt vesz'). DMRV states for its whole service area: "
+                                 f"'{DMRV_STATEMENT}' — {DMRV_STATEMENT_EN} — so the "
+                                 f"bank-filtered regional water is taken as the majority here."),
+                       source_name="DMRV Duna Menti Regionális Vízmű Zrt.",
+                       source_url=DMRV_PROT_URL, year="2026",
+                       notes=("utility-level: the town's own karst well is a small DMRV base and "
+                              "the rest of its water comes through the regional network; no "
+                              "per-settlement share is published, so the category rests on the "
+                              "operator's own majority statement, not on a measured split. "
+                              "Pap-sziget settlement list: " + DMRV_PAP_URL + " ; VGT3 row: "
+                              + VGT3_URL))
+        elif name == "Pilis":
+            row.update(
+                status="found", found_category="Groundwater", confidence="low",
+                evidence=("The VGT3 register lists one operating base at Pilis — "
+                          f"'{own['Vízbázis név'].iloc[0]}' — with protected production "
+                          f"{own['prod'].iloc[0]:,.0f} m3/day. Its type field reads "
+                          f"'{own['Vízbázis típuskódja'].iloc[0]}', which is only the capacity "
+                          "and vulnerability code (Q3 = 500-2,000 m3/day), so neither the "
+                          "vízadó típusa code nor a share is given; the base is named after a "
+                          "spring (forrás), and springs count as groundwater."),
+                source_name=("VGT3 (3rd river basin management plan), Annex 2-1/b "
+                             "groundwater drinking-water bases"),
+                source_url=VGT3_URL, year="2022",
+                notes=("Register row without a vízadó típusa code; category from the base's "
+                       "own name ('Gerje-Forrás', a spring) — a spring counts as groundwater. "
+                       "No other base is listed at the settlement."))
         elif len(own) and name not in mixed and own["type"].iloc[0] not in TYPE_CAT:
             row.update(status="needs check",
                        evidence=(f"The VGT3 register lists the operating base "
@@ -143,18 +215,47 @@ def main():
             d = op[op["Település"] == name]
             parts = "; ".join(f"{t['Vízbázis név']} ({t['type']}, {t['prod']:,.0f} m3/day)"
                               for _, t in d.iterrows())
-            row.update(found_category="", confidence="",
-                       status="needs check",
-                       evidence=(f"The VGT3 register lists bases of several water types for "
-                                 f"{name}: {parts}. The register gives protected production, "
-                                 f"not delivered volume, and the largest base here is a "
-                                 f"regional well field that also supplies Budapest, so no "
-                                 f"kind can be shown to supply more than 50% of the town."),
-                       source_name="VGT3 (3rd river basin management plan), Annex 2-1/b groundwater drinking-water bases",
-                       source_url=VGT3_URL, year="2022",
-                       notes=("Mixed intake types at the settlement; shares of delivered water "
-                              "not published. Needs the operator's own split (Fővárosi Vízművek "
-                              "/ local utility)."))
+            town = d[d["Vízbázis név"].astype(str).str.contains(
+                "települési|községi vm", case=False, na=False) & d["type"].isin(TYPE_CAT)]
+            others = d.drop(town.index)
+            other_txt = "; ".join(f"{t['Vízbázis név']} ({t['type']}, {t['prod']:,.0f} m3/day)"
+                                  for _, t in others.iterrows())
+            if len(town) == 1:
+                t = town["type"].iloc[0]
+                prod = town["prod"].iloc[0]
+                row.update(found_category=TYPE_CAT[t], confidence="low",
+                           status="found",
+                           evidence=(f"The VGT3 register lists two kinds of base at {name}: the "
+                                     f"settlement's own waterworks "
+                                     f"'{town['Vízbázis név'].iloc[0]}' with water-type code {t} "
+                                     f"({TYPE_EN[t]}), {prod:,.0f} m3/day, and the separate, much "
+                                     f"larger field(s) {other_txt} — a regional well field "
+                                     f"('Vmt.'/'vm.' = vízműtelep, vízmű), not the settlement "
+                                     f"waterworks."),
+                           source_name=("VGT3 (3rd river basin management plan), Annex 2-1/b "
+                                        "groundwater drinking-water bases"),
+                           source_url=VGT3_URL, year="2022",
+                           notes=(f"low confidence: the register gives protected production, not "
+                                  f"delivered volume. The category comes from the base the "
+                                  f"register files as the settlement's own waterworks "
+                                  f"({prod:,.0f} m3/day, in the range of the town's demand); the "
+                                  f"large bank-filtered field is a regional field on Csepel "
+                                  f"island that also supplies Budapest (Fővárosi Vízművek lists "
+                                  f"'Csepel-sziget' among its well fields). The operator's own "
+                                  f"split is not published."))
+            else:
+                row.update(found_category="", confidence="",
+                           status="needs check",
+                           evidence=(f"The VGT3 register lists bases of several water types for "
+                                     f"{name}: {parts}. The register gives protected production, "
+                                     f"not delivered volume, and the largest base here is a "
+                                     f"regional well field that also supplies Budapest, so no "
+                                     f"kind can be shown to supply more than 50% of the town."),
+                           source_name="VGT3 (3rd river basin management plan), Annex 2-1/b groundwater drinking-water bases",
+                           source_url=VGT3_URL, year="2022",
+                           notes=("Mixed intake types at the settlement; shares of delivered water "
+                                  "not published. Needs the operator's own split (Fővárosi Vízművek "
+                                  "/ local utility)."))
         elif name in FV_SERVED:
             row.update(
                 found_category="Bank filtration", confidence="low",
@@ -210,11 +311,77 @@ def main():
                 source_url=DMRV_PROT_URL, year="undated", status="found",
                 notes=("utility-level: DMRV's own majority statement applied to a settlement "
                        "it serves; no settlement-level data."))
+        elif name in BASE_NAME_LINK:
+            bs = BASE_NAME_LINK[name]
+            src = op[(op["Település"] == bs)
+                     & op["Vízbázis név"].astype(str).str.contains(name, regex=False)]
+            t = src["type"].iloc[0]
+            prod = src["prod"].iloc[0]
+            row.update(found_category=TYPE_CAT[t], confidence="low", status="found",
+                       evidence=(f"{name} has no base of its own in the VGT3 register, but the "
+                                 f"register lists one operating base at {bs} whose own name "
+                                 f"includes {name} — '{src['Vízbázis név'].iloc[0]}' — with "
+                                 f"water-type code {t} ({TYPE_EN[t]}) and protected production "
+                                 f"{prod:,.0f} m3/day. No other base names {name}."),
+                       source_name=("VGT3 (3rd river basin management plan), Annex 2-1/b "
+                                    "groundwater drinking-water bases"),
+                       source_url=VGT3_URL, year="2022",
+                       notes=(f"low confidence: the register files the base under {bs} and gives "
+                              f"no settlement-level delivery, but the base's own name lists "
+                              f"{name}. Category from the register's vízadó típusa code."))
+        elif name == "Visegrád":
+            row.update(
+                found_category="Bank filtration", confidence="low", status="found",
+                evidence=("The VGT3 register lists the town's own base 'Visegrád, DJRVR Visegrádi "
+                          "Vízbázis' with water-type code P (parti szűrés / bank filtration), "
+                          "615 m3/day, but with the status 'üzemen kívül'. DMRV's own page for "
+                          "that base describes three production wells beside the Danube — 'A "
+                          "vízbázison három termelőkút található … A vízmű - Duna vízállástól "
+                          "függően - 15 000 m3/nap víztermelésre képes' — and DMRV states for its "
+                          "whole service area that the larger part of its production is "
+                          f"bank-filtered ('{DMRV_STATEMENT}')."),
+                source_name="DMRV Duna Menti Regionális Vízmű Zrt.",
+                source_url="https://www.dmrvzrt.hu/hu/visegradi-vizbazis", year="2026",
+                notes=("The register (2022) and the operator's base page disagree on whether the "
+                       "Visegrádi Vízbázis is operating; both give bank filtration (type code P "
+                       "at a Danube bank well field). utility-level for the rest of the town's "
+                       "mix; no settlement share published. Statement page: " + DMRV_PROT_URL))
+        elif name in DMRV_AREA:
+            dead = b[(b["Település"] == name)
+                     & ~b["Vízbázis státusza"].astype(str).str.startswith("üzemelő", na=False)]
+            dead_txt = ""
+            if len(dead):
+                dead_txt = (" The register lists the settlement's own base(s) as "
+                            + ", ".join(f"'{r['Vízbázis név']}' ({r['Vízbázis státusza']}, "
+                                        f"type {r['Vízbázis típuskódja']})"
+                                        for _, r in dead.iterrows())
+                            + ", i.e. the register does not count it as operating, so the settlement is "
+                            "supplied from DMRV's regional network.")
+            row.update(
+                found_category="Bank filtration", confidence="low", status="found",
+                evidence=(f"DMRV Zrt. lists {name} in the drinking-water service area of its "
+                          f"üzletszabályzat v23, Annex 32 ('Víziközmű-fejlesztési hozzájárulás "
+                          f"— Ivóvízellátás'), and states for that whole area: "
+                          f"'{DMRV_STATEMENT}' ({DMRV_STATEMENT_EN})." + dead_txt),
+                source_name="DMRV Duna Menti Regionális Vízmű Zrt.",
+                source_url=DMRV_PROT_URL, year="2026",
+                notes=("utility-level: DMRV's own majority statement applied to a settlement its "
+                       "service area covers; no settlement-level share published. Service-area "
+                       "list: " + DMRV_USZ_URL))
         elif name in CHECKED_NOTHING:
             note, url, sname = CHECKED_NOTHING[name]
             row.update(source_name=sname, source_url=url, year="undated",
                        evidence=("No statement of the water's origin was found for "
                                  f"{name}. " + note),
+                       notes="checked, nothing usable")
+        elif name in CHECKED_SITES:
+            url, what = CHECKED_SITES[name]
+            row.update(source_name="commune website / utility page",
+                       source_url=url, year="2026",
+                       evidence=(f"No statement of the water's origin was found for {name}: "
+                                 f"{what} was opened on 2026-12-10 and says nothing about the "
+                                 f"source kind (no vízbázis, rétegvíz, karszt or parti szűrés "
+                                 f"reference)."),
                        notes="checked, nothing usable")
         else:
             row["notes"] = "not searched (time box)"
