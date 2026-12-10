@@ -9,7 +9,7 @@ Commune de Cheseaux-Noréaz — Information qualité de l'eau potable 2025,,not 
 SIDERE — Service intercommunal de distribution d'eau potable de Rolle et environs,,not checked,,,2026-12-10,terms not reviewed yet; add the licence/terms page when this source is checked
 "SIGE — Service intercommunal de gestion, Vevey: Information sur la qualité de l'eau distribuée en 2025",,not checked,,,2026-12-10,terms not reviewed yet; add the licence/terms page when this source is checked
 Services industriels de Lutry — Eau potable,,not checked,,,2026-12-10,terms not reviewed yet; add the licence/terms page when this source is checked
-Services industriels de Nyon (SI Nyon) / SAPAN,https://www.sinyon.ch/mentions-legales/,not allowed,,"Toute reproduction, adaptation, modification, traduction, transformation, diffusion, représentation, intégration dans un autre site, exploitation commerciale ou non, et/ou réutilisation de quelque manière que ce soit de tout ou partie du contenu du Site, y compris les applications informatiques, sans l'accord préalable et écrit des SI Nyon, sont strictement interdites.",2026-12-10,"used for Céligny (CH-GE) only: the 2025 volumes per origin are facts quoted from the page, the prose is not reusable"
+Services industriels de Nyon (SI Nyon) / SAPAN,,not checked,,,2026-12-10,terms not reviewed yet; add the licence/terms page when this source is checked
 Ville d'Orbe — Bulletin d'information sur la qualité de l'eau 2024,,not checked,,,2026-12-10,terms not reviewed yet; add the licence/terms page when this source is checked
 Ville de Gland — Eau potable; fiche qualité de l'eau 2025,,not checked,,,2026-12-10,terms not reviewed yet; add the licence/terms page when this source is checked
 "Ville de Lausanne / Services industriels (SiL, eauservice) — Qualité de l'eau chez vous",,not checked,,,2026-12-10,terms not reviewed yet; add the licence/terms page when this source is checked
@@ -47,7 +47,7 @@ WAGROM Wasserversorgung — geförderte Wassermenge,,not checked,,,2026-12-10,te
 Wasserverbund Kiesental (WAKI),,not checked,,,2026-12-10,terms not reviewed yet
 Wasserverbund Kiesental (WAKI) — Wasserproduktion / Geschichte,,not checked,,,2026-12-10,terms not reviewed yet
 Wasserverbund Region Bern AG (WVRB) — Versorgungsgebiet,,not checked,,,2026-12-10,terms not reviewed yet
-trinkwasser.ch (SVGW) — supply-area page,,not checked,,,2026-12-10,terms not reviewed yet
+trinkwasser.ch (SVGW) — supply-area page,https://trinkwasser.ch/impressum,not allowed,,"Where not otherwise noted in the legend, the copyright in the published images lies with the SVGW or was licensed for publication on this website. All further rights are reserved. [Urheberrechte … Alle weiteren Rechte bleiben vorbehalten.]",2026-12-10,"Impressum; the same platform runs eaupotable.ch, whose zone pages carry the Fribourg readings used in CH_FR.csv"
 trinkwasser.ch (SVGW) — supply-area page of Aarberg,,not checked,,,2026-12-10,terms not reviewed yet
 trinkwasser.ch (SVGW) — supply-area page of Aeschi-Spiez,,not checked,,,2026-12-10,terms not reviewed yet
 trinkwasser.ch (SVGW) — supply-area page of Arch,,not checked,,,2026-12-10,terms not reviewed yet
@@ -281,3 +281,9 @@ Comune di Coldrerio — Servizio Acqua Potabile,https://www.coldrerio.ch/Servizi
 Locarnese Ente Acqua (LEA) — Comprensorio servito,https://lea-ti.ch/it/informazioni/comprensorio-servito/,not allowed,,© LEA. Tutti i diritti riservati.,2026-12-10,footer of the page with the comprensorio table
 trinkwasser.ch (SVGW) — Ticino supply-area pages,https://trinkwasser.ch/de/karte,not checked,,,2026-12-10,already in the dataset via data/places_ch_communes.csv; reuse terms not reviewed in this pass
 Comune di Bioggio — Servizio approvvigionamento idrico,https://www.bioggio.ch/Servizio-approvvigionamento-idrico?vis=2,not stated,,,2026-12-10,no terms page or copyright line found on the page
+IB-Murten (Industrielle Betriebe Murten) — Trinkwasserinformation 2025,https://www.ibmurten.ch/impressum,not allowed,,The structure and content of this website are protected by copyright; all rights are reserved. [Aufbau und Struktur dieser Website sind urheberrechtlich geschützt; alle Rechte sind vorbehalten.],2026-12-10,Impressum
+IB-Murten (Industrielle Betriebe Murten) — Wasser,https://www.ibmurten.ch/impressum,not allowed,,The structure and content of this website are protected by copyright; all rights are reserved. [Aufbau und Struktur dieser Website sind urheberrechtlich geschützt; alle Rechte sind vorbehalten.],2026-12-10,Impressum
+Association des eaux Broye-Vully (ABV) — information annuelle sur la qualité de l'eau 2025,https://a-b-v.ch/contact,not allowed,,© 2023 Association intercommunale pour l'alimentation en eau des communes vaudoises et fribourgeoises de la Broye et du Vully (ABV).,2026-12-10,footer copyright notice; no licence or terms page found (mentions-legales and impressum both 404)
+Commune de Mont-Vully — Information sur l'eau 2025,,not stated,,,2026-12-10,no mentions légales or impressum page found at the usual paths; the water page carries no licence statement
+"Commune de Marly — Qualité de l'eau potable, bilan 2025",,not stated,,,2026-12-10,no mentions légales or impressum page found at the usual paths; the PDF carries no licence statement
+Commune de Gibloux — Information annuelle sur la qualité de l'eau,,not stated,,,2026-12-10,no mentions légales or impressum page found at the usual paths; the PDF carries no licence statement
