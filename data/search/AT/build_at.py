@@ -890,6 +890,200 @@ add("Leobendorf", "Groundwater", "low",
             "wells in the Hofau; no municipality-specific share published.")
 
 
+# ---------------------------------------------------------------------------
+# 4. Fourth pass, 2026-12-10: EVN Wasser district lists, the Salzburg and
+#    Carinthian regional suppliers, and a few large towns' own waterworks
+# ---------------------------------------------------------------------------
+# EVN Wasser's district lists (NÖN / MeinBezirk, July 2025) name each
+# municipality as directly, indirectly (to the municipal boundary) or partly
+# supplied, and state that the water comes "vorwiegend" from named well fields.
+# A well field is groundwater. Rows are utility-level and marked low.
+
+EVN_HOLL_URL = ("https://www.noen.at/hollabrunn/evn-wasser-sicher-versorgt-so-kommt-das-"
+                "trinkwasser-in-den-bezirk-hollabrunn-a376858")
+EVN_HOLL_EV = ("EVN Wasser: \"Im Bezirk Hollabrunn versorgt EVN Wasser rund 46.300 Einwohner "
+               "mit Trinkwasser. Dieses stammt vorwiegend aus den Brunnenfeldern Mollersdorf, "
+               "Palt, Grunddorf-Donaudorf und Zwentendorf an der Zaya.\" The district list names "
+               "the municipality as directly, indirectly (to the municipal boundary) or partly "
+               "supplied.")
+for nm, deg in [
+        ("Göllersdorf", "directly supplied to the household"),
+        ("Hadres", "directly supplied to the household"),
+        ("Haugsdorf", "directly supplied to the household"),
+        ("Retzbach", "directly supplied to the household"),
+        ("Seefeld-Kadolz", "directly supplied to the household"),
+        ("Alberndorf im Pulkautal", "indirectly supplied to the municipal boundary"),
+        ("Grabern", "indirectly supplied to the municipal boundary"),
+        ("Guntersdorf", "indirectly supplied to the municipal boundary"),
+        ("Heldenberg", "indirectly supplied to the municipal boundary"),
+        ("Hohenwarth-Mühlbach a.M.", "indirectly supplied to the municipal boundary"),
+        ("Mailberg", "indirectly supplied to the municipal boundary"),
+        ("Nappersdorf-Kammersdorf", "indirectly supplied to the municipal boundary"),
+        ("Pernersdorf", "indirectly supplied to the municipal boundary"),
+        ("Pulkau", "indirectly supplied to the municipal boundary"),
+        ("Ravelsbach", "indirectly supplied to the municipal boundary"),
+        ("Sitzendorf an der Schmida", "indirectly supplied to the municipal boundary"),
+        ("Wullersdorf", "indirectly supplied to the municipal boundary"),
+        ("Zellerndorf", "indirectly supplied to the municipal boundary"),
+        ("Ziersdorf", "indirectly supplied to the municipal boundary"),
+        ("Maissau", "partly supplied"),
+        ("Retz", "partly supplied"),
+        ("Schrattenthal", "partly supplied")]:
+    add(nm, "Groundwater", "low", EVN_HOLL_EV,
+        "EVN Wasser (NÖN district list)", EVN_HOLL_URL, "2025",
+        "utility-level: EVN Wasser supplies the municipality from its well fields (%s); "
+        "no municipality-specific share published." % deg)
+
+EVN_MOED_URL = ("https://www.noen.at/moedling/lebensnotwendig-viele-raedchen-sichern-"
+                "trinkwasser-im-bezirk-moedling-a384968")
+EVN_MOED_EV = ("EVN Wasser: \"Im Bezirk Mödling versorgt EVN Wasser rund 65.700 Einwohnerinnen "
+               "und Einwohner mit Trinkwasser; das stammt vorwiegend aus dem Brunnenfeld "
+               "Wienerherberg.\" Gießhübl is supplied to the household; Achau, Biedermannsdorf, "
+               "Maria Enzersdorf and Wiener Neudorf are listed as indirectly supplied, to the "
+               "municipal boundary.")
+add("Gießhübl", "Groundwater", "low", EVN_MOED_EV,
+    "EVN Wasser (NÖN district list)", EVN_MOED_URL, "2025",
+    "utility-level: EVN Wasser supplies the municipality directly from the Wienerherberg "
+    "well field; no municipality-specific share published.")
+for nm in ["Achau", "Biedermannsdorf", "Maria Enzersdorf", "Wiener Neudorf"]:
+    add(nm, "Groundwater", "low", EVN_MOED_EV,
+        "EVN Wasser (NÖN district list)", EVN_MOED_URL, "2025",
+        "utility-level: EVN Wasser supplies the municipality indirectly, to the municipal "
+        "boundary, from the Wienerherberg well field; no municipality-specific share published.")
+
+EVN_HORN_URL = ("https://www.meinbezirk.at/horn/c-lokales/so-sieht-die-"
+                "trinkwasserversorgung-im-bezirk-horn-aus_a7473778")
+EVN_HORN_EV = ("EVN Wasser: \"Im Bezirk Horn versorgt EVN Wasser rund 10.800 Einwohnerinnen und "
+               "Einwohner mit Trinkwasser. Das Trinkwasser stammt vorwiegend aus den "
+               "Brunnenfeldern Mollersdorf, Palt und Grunddorf-Donaudorf.\" The district list "
+               "names the municipality as directly, indirectly (to the municipal boundary) or "
+               "partly supplied.")
+for nm, deg in [
+        ("Langau", "directly supplied to the household"),
+        ("Drosendorf-Zissersdorf", "indirectly supplied to the municipal boundary, and partly supplied"),
+        ("Eggenburg", "indirectly supplied to the municipal boundary, and partly supplied"),
+        ("Röschitz", "indirectly supplied to the municipal boundary"),
+        ("Sigmundsherberg", "indirectly supplied to the municipal boundary"),
+        ("Straning-Grafenberg", "indirectly supplied to the municipal boundary, and partly supplied"),
+        ("Weitersfeld", "indirectly supplied to the municipal boundary"),
+        ("Geras", "partly supplied"),
+        ("Meiseldorf", "partly supplied")]:
+    add(nm, "Groundwater", "low", EVN_HORN_EV,
+        "EVN Wasser (MeinBezirk district list)", EVN_HORN_URL, "2025",
+        "utility-level: EVN Wasser supplies the municipality from its well fields (%s); "
+        "no municipality-specific share published." % deg)
+
+EVN_ZWETTL_URL = ("https://www.meinbezirk.at/zwettl/c-wirtschaft/wasserversorgung-im-bezirk-"
+                  "zwettl_a7482013")
+EVN_ZWETTL_EV = ("EVN Wasser: \"Im Bezirk Zwettl versorgt EVN Wasser rund 15.300 Einwohnerinnen "
+                 "und Einwohner mit Trinkwasser. Das Trinkwasser stammt vorwiegend aus dem "
+                 "Brunnenfeld Unterlembach.\" The district list names the municipality as "
+                 "indirectly supplied, to the municipal boundary.")
+for nm in ["Echsenbach", "Göpfritz an der Wild", "Schwarzenau", "Schweiggers"]:
+    add(nm, "Groundwater", "low", EVN_ZWETTL_EV,
+        "EVN Wasser (MeinBezirk district list)", EVN_ZWETTL_URL, "2025",
+        "utility-level: EVN Wasser supplies the municipality indirectly, to the municipal "
+        "boundary, from the Unterlembach well field; no municipality-specific share published.")
+add("Zwettl-Niederösterreich", "Groundwater", "low", EVN_ZWETTL_EV,
+    "EVN Wasser (MeinBezirk district list)", EVN_ZWETTL_URL, "2025",
+    "utility-level: EVN Wasser supplies the municipality indirectly, to the municipal "
+    "boundary; the list names Zwettl (Rieggers) as directly supplied to the household and "
+    "Zwettl (Friedersbach) as supplied on demand. No municipality-specific share published.")
+
+# Wasserverband Salzburger Becken: Land Salzburg's public water register lists the
+# member municipalities and the water right behind the "Wasserschiene": the Taugl
+# vertical filter well (groundwater). The register's "liefert Wasser an" list also
+# names plants of municipalities that receive Taugl water.
+WSB_URL = ("https://service.salzburg.gv.at/wisonline/wbo_wb_auszug.aspx?ANL_ID=A3581875")
+WSB_MEMBER_EV = ("Land Salzburg Wasserbuch, Wasserverband Salzburger Becken: \"Brunnen Taugl "
+                 "... Typ: Brunnen - Vertikalfilterbrunnen ... Teil von: TWA WV Salzburger "
+                 "Becken\"; the plant's member list names the municipality, and the water right "
+                 "is the Taugl well. The Wasserbuch describes the scheme as the Taugl "
+                 "groundwater works and water main.")
+for nm in ["Anthering", "Bergheim", "Bürmoos", "Elsbethen", "Seeham", "Sankt Koloman",
+           "Obertrum am See"]:
+    add(nm, "Groundwater", "medium", WSB_MEMBER_EV,
+        "Land Salzburg Wasserbuch (Wasserverband Salzburger Becken)", WSB_URL, "2026",
+        "utility-level: member municipality of the Wasserverband Salzburger Becken; water "
+        "from the Taugl vertical filter well (groundwater). No municipality-specific share "
+        "published.")
+WSB_DELIVER_EV = ("Land Salzburg Wasserbuch, Wasserverband Salzburger Becken: the plant's "
+                  "\"liefert Wasser an\" list names the municipality's water supply plant; "
+                  "the scheme's water right is \"Brunnen Taugl ... Typ: Brunnen - "
+                  "Vertikalfilterbrunnen\", the Taugl groundwater works and water main.")
+for nm in ["Anif", "Oberalm", "Puch bei Hallein", "Grödig"]:
+    add(nm, "Groundwater", "low", WSB_DELIVER_EV,
+        "Land Salzburg Wasserbuch (Wasserverband Salzburger Becken)", WSB_URL, "2026",
+        "utility-level: the municipality's plant receives water from the Wasserverband "
+        "Salzburger Becken (Taugl well, groundwater); it may also have own sources. No "
+        "municipality-specific share published.")
+
+# Zentral-Wasserversorgung Hochschwab Süd GmbH (ZWHS): two vertical filter wells in
+# the Thörl/St. Ilgen gravel body; the company's supply-area list in the Steirischer
+# Wasserversorgungsverband register names the shareholder municipalities.
+ZWHS_URL = "https://www.zwhs.at/trinkwasserversorgung/versorgungsanlage/"
+ZWHS_LIST = ("https://www.stwv.at/verband/mitglieder/mitglieder-detail/"
+             "52-zentral-wasserversorgung-hochschwab-sued-gmbh-bm")
+ZWHS_EV = ("Zentral-Wasserversorgung Hochschwab Süd: \"Die Wassergewinnung erfolgt mittels "
+           "zweier Vertikalfilterbrunnen\"; the wells stand in the Thörl/St. Ilgen gravel "
+           "body, \"ein riesiger Grundwasserkörper\". The company's supply-area list names the "
+           "municipality as a shareholder supplied through the ZWHS transport main.")
+for nm in ["Frohnleiten", "Pernegg an der Mur", "Tragöß-Sankt Katharein", "Thörl", "Turnau"]:
+    add(nm, "Groundwater", "low", ZWHS_EV,
+        "Zentral-Wasserversorgung Hochschwab Süd GmbH", ZWHS_URL, "undated",
+        "utility-level: shareholder municipality supplied through the ZWHS main; groundwater "
+        "from the Thörl/St. Ilgen vertical filter wells. Supply-area list: %s" % ZWHS_LIST)
+
+# Large towns with their own waterworks statement.
+add("St. Veit an der Glan", "Groundwater", "high",
+    "Stadtgemeinde St. Veit an der Glan, Wasserwerk, plants of the municipal supply: "
+    "\"4 Übergabeschächte aus der Wasserschiene Klagenfurt - St. Veit; 2 Pumpwerke der GWVA "
+    "St. Veit an der Glan (Tiefbrunnen); 1 Pumpwerk der GWVA Karnberg (Bohrbrunnen)\" - deep "
+    "wells and a borehole plus water from the Klagenfurt-St. Veit main.",
+    "Stadtgemeinde St. Veit an der Glan, Wasserwerk",
+    "https://stveit.com/unser-rathaus/stadtverwaltung/wasserwerk", "undated",
+    "Own deep wells (Tiefbrunnen) and a borehole (Bohrbrunnen); the rest comes from the "
+    "Klagenfurt-St. Veit water main. All sources are groundwater.")
+
+add("Lienz", "Groundwater", "high",
+    "Waterworks anniversary publication of the Stadt Lienz: \"Über 70 Quellen, ein neuer "
+    "Tiefbrunnen\"; the water is caught in three spring areas (Bannberg, Schlossberg, "
+    "Quellen Thurn) and supplemented by the Lienz Süd deep well.",
+    "Stadtwerke Lienz / Stadtgemeinde Lienz",
+    "https://lienz.gv.at/images/pdf/Wasserwerk_Lienz_Festschrift.pdf", "2007",
+    "Springs count as groundwater; a deep well supplements them.")
+
+add("Grafenegg", "Groundwater", "low",
+    "Wasserverband Wagram: \"Der Wasserverband Wagram besteht aus den drei Mitgliedsgemeinden "
+    "Fels am Wagram, Grafenwörth und Grafenegg. Die Sitzgemeinde ist die Marktgemeinde Fels "
+    "am Wagram. Der Wasserverband Wagram betreut ... das Transportleitungsnetz vom "
+    "Brunnenfeld Grunddorf/Donaudorf bis jeweils zu den einzelnen Wohnorten in den drei "
+    "Mitgliedsgemeinden.\"",
+    "Wasserverband Wagram",
+    "https://fels-wagram.at/gemeinde/aktuelles/Informationen/68ec8c2db2dd5df91d8fb4ac",
+    "2025", "utility-level: member municipality supplied from the Grunddorf/Donaudorf well "
+            "field; no municipality-specific share published.")
+
+add("Altach", "Groundwater", "medium",
+    "Gemeinde Altach: \"Die gesamte Versorgung der Gemeinde Altach erfolgt über den "
+    "Trinkwasserverband Rheintal.\" The association's water is caught at the Rhine dam in "
+    "Mäder (\"Quellfassung und Aufbereitung des Trinkwasserverbandes Rheintal befindet sich "
+    "am Rheindamm in Mäder\"); Mäder's page names the three groundwater wells.",
+    "Gemeinde Altach / Trinkwasserverband Rheintal",
+    "https://altach.at/leben-in-altach/altach-entdecken/altach-damals-und-heute/"
+    "58-trinkwasserverband-rheintal/", "2022",
+    "Whole municipality supplied by the association; its water comes from the Rhine foreland "
+    "wells at Mäder (groundwater).")
+
+add("Mäder", "Groundwater", "high",
+    "Gemeinde Mäder: \"Die Gemeinde Mäder bezieht das gesamte Trinkwasser vom "
+    "Trinkwasserverband.\" The association's water is taken in the Rhine foreland in Mäder; "
+    "samples are taken \"in den drei Grundwasserbrunnen\".",
+    "Gemeinde Mäder / Trinkwasserverband Rheintal",
+    "https://maeder.at/standort/netzwerke-kooperationen/trinkwasserverband-rheintal/",
+    "2022", "Whole municipality supplied by the association's three groundwater wells.")
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
