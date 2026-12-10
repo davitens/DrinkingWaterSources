@@ -26,37 +26,40 @@ Romanian LAU_ID values are SIRUTA-based; their leading digits do not encode the 
 
 ## Counts
 
-Fourth pass (2026-12-11, follow-up branch `search/ro-ro21d`): the 335 `found` rows of the third pass are
-unchanged; 39 of the 196 empty rows were filled and 7 became `needs check`. The file now has 374 `found`.
+Fifth pass (2026-12-11, follow-up branch `search/ro-ro21f`): the 374 `found` rows of the fourth pass are
+unchanged. **28 Suceava communes** were typed from the county water master plan (26 `found`, 1 upgraded from
+`needs check`, 1 left `needs check`) and **26 Suceava + 2 Neamț** communes got a documented negative from the
+same two plans. The file now has 402 `found`.
 
 | Status | Rows |
 |---|---|
-| found | 374 |
-| needs check | 28 |
-| no source found | 150 (all `not searched (time box)`) |
+| found | 402 |
+| needs check | 29 |
+| no source found | 121 (26 of them Suceava communes with a documented negative in their `notes`; the rest still say `not searched (time box)`) |
 
-Sourced population: **83%** of the file's population (3,292,676 of 3,987,727). Passes 1 → 2 → 3 → 4:
-56% → 73% → 79% → 83%.
+Sourced population: **85.5%** of the file's population (3,408,860 of 3,987,727). Passes 1 → 2 → 3 → 4 → 5:
+56% → 73% → 79% → 83% → 85.5%. The 29 `needs check` rows hold 4.2% of the population (168,779) and the
+121 `no source found` rows 10.3% (410,088).
 
 | Category | Rows |
 |---|---|
-| Groundwater | 284 |
-| Surface water | 90 |
-| Mixed | 0 |
+| Groundwater | 308 |
+| Surface water | 92 |
+| Mixed | 2 |
 
 | Confidence | Rows |
 |---|---|
-| medium | 272 |
-| low | 102 |
+| medium | 286 |
+| low | 116 |
 
-| County | found (pass 1 → 2 → 3 → 4) | needs check | no source found |
+| County | found (pass 1 → 2 → 3 → 4 → 5) | needs check | no source found |
 |---|---|---|---|
-| Bacău | 48 → 55 → 63 → 86 | 4 | 3 |
-| Botoșani | 5 → 68 → 71 → 75 | 3 | 0 |
-| Iași | 39 → 58 → 60 → 60 | 15 | 23 |
-| Neamț | 17 → 29 → 49 → 50 | 3 | 30 |
-| Suceava | 18 → 46 → 55 → 59 | 2 | 53 |
-| Vaslui | 5 → 30 → 37 → 44 | 1 | 41 |
+| Bacău | 48 → 55 → 63 → 86 → 86 | 4 | 3 |
+| Botoșani | 5 → 68 → 71 → 75 → 75 | 3 | 0 |
+| Iași | 39 → 58 → 60 → 60 → 60 | 15 | 23 |
+| Neamț | 17 → 29 → 49 → 50 → 52 | 4 | 27 |
+| Suceava | 18 → 46 → 55 → 59 → 85 | 2 | 27 |
+| Vaslui | 5 → 30 → 37 → 44 → 44 | 1 | 41 |
 
 ## Datasets and documents used
 
@@ -94,6 +97,10 @@ each supply zone) and the regional operators' own source lists:
 | Studiu de fezabilitate, Vaslui regional project, annex 10, tables 1–16 (fourth pass) | supply zone (ZAA) | The same tables read zone by zone for the 25 ZAAs of the Vaslui, Huși, Bârlad and Negrești systems; 7 zones still empty in the file record „captare subterana: n foraje” or „dren si 1 foraj” | https://anmap.gov.ro/documents/29689/71289772/AQUAVAS%20SA%20-%20Anexa%2010_Descrierea%20detaliata%20a%20proiectului.pdf |
 | Compania Județeană APA SERV S.A. (Neamț), „Sistemele publice de alimentare cu apă și de canalizare”, §II.1.1 (fourth pass) | system → commune | „Captarea Ruginoasa (sistem local-captare proprie) – are în componență 3 puțuri forate … de unde sunt alimentaţi consumatorii din localitățile Ruginoasa şi Bozieni” | https://www.apaserv.eu/sistemele-publice-de-alimentare-cu-apa-si-de-canalizare/ |
 | Studiu de specialitate ACET Suceava, update 2025, §2.2.17–2.2.49 (fourth pass) | commune | The commune sheets the earlier passes did not read: Adâncata (not connected; future supply from Suceava), Crucea (uranium-company system, no intake named), Drăgoiești (no system), Gălănești (1987 system, non-potable; new 4-well capture), Marginea (no system; 11-borehole project), Râșca (no system; planned phreatic well field), Sucevița (system under execution, horizontal drain) | https://campulungmoldovenesc.ro/files/infoPHCL/Anexa_2025-11-17-091156_qvts.pdf |
+| **Consiliul Județean Suceava, Actualizare Master Plan județul Suceava, cap. 2 „Analiza situației existente", vol. II (fifth pass)** | UAT → intake | 635 pages, §2.10.1.3–2.10.1.116, one water-system sheet per UAT of the county. Gives the capture of the commune ("Apa bruta este captata din Campul de puturi Dumbraveni … (sursa subterana)"; "dren si 3 puturi forate situate in lunca raului Suceava"; "Sursa de apa o constituie captarea a 4 izvoare de coasta"; "2 puturi de mica adancime … in zona raului Suceava"), the borehole counts and capacities, the systems whose wells were not yet drilled, and — for 26 communes — the sentence that the commune had no centralised system at all. Typed 26 Suceava communes and made 26 documented negatives from it | http://www.cjsuceava.ro/documente-nou/MP%20Jud.%20Suceava/Parte%20scrisa/Capitolul%202/Capitolul%202-Analiza%20situatiei%20existente.pdf |
+| Master Plan județul Neamț, cap. 2, per-commune „Surse de apa" sheets §2.10.N.1.1 (fifth pass) | commune | Read for the 33 communes still empty: only Bârgăuani names an intake („un put de adancime, in localitaea Breaza … 165 m si un debit de 4,1 l/s"), Ghindăoani is fed from Bălătești (the Târgu Neamț system) and Doljești from the Iași Timișești front; the other 30 sheets are works recommendations, and Negrești says „Nu exista date" | https://www.adiaquaneamt.ro/wp-content/uploads/2014/07/REV.-Cap-2-Analiza-situatiei-existente.pdf |
+| APAVITAL S.A. sources booklet, „Surse de apă" page (fifth pass) | intake → capacity | „Priza Moldova Timișești - asigură un debit de 2.400 litri/secundă și deservește municipiul Iași”, Dren Vechi 185–300 l/s, Dren Nou 450–1,200 l/s, Zvorănești 260 l/s, Verșeni 130 l/s, Moțca 180 l/s, Cristești 10 l/s, plus the served communes of every intake (Prut Țuțora 5,000 l/s, Lac Chirița 1,150 l/s, Hălceni 30 l/s, Tansa 30 l/s, Pârcovaci 30 l/s, Tungujei 30 l/s). Gives the Moldova intake's capacity but not the split with the drains, so the 16 Iași/Doljești blends stay `needs check` | https://www.apavital.ro/uploads/pages/438089/BROSURA%20APAVITAL.pdf |
+| Direcția de Sănătate Publică Iași, water-safety-plan summaries (fifth pass) | supply zone | 20 four-page summaries with each zone's intake and its type (Tătăruși: 8 boreholes 180–230 m in the Volhynian aquifer; Mircești: two boreholes in the Siret meadow; Timișești: the two drains + Zvorănești and Miroslovești wells + the Moldova intake). They describe only the published zones, all already typed; the Ruginoasa and Miroslovești-Ciohorăni links are 404 | https://dspiasi.ro/informatii-utile/apa-potabila/ |
 
 Checked and not usable: data.gov.ro *Captări de apă destinate potabilizării* (a polygon layer of drinking-water
 protection areas with no volumes and no served locality — a proxy, not supply); INS TEMPO (county volumes by
@@ -111,7 +118,9 @@ source, no commune); the national synthesis of the 2024 county reports (insp.gov
   stated percentages.
 - Suceava: the 2021 urban strategy calls the Berchișești well field the main source with Mihoveni as second;
   the 2023 study of the same system says the Mihoveni surface intake is in conservation.
-- No `Mixed` rows were written: no document gave a 50/50 split.
+- No `Mixed` rows came from a stated 50/50 split in the first four passes. The two `Mixed` rows added in the
+  fifth pass (Ostra, Ilișești) rest on two captures of comparable capacity and on the operator's own word „mixt";
+  both are `confidence=low` and say so in `notes`.
 - Counts by utility (not usable as rows, for information): Bacău county's central plants 80% surface / 20%
   groundwater; Suceava county's capture 70% groundwater / 30% surface (master plan, 2012 data).
 - Second pass: the county reports are read as supply evidence only where they name the commune (a ZAP's
@@ -156,48 +165,79 @@ source, no commune); the national synthesis of the 2024 county reports (insp.gov
   capacity with operating flows. The 2025 county report repeats the same „amestec” wording.
 - Third pass: `dspneamt.ro` and `dspvaslui.ro` no longer resolve at all (directly and through r.jina.ai), so the
   two missing county reports cannot be recovered from the live web under those names.
+- Fifth pass: the Suceava county master plan is the source of the 26 new Suceava rows. Its inventory year is 2012
+  (PDF of May 2022), so it states what was in service then; the sheets distinguish an operating system ("sistemul
+  a fost pus in functiune in anul 2011/2012/2013") from a project whose capture is designed but not built ("Puturile
+  nu sunt executate", "lucrarile nu sunt finalizate din lipsa de fonduri"). Rows built on a project's capture are
+  `confidence=low` and their `notes` say "Not a per-commune operating intake"; rows built on a system in service
+  are `confidence=medium`.
+- Fifth pass: five Suceava rows follow the plan's own wording where it conflicts with the project's category rules:
+  Iacobeni's three hillside spring captures are called „surse de suprafață" in the plan but are springs, so the row
+  is `Groundwater` and the `notes` quote both; Stulpicani's well lies under the direct influence of a stream but the
+  plan calls the abstracted water groundwater, so it stays `Groundwater`, not `Bank filtration`.
+- Fifth pass: Ostra is `Mixed` because the plan gives a 13.9 l/s stream intake and a 15 l/s well field whose current
+  maximum daily flow is also 13.9 l/s; no volume share is published, so neither kind is above 50%. Ilișești is
+  `Mixed` because the operator calls the capture „mixt (subteran si de suprafata)" on the Ilișasca.
+- Fifth pass: Bălăceana is the one Suceava commune without a system whose water source the plan states („Pentru
+  moment, apa este furnizata din fantani individuale"), so it is `Groundwater` on a direct statement, not on the
+  two-step reading used elsewhere.
+- Fifth pass: the 26 Suceava `no source found` rows carry the plan's own sentence that the commune had no
+  centralised system (e.g. „Nici una din localitatile comunei nu este in prezent conectata la un sistem de
+  alimentare cu apa existent") in `evidence`, and their `notes` say "documented negative". Several of those
+  communes have almost certainly been connected since 2012 (PNDL/Anghel Saligny); the 2025 AJAC strategy does not
+  cover them, so this file cannot see it.
+- Fifth pass: the Neamț plan's per-commune „Surse de apa" sheets were read for all 33 communes still empty; only
+  Bârgăuani (a 165 m well at Breaza), Ghindăoani (fed from Bălătești, i.e. the Târgu Neamț Lunca/Preutești wells —
+  utility-level) and Doljești (the Iași Timișești front, so the same unresolved blend) gave anything.
+- Fifth pass: the Moldova intake's capacity (2,400 l/s) was found in the Apavital booklet, but it is a design
+  capacity and not the split with the Timișești drains (635–1,500 l/s), so the 15 Iași blends and Doljești stay
+  `needs check`; their `notes` now record both figures.
 
 ## What was not searched
 
-150 municipalities, all marked `no source found` / `not searched (time box)`: Suceava 53, Vaslui 41, Neamț 30,
-Iași 23, Bacău 3. The 28 `needs check` rows are described above. The 15 Iași blends are still the largest
-unresolved population (about 130,000 people).
+121 municipalities are `no source found`: Vaslui 41, Neamț 27, Suceava 27, Iași 23, Bacău 3. Twenty-six of the
+Suceava ones and three of the Neamț ones are documented negatives (their `notes` quote the sentence that finds no
+system or no intake); the rest still say `not searched (time box)`. The 29 `needs check` rows (168,779 people) are
+described above; the 15 Iași blends are still the largest unresolved population (about 133,000 people).
 
 Fourth pass: Bacău, Botoșani, Vaslui and Neamț were finished as far as their own documents go, and seven Suceava
-communes were read in the 2025 ACET study.
+communes were read in the 2025 ACET study. Fifth pass: Suceava was finished as far as its own documents go — the
+county master plan is now read for all 114 UATs, so the 27 Suceava rows left are communes the plan itself records
+without a system.
 
 Where the next pass should look:
 
-- **Suceava (53):** the county master plan (`cjsuceava.ro`, cap. 2) has one system sheet per UAT and would type
-  the whole county; it is behind a JavaScript WAF challenge (HTTP 403 to every non-browser client, no Wayback
-  capture) — this is the single largest remaining win. The 2025 ACET study covers 53 UATs only.
-  Dumbrăveni, Zvoriștea, Straja, Udești, Bosanci and the Moldovița valley communes are outside it.
-- **Vaslui (41):** the regional project's annex 10 covers 47 UATs and is now read zone by zone; the communes
-  outside it (Banca, Dragomirești, Puiești, Drânceni, Vinderei, Tutova, Vulturești, the small ones around
-  Bârlad) have their own systems described only in their PUGs or the county PATJ.
-- **Neamț (30):** `dspneamt.ro` no longer resolves and the county utilities strategy names sources only for the
-  26 ApaServ communes; the rest run local systems with no fetched document.
-- **Iași (23 + 15):** the 15 `needs check` rows are the largest gap in population and need the share between the
-  Timișești drains, the Moldova river and the Prut; the 23 empty communes are outside the 24 ZAPs and appear in
-  the county reports only as sample counts.
+- **Vaslui (41):** the regional project's annex 10 covers 47 UATs and is now read zone by zone; the 41 communes
+  outside it (Banca, Dragomirești, Puiești, Drânceni, Vinderei, Tutova, Vulturești, Roșiești, Gârceni, Șuletea,
+  the small ones around Bârlad) have their own systems described only in their PUGs or the county PATJ. The county
+  development strategy 2021-2027 gives no per-commune source (checked in this pass).
+- **Neamț (27):** `dspneamt.ro` no longer resolves; the county utilities strategy names sources only for the 26
+  ApaServ communes and the master plan's per-commune sheets are works recommendations, so the rest need their own
+  commune pages or the DSP report under another host.
+- **Iași (23 + 15):** the 15 `needs check` rows need the operating share between the Timișești drains, the Moldova
+  intake and the Prut (the PSA gives the component flows and the booklet the intake capacities, but no share); the
+  23 empty communes are outside the 28 supply zones and appear in the county reports only as sample counts.
+- **Suceava (27):** only a post-2012 statement per commune (PNDL/POIM project lists, commune sites) would resolve
+  them; the 2012 master plan and the 2025 AJAC strategy both record no system.
 
 ## Reuse terms
 
-`data/search/RO/reuse.csv` records 59 source names (for all Romanian regions). Of the 374 `found` rows of this
+`data/search/RO/reuse.csv` records 62 source names (for all Romanian regions). Of the 402 `found` rows of this
 file:
 
 | Reuse | Rows |
 |---|---|
-| not stated | 291 |
-| not allowed | 83 |
+| not stated | 293 |
+| not allowed | 109 |
 
 `not allowed` sources: the AQUAVAS regional-project report and the annex-10 study hosted on `anmap.gov.ro` (the
 site footer says "Toate drepturile rezervate") — 36 Vaslui/Botoșani rows — the APAVITAL booklet (site terms:
 materials "protected by copyright law", rights belonging to APAVITAL S.A.) — 39 Iași rows, and the operator's
 infrastructure sheet on `cjvs.eu` („© 2025 Consiliul Județean Vaslui. Toate drepturile rezervate.”) — 1 Vaslui
-row. Nothing was dropped for its terms; the county
+row, and the **Suceava county water master plan** (`cjsuceava.ro` footer: „Copyright © Consiliul Județean
+Suceava - Toate drepturile rezervate”) — 27 Suceava rows. Nothing was dropped for its terms; the county
 public-health reports (the bulk of the new rows) state no terms at all, only the site footer carries a copyright
-line.
+line. The other source added in this pass, the Neamț master plan, was already recorded as `not stated`.
 
 ## Merge warnings
 
@@ -242,3 +282,28 @@ line.
   the Berchișești wells but which also has the Mihoveni surface intake.
 - The three new Vaslui/Botoșani source names and the Suceava 2025 study are `not allowed` or `not stated` in
   `RO/reuse.csv`; nothing was dropped for its terms.
+- Fifth pass: the 26 Suceava rows added from the county master plan rest on a document whose inventory year is
+  2012 (the PDF is from May 2022). The category is the intake type the sheet gives; no figure was converted into a
+  share. `Adâncata` was upgraded from `needs check` to `found`/`Groundwater`/`low` on the plan's own new well field
+  plus 220 m of drains, with a note that the works were unfinished in 2012.
+- Fifth pass: the Suceava rows that rest on a **project's** capture rather than on an operating system (Comănești,
+  Todirești, Panaci, Dolhești, Hânțești, Iaslovăț, Pojorâta, Ciocănești, Ilișești, Cosna) are `confidence=low` and
+  their `notes` start "the works were under construction in 2012" or "Not a per-commune operating intake". Review
+  them first if only operating evidence is wanted.
+- Fifth pass: 26 Suceava rows are `no source found` **with the plan's sentence** that the commune had no
+  centralised system in 2012; they must not be read as "no water source", only as "no public system in that year".
+- Fifth pass: the Suceava master plan's own §2.10.1.63 is mislabelled (it is headed „Horodnic de Jos" but describes
+  Horodnic de Sus); both communes are recorded without a system, so the two rows are unaffected.
+- Fifth pass: `Bălăceana` is `Groundwater` on the plan's sentence that households use individual wells; it is the
+  only Suceava row of that kind.
+- Fifth pass: `Ostra` (`Mixed`) names the water body „Pârâul Suha" and `Ciocănești`/`Pojorâta`/`Ilișești` name
+  theirs; the 26 Suceava groundwater rows leave `water_body` blank as they should.
+- Fifth pass: the 16 `needs check` rows that depend on the Timișești blend now carry the Moldova intake's capacity
+  (2,400 l/s) and the drains' (635–1,500 l/s) in `notes`; they still have no published share.
+- Fifth pass, recheck finding (left unfixed on purpose, because the brief was not to touch `found` rows): eight
+  Botoșani two-step rows (Vlădeni 39738, Vorniceni 39836, Suharău 38982, Roma 38811, Hilișeu-Horia 37672,
+  Vlăsinești 39792, Văculești 39612, Adășeni 40035) quote the sentence „Localităţile componente ale comunei … nu
+  dispun în prezent de sisteme centralizate de alimentare cu apă potabilă”, which is in the master plan but belongs
+  to another commune's section; each of these communes has its own equivalent sentence (e.g. Adășeni: „Nici una
+  din aceste localitati nu au finalizat un sistem centralizat de alimentare cu apa și canalizare”). The category,
+  confidence and status are unaffected; only the quoted wording should be swapped for the commune's own sentence.
