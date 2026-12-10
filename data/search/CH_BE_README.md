@@ -66,7 +66,8 @@ Konolfingen (WAKI). Every URL is in the `source_url` column of the CSV and in `f
 | `build_municipalities.py` → `municipalities.csv` | spatial join: GISCO LAU 2021 units (`CNTR_CODE = CH`) against the swisstopo cantonal boundary of Bern (api3.geo.admin.ch, layer `ch.swisstopo.swissboundaries3d-kanton-flaeche.fill`, feature 2). A unit belongs to Bern when its representative point is inside the canton polygon or more than half of its area is. 344 units → 340 after dropping the 4 lake units (Brienzersee, Thunersee, Bielersee (BE), Lac de Neuchâtel (BE)) which have no population and no commune. |
 | `parse_awa_list.py` → `awa_supplies_ch_be.csv` | the canton's supply list (PDF, `pdftotext -layout`) as a table: supply, PLZ, place, website. |
 | `read_trinkwasser.py` → `trinkwasser_areas_be.csv` | reads the map JSON of trinkwasser.ch and the "Herkunft" block of every supply-area page inside the canton (113 pages). |
-| `verify_carried_bern.py` → `carried_bern.csv` | re-checks the 57 Bern rows of `data/places_ch_communes.csv`: their trinkwasser.ch URLs were written in an older URL scheme and now return 404, so the current page of the same supply area is looked up and its shares compared with the evidence. 55 of 57 matched; categories unchanged in all 55. |
+| `verify_carried_bern.py` → `carried_bern.csv` | re-checks the 57 Bern rows of `data/places_ch_communes.csv`: their trinkwasser.ch URLs were written in an older URL scheme and now return 404, so the current page of the same supply area is looked up and its shares compared with the evidence. 55 of 57 matched and give the same category (a few shares moved by a percentage point where the supplier updated
+its figures, e.g. Wiedlisbach spring 100%→99%/ground 1%); the categories are unchanged in all 55. |
 | `findings.py` → `findings.csv` | the statements opened by hand, with the quote and the URL. |
 | `make_csv.py` → `../CH_BE.csv` | assembles the file. |
 | `crawl_utilities.py`, `fetch_municipal_sites.py` | discovery helpers (fetch a utility/municipality site and keep the sentences about the origin). They write only to `/tmp/opencode/`; no page is committed. |
@@ -82,8 +83,9 @@ Brügg (4,370), Lützelflüh (4,197), Moosseedorf (4,130), Valbirse (4,012), Ips
 Tavannes (3,570), Thunstetten (3,425), Hasle bei Burgdorf (3,326), Studen (3,294), Madiswil (3,275).
 
 Also not searched: the 20 most populous municipalities were each looked at (utility site, and municipality site where
-it loaded), but for several of them no page naming the origin could be opened — the sites of Urtenen-Schönbühl,
-Saanen and Sumiswald, for example, returned connection resets on re-check after loading once.
+it loaded), but for several of them no page naming the origin could be opened. Three pages that did load (Urtenen-
+Schönbühl, Saanen, Sumiswald) returned connection resets on re-check the same day; their `notes` say so and the
+quotes come from the loaded copy.
 
 What would close the gap: the per-municipality "Information über die Qualität des Trinkwassers" notices (TBDV Art. 5)
 that most Bern communes publish once a year — they usually name the intake — and the utility pages of the smaller

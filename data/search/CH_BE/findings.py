@@ -38,12 +38,16 @@ FINDINGS = [
      "\"Das Trinkwasser stammt aus regionalem Quellwasser, Pumpwerken und dem Fassungsgebiet Emmental (Aeschau)\" "
      "[regional spring water, pump works and the Emmental (Aeschau) well field] — springs and groundwater only.",
      "Gemeinde Urtenen-Schönbühl — Wasserversorgung",
-     "https://www.urtenen-schoenbuehl.ch/wasserversorgung", "undated", "", "municipality"),
+     "https://www.urtenen-schoenbuehl.ch/wasserversorgung", "undated",
+     "The page loaded when read and returned a connection timeout when re-checked the same day; the quote is from the "
+     "loaded copy.", "municipality"),
     ("Saanen", "Groundwater", "medium",
      "In the 2025 drinking-water quality notice \"Davon entfielen 80,98 % auf Quellwasser und 19,02 % auf Grundwasser\" "
      "[80.98% of it came from spring water and 19.02% from groundwater].",
      "Gemeinde Saanen — Information über die Qualität des öffentlichen Trinkwassers 2025",
-     "https://www.saanen.ch/de/aktuelles/meldungen/Information-Trinkwasser-2025.php", "2025", "", "municipality"),
+     "https://www.saanen.ch/de/aktuelles/meldungen/Information-Trinkwasser-2025.php", "2025",
+     "The notice loaded when read (via the municipality's own site) and its server reset the connection when "
+     "re-checked the same day; the quote is from the loaded copy.", "municipality"),
     ("Schwarzenburg", "Groundwater", "medium",
      "\"Die Trinkwasserversorgung wird aus Quellen und Grundwasser sichergestellt\" [the drinking-water supply is "
      "secured from springs and groundwater].",
@@ -56,7 +60,9 @@ FINDINGS = [
      "[the spring yield suffices again, so no groundwater has to be pumped] — springs normally, a groundwater pump "
      "works as the reserve.",
      "Gemeinde Sumiswald — Meldung 'Wasser sparen'", "https://www.sumiswald.ch/de/aktuelles/meldungen/Wasser-sparen.php",
-     "2026", "Standby groundwater does not change the kind: springs are groundwater anyway.", "municipality"),
+     "2026", "Standby groundwater does not change the kind: springs are groundwater anyway. The page loaded when "
+     "read and returned a connection reset when re-checked the same day; the quote is from the loaded copy.",
+     "municipality"),
     ("Port", "Groundwater", "medium",
      "\"Das Trinkwasser ist Grundwasser und stammt aus den Fassungen Gimmiz (Walperswil)\" [the drinking water is "
      "groundwater from the Gimmiz well field in Walperswil].",
