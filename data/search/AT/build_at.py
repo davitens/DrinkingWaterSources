@@ -402,6 +402,172 @@ for nm in ["Mönchhof", "Stotzing", "Loretto", "Leithaprodersdorf"]:
         note="Not supplied by the WLV Nördliches Burgenland (named as an exception by "
              "ORF Burgenland); no municipality-specific source of supply found.")
 
+# ---------------------------------------------------------------------------
+# 5. Second pass (2026-12-10): further utility and association statements
+# ---------------------------------------------------------------------------
+add("Amstetten", "Groundwater", "high",
+    "Stadtwerke Amstetten: \"Voraussetzung für die Wasserversorgung sind einerseits drei "
+    "regionale Trinkwasserfelder. Konkret das Werk Wasserring, die Doislau und das "
+    "Wasserwerk Allersdorf. Etwa 85% des Gesamtwasserbedarfs werden aus diesen drei Werken "
+    "gewonnen.\" The six works are \"vollautomatische Pumpwerkanlagen, die Quell- oder "
+    "Grundwasser fördern\".",
+    "Stadtwerke Amstetten GmbH",
+    "https://stadtwerke.amstetten.at/versorgungssicherheit/wasser", "2026",
+    "85% from three groundwater/spring works; both kinds are groundwater.")
+
+add("Saalfelden am Steinernen Meer", "Groundwater", "high",
+    "Wasserwerk Saalfelden: \"Die Trinkwasserversorgung der Stadtgemeinde Saalfelden ... "
+    "bezieht das Wasser aus den Karstquellen des Steinernen Meeres. Es handelt sich dabei um "
+    "die sogenannten 'Kalmbachquellen', 'Lärchbachquellen' und 'Öfenbachquellen'.\" The "
+    "Friedlbrunn spring, added 1995-1997, is fed by a groundwater stream; 9 spring "
+    "catchments.",
+    "Stadtgemeinde Saalfelden", "https://www.saalfelden.at/Wasserwerk", "undated",
+    "Karst springs plus one groundwater spring; no surface-water intake.")
+
+add("Leoben", "Groundwater", "high",
+    "Stadtwerke Leoben, Versorgung Wasser: the team runs the \"Wasserkreislauf\" \"von der "
+    "Gewinnung des Grundwassers über die Versorgung in alle Ortsteile mit bestem "
+    "Leitungswasser\"; the water is checked \"in den Brunneneinzugsgebieten\".",
+    "Stadtwerke Leoben", "https://www.stadtwerke-leoben.at/wasserversorgung/", "2026",
+    "Municipal supply from groundwater wells in the well catchment areas.")
+
+add("Traun", "Groundwater", "medium",
+    "Wasserwerk Traun: \"Vom Wasserwerk Traun werden drei Brunnen (Oedt, Traunau, Wagram) "
+    "mit einer Gesamtförderleistung von 2.000.000 m³ pro Jahr betreut.\"",
+    "Stadt Traun, Wasserwerk", "https://www.traun.at/Wasserwerk", "2025",
+    "Three named wells; the page does not give the share of the supply they cover.")
+
+add("Kapfenberg", "Groundwater", "medium",
+    "Stadtwerke Kapfenberg: \"Die Brunnenanlagen Hafendorf und Schörgendorf decken zwei "
+    "Drittel des Wasserbedarfs.\"",
+    "Stadtwerke Kapfenberg GmbH",
+    "https://www.stadtwerke-kapfenberg.at/wasser.html", "undated",
+    "Two thirds from the Hafendorf and Schörgendorf wells; the remaining third is not named "
+    "as surface water on the page.")
+
+add("Bludenz", "Groundwater", "high",
+    "Stadt Bludenz, Wasserwerk: \"Fast das gesamte Einzugsgebiet der Stadt Bludenz wird mit "
+    "Wasser aus den Quellen am Muttersberg und der Furkla versorgt. 10% wird vom "
+    "Grundwasserpumpwerk Brunnenfeld eingespeist.\"",
+    "Stadt Bludenz", "https://www.bludenz.at/wasserwerk", "undated",
+    "Springs plus 10% groundwater; no surface water. Four water cooperatives serve single "
+    "parts of town.")
+
+add("Hall in Tirol", "Groundwater", "high",
+    "Hall AG: \"Die Hall AG versorgt rund 15.000 Menschen in Hall sowie in Teilen von Absam, "
+    "Thaur und Mils\"; \"Nach einer rund 10-jährigen Reise durch das Gestein wird das "
+    "naturbelassene Wasser im 950 Meter langen Trinkwasserstollen Halltal gefasst ... direkt "
+    "im Wettersteinkalk\".",
+    "HALLAG Kommunal GmbH",
+    "https://www.hall.ag/de/Wasser/Wasserversorgung", "2026",
+    "Karst spring water collected in the Halltal adit; also supplies parts of Absam, Thaur "
+    "and Mils.")
+
+add("Leibnitz", "Groundwater", "medium",
+    "Leibnitzerfeld Wasserversorgung: \"Im Leibnitzer Feld wird das Wasser aus 12 Brunnen "
+    "gewonnen\"; the drinking-water report for the Hochbehälter Leibnitz is \"gültig für alle "
+    "nachstehenden Gemeinden: ... Leibnitz ...\", and the company supplies the \"Zentralraum "
+    "Leibnitz: 5 Gemeinden ... bis zum Endverbraucher\".",
+    "Leibnitzerfeld Wasserversorgung GmbH",
+    "https://www.leibnitzerfeld.at/woher_kommt_das_wasser_leibnitz", "2026",
+    "Utility-level attribution: the regional supplier delivers to the final consumer in the "
+    "Zentralraum Leibnitz and its report covers Leibnitz; 12 wells in the Leibnitzer Feld.")
+
+add("Judenburg", "Groundwater", "medium",
+    "Stadtwerke Judenburg, Wasser: \"Unsere zertifizierten Wassermeister betreuen die "
+    "Anlagen: 9 Quellen, 4 Hochbehälter, 2 Brunnenanlagen und 80 km Leitungen\".",
+    "Stadtwerke Judenburg AG", "https://stadtwerke.co.at/versorgung/wasser/", "undated",
+    "Nine springs and two well installations, both groundwater; no shares published.")
+
+add("Langenlois", "Groundwater", "medium",
+    "Städtisches Wasserwerk Langenlois: \"Hauptsächlich Grundwasser vom Grundbegleitstrom des "
+    "Kampflusses, mittelhartes Wasser mit Eisen und Mangan versetzt, daher bedarf es einer "
+    "Aufbereitung.\"",
+    "Stadtgemeinde Langenlois",
+    "https://www.langenlois.gv.at/Staedtisches_Wasserwerk", "2026",
+    "\"Hauptsächlich\" = majority; groundwater beside the Kamp, not bank filtration of the "
+    "river water.")
+
+add("Bruck an der Mur", "Groundwater", "high",
+    "Stadtgemeinde Bruck an der Mur, Wasser und Kanal: \"In Bruck stammt das Trinkwasser zu "
+    "100 Prozent aus Grund- und Quellwasser. Der Wasserbetrieb betreibt heute elf "
+    "Hochbehälter, drei Brunnen, 21 Quellen, rund 150 Kilometer Leitungsnetz und 321 "
+    "Hydranten.\"",
+    "Stadtgemeinde Bruck an der Mur",
+    "https://www.bruckmur.at/wasser-und-kanal.html", "undated",
+    "100% groundwater and spring water; 21 springs and 3 wells.")
+
+add("Gmunden", "Groundwater", "high",
+    "Stadtgemeinde Gmunden, Wasseruntersuchungsbericht: \"Das Gmundner Trinkwasser ... kommt "
+    "aus dem Grundwasserbegleitstrom der Traun, aus dem Heiligen Bründl und aus dem "
+    "Traunstein. Durch dessen gigantischen Kalkstock sickert es rund fünf Jahre lang, ehe es "
+    "aus der Quelle Unterm Stein gefördert wird.\"",
+    "Stadtgemeinde Gmunden",
+    "https://www.gmunden.at/aktuell/wasseruntersuchungsbericht/", "2026",
+    "Groundwater beside the Traun plus karst springs; no surface-water intake.")
+
+add("Neunkirchen", "Groundwater", "high",
+    "Stadtgemeinde Neunkirchen, Wasserwerk: \"Das Trinkwasser in Neunkirchen stammt aus der "
+    "1. Wiener Hochquellenleitung (Wasserentnahme Stixenstein), zusätzlich kann für die Stadt "
+    "Wasser über den Wasserleitungsverband Unteres Pitten- und Schwarzatal eingespeist "
+    "werden.\"",
+    "Stadtgemeinde Neunkirchen",
+    "https://www.neunkirchen.gv.at/Leben/Bauen_und_Wohnen/Wasserbefund", "2025",
+    "Spring water from the First Vienna Mountain Spring Main; the association water is also "
+    "groundwater. Serves Neunkirchen, Peisching and Mollram.")
+
+add("Völkermarkt", "Groundwater", "medium",
+    "Städtisches Wasserwerk Völkermarkt: maintenance of the plants \"(Hochbehälter, "
+    "Tiefbrunnen, Quellen, Druckverstärkungsanlagen,…)\"; the plant list gives \"Quellen: 5 "
+    "Brunnen: 2 Hochbehälter: 8\".",
+    "Stadtgemeinde Völkermarkt",
+    "https://voelkermarkt.gv.at/unser-voelkermarkt/gemeindebetriebe", "undated",
+    "Five springs and two deep wells, both groundwater; no shares published.")
+
+# Wasserverband Südliches Burgenland (Oberwart) ------------------------------
+WVSB_EV = ("Wasserverband Südliches Burgenland, member municipality: \"Unser Trinkwasser "
+           "wird vom WVSB aus 20 Quellen und 25 Brunnen aus bis zu 300 Metern Tiefe "
+           "gewonnen.\" The association runs the waterworks Pinkafeld, Oberwart, Kohfidisch "
+           "and Güttenbach.")
+WVSB_URL = "https://wvsb.at/unser-verband/"
+WVSB_NOTE = ("Utility-level attribution: the municipality is listed under \"Vollversorgte "
+             "Gemeinden\" on the association's page; springs and wells are both groundwater. "
+             "No municipality-specific share published; local cooperations may add water.")
+for nm in ["Badersdorf", "Bildein", "Deutsch Schützen-Eisenberg", "Eberau", "Güttenbach",
+           "Jabing", "Kemeten", "Kohfidisch", "Mischendorf", "Moschendorf",
+           "Oberdorf im Burgenland", "Oberwart", "Riedlingsdorf", "Rotenturm an der Pinka",
+           "Schachendorf", "Schandorf", "Stadtschlaining", "Unterwart",
+           "Weiden bei Rechnitz"]:
+    add(nm, "Groundwater", "low", WVSB_EV,
+        "Wasserverband Südliches Burgenland", WVSB_URL, "2026", WVSB_NOTE)
+for nm in ["Bad Tatzmannsdorf", "Bernstein", "Großpetersdorf", "Mariasdorf",
+           "Markt Neuhodis", "Neuberg im Burgenland", "Oberschützen", "Pinkafeld",
+           "Rechnitz", "Strem", "Unterkohlstätten"]:
+    add(nm, "", "", "", "", "", "", status="no source found",
+        note="The Wasserverband Südliches Burgenland lists this municipality only under "
+             "\"Teilversorgte Gemeinden\"; the share it covers is not published, so no "
+             "municipality-level value.")
+
+# Wasserverband Wasserversorgung Vulkanland (Fehring) ------------------------
+WVL_EV = ("Wasserverband Wasserversorgung Vulkanland, member municipality: \"Die "
+          "Wasseraufbringung erfolgt über 16 Brunnen in 9 Wassergewinnungsgebieten\", taken "
+          "\"aus dem ergiebigen Porengrundwasservorkommen des Unteren Murtales\".")
+WVL_URL = "https://wasserversorgung.at/anlagen/"
+WVL_NOTE = ("Utility-level attribution: the association publishes the drinking-water report "
+            "of this municipality's local network (https://wasserversorgung.at/"
+            "wasserqualitaet/) and supplies it from its regional mains; no "
+            "municipality-specific share published.")
+for nm in ["Bad Gleichenberg", "Deutsch Goritz", "Halbenrain", "Klöch", "Mureck",
+           "Sankt Anna am Aigen", "Straden", "Tieschen", "Gnas",
+           "Sankt Peter am Ottersbach", "Hofstätten an der Raab", "Kirchberg an der Raab",
+           "Nestelbach bei Graz", "Paldau", "Sankt Marein bei Graz",
+           "St. Margarethen an der Raab", "Riegersburg", "Fehring", "Unterlamm",
+           "Großwilfersdorf", "Ilz", "Ilztal", "Markt Hartmannsdorf",
+           "Ottendorf an der Rittschein", "Pischelsdorf am Kulm", "Puch bei Weiz",
+           "Sinabelkirchen", "Söchau", "Gersdorf an der Feistritz", "Hartl"]:
+    add(nm, "Groundwater", "low", WVL_EV,
+        "Wasserverband Wasserversorgung Vulkanland", WVL_URL, "2026", WVL_NOTE)
+
 
 def norm(s):
     s = s.lower()

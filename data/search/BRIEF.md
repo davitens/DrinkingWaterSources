@@ -31,6 +31,7 @@ Read these before searching:
 - **Status:** `found` (category + evidence), `needs check` (a source is named but type/share is unclear), `no source found` (documented search, nothing usable).
 - **Confidence:** `high`, `medium`, `low`. Use `low` for utility-level or partial/village-level evidence and say so in `notes`.
 - Do **not** fabricate a category, URL, quote, percentage or population.
+- **Record the reuse terms of every source you use** (licence, terms of use, "all rights reserved") in `data/search/<CC>/reuse.csv` with `reuse` = `allowed`, `allowed with conditions`, `not allowed`, `not stated` or `not checked` (`CONTRIBUTING.md`, "Reuse terms"). The dataset will be public, so the maintainer needs this; **never leave out a row because its source does not allow reuse**.
 - Do **not** add anything to `build_map.py`, `places_*_communes.csv`, or the master search CSV. Your output is a separate country file.
 
 ## Output schema
@@ -38,7 +39,7 @@ Read these before searching:
 Write exactly this header:
 
 ```csv
-country,lau_id,municipality,population,current_category,current_value_type,found_category,confidence,evidence,source_name,source_url,year,status,notes
+country,lau_id,municipality,population,current_category,current_value_type,found_category,confidence,evidence,source_name,source_url,year,status,notes,water_body,water_body_lat,water_body_lon
 ```
 
 - `country`: ISO2 (`AT`, `BE`, `BA`, `ME`).
@@ -53,6 +54,8 @@ country,lau_id,municipality,population,current_category,current_value_type,found
 - `year`: publication/data year, or `undated`.
 - `status`: `found`, `needs check`, `no source found`.
 - `notes`: caveats, share, utility-level attribution, list-source ID, etc. Rows filled from a region-wide database start with `region-wide: <dataset name>`.
+- `water_body`: for `Surface water`, `Bank filtration` or `Mixed`, the river, lake, reservoir or canal the water is taken from, as the source names it; several separated by `; `, main one first. Blank if the source does not name one (never guessed) and for groundwater.
+- `water_body_lat`, `water_body_lon`: decimal degrees WGS84 of the intake (or the dam of a reservoir), one per water body in the same order, separated by `; `, only when the source or an official register gives them; source in `notes` as `coords: <URL>` if it is not `source_url`. Blank otherwise (`CONTRIBUTING.md`, "Surface water: name the water body").
 
 Output path: `data/search/<CC>.csv` for a whole country, or `data/search/<CC>_<REGION>.csv` for one region of a large country (e.g. `data/search/AT.csv`, `data/search/PT_PT11.csv`).
 
@@ -84,7 +87,7 @@ Validate at the end with `python data/search/validate_countries.py <CC or CC_REG
    - national/regional statistics,
    - local news only when it names the intake and type.
 4. **Record every municipality**, including `no source found`. A documented negative is valuable.
-5. **Finish with a summary** in `data/search/<CC>_README.md`: counts by status/category/confidence, dataset URLs, coverage gaps, and anything the merge step should know.
+5. **Finish with a summary** in `data/search/<CC>_README.md`: counts by status/category/confidence, dataset URLs, coverage gaps, and anything the merge step should know; a "Reuse terms" section with the number of `found` rows per `reuse` value and the `not allowed` sources.
 
 If you cannot finish every municipality in this session, the CSV must still be valid and you must report exactly which municipalities remain. Do not stop after the first batch.
 
@@ -106,4 +109,5 @@ Return:
 - confidence counts,
 - the main dataset(s) found (URLs),
 - the list of remaining municipalities, if any,
+- the reuse terms: `found` rows per `reuse` value, and the `not allowed` sources,
 - any merge warnings (duplicate IDs, missing populations, utility-level rows).

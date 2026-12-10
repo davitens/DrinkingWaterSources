@@ -168,6 +168,73 @@ session, where months of municipality searches had typed about 2,000.
 Each `found` row still needs its own `source_url`: the register's page for that municipality or network if there is
 one, otherwise the register's entry page plus the network name in `evidence`.
 
+### Surface water: name the water body
+
+When a row's category is `Surface water`, `Bank filtration` or `Mixed`, write in `water_body` the river, lake,
+reservoir or canal the water is taken from, as the source names it (e.g. `Zadorra reservoirs (Ullibarri-Gamboa, Santa
+Engracia)`, `Danube (bank filtration, Csepel island)`). Several water bodies: separate them with `; `, the main one
+first. Leave it blank if the source does not name one; do not guess it from a map, from proximity or from the
+utility's name. Groundwater rows leave all three columns blank.
+
+If the source, or an official register of that intake, dam or water body (national dam register, water-body register,
+drinking-water protection zones, WISE), gives coordinates, write them in `water_body_lat` and `water_body_lon`: decimal
+degrees WGS84, latitude first, one pair per water body in the same order, separated by `; ` (e.g. `42.95; 43.05` and
+`-2.58; -2.42`). Use the intake point if given, otherwise the dam for a reservoir; for a river with no intake point
+given, leave them blank. Write in `notes` where the coordinates come from (`coords: <URL>`) if it is not the row's
+`source_url`. Do not estimate coordinates by clicking on a map.
+
+The validator checks that the three columns have the same number of items and that the coordinates fall inside Europe.
+Files written before 2026-12-10 without these columns still pass with a warning; add the columns when you next edit
+such a file.
+
+### Reuse terms: can we publish it?
+
+The dataset and the paper will be public, so for every source you use, record whether its owner allows reuse.
+**Record only; never drop a row, a lead or a value because of its terms.** The maintainer decides later what goes into
+the public release.
+
+1. **Where to look**, for each source (dataset, register, utility site, report): a licence on the dataset page or in
+   the open-data portal's metadata (CC BY, CC0, ODbL, a national open licence such as Licence Ouverte, IODL, DL-DE),
+   the site's "terms of use", "legal notice", "copyright", "Impressum", "aviso legal", "note legali", "mentions
+   légales" page, and the footer or first pages of a PDF ("all rights reserved", "may be reproduced provided the
+   source is cited"). Spend at most about 5 minutes per source.
+2. **Write `data/search/<CC>/reuse.csv`**, one per country, shared by its regions (add rows, never delete others'):
+
+   ```csv
+   source_name,terms_url,reuse,licence,quote,checked,notes
+   Example Environment Agency,https://agency.example/legal-notice,allowed with conditions,,"Reproduction is authorised provided the source is acknowledged",2026-12-10,attribution
+   Example Water Utility,,not stated,,,2026-12-10,no terms page or licence found on the site or in the report
+   ```
+
+   (Fictional rows showing the format; every row you write must come from a page you opened.)
+
+   - `source_name`: exactly as in the `source_name` column of your search file, so each `found` or `needs check` row
+     can be matched to its terms. One row per source name. Many small sources of one kind (e.g. 300 municipal
+     websites) may share one row per name only if you checked a sample; say which in `notes`.
+   - `reuse`, one of:
+
+     | Value | Meaning |
+     |---|---|
+     | `allowed` | Open licence or explicit permission to reuse and redistribute (CC0, CC BY, ODbL, national open licence) |
+     | `allowed with conditions` | Reuse allowed with conditions: attribution, non-commercial, no derivatives, share-alike. Put the conditions in `notes` |
+     | `not allowed` | Reuse or redistribution is forbidden, or "all rights reserved" with no reuse permission |
+     | `not stated` | You looked and found no licence or terms |
+     | `not checked` | Not looked at yet |
+
+   - `licence`: the licence's name if there is one. `terms_url`: the page where you read it (blank only for `not stated`
+     or `not checked`). `quote`: the terms' own words, translated, original wording in brackets if short.
+     `checked`: the date.
+3. **Facts vs copies.** A category we derive ("groundwater") from a page is a fact, but write the terms exactly as the
+   source states them and do not judge them yourself. If a source says something about the facts it contains, or about
+   databases ("extraction prohibited"), quote it.
+4. **Summarise in your README**, under "Reuse terms": how many `found` rows rest on each `reuse` value, and name the
+   `not allowed` sources.
+5. **Earlier work:** for countries or regions you already merged without a `reuse.csv`, add one in a small separate
+   pull request after your current one.
+
+`python data/search/validate_countries.py <CC>` lists `found` and `needs check` source names that are missing from
+`reuse.csv` (a warning now; it may become an error later).
+
 ### Minimum work before a pull request
 
 A file where (almost) every row is `not searched (time box)` adds nothing to the map and blocks the region for others.
@@ -182,6 +249,8 @@ Before you open a pull request:
 - If after all this fewer than 5 rows are `found`, do **not** merge. Write in the pull request what blocked you, then
   **close it** (do not leave it open) and delete the branch, so the region is free again. Add one line for it under
   "Blocked" in your next pull request's text.
+- Record the reuse terms of every source behind a `found` or `needs check` row in `<CC>/reuse.csv` (see "Reuse
+  terms"). Do not leave out a row because its source does not allow reuse.
 - **One claim at a time.** Never have more than one open pull request. Claim the next region only after the current
   one is merged or closed. Do not claim regions in advance.
 
@@ -222,6 +291,7 @@ All inside `data/search/`, nowhere else:
 | `<CC>.csv` or `<CC>_<REGION>.csv` | The search table, header exactly as in `BRIEF.md`. One row per municipality of the country or region: `found`, `needs check` or `no source found`. Municipalities you did not reach: `no source found` with `notes` = `not searched (time box)` |
 | `<CC>_README.md` or `<CC>_<REGION>_README.md` | Counts by status, category and confidence; the main datasets (URLs); what was not searched; warnings for the merge (utility-level rows, ID problems) |
 | `<CC>/leads.md` | The leads you checked (see "Leads first"); one per country, shared by its regions |
+| `<CC>/reuse.csv` | Reuse terms of every source you used (see "Reuse terms"); one per country, shared by its regions |
 | `<CC>/` or `<CC>_<REGION>/` | Your helper scripts and `municipalities.csv`. **Do not commit downloaded PDFs, spreadsheets or crawled pages** (they are git-ignored); put their URLs in the README instead |
 
 Do **not** edit `build_map.py`, `build_search.py`, `README.md`, `ASSIGNMENTS.md`, `data/places_*`, `data/coverage.csv`,
@@ -246,7 +316,7 @@ you did this.
 ## 6. Open the pull request, then continue
 
 ```bash
-git add data/search/PT_PT11.csv data/search/PT_PT11_README.md data/search/PT_PT11/ data/search/PT/leads.md
+git add data/search/PT_PT11.csv data/search/PT_PT11_README.md data/search/PT_PT11/ data/search/PT/leads.md data/search/PT/reuse.csv
 git commit -m "[PT] Norte (PT11): 86 municipalities, 61 found"
 git push
 ```
