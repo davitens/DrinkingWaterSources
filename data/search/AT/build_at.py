@@ -20,7 +20,8 @@ MUNI = os.path.join(HERE, "municipalities.csv")
 
 HEADER = ["country", "lau_id", "municipality", "population", "current_category",
           "current_value_type", "found_category", "confidence", "evidence",
-          "source_name", "source_url", "year", "status", "notes"]
+          "source_name", "source_url", "year", "status", "notes",
+          "water_body", "water_body_lat", "water_body_lon"]
 
 ENAME = {}
 
@@ -569,6 +570,326 @@ for nm in ["Bad Gleichenberg", "Deutsch Goritz", "Halbenrain", "Klöch", "Mureck
         "Wasserverband Wasserversorgung Vulkanland", WVL_URL, "2026", WVL_NOTE)
 
 
+# ---------------------------------------------------------------------------
+# 6. Third pass (2026-12-10): LINZ AG supply table, well/spring statements of
+#    the largest remaining towns, and two well-field neighbourhoods.
+# ---------------------------------------------------------------------------
+# LINZ AG "Wasser-ABC": table "Zuordnung Wasserwerk - Umlandgemeinden".
+# LINZ AG's own statement of the origin: "stammt zu 100 Prozent aus dem
+# Grundwasserstrom der Donau sowie der Welser Heide" (press release 2025).
+LINZ_URL = "https://www.linzag.at/portal/de/privatkunden/zuhause/wasser_1/wasser_abc"
+LINZ_PK = "https://www.linz.at/medienservice/2025/files/PK20250320_Weltwassertag2025.pdf"
+LINZ_NOTE = ("Utility-level attribution: LINZ AG's Wasser-ABC assigns the municipality to the "
+             "waterworks {ww}; LINZ AG supplies Linz and 25 surrounding municipalities (\"Rund "
+             "400.000 Menschen in Linz und 25 Umlandgemeinden versorgt die LINZ AG\", press "
+             "release 2025) and states \"Das Wasser ... stammt zu 100 Prozent aus dem "
+             "Grundwasserstrom der Donau sowie der Welser Heide\" (27 wells, "
+             + LINZ_PK + "). No municipality-specific share is published.")
+for nm, ww in [
+        # WW Goldwörth
+        ("Alkoven", "WW Goldwörth"), ("Ansfelden", "WW Goldwörth"),
+        ("Pucking", "WW Goldwörth"), ("St. Marien", "WW Goldwörth"),
+        ("Hörsching", "WW Goldwörth"), ("Kirchberg-Thening", "WW Goldwörth"),
+        ("Leonding", "WW Goldwörth"), ("Marchtrenk", "WW Goldwörth"),
+        ("Oftering", "WW Goldwörth"), ("Pasching", "WW Goldwörth"),
+        ("St. Florian", "WW Goldwörth"), ("Wilhering", "WW Goldwörth"),
+        ("Weißkirchen an der Traun", "WW Goldwörth"),
+        ("Holzhausen", "WW Goldwörth"),
+        # WW Scharlinz
+        ("Asten", "WW Scharlinz"), ("Enns", "WW Scharlinz"),
+        ("Ennsdorf", "WW Scharlinz"), ("St. Pantaleon-Erla", "WW Scharlinz"),
+        # WW Plesching / WW Heilham
+        ("Steyregg", "WW Plesching"), ("Gramastetten", "WW Heilham"),
+        ("Puchenau", "WW Heilham")]:
+    add(nm, "Groundwater", "low",
+        "LINZ AG Wasser-ABC, table \"Zuordnung Wasserwerk - Umlandgemeinden\": the "
+        "municipality is supplied by " + ww + "; LINZ AG states that its drinking water "
+        "\"stammt zu 100 Prozent aus dem Grundwasserstrom der Donau sowie der Welser "
+        "Heide\" and comes from 27 wells.",
+        "LINZ AG Wasser", LINZ_URL, "2026", LINZ_NOTE.format(ww=ww))
+
+# Stockerau wells in the Stockerauer Au, and the four municipalities it supplies.
+STO_URL = ("https://www.noen.at/korneuburg/erhoehung-vier-gemeinden-muessen-fuers-"
+           "stockerauer-wasser-mehr-bezahlen-a2520344")
+STO_EV = ("NÖN, on the water price of the town's wells: \"Die Stadtgemeinde Stockerau "
+          "liefert das Trinkwasser aus den Brunnen der Au an die Nachbargemeinden "
+          "Spillern, Leitzersdorf, Niederhollabrunn und Sierndorf\"; the paper adds "
+          "\"Spillern, Leitzersdorf, Niederhollabrunn und Sierndorf beziehen das "
+          "Trinkwasser aus der Stockerauer Au\".")
+add("Stockerau", "Groundwater", "high", STO_EV,
+    "Stadtgemeinde Stockerau / NÖN", STO_URL, "2024",
+    "The town draws from its wells in the Stockerauer Au (Danube floodplain); the wells "
+    "are licensed as \"Brunnen - Trinkwasser\" with \"Gewässer: Grundwasser\" in the NÖ "
+    "Wasserbuch. The same article names Stockerau as supplier of four neighbouring "
+    "municipalities.")
+for nm in ["Spillern", "Leitzersdorf", "Niederhollabrunn", "Sierndorf"]:
+    add(nm, "Groundwater", "low", STO_EV,
+        "Stadtgemeinde Stockerau / NÖN", STO_URL, "2024",
+        "Utility-level attribution: the municipality buys its water from Stockerau, "
+        "which delivers \"aus den Brunnen der Au\"; Stockerau's wells are licensed as "
+        "groundwater. Local wells may add a share, so the municipal split is not "
+        "published.")
+
+# Gemeindewasserleitungsverband Ternitz und Umgebung (Ternitz, Wimpassing,
+# Grafenbach-St. Valentin); Brunnenfeld St. Johann.
+TER_URL = ("https://cdn.citiesapps.com/pages/ffff70800c0aac49a063b376/page-file-system/"
+           "1759994170368_Energie-undUmweltstrategie.pdf")
+TER_EV = ("Stadtgemeinde Ternitz, Energie- und Umweltstrategie 2016: the town is a "
+          "shareholder of the Gemeindewasserleitungsverband Ternitz und Umgebung - "
+          "\"Verbandsmitglieder sind neben Ternitz noch die Gemeinden Wimpassing und "
+          "Grafenbach-St.Valentin\" - and \"Die Wassererschließung erfolgt im Brunnenfeld "
+          "St. Johann auf dem insgesamt 6 Grundwasserbrunnen situiert sind\".")
+add("Ternitz", "Groundwater", "high", TER_EV,
+    "Stadtgemeinde Ternitz / GWLV Ternitz und Umgebung", TER_URL, "2016",
+    "\"Praktisch 100 Prozent aller Haushalte werden über den "
+    "Gemeindewasserleitungsverband mit einwandfreiem Trinkwasser versorgt\"; six "
+    "groundwater wells in the Brunnenfeld St. Johann.")
+for nm in ["Wimpassing im Schwarzatale", "Grafenbach-St. Valentin"]:
+    add(nm, "Groundwater", "low", TER_EV,
+        "Stadtgemeinde Ternitz / GWLV Ternitz und Umgebung", TER_URL, "2016",
+        "Utility-level attribution: member municipality of the "
+        "Gemeindewasserleitungsverband Ternitz und Umgebung, whose water comes from six "
+        "groundwater wells in the Brunnenfeld St. Johann; no municipality-specific share "
+        "published.")
+
+# --- Towns with their own utility statement -------------------------------
+add("Feldkirch", "Groundwater", "high",
+    "Stadtwerke Feldkirch, Wassergewinnung: \"Feldkirch kann dabei auf die beiden Quellen "
+    "im Saminatal sowie das Grundwasser im Frastanzer Ried zurückgreifen\"; \"Die "
+    "Stadtwerke Feldkirch beziehen etwa die Hälfte des Feldkircher Wasserbedarfs aus dem "
+    "Quellvorkommen im Saminatal.\" The rest comes from the Felsenau and Frastanzer Ried "
+    "groundwater wells (three vertical filter wells; horizontal filter well).",
+    "Stadtwerke Feldkirch",
+    "https://www.stadtwerke-feldkirch.at/unsere-bereiche/wasser/woher-kommt-das-wasser-fuer-feldkirch",
+    "2026", "Springs (Goppa, Falleck) plus groundwater wells; no surface-water intake.")
+
+add("Mödling", "Groundwater", "high",
+    "Stadtgemeinde Mödling, Wassergewinnung: \"Die Wassergewinnung der Stadt Mödling "
+    "erfolgt aus folgenden Anlagen: Horizontalfilterbrunnen Moosbrunn "
+    "(Aktivkohlefilteranlage), Pumpwerk Mödling (3 Brunnen), Tiefbrunnen Meiereiwiese "
+    "(246 m), Schrägbohrung Anningerquellen\"; \"Die Wasserentnahme erfolgt aus einer "
+    "Quelle und fünf Tiefbrunnen.\"",
+    "Stadtgemeinde Mödling",
+    "https://www.moedling.at/Wassergewinnung_-Bedarf_und_-Verteilung", "2026",
+    "Five wells plus one spring (Anninger adit); the Moosbrunn well taps the "
+    "Mitterndorfer Senke aquifer.")
+
+add("Schwechat", "Groundwater", "high",
+    "Stadtgemeinde Schwechat, Wasserwerte: \"Das Trinkwasser der Stadtgemeinde Schwechat "
+    "stammt aus einem Horizontalfilterbrunnen und drei Tiefbrunnen in der Mannswörther "
+    "Au, einem Natura 2000 Naturschutzgebiet bzw. dem Nationalpark Donauauen.\"",
+    "Stadtgemeinde Schwechat", "https://www.schwechat.gv.at/Wasserwerte", "2026",
+    "Wells in the Danube floodplain; the page does not call it bank filtration, so the "
+    "row stays groundwater. The wells supply Schwechat and its cadastral communes "
+    "Rannersdorf, Kledering and Mannswörth.")
+
+add("Braunau am Inn", "Groundwater", "high",
+    "Stadtgemeinde Braunau am Inn, Wasserversorgung: \"Das Braunauer Trinkwasser wird im "
+    "Ranneybrunnen im Lachforst gefasst, in zwei Hochbehältern mit insgesamt ca. 5.000 m³ "
+    "Speichervolumen gespeichert und von dort ins Netz abgegeben. Die Notversorgung wird "
+    "durch den Brunnen III im Weilhartsforst und dem Brunnen Lach im Lachforst "
+    "sichergestellt.\"",
+    "Stadtgemeinde Braunau am Inn", "http://braunau.at/Wasserversorgung", "2026",
+    "The intake is a Ranney (horizontal collector) well in the Lachforst; the page names "
+    "no surface water and does not call it bank filtration. The second well is emergency "
+    "supply only.")
+
+add("Tulln an der Donau", "Groundwater", "high",
+    "Stadtgemeinde Tulln, Wasserwerke: \"Das Tullner Trinkwasser wird aus drei "
+    "Brunnenfeldern nördlich und südlich der Donau gewonnen und über zwei Wasserwerke in "
+    "die Leitungen der gesamten Stadtgemeinde gespeist.\" The Trinkwasserbefund names the "
+    "four horizontal filter wells (Brunnen 1-5) of the WVA Tulln.",
+    "Stadtgemeinde Tulln an der Donau",
+    "https://www.tulln.at/rathaus-buergerservice/staedtische-einrichtungen/wasserwerke",
+    "2026", "Wells in and beside the Donauauen; the council's own inspection report "
+            "describes horizontal filter wells, not river-water abstraction.")
+
+add("Perchtoldsdorf", "Groundwater", "high",
+    "Marktgemeinde Perchtoldsdorf: \"Schon seit 1907 verfügt Perchtoldsdorf über eine "
+    "autarke Wasserversorgung mit derzeit acht Brunnen. Das hochwertige Wasser wird aus "
+    "Tiefen bis zu 120 Meter gefördert und die örtlichen Haushalte werden so jährlich mit "
+    "1,2 Millionen Kubikmetern hochqualitativem Tiefquellwasser versorgt.\"",
+    "Marktgemeinde Perchtoldsdorf",
+    "https://www.perchtoldsdorf.at/Neue_Brunnen_fuer_Zukunft_der_Trinkwasserversorgung",
+    "2023", "Eight deep wells (Tiefquellwasser) plus springs in the Kaltenleutgebental; "
+            "the town is not a member of any water association.")
+
+add("Wörgl", "Groundwater", "high",
+    "Stadtwerke Wörgl, Wörgler Wasserqualität: \"unser Trinkwasser wird zu 100 % aus "
+    "Grund- und Quellwasser bezogen\". The town's own news page gives the split as 60 % "
+    "groundwater and 40 % spring water.",
+    "Stadtwerke Wörgl GmbH",
+    "https://www.stww.at/wasser-abwasser/woergler-wasserqualitaet", "2026",
+    "Springs (Sonnberg, Oberau, Pinnersdorf) plus the Lahntal deep wells; both are "
+    "groundwater. Split from https://www.woergl.at/aktuelles/news/"
+    "buergermeisterinnen_aus_ganz_tirol_tagten_in_woergl (2013).")
+
+add("Bad Ischl", "Groundwater", "medium",
+    "Oberösterreichische Nachrichten on the 2026 drought: \"Mitten im trockenen Sommer "
+    "fiel eines der beiden Standbeine der Trinkwasserversorgung weg. Die Wildensteinquelle "
+    "führte so wenig Wasser, dass sie aus Sorge um die Wasserqualität außer Betrieb "
+    "genommen werden musste. Übrig blieb die Haidenquelle.\" A new deep well was added in "
+    "2026.",
+    "Stadtgemeinde Bad Ischl / OÖN",
+    "https://www.nachrichten.at/oberoesterreich/die-hitze-ist-weg-aber-die-trockenheit-ist-geblieben;art4,4208796",
+    "2026", "Two spring catchments supply the town; the additional intake opened in 2026 "
+            "is a deep well. Springs count as groundwater. No municipal page gives a "
+            "share.")
+
+add("Feldkirchen in Kärnten", "Groundwater", "medium",
+    "Fachartikel on the town's pipe renewal: \"Feldkirchen verfügt über ein großes Arsenal "
+    "an Versorgungsquellen - mit 17 Pumpstationen, zehn Quellen und einem Tiefbrunnen "
+    "sowie 15 Hochbehältern mit einem Volumen von 3.500 m³ werden 4.000 Hausanschlüsse "
+    "über ein 230 km langes Leitungsnetz versorgt.\"",
+    "Stadtgemeinde Feldkirchen in Kärnten (eadips)",
+    "https://eadips.org/robuste-gussrohre-feldkirchens-trinkwassernetz", "2019",
+    "Ten springs and one deep well, both groundwater. In October 2026 the town supplied "
+    "all districts from its own springs after a contamination entered via a foreign "
+    "feed (meinbezirk).")
+
+add("Schwaz", "Groundwater", "high",
+    "Stadtwerke Schwaz, Wasser: \"Die Trinkwasserversorgung in der Stadt Schwaz ist in "
+    "fünf Zonen eingeteilt, die aus vier Trinkwasserbehältern (Kraken, Pertrach, Schmadl, "
+    "Pirchanger) sowie bei Bedarf aus dem Tiefbrunnen gespeist werden\"; inspected are "
+    "\"der Grundwasserbrunnen, alle Quellen, die Hochbehälter und die Netzausläufe\". The "
+    "utility's magazine: \"Ein Großteil stammt aus naturnahen, hochgelegenen Quellen ... "
+    "In den wasserärmeren Wintermonaten ergänzt unser eigener Tiefbrunnen in den Schwazer "
+    "Feldern die Versorgung.\"",
+    "Stadtwerke Schwaz GmbH", "https://www.stadtwerkeschwaz.at/wasser", "2026",
+    "Springs (majority) plus one deep well in the Schwazer Felder; both groundwater.")
+
+add("Hohenems", "Groundwater", "medium",
+    "Rechnungshof Vorarlberg, Prüfbericht Stadt Hohenems: \"Die Wasserversorgungsanlage "
+    "Hohenems bestand aus einem rd. 170 km langen Leitungsnetz, mehreren Quellfassungen, "
+    "Hochbehältern und Pumpwerken ... Die Stadt Hohenems gehörte mit sieben weiteren "
+    "Gemeinden dem 1968 gegründeten 'Trinkwasserverband Rheintal' an. Diese Mitgliedschaft "
+    "diente - soweit eine Eigenversorgung nicht ausreichen sollte - der "
+    "Zusatzwasserversorgung.\"",
+    "Rechnungshof Vorarlberg",
+    "https://agi-imc.de/VLR/vlr_gov.nsf/0/DB77031A8BFC73BBC12578CD0038CE4E/$FILE/942011.pdf",
+    "2011", "Spring catchments plus supplementary Rhine-valley groundwater from the "
+            "Trinkwasserverband Rheintal; both groundwater. The report gives no share.")
+
+add("Wals-Siezenheim", "Groundwater", "high",
+    "Rechnungshof, Prüfbericht Vöcklabruck und Wals-Siezenheim: \"In der Gemeinde "
+    "Wals-Siezenheim stammte das Trinkwasser für die öffentliche Wasserversorgung zu 10 % "
+    "von der auf Gemeindegebiet liegenden Kaserne des BMLVS (Militärisches Servicezentrum "
+    "12)\"; the summary speaks of the \"Beimischung von rd. 10 % Brunnenwasser\", the rest "
+    "coming from the Wasserverband Salzburger Becken, whose water is pumped from the "
+    "Grundwasserwerk Taugl.",
+    "Rechnungshof",
+    "https://www.rechnungshof.gv.at/rh/home/home/Stadtgemeinde_Voecklabruck_und_Gemeinde_Wals_Siezenheim.pdf",
+    "2016", "90 % association water from the Taugl groundwater works (Kuchl) and 10 % "
+            "well water of the military service centre; both groundwater.")
+
+add("Spittal an der Drau", "Groundwater", "medium",
+    "MeinBezirk on the 2026 drought: \"Während es im Oktober noch 120 Liter waren, liefern "
+    "die Quellen der Stadt Spittal derzeit nur mehr 58 Liter Wasser pro Sekunde.\"",
+    "Stadtgemeinde Spittal an der Drau / MeinBezirk",
+    "https://www.meinbezirk.at/spittal/c-lokales/buergermeister-ruft-zum-wassersparen-auf_a7980319",
+    "2026", "The town's supply comes from its springs (Quellen); the 2016 örtliches "
+            "Entwicklungskonzept also names groundwater and spring protection areas. No "
+            "share published.")
+
+add("Knittelfeld", "Groundwater", "high",
+    "Stadtgemeinde Knittelfeld, Stadtmagazin: \"Die Stadtgemeinde bezieht zu je einem "
+    "Drittel Grundwasser aus dem Tiefbrunnen in der Nähe der Uitz-Mühle und aus dem "
+    "Wasserverbandsbrunnen in Großlobming-Murhof sowie Quellwasser aus der Graden.\"",
+    "Stadtgemeinde Knittelfeld",
+    "https://knittelfeld.gv.at/fileadmin/stadtmagazin/2022/StadtgemeindeKnittelfeld_Stadtmagazin_04-2022_WEB.pdf",
+    "2022", "Two deep wells and one spring; all three are groundwater.")
+
+add("Ried im Innkreis", "Groundwater", "high",
+    "Energie Ried GmbH: \"Das Trinkwasser zur Versorgung der Einwohner der Stadt Ried wird "
+    "zu 2/3 aus dem Förderbrunnen St. Thomas und zu 1/3 aus den 3 Brunnen in Mehrnbach "
+    "gewonnen.\"",
+    "Energie Ried GmbH", "https://www.energie-ried.at/start/wasser-privat/vorteile-wasser",
+    "2026", "Wells only. The same company also supplies parts of Hohenzell, Neuhofen, "
+            "Mehrnbach and Tumeltsham, which are not counted here because only part of "
+            "each municipality is connected.")
+
+add("Rankweil", "Groundwater", "high",
+    "Wassergenossenschaft Rankweil: \"Mit ca. 90% wird der überwiegende Anteil Trinkwasser "
+    "vom Hochwuhr bezogen. Bei störungs- und witterungsbedingten Ausfällen der "
+    "Wassergewinnungsanlage Hochwuhr wird Trinkwasser aus den Brunnen ins Leitungsnetz "
+    "eingespeist.\"",
+    "Wassergenossenschaft Rankweil", "https://wasserwerk-rankweil.at/wasser", "2026",
+    "90 % from the Hochwuhr spring catchment, the rest from the Tillis and Im Schlatt "
+    "groundwater wells; all groundwater.")
+
+add("Brunn am Gebirge", "Groundwater", "medium",
+    "Eurofins-Inspektionsbericht for the WVA Brunn am Gebirge (November 2026): \"Die "
+    "Quelle (Scheibenbrunnenquelle) bildet einen geringen Eigenversorgungsanteil von unter "
+    "5 % des Gesamtbedarfes. Die Hauptversorgung erfolgt durch den Triestingtaler "
+    "Wasserleitungsverband (ca. 80 %) und EVN Wasser (ca. 17 %).\"",
+    "Marktgemeinde Brunn am Gebirge / Eurofins",
+    "https://cdn.citiesapps.com/pages/7abf6a9ed6d8303acfb35a56/page-file-system/1795600652730_Inspektionsberichtv.24.11.2026.pdf",
+    "2026", "Both bulk suppliers draw groundwater (WLV Triestingtal: 53 % wells / 47 % "
+            "springs; EVN Wasser: 38 well fields); the town's own Scheibenbrunnen spring "
+            "adds <5 %.")
+
+add("Hollabrunn", "Groundwater", "high",
+    "Stadtwerke Hollabrunn, Wasserwerk: \"Hollabrunn hat als eine der wenigen Gemeinden in "
+    "Niederösterreich noch eine eigene Wasserversorgung. Das Trinkwasser wird aus den "
+    "unterirdischen Ausläufern der Urdonau über 4 Pumpwerke und direkt in das "
+    "Wasserleitungssystem der Gemeinde (ca. 164 km Leitungslänge) gepumpt.\"",
+    "Stadtgemeinde Hollabrunn", "https://www.hollabrunn.gv.at/?kat=8305", "2023",
+    "Six pump works with wells in the Urdonau gravels; the NÖ Wasserbuch extract for the "
+    "town's WVA gives \"GR Grundwasser\". Six cadastral villages are supplied by EVN.")
+
+add("Telfs", "Groundwater", "high",
+    "Marktgemeinde Telfs / GemeindeWerke Telfs: \"Das Wasser stammt aus insgesamt 35 "
+    "regionalen Quellen.\" A second GWT statement names \"35 Quellen sowie zwei "
+    "Trinkwasser-Tiefbrunnen\"; all springs rise at the foot of the Hohe Munde.",
+    "GemeindeWerke Telfs (GWT)",
+    "https://www.telfs.at/Blauer_Tropfen_bestaetigt_Trinkwasserqualitaet_5", "2026",
+    "35 springs plus two deep wells, both groundwater; six supply zones.")
+
+add("Hard", "Groundwater", "medium",
+    "Gemeindeverband Wasserwerk Hard-Fußach, Trinkwasserpumpwerk Mittelweiherburg: \"Die "
+    "Gemeinden Hard und Fußach haben am 13. Juli 2018 nach langjährigen Arbeiten den "
+    "Zugang zu einem neuen Grundwasservorkommen feierlich eröffnet. Aus einem Großbrunnen "
+    "in der Nähe der historischen Mittelweiherburg werden bis zu 60 l/s Trinkwasser "
+    "gefördert ... Von dort speisen es konstant regelnde Netzpumpen ins Ortsnetz von Hard "
+    "ein. Dieses verteilt das Trinkwasser im gesamten Ortsgebiet und gibt im Bereich der "
+    "Rheinbrücke das Wasser nach Fußach ab.\"",
+    "Gemeindeverband Wasserwerk Hard-Fußach",
+    "https://www.rgpzt.at/projekte/mittelweiherburg", "2018",
+    "Utility-level attribution: the joint waterworks of Hard and Fußach; groundwater "
+    "from a large-diameter well at the Mittelweiherburg. Hard also has spring catchments "
+    "of its own, which are likewise groundwater.")
+
+add("Fußach", "Groundwater", "low",
+    "Gemeindeverband Wasserwerk Hard-Fußach: the new Mittelweiherburg works pumps \"aus "
+    "einem Großbrunnen ... bis zu 60 l/s Trinkwasser\" from a \"Grundwasservorkommen\" and "
+    "the Hard network \"gibt im Bereich der Rheinbrücke das Wasser nach Fußach ab\".",
+    "Gemeindeverband Wasserwerk Hard-Fußach",
+    "https://www.rgpzt.at/projekte/mittelweiherburg", "2018",
+    "Utility-level attribution: Fußach is supplied from the joint Hard-Fußach groundwater "
+    "works; no municipality-specific share published.")
+
+add("Korneuburg", "Groundwater", "high",
+    "NÖ Wasserbuch extract, \"WVA Korneuburg KO-1422\": \"Typ: Versorgungsanlage - "
+    "Trinkwasser\"; the works draw from the wells Bernoldau (Brunnen 5, 5.1, 5.2) in the "
+    "Hofau north of the Danube, \"Brunnboden\" and Brunnen III; \"Gewässer: GR "
+    "Grundwasser\".",
+    "Stadtgemeinde Korneuburg / WIS Niederösterreich (Wasserbuch)",
+    "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N2564300R3", "2026",
+    "Well field in the Hofau; the waterbook names groundwater as the water body. The BMLUK "
+    "reports the works supply about 20,000 people including Leobendorf.")
+
+add("Leobendorf", "Groundwater", "low",
+    "BMLUK on the new Korneuburg reservoir: the works of the Stadtgemeinde Korneuburg "
+    "supply \"rund 20.000 Personen, nicht nur die eigene Wohnbevölkerung von mehr als "
+    "13.500 Einwohnern, sondern auch zahlreiche Gewerbebetriebe und die Marktgemeinde "
+    "Leobendorf\"; the NÖ Wasserbuch extract shows the Korneuburg works \"liefert Wasser "
+    "an WVA Leobendorf, Oberrohrbach\" and \"WVA Leobendorf, Unterrohrbach\".",
+    "BMLUK / Stadtgemeinde Korneuburg",
+    "https://www.bmluk.gv.at/themen/wasser/foerderungen/eroeffnung-hochbehaelter-trinkwasserversorgung-korneuburg.html",
+    "2024", "Utility-level attribution: Leobendorf is supplied by Korneuburg's groundwater "
+            "wells in the Hofau; no municipality-specific share published.")
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
@@ -606,11 +927,13 @@ def main():
                     break
         if e is None:
             out.append(["AT", r["LAU_ID"], r["LAU_NAME"], r["POP_2021"], "", "",
-                        "", "", "", "", "", "", "no source found", NO_SOURCE_NOTE])
+                        "", "", "", "", "", "", "no source found", NO_SOURCE_NOTE,
+                        "", "", ""])
             continue
+        # Every AT value is groundwater, so the three water-body columns stay blank.
         out.append(["AT", r["LAU_ID"], r["LAU_NAME"], r["POP_2021"], "", "",
                     e["cat"], e["conf"], e["ev"], e["src"], e["url"], e["year"],
-                    e["status"], e["note"]])
+                    e["status"], e["note"], "", "", ""])
 
     with open(OUT, "w", newline="") as fh:
         w = csv.writer(fh)
