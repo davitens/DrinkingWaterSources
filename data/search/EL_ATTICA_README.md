@@ -1,32 +1,30 @@
-# Attica (EL_ATTICA): drinking-water source search
+# Attica (EL_ATTICA): main drinking-water source per municipality
 
-Region: Attica, 102 LAU units (2021 list, prefixes 45–49, 51), 3.59 M people. Greece has no per-unit file, so the search
-is per LAU unit, largest population first. The top 20 units were searched; the other 82 are `not searched (time box)`.
+Output: `data/search/EL_ATTICA.csv`, 152 LAU units (prefixes 45-52). Searched per municipality (66 dimoi,
+`EL_ATTICA/units_result.csv`, built by `EL_ATTICA/apply_eydap.py`) and expanded with `expand_units.py EL_ATTICA`.
 
-**Result: 0 found; 1 needs check (Athens); 101 no source found. Stays a draft: fewer than 5 found.**
+## Result (2026-12-11)
 
-## Opened sources
-- EYDAP sources page, https://www.eydap.gr/TheCompany/Water/WaterSources/ : "Η ΕΥΔΑΠ προμηθεύεται ακατέργαστο νερό, κυρίως
-  από επιφανειακούς υδατικούς πόρους (Μαραθώνας, Υλίκη, Μόρνος, Εύηνος)." Also more than 100 boreholes in Attica and Boeotia
-  as standby sources. No percentage split and no municipality list.
-- EYDAP water page, https://www.eydap.gr/TheCompany/Water : "Η ΕΥΔΑΠ τροφοδοτεί την Αττική με ένα από τα πιο ποιοτικά νερά
-  της Ευρώπης." Attica-wide, not per municipality.
-- EYDAP big customers page: lists only the category "Ο.Τ.Α." , no municipalities.
-- Municipal pages of the top 20 (Athens, Piraeus, Peristeri, Acharnes, Kallithea, Nikaia, Glyfada, Ilion, Ilioupoli,
-  Keratsini-Drapetsona, Chalandri, Nea Smyrni, Amarousio, Agios Dimitrios, Zografou, Egaleo, Nea Ionia, Palaio Faliro,
-  Korydallos, Vyronas): none names a drinking-water supplier or source. Chalandri and Nea Smyrni mention EYDAP only for
-  sewerage. Ilion mentions water-use permits for municipal boreholes, not supply.
+| Status | Municipalities |
+|---|---|
+| found, Surface water (low, utility-level) | 44 |
+| needs check (own network, buys wholesale from EYDAP) | 13 |
+| no source found (Agia Varvara, Mandra-Eidyllia, 7 island municipalities) | 9 |
 
-## Why Athens is only `needs check`
-EYDAP supplies Attica, but no opened statement names the Athens municipality. cityofathens.gr returned HTTP 403, and
-athens.gr returned an empty page.
+68 of 152 LAU units, 87% of Attica's population.
 
-## Not reachable
-- Athens (403), Nikaia, Amarousio, Agios Dimitrios, Palaio Faliro, Vyronas (DNS not found), Korydallos (HTTP 404).
-- EYDAP water-quality data PDF "Δεδομένα Ελέγχου Ποιότητας Πόσιμου Νερού 2025" (linked from the water page): parsed, 5
-  pages, network-wide parameter table only. It names no municipality, zone or area, so it cannot map supply to units.
+## How it was set
+- Category: EYDAP, https://www.eydap.gr/TheCompany/Water/WaterSources/ : raw water "κυρίως από επιφανειακούς υδατικούς
+  πόρους" (mainly surface: Marathonas, Yliki, Mornos, Evinos). The boreholes are standby sources.
+- Served municipalities: EYDAP open data, https://opendata.eydap.gr/new_connections.php?lang=EN, all 3,325 records for
+  01/2025-12/2025. A municipality counts only if its own name, or the name of one of its municipal units, is listed
+  (Athens also by the neighbourhood Kypseli). Matched names and postcodes are in each row's evidence.
+- Needs check: the 13 municipalities named by Ethnos (9 March 2026) as owning their network and buying from EYDAP, even
+  where EYDAP also lists connections there, because their own sources' share is not stated.
 
-## Open leads
-- Find EYDAP's list of municipalities (the Mornos aqueduct page names 18 municipalities and communities outside
-  Attica; the rest of Attica is not listed on the pages read).
-- Municipal utilities (ΔΕΥΑ) in Attica, if any, for the units EYDAP does not serve.
+## Caveats
+- A listed connection shows EYDAP supplies at least part of the municipality, not all of it.
+
+## Reuse terms
+All 68 found rows: `not checked` (EYDAP's website policy not read). The served-area data is CC BY 4.0. The reuse file is
+`GR/reuse.csv`, where the validator looks for Greek files.
