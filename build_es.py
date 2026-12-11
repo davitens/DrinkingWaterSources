@@ -1154,6 +1154,47 @@ OPERATOR_MAJORITY["AGUAS DE ALBACETE"] = (
     "https://www.aguasdealbacete.com/datos-significativos")
 
 
+# Tenth pass (2026-12-11): operators that take (almost) all their water from the Mancomunidad de los Canales del
+# Taibilla. The MCT's 2024 report splits its water as 'El 45,2% procedente de la desalación de agua del mar, el 34,6% del
+# Trasvase Tajo-Segura y el 20,2% del río Taibilla' (54,8% rivers and transfers: surface water), as in the EMUASA rule.
+MCT_2024 = "https://libreria.miteco.gob.es/media/miteco/files/book-attachment-347.pdf"
+MCT_SPLIT = ("the MCT's 2024 report: 'El 45,2% procedente de la desalación de agua del mar, el 34,6% del Trasvase "
+             "Tajo-Segura y el 20,2% del río Taibilla' (" + MCT_2024 + ")")
+OPERATOR_MAJORITY["AGUAS DEL ARCO MEDITERRANEO"] = (
+    "Surface water", 2024,
+    "AGAMED (Torrevieja), Captación: 'El Término Municipal de Torrevieja no dispone de recursos hídricos propios' and 'En "
+    "la actualidad, la Mancomunidad de los Canales del Taibilla suministra el 100% del agua aportada al abastecimiento'; "
+    + MCT_SPLIT + ", so about 55% is river and transfer water (surface). Utility-level",
+    "https://www.agamed.es/captacion")
+OPERATOR_MAJORITY["AGUAS DE LORCA"] = (
+    "Surface water", 2024,
+    "Aguas de Lorca, Captación: 'Mancomunidad de los Canales del Taibilla (MCT): el 99% del abastecimiento proviene de las "
+    "diferentes tomas de la MCT', the rest springs and boreholes in outlying pedanías; " + MCT_SPLIT + ", so 99% × 54,8% "
+    "≈ 54% is river and transfer water (surface). Utility-level",
+    "https://www.aguasdelorca.com/captacion")
+OPERATOR_MAJORITY["HIDROGEA"] = (
+    "Surface water", 2024,
+    "Hidrogea (Veolia, Región de Murcia), Captación: 'el 95% del abastecimiento proviene de las diferentes tomas de la MCT "
+    "como proveedor en alta' (Trasvase Tajo-Segura, Canales del Taibilla y Desaladoras); " + MCT_SPLIT + ", so at least "
+    "95% × 54,8% ≈ 52% is river and transfer water (surface). Utility-level: the share is the company's, not each "
+    "municipality's",
+    "https://hidrogea.veolia.es/es/captacion")
+
+# Gijón has its own ficha in the CH Cantábrico annex: its own springs and boreholes are allotted 14,62 hm³ in all
+# (springs 10,22, boreholes 4,40) against a demand of 31,79 hm³, and the city 'necesita en todo momento la aportación de
+# CADASA', whose water is from the Tanes and Rioseco reservoirs. So at least 54% of what Gijón distributes is CADASA's.
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Gijón"] = (
+    set(["33024"]),
+    ("Surface water", 2026,
+     "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'Gijón' (p. 12): 'La captación de agua al concejo de "
+     "Gijón se efectúa desde varios sondeos sobre el acuífero Somió – Deva – Cabueñes, desde el manantial de Llantones, el "
+     "manantial de Los Arrudos, el manantial Perancho y a través del Sistema de CADASA'; its resource table allots the "
+     "springs 3,15 + 6,31 + 0,76 hm³ and the four boreholes 1,57 + 0,94 + 1,10 + 0,79 hm³ (14,62 hm³) against a demand "
+     "('Demanda bruta') of 31,79 hm³, and 'con sus recursos propios, el municipio de Gijón no podría atender su demanda, "
+     "por lo que necesita en todo momento la aportación de CADASA'. CADASA's own ficha: 'El agua es almacenada en los "
+     "embalses de Tanes y Rioseco'. So at least 54% is reservoir water (surface). Utility-level, from allotted volumes",
+     CHC_OCCIDENTAL))
+
 # Ninth pass (2026-12-11): Badajoz, the province whose SINAC pages were missing from the cache (147 municipalities absent
 # from places_es_communes.csv). The networks are typed from their intake rows as everywhere else; these are the systems
 # whose own documents state the origin of the water they deliver to the municipality.
