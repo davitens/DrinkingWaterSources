@@ -163,7 +163,31 @@ GIAHSA_PEM = ("https://www.giahsa.com/documents/d/giahsa/plan-emergencia-sequia"
 GIAHSA_FICHAS = ("https://www.giahsa.com/web/giahsa/giahsa/agua/informaci%C3%B3n-al-ciudadano-sobre-sistemas-de-"
                  "abastecimiento-por-municipio")
 HIDRALIA_IDS = "https://www.hidralia-sa.es/documents/d/hidralia/ids_hidralia_2025_v2_mc"
+PALENCIA_PGOU = ("https://www.aytopalencia.es/sites/default/files/Urbanismo/PGOU-AVANCE%20-REVISION-2026/"
+                 "Documento%20inicial%20estrategico_memoria_signed.diligenciado.pdf")
+CHD_PES_PALENCIA = "https://www.chduero.es/documents/20126/2812815/PES2024_Anexo_6_v00.pdf/bf8a3889-19a0-b077-514f-f50a1e22c5ba"
+CIUDAD_REAL_AQUONA = "https://www.ciudadreal.es/documentos/agua/AQUONA%20_%20CICLO.pdf"
 OPERATOR_SYSTEMS = {
+    "AQUONA": [
+        (set(["34120"]),
+         ("Surface water", 2026,
+          "Palencia's PGOU (Ayuntamiento de Palencia, 2026): 'El sistema de abastecimiento de agua potable de Palencia se "
+          "basa principalmente en la captación de aguas superficiales del río Carrión … La captación de agua se realiza en "
+          "tres puntos … el Ramal de Campos del Canal de Castilla, la Acequia de Palencia y el Ramal Sur del Canal de "
+          "Castilla' (78,412 inhabitants; concession 14,193,621 m³/yr); the CHD's drought plan for the same system adds "
+          "'Dispone, por último, de manantiales, aunque éstos no suponen un volumen significativo de agua' "
+          "(" + CHD_PES_PALENCIA + ")",
+          PALENCIA_PGOU)),
+        (set(["13034"]),
+         ("Surface water", 2026,
+          "The municipality's own 'Conoce el ciclo urbano del agua en Ciudad Real' (Aqualia/Aquona): 'Desde el año 1924 "
+          "Ciudad Real se abastece del Embalse de Gasset, única fuente de agua utilizada, salvo en periodos de sequía, en "
+          "los que se han utilizado … dos sondeos … denominados \"Pozos de Daimiel\"', with the Torre de Abraham reservoir "
+          "connected to Gasset only 'en caso de necesidad de transvase'. The Mancomunidad de Servicios Gasset gives the "
+          "same origin: 'La captación principal de agua bruta para abastecimiento a los municipios de la Mancomunidad se "
+          "encuentra en el Embalse de Gasset' (https://mancomunidadgasset.com/)",
+          CIUDAD_REAL_AQUONA)),
+    ],
     "HIDRALIA": [
         (set(["04079"]),
          ("Desalinated seawater", 2025,
