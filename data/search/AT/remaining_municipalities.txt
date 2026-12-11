@@ -527,7 +527,6 @@
 40418	Lengau
 40419	Lochen am See
 40420	Maria Schmolln
-40421	Mattighofen
 40422	Mauerkirchen
 40423	Mining
 40424	Moosbach
@@ -763,7 +762,6 @@
 41502	Aschach an der Steyr
 41504	Dietach
 41505	Gaflenz
-41506	Garsten
 41507	Großraming
 41508	Laussa
 41509	Losenstein
@@ -958,7 +956,6 @@
 60323	Pölfing-Brunn
 60329	Sankt Peter im Sulmtal
 60349	Bad Schwanberg
-60613	Gratkorn
 60623	Kainbach bei Graz
 60628	Laßnitzhöhe
 60632	Peggau
@@ -1204,7 +1201,6 @@
 70413	Oberndorf in Tirol
 70414	Reith bei Kitzbühel
 70415	St. Jakob in Haus
-70416	St. Johann in Tirol
 70417	St. Ulrich am Pillersee
 70418	Schwendt
 70419	Waidring
@@ -1250,7 +1246,6 @@
 70611	Kaunertal
 70612	Kauns
 70613	Ladis
-70614	Landeck
 70615	Nauders
 70616	Pettneu am Arlberg
 70617	Pfunds
@@ -1351,7 +1346,6 @@
 70914	Hainzenberg
 70915	Hart im Zillertal
 70916	Hippach
-70917	Jenbach
 70918	Kaltenbach
 70920	Mayrhofen
 70921	Pill
@@ -1415,7 +1409,6 @@
 80212	Eichenberg
 80214	Gaißau
 80216	Hittisau
-80218	Hörbranz
 80219	Hohenweiler
 80220	Kennelbach
 80221	Krumbach
