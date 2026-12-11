@@ -4,46 +4,50 @@ Output: `data/search/AT.csv` — one row per LAU unit, 2,095 rows.
 List: `data/raw/gisco_lau/LAU_RG_01M_2021_4326.shp`, `CNTR_CODE == 'AT'`, `LAU_ID` /
 `LAU_NAME` / `POP_2021` (2021). Copy in `AT/municipalities.csv`.
 
-Built with `AT/build_at.py` (curated evidence table + the LAU list). Re-run with
-`python3 AT/build_at.py` from `data/search`.
+Built with `AT/build_at.py` (curated evidence table + the LAU list, plus
+`AT/noe_evidence.py`, the rows generated from the Niederösterreich Wasserbuch crawl by
+`AT/noe_rows.py`). Re-run with `python3 AT/build_at.py` from `data/search`.
 
 ## Result in one line
 
 Austria's public drinking water is groundwater or spring water everywhere. 65 rows are
-`high` (a statement for the municipality itself, often with a share), 91 `medium` (a utility
-or association statement without a municipality-specific share, or an older source) and 503
-`low` (a supplier's or association's list of the municipalities it serves). 1,435
+`high` (a statement for the municipality itself, often with a share), 161 `medium` (a utility
+or association statement without a municipality-specific share, an older source, or the
+municipality's own supply plant in the NÖ Wasserbuch) and 544
+`low` (a supplier's or association's list of the municipalities it serves). 1,324
 municipalities have **no municipality-specific source**; there is no
-open Austrian register that types the supply of every municipality. One row is `needs check`
-(St. Johann in Tirol, twelfth pass).
+open Austrian register that types the supply of every municipality, and the one that comes
+closest — the Niederösterreich Wasserbuch — covers Niederösterreich only. One row is `needs
+check` (St. Johann in Tirol, twelfth pass).
 
 | status | rows |
 |---|---|
-| found | 659 |
+| found | 770 |
 | needs check | 1 |
-| no source found | 1,435 |
+| no source found | 1,324 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 659 |
+| Groundwater | 770 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
 | high | 65 |
-| medium | 91 |
-| low | 503 |
+| medium | 161 |
+| low | 544 |
 
-Population: 5.97 M of 8.93 M (66.9 %) sit in a municipality with a sourced value.
+Population: 6.21 M of 8.93 M (69.7 %) sit in a municipality with a sourced value.
 Median population of a `found` municipality: ~2,400.
 
-By province (found rows): Niederösterreich 216, Burgenland 146, Steiermark 136,
+By province (found rows): Niederösterreich 327, Burgenland 146, Steiermark 136,
 Oberösterreich 91, Salzburg 21, Vorarlberg 17, Kärnten 17, Tirol 14, Wien 1. The second
 pass of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
 Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52, the
 fourth 62, the fifth 44, the sixth 45, the seventh 24, the eighth 28, the ninth 45, the
-tenth 77, the eleventh 17 and the twelfth 6 more (plus one `needs check`) — see below.
+tenth 77, the eleventh 17, the twelfth 6, the thirteenth 14 and the fourteenth 111 more
+(plus one `needs check`) — see below.
 
 ## Dataset-first pass — what exists and what does not
 
@@ -774,9 +778,133 @@ Gunskirchen** (OÖ audit reports carry a "Wasserversorgung" chapter with the con
 but no intake; Timelkam's chapter names the plant but not its source), and **Traismauer**
 (its WVA test reports name the plant, not the intake).
 
+## Fourteenth pass, 2026-12-11 (111 more rows, the NÖ Wasserbuch crawled)
+
+The twelfth pass found that the public Niederösterreich Wasserbuch extracts hyperlink every
+related plant; the thirteenth pass used 14 of them. This pass **walked the whole reachable
+register** instead of single plants: 762 extracts, from seven seeds, in about 28 minutes.
+
+**Method** (scripts: `AT/noe_crawl.py`, `AT/noe_rows.py`). Start from the seven known plant
+ids of the twelfth and thirteenth passes — N8911321R3 (EVN "Nördliches Wienerfeld" /
+"Industrieviertel"), N1220465R3 (EVN "An der Leitha"), N232530R3 (Deutsch-Wagram
+Brunnenfeld Fabrikstraße), N7545094R3 (Langenzersdorf), N236160R3 (Herzogenburg Brunnen
+Oberndorf), N1438094R3 (GWVV Ebenfurth-Pottendorf) and N18995404 (St. Valentin) — fetch each
+`https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=<id>`, read the `ANL_ID` links under
+"bezieht Wasser von" and "liefert Wasser an", and repeat breadth-first, deduplicating ids.
+Four to five requests in parallel were polite enough for the server; failed ids were retried
+twice. The queue ran empty at **762 plants** (the connected component of those seeds), of
+which **673 returned a record** and **89 returned the empty page template** (the id exists
+but no public extract is served for it). The extracted facts (name, type, operator, the
+"Lage" municipality, "Gewässer", both plant lists) are cached outside the repository in
+`/tmp/opencode/noe_plants.json`; the pages themselves are not committed.
+
+**Reading rules applied in `AT/noe_rows.py`, not by eye:**
+
+* **Kind.** `GR`/`GW`/`Grundwasser`, `QU`/`Quelle(n)`/`Quellwasser`, `Brunnen`,
+  `Brunnenfeld`, `Horizontalfilterbrunnen` are groundwater; `FL`/`SE`/`UF`,
+  `Fließgewässer`, `Oberflächenwasser`, `Uferfiltrat`, `Stausee`, `Talsperre` are surface
+  water. A block with both is left unresolved. A bare water-body name is never used: "WVA
+  An der Leitha" is EVN's plant, not the river, and "Neufelder See" is a place name — the
+  first classification run produced exactly those two false surface-water plants and was
+  corrected. Austria has no surface-water row in this file, and this pass did not create one.
+* **Attribution.** A plant types a municipality only when (a) the municipality's name (or its
+  unambiguous short form, e.g. "WVA Stetteldorf/W." for Stetteldorf am Wagram) appears in the
+  plant name **and** (b) the plant's own "Lage" (`Gde`) is that municipality — so "WVA
+  Ziersdorf, Hollenstein" does not type Hollenstein an der Ybbs, and "WVA Sieghartskirchen,
+  Kogl-Röhrenbach-Penzing" does not type Röhrenbach. A municipality takes the kind only when
+  **every** plant matched to it resolves to the same kind; with several plants and mixed
+  kinds it stays open (this pass: 2 such municipalities, both resolved once the false surface
+  classification was removed).
+* **Delivery rows.** Where the municipality's own plant states no kind but is named in a
+  groundwater plant's "liefert Wasser an" list, the row is `low` and marked **utility-level**
+  in `notes`, and the recipient plant's own extract is linked in the note as well. Two-chain
+  deliveries (A → B → C, where B states no kind) were not typed: the quote would have had to
+  claim a kind that the cited page does not state.
+
+**Result.** 253 municipalities have at least one plant in the crawled part of the register;
+137 rows in the file rest on it — the 26 of the earlier passes (Stockerau, Korneuburg,
+Hollabrunn, Deutsch-Wagram, Langenzersdorf, Herzogenburg, Pottendorf, Himberg, Ebreichsdorf,
+Klein-Neusiedl, Leopoldsdorf, Ebergassing, Gramatneusiedl, Schwadorf, Maria-Lanzendorf,
+Lanzendorf, Moosbrunn, Zwölfaxing, Rauchenwarth, Götzendorf, Enzersdorf an der Fischa,
+Seibersdorf, Sommerein, Trautmannsdorf, Mitterndorf, St. Valentin) were left untouched, and
+**111 are new**. All are `Groundwater`: **70 `medium`** (the municipality's own supply plant,
+"Typ: Versorgungsanlage - Trinkwasser", with an explicit groundwater/spring "Gewässer") and
+**41 `low`** (utility-level, water delivered from another plant). The 111 new rows add
+241,391 inhabitants.
+
+| Municipality | Population | Plant quoted | Conf. |
+|---|---|---|---|
+| Neulengbach (31926) | 8,345 | "WVA Neulengbach-Tausendblum (zus. EVN Wasser GmbH) PL-1053" | medium |
+| Gloggnitz (31810) | 5,815 | "WVA Stadtgemeinde Gloggnitz NK-1023" | medium |
+| Schrems (30935) | 5,356 | "WVA EVN Wasser, Waldviertel GD-2249" | low |
+| Waidhofen an der Thaya (32220) | 5,289 | "WVA Waidhofen an der Thaya (zus. evn wasser GesmbH) WT-106" | medium |
+| Gmünd (30908) | 5,238 | "WVA Gmünd GD-168" | medium |
+| Sollenau (32327) | 5,231 | "WVA GWV Felixdorf-Sollenau WB-3592" | low |
+| Böheimkirchen (31903) | 5,121 | "WVA EVN Wasser GesmbH, Westbahn-Wienerwald PL-4091" | low |
+| Eggendorf (32305) | 5,052 | "WVA Stadt Baden, städtische Wasserleitung BN-291" | low |
+| Gablitz (31949) | 5,019 | "WVA EVN Wasser GesmbH, Gablitz PL-4101" | low |
+| Wöllersdorf-Steinabrückl (32337) | 4,732 | "WVA Wöllersdorf-Steinabrückl WB-3301" | medium |
+| Eichgraben (31905) | 4,705 | "WVA Eichgraben (EVN Wasser GesmbH) PL-2561" | medium |
+| Felixdorf (32307) | 4,413 | "WVA GWV Felixdorf-Sollenau WB-3592" | low |
+| Zwentendorf an der Donau (32141) | 4,133 | "WVA EVN Wasser GesmbH, Tullnerfeld West TU-1331" | low |
+| Lanzenkirchen (32316) | 4,012 | "WVA MGde Lanzenkirchen WB-3664" | medium |
+| Gumpoldskirchen (31709) | 3,921 | "WVA Gumpoldskirchen MD-64" | medium |
+| Heidenreichstein (30916) | 3,882 | "WVA Heidenreichstein (evn wasser GesmbH) GD-572" | medium |
+| Hausleiten (31208) | 3,849 | "WVA Hausleiten KO-141" | medium |
+| Theresienfeld (32330) | 3,817 | "WVA Theresienfeld WB-667" | medium |
+| Mauerbach (31950) | 3,574 | "WVA EVN Wasser GesmbH, Mauerbach PL-4073" | low |
+| Bad Fischau-Brunn (32301) | 3,477 | "WVA MG Bad Fischau-Brunn WB-3900" | medium |
+| Katzelsdorf (32313) | 3,224 | "WVA Gde Katzelsdorf WB-233" | medium |
+| Ebenfurth (32304) | 3,182 | "WVA Ebenfurth, Haschendorf und Erholungszentrum WB-3493" | medium |
+| Altlengbach (31901) | 3,121 | "WVA Altlengbach, Altlengbach-Hocheichberg (Stadt Wien) PL-2290" | medium |
+| Markt Piesting (32319) | 3,106 | "WVA Markt Piesting (zus. EVN Wasser GmbH) WB-3474" | low |
+| Münchendorf (31718) | 3,080 | "WVA Mödling MD-129" | low |
+
+The remaining 86 new rows, all Niederösterreich and all groundwater: Tulbing,
+Maria-Anzbach, Gaming, Furth bei Göttweig, Tullnerbach, Pitten, Lichtenwörth,
+Hofstetten-Grünau, Weitra, Alland, Kilb, Paudorf, Wölbling, Obritzberg-Rust, Krumbach,
+Ernsthofen, Asperhofen, Großdietmanns, Kirchstetten, Litschau, Karlstetten, Gedersdorf,
+Rohrendorf bei Krems, Matzendorf-Hölles, Zillingdorf, Altenmarkt an der Triesting,
+Payerbach, Waldegg, Göstling an der Ybbs, Hadersdorf-Kammern, Senftenberg, Staatz,
+Aspangberg-St. Peter, Wolfsgraben, Straß im Straßertale, Klausen-Leopoldsdorf, Hafnerbach,
+Wartmannstetten, Stronsdorf, Rastenfeld, Neustift-Innermanzing, Prinzersdorf,
+Wildendürnbach, Wiesmath, Neidling, Brand-Nagelberg, Statzendorf, Lengenfeld, Rußbach,
+Zöbern, Hoheneich, Kapelln, Burgschleinitz-Kühnring, Grimmenstein, Kirchberg am Walde,
+Bischofstetten, Jaidhof, Großschönau, Bromberg, Waldenstein, Walpersbach, Gnadendorf, Laab
+im Walde, Großharras, Kirnberg an der Mank, Amaliendorf-Aalfang, Weikersdorf am Steinfelde,
+Stetteldorf am Wagram, Droß, Feistritz am Wechsel, Dietmanns, Hollenthon, Unserfrau-Altweitra,
+Stratzing, Edlitz, Gaubitsch, Fallbach, Bad Schönau, Eisgarn, Hirschbach, Unterstinkenbrunn,
+Ottenthal, Falkenstein, Haugschlag, St. Corona am Wechsel and Breitenstein.
+
+**What the crawl could not type**, and why (so the next pass does not redo it):
+
+* **The register is a graph, not a directory.** It is reachable only from plant ids that
+  appear in another plant's lists. The seven seeds cover EVN Wasser's Industrieviertel,
+  Weinviertel, Tullnerfeld, Waldviertel and Triestingtal networks plus the municipal plants
+  those name; the queue emptied at 762 plants, so municipalities whose plant hangs on no
+  other plant in that component stay unreachable without a new seed id.
+* **Villages of the same name.** Many extracts are named after a cadastral village
+  ("WVA Ziersdorf, Hollenstein", "WVA Atzenbrugg, Weinzierl", "WVA Sieghartskirchen,
+  Kogl-Röhrenbach-Penzing"); they are not the municipalities of that name, and the "Lage"
+  check rejects them. Municipalities such as Hollenstein an der Ybbs, Weinzierl am Walde and
+  Röhrenbach therefore stay open.
+* **Plants that only pass water on.** About 400 of the 673 records name no kind of their own
+  (a network, a reservoir, a protection zone, or "bezieht Wasser von" only). Where a
+  municipality's plant is one of them and its supplier's extract states groundwater, the row
+  is a `low` utility-level delivery row; where the chain is two hops long it was left open.
+* **Two municipalities briefly looked mixed, and were not.** Eggendorf and Zillingdorf first
+  came out as groundwater *and* surface water, because the classifier had read EVN's plant
+  name "An der Leitha" as the river and "Neuleder See" as a lake. Both phantom markers were
+  removed; both municipalities are typed groundwater in the list above and nothing in the
+  file is left ambiguous for that reason.
+* **The search form is still unusable** (`wbo_wbext_search.aspx` rejects every POST), so the
+  register cannot be queried by municipality; a different seed id is the only way in. The
+  queue emptied, so the next NÖ pass needs **new seed ids** — the extracts of the remaining
+  municipalities, once found by any other route, each open a new branch.
+
 ## Remaining municipalities
 
-`AT/remaining_municipalities.txt` lists all 1,435 `no source found` rows
+`AT/remaining_municipalities.txt` lists all 1,324 `no source found` rows
 (`lau_id<TAB>name`). The one `needs check` row (St. Johann in Tirol) is not in it. They are
 not "no water" — they are
 municipalities for which no public statement names the intake, and the tenth and twelfth
@@ -840,7 +968,9 @@ Practical routes left, in order of yield:
    search engine — searching "<municipality> Wasserbuch Auszug WVA" returns the public extract
    of that municipality's own supply plant ("Gewässer: Grundwasser", the wells). Eleven
    municipalities are typed this way (St. Valentin, Ebreichsdorf in pass 8/10, five in the
-   eleventh). The register's own search form is unusable (POST rejected). (b) The Plattform
+   eleventh). The register's own search form is unusable (POST rejected). **The fourteenth
+   pass crawled the register through its related-plant links and exhausted that component
+   (762 plants); the next step needs new seed ids**, not more crawler time. (b) The Plattform
    WASSER Burgenland data sheets: all eight sheets are read and every municipality they name
    is typed.
 1. EVN Wasser's remaining page and press list — the nature-filter pages are exhausted;
@@ -963,6 +1093,13 @@ every `found` and `needs check` row's source name; the validator's split is 328 
 publishers are the municipality of Ebenthal in Kärnten and the Stadtgemeinde Zeltweg.
 
 
+The fourteenth pass adds the 111 new rows' source, which is the same NÖ Wasserbuch
+(`not stated`: the extract pages carry no licence or terms statement, like the Styrian and
+Salzburg ones). `AT/reuse.csv` is unchanged and still covers every `found` and `needs check`
+row's source name; the validator's split is now 328 `not checked`, 246 `not stated`,
+193 `not allowed` and 3 `allowed with conditions` (the 111 new rows all point at one
+already-recorded source, so the file gained no new terms to check).
+
 ## Merge warnings
 
 * **Do not read `no source found` as "no supply".** The column means no
@@ -1079,6 +1216,17 @@ publishers are the municipality of Ebenthal in Kärnten and the Stadtgemeinde Ze
   Jenbach and Gratkorn from their published drinking-water inspection reports (spring
   sources by name and wells I-III), Hörbranz from its own "Wasserversorgung" page. None of
   them gives a percentage; Landeck's figures are annual volumes (about 62 % springs).
+* **The fourteenth pass's 111 rows are plant records, not a supply census.** 70 of them rest
+  on the municipality's own supply plant ("Typ: Versorgungsanlage - Trinkwasser") with an
+  explicit "Gewässer: Grundwasser"/"Quellen", 41 on water delivered from another plant named
+  in a groundwater plant's "liefert Wasser an" list (all 41 say "utility-level"). The register
+  is a water-right record: it shows the permitted intakes of a plant, not how much of a
+  municipality's tap water comes from each, so no row carries a share and none is `high`.
+* **Krumbach exists twice in the LAU list** (Niederösterreich 32315 and Vorarlberg 80221).
+  `build_at.py` now resolves an evidence entry by `lau_id` when its name is not unique: the NÖ
+  Krumbach is typed from its plant ("WVA MGde Krumbach WB-3397", "Gewässer: Grundwasser, /
+  Quellen"), the Vorarlberg one stays `no source found`. Any future row for a duplicated name
+  must pass its `lau_id` the same way.
 * **This pass is small because web search failed, not because the towns have no source.**
   From about the middle of the session every search endpoint used here answered with a bot
   challenge or an error, so the NÖ Wasserbuch extract-by-search route and the routine
