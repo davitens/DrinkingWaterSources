@@ -2913,6 +2913,32 @@ for _r in _NOE_ROWS:
             _NOE_YEAR, _r["note"], lau_id=_r["lau_id"])
 
 
+# ---------------------------------------------------------------------------
+# 15. Fifteenth pass (2026-12-11): Tirol through its open water-right data
+#     Tirol is the only province whose water-right register can be enumerated
+#     by municipality: the TIRIS open-data dataset "Wasserinformationen"
+#     (data-tiris.opendata.arcgis.com, CC BY 4.0) publishes every water-right
+#     plant with its ANL_ID, GEMNR (the LAU_ID) and the public WIS extract URL.
+#     AT/tirol_crawl.py reads the plant list, follows the plants of a
+#     municipality to the names of its water-right cases ("Teil von", the
+#     case's "Baum") and reads the case's PDF export; AT/tirol_rows.py turns a
+#     case named after the municipality itself into a row when every intake
+#     plant of it is a spring ("Quelle") or a groundwater well
+#     ("Grundwasseranlage - Grundwasserentnahme"). Abandoned, unused and
+#     emergency plants, protection zones and sampling points are skipped, and a
+#     case that names a surface-water intake stays open. Municipalities that
+#     already have a row are never overwritten.
+# ---------------------------------------------------------------------------
+from tirol_evidence import ROWS as _TIROL_ROWS  # noqa: E402
+from tirol_evidence import SRC as _TIROL_SRC  # noqa: E402
+from tirol_evidence import YEAR as _TIROL_YEAR  # noqa: E402
+
+for _r in _TIROL_ROWS:
+    if _r["muni"] not in ENAME:
+        add(_r["muni"], _r["cat"], _r["conf"], _r["ev"], _TIROL_SRC, _r["url"],
+            _TIROL_YEAR, _r["note"], lau_id=_r["lau_id"])
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
