@@ -15,6 +15,22 @@ Inputs (not committed, download them yourself):
     plant supplies)
     https://trvzrt.hu/szolnoki-felszini-vizmu/ (read in the Wayback copy: the live site answers 403)
 
+  * BÁCSVÍZ Zrt. — Kunszentmárton üzemmérnökség, one section per settlement of the Tiszazug
+    system (Q2, July 2026 pass)
+    https://www.bacsviz.hu/cegunkrol/tevekenysegek-szolgaltatasok/ivoviz-szolgaltatas/ivoviz-kunszentmarton/
+  * Bocskaikert — Gördülő fejlesztési terv (the Geszteréd Regional Works supplies Hajdúhadház,
+    Téglás and Bocskaikert)
+    https://bocskaikert.hu/assets/uploads/Hatarozatok/2016/7_2016_gordulo_fejleszetsi_terv.pdf
+  * Vásárosnamény — településfejlesztési koncepció, megalapozó vizsgálat (the town's regional
+    works; footnote 22 with the 34 settlements of TRV's Vásárosnaményi Üzemmérnökség)
+    https://vasarosnameny.hu/attachments/article/121/Megalapoz%C3%B3%20vizsg%C3%A1lat.pdf
+  * Világgazdaság, 2011-12-28 — TRV Zrt.'s three operating directorates and their settlements
+    https://www.vg.hu/kozelet/2011/12/tiszta-vizet-ontenek-a-poharunkba
+  * Tiszabezdéd — TRV Zrt.'s 2025 operating report (the Észak-Szabolcsi Regional Works)
+    https://tiszabezded.hu/2026/07/20/2026-06-30-i-kepviselo-testuleti-ules-tiszamenti-regionalis-vizmuvek-zrt-beszamolo/
+  * Báránd — Gazdasági program 2024-2029 ("távvezetéken szállítja a vizet Kabáról")
+    https://www.barand.hu/onkormanyzat/gazdasagi_program2024_2029.pdf
+
 Run:  python data/search/HU_HU32/build_csv.py [path/to/2_1_melleklet_ivovizbazisok.xlsx]
 """
 import re
@@ -85,6 +101,136 @@ BASE_NAME_LINK = {
     "Szerep": "Sárrétudvari",
     "Tiszagyulaháza": "Újtikos",
 }
+
+# --- BÁCSVÍZ Zrt., Kunszentmárton üzemmérnökség: one section per settlement, each naming the
+# water base that supplies it. All twelve settlements of the Tiszazug system take water from the
+# csépai (Csépa) base or from the same deep-borehole bases; Csépa's own section describes the base
+# as five deep boreholes screening aquifers between 181.6 and 519.0 m.
+BACSVIZ_URL = ("https://www.bacsviz.hu/cegunkrol/tevekenysegek-szolgaltatasok/"
+               "ivoviz-szolgaltatas/ivoviz-kunszentmarton/")
+BACSVIZ_NAME = "BÁCSVÍZ Zrt."
+BACSVIZ_QUOTE_CEPA = ("A település vízellátását biztosító vízbázist 5 db, a 181,6 m – 519,0 m "
+                      "mélységközben települt vízadó rétegeket szűrőző mélyfúrású kút alkotja.")
+BACSVIZ_QUOTE_CEPA_EN = ("the base supplying the settlement is made up of 5 deep boreholes "
+                         "screening aquifers between 181.6 m and 519.0 m")
+BACSVIZ_SETTLEMENTS = {
+    "Kunszentmárton": (
+        "A Tiszazugi Regionális Vízellátó Rendszer részét képező település vízellátása 250 és 225 "
+        "mm átmérőjű vezetéken keresztül a csépai vízbázisról biztosított.",
+        "the settlement, part of the Tiszazug Regional Water Supply System, is supplied from the "
+        "Csépa water base through 250 and 225 mm mains"),
+    "Cserkeszőlő": (
+        "A település vízellátását a Tiszazugi Regionális Vízellátó Rendszer biztosítja. A vízbázis "
+        "Csépán és Cserkeszőlőn található, Cserkeszőlőn 2 db, a 165,0 m – 236,0 m mélységközben "
+        "települt vízadó rétegeket szűrőző csúcsüzemi mélyfúrású kút áll rendelkezésre. A település "
+        "vízellátása nagyrészt a csépai vízbázisról történő vízátvétellel … biztosított.",
+        "the Tiszazug Regional Water Supply System supplies the settlement; the base lies at Csépa "
+        "and Cserkeszőlő, with two peak-load deep boreholes screening aquifers between 165.0 and "
+        "236.0 m, and the settlement is supplied mostly by water taken over from the Csépa base"),
+    "Tiszakürt": (
+        "A település vízellátása, amely a Tiszazugi Regionális Vízellátó Rendszer részét képezi, a "
+        "Tiszaug-Tiszakürt között kiépült 200 mm átmérőjű vezetéken keresztül a csépai vízbázisról "
+        "történik.",
+        "the settlement, part of the Tiszazug Regional Water Supply System, is supplied from the "
+        "Csépa water base through a 200 mm main built between Tiszaug and Tiszakürt"),
+    "Szelevény": (
+        "A Tiszazugi Regionális Vízellátó Rendszer részét képező település vízellátása 280 és 125 "
+        "mm átmérőjű vezetéken keresztül a csépai vízbázisról biztosított.",
+        "the settlement, part of the Tiszazug Regional Water Supply System, is supplied from the "
+        "Csépa water base through 280 and 125 mm mains"),
+    "Tiszasas": (
+        "A település vízellátását, amely a Tiszazugi Regionális Vízellátó Rendszer részét képezi, a "
+        "Csépa – Tiszasas között kiépült 300 mm átmérőjű vezetéken keresztül a csépai vízbázis "
+        "biztosítja.",
+        "the settlement, part of the Tiszazug Regional Water Supply System, is supplied from the "
+        "Csépa water base through a 300 mm main built between Csépa and Tiszasas"),
+    "Nagyrév": (
+        "A település vízellátását, amely a Tiszazugi Regionális Vízellátó Rendszer részét képezi, a "
+        "Tiszainoka-Nagyrév között kiépült 300 mm átmérőjű vezetéken keresztül a csépai vízbázis "
+        "biztosítja.",
+        "the settlement, part of the Tiszazug Regional Water Supply System, is supplied from the "
+        "Csépa water base through a 300 mm main built between Tiszainoka and Nagyrév"),
+    "Tiszainoka": (
+        "A Tiszazugi Regionális Vízellátó Rendszer részét képező település vízellátása a "
+        "Tiszakürt-Tiszainoka között kiépült 300 mm átmérőjű vezetéken keresztül a csépai "
+        "vízbázisról biztosított.",
+        "the settlement, part of the Tiszazug Regional Water Supply System, is supplied from the "
+        "Csépa water base through a 300 mm main built between Tiszakürt and Tiszainoka"),
+}
+
+# --- the Geszteréd Regional Water Works (TRV Zrt.) supplies Hajdúhadház, Téglás and Bocskaikert.
+# Bocskaikert's own 2016 drinking-water development plan describes the works, the deep boreholes
+# and the transmission mains to the three Hajdú-Bihar towns.
+GESZTERED_URL = ("https://bocskaikert.hu/assets/uploads/Hatarozatok/2016/"
+                 "7_2016_gordulo_fejleszetsi_terv.pdf")
+GESZTERED_NAME = ("Bocskaikert Község Önkormányzata — Gördülő fejlesztési terv, "
+                  "közműves ivóvízellátás (üzemeltető: TRV Zrt.)")
+GESZTERED_QUOTE = ("A Geszteréd külterületén üzemelő vízmű biztosítja Újfehértó, Érpatak, "
+                   "Geszteréd és Bököny (szolgáltató: NYÍRSÉGVÍZ Rt.), valamint Hajdúhadház, "
+                   "Téglás és Bocskaikert települések ivóvízellátását. A mélyfúrású kutakból "
+                   "búvárszivattyúk termelik ki a nyersvizet.")
+GESZTERED_SETTLED = {"Hajdúhadház", "Téglás", "Bocskaikert"}
+GESZTERED_BASE = ("VGT3 2-1/b: Geszteréd Regionális Vízmű, üzemelő, type R Q5 Iv7, "
+                  "10,000 m3/day (" + VGT3_URL + ")")
+
+# --- settlements of TRV Zrt.'s Felső-Szabolcsi Üzemigazgatóság (the directorate whose regional
+# works is the Észak-Szabolcsi Regionális Vízmű at Tiszabezdéd). The list is the operator's own
+# service area as published in Világgazdaság's company portrait; the Tiszabezdéd works is the only
+# operating drinking-water base of the directorate in the VGT3 register (type R, 9,500 m3/day),
+# and TRV's 2025 report to Tiszabezdéd describes it as deep production boreholes on the
+# Tiszabezdéd base.
+TRV_FELSO_URL = "https://www.vg.hu/kozelet/2011/12/tiszta-vizet-ontenek-a-poharunkba"
+TRV_FELSO_NAME = "TRV Zrt. (Tiszamenti Regionális Vízművek)"
+TRV_FELSO_QUOTE = ("Felső-Szabolcsi Üzemigazgatóság irányítása alatt működik: Tiszabezdéd, "
+                   "Záhony, Zsurk, Tiszaszentmárton, Eperjeske, Tiszamogyorós, Benk, Mándok, "
+                   "Mezőladány, Újkenéz, Tornyospálca, Jéke, Győröcske, Tiszabezdéd, Tuzsér, "
+                   "Komoró.")
+TRV_FELSO_SETTLED = {"Záhony", "Mándok", "Tuzsér", "Tornyospálca", "Mezőladány",
+                     "Tiszaszentmárton", "Jéke", "Tiszamogyorós", "Benk", "Eperjeske",
+                     "Győröcske", "Zsurk", "Újkenéz", "Komoró"}
+TRV_BESZAMOLO_URL = ("https://tiszabezded.hu/2026/07/20/2026-06-30-i-kepviselo-testuleti-ules-"
+                     "tiszamenti-regionalis-vizmuvek-zrt-beszamolo/")
+TRV_BESZAMOLO_QUOTE = ("Tiszabezdéd település vízellátásához az ivóvizet a Társaságunk "
+                       "üzemeltetett, Magyar Állam tulajdonában lévő regionális vízmű-telep "
+                       "biztosítja. A főmű részei a tiszabezdédi vízbázisra telepített mélyfúrású "
+                       "termelő kutak …")
+TRV_BASE = ("VGT3 2-1/b: Észak-Szabolcsi Regionális Vízmű Tiszabezdéd vízbázis, üzemelő, "
+            "type R Q5 Iv2, 9,500 m3/day (" + VGT3_URL + ")")
+
+# --- Nagyhegyes: TRV Zrt. operates the settlement's drinking-water network (network-flushing
+# notice, 2025).
+NAGYHEGYES_URL = "https://www.haon.hu/helyi-kozelet/2025/11/viz-nagyhegyes"
+
+# --- Báránd: the municipality's economic programme states that the local well was closed and the
+# water is delivered from Kaba by transmission main; Kaba's operating base is type R in the
+# register.
+BARAND_URL = "https://www.barand.hu/onkormanyzat/gazdasagi_program2024_2029.pdf"
+BARAND_QUOTE = ("Az ivóvízrendszer felújítása megtörtént, a Hajdú-Bihar Ivóvízminőség-javító "
+                "projekt lévén, amely a települési ivóvíz kutat megszüntette és távvezetéken "
+                "szállítja a vizet Kabáról.")
+
+# --- TRV Zrt., Vásárosnaményi Üzemmérnökség: Vásárosnamény's municipal development study names
+# the settlements the directorate supplies (footnote: 34 settlements from 2013-01-01) and the
+# settlements supplied by the Vásárosnamény regional works themselves; the town's supply is
+# described as coming from subsurface water abstracted by deep boreholes.
+VNAMENY_URL = ("https://vasarosnameny.hu/attachments/article/121/"
+               "Megalapoz%C3%B3%20vizsg%C3%A1lat.pdf")
+VNAMENY_NAME = ("Vásárosnamény város településfejlesztési koncepciója — megalapozó vizsgálat "
+                "(TRV Zrt. Vásárosnaményi Üzemmérnökség)")
+VNAMENY_WORKS_QUOTE = ("A település három térségi vízművel rendelkezik. A vízmű technológiai "
+                       "kapacitása 5000 m3/nap + 1000 m3/nap, az ellátott települések: "
+                       "Vásárosnamény (Vitka), Olcsva, Kisvarsány, Nagyvarsány, Gyüre és "
+                       "Aranyosapáti + Vásárosnamény (Gergelyiugornya) és Jánd")
+VNAMENY_SOURCE_QUOTE = ("Vásárosnamény ivóvízellátása felszín alatti vizekből történik … A "
+                        "mélyfúrású kutakból kitermelt vizet vas- és/vagy mangántalanítást követően "
+                        "… juttatják a fogyasztói hálózatba.")
+VNAMENY_OFFICE_QUOTE = ("A településen található vízmű a Vásárosnaményi Üzemmérnökség alá "
+                        "tartozik, amely 2013. január 1-től 34 település ivóvíz-ellátásáról "
+                        "gondoskodik Vásárosnamény térségében.")
+VNAMENY_WORKS_SERVED = {"Olcsva", "Kisvarsány", "Nagyvarsány", "Gyüre", "Aranyosapáti"}
+VNAMENY_OFFICE_SERVED = {"Barabás", "Gelénes", "Hetefejércse", "Gemzse", "Tiszaadony",
+                         "Tiszavid", "Lónya", "Tákos", "Tiszakerecseny", "Pusztadobos",
+                         "Nyírkércs", "Laskod", "Nyírkarász", "Petneháza", "Nyírjákó"}
 
 # --- settlements with an operating base but no water-type code at all, where no other source
 # names the kind: needs check.
@@ -187,6 +333,103 @@ def main():
                 notes=("Both a surface-water base (Keleti-főcsatorna, 48+340 fkm) and a 5,000 "
                        "m3/day confined-groundwater works are registered as operating; no "
                        "operator statement of the split found."))
+        elif name in BACSVIZ_SETTLEMENTS:
+            hu, en = BACSVIZ_SETTLEMENTS[name]
+            row.update(
+                found_category="Groundwater", confidence="medium", status="found",
+                evidence=("BÁCSVÍZ Zrt.'s Kunszentmárton üzemmérnökség page, section " + name +
+                          " (Tiszazug): '" + hu + "' — " + en + ". The page's Csépa section "
+                          "describes the base itself: '" + BACSVIZ_QUOTE_CEPA + "' — " +
+                          BACSVIZ_QUOTE_CEPA_EN + " (rétegvíz / confined deep groundwater); the "
+                          "VGT3 register lists no operating base at this settlement, only "
+                          "reserve (tartalék) ones."),
+                source_name=BACSVIZ_NAME, source_url=BACSVIZ_URL, year="undated",
+                notes=("settlement-level: the operator names the water base that supplies the "
+                       "settlement and describes the wells; a base-level description, not a "
+                       "metered delivery split."))
+        elif name in GESZTERED_SETTLED:
+            row.update(
+                found_category="Groundwater", confidence="medium", status="found",
+                evidence=("The settlement's drinking-water development plan (prepared for the "
+                          "operator of the system, TRV Zrt.) states: '" + GESZTERED_QUOTE + "' — "
+                          "the works outside Geszteréd supplies Újfehértó, Érpatak, Geszteréd and "
+                          "Bököny (operator NYÍRSÉGVÍZ) as well as Hajdúhadház, Téglás and "
+                          "Bocskaikert, and the raw water is lifted from deep boreholes by "
+                          "submersible pumps."),
+                source_name=GESZTERED_NAME, source_url=GESZTERED_URL, year="2016",
+                notes=("settlement-level: the town's own water plan names it as supplied by the "
+                       "Geszteréd Regional Water Works. The works' base is registered as "
+                       "operating and of type R in " + GESZTERED_BASE + ". The town's own base is "
+                       "registered as shut down, which matches."))
+        elif name in TRV_FELSO_SETTLED:
+            row.update(
+                found_category="Groundwater", confidence="low", status="found",
+                evidence=("The settlement is listed in the service area of TRV Zrt.'s "
+                          "Felső-Szabolcsi Üzemigazgatóság: '" + TRV_FELSO_QUOTE + "' — the "
+                          "directorate in whose area the company operates the towns named. TRV's "
+                          "2025 operating report for that directorate describes its regional "
+                          "works: '" + TRV_BESZAMOLO_QUOTE + "' — the works is supplied by deep "
+                          "production boreholes sunk on the Tiszabezdéd base."),
+                source_name=TRV_FELSO_NAME, source_url=TRV_FELSO_URL, year="2011",
+                notes=("utility-level: the operator's directorate service area names the "
+                       "settlement, but no page names the works that supplies this settlement "
+                       "individually. The directorate's only operating drinking-water base in the "
+                       "register is the Észak-Szabolcsi Regional Works at Tiszabezdéd, type R — "
+                       + TRV_BASE + "; the 2025 report: " + TRV_BESZAMOLO_URL + "."))
+        elif name == "Nagyhegyes":
+            row.update(
+                found_category="Groundwater", confidence="low", status="found",
+                evidence=("TRV Zrt. announces network flushing on the settlement's drinking-water "
+                          "network: 'a Tiszamenti Regionális Vízművek Zrt. (TRV Zrt.) "
+                          "tájékoztatása szerint … csőhálózat-mosatást végeznek Nagyhegyes "
+                          "település ivóvízhálózatán' — the operator of the settlement's drinking-"
+                          "water network is TRV Zrt. The register lists no operating base at the "
+                          "settlement."),
+                source_name="TRV Zrt. (Tiszamenti Regionális Vízművek)",
+                source_url=NAGYHEGYES_URL, year="2025",
+                notes=("utility-level: the settlement's operator is named, the kind of water "
+                       "rests on the operator's area (its Szabolcs/Hajdú-Bihar works are "
+                       "confined-groundwater bases in the register). No settlement-level "
+                       "statement of the source found."))
+        elif name == "Báránd":
+            row.update(
+                found_category="Groundwater", confidence="medium", status="found",
+                evidence=("Báránd's economic programme 2024-2029 states: '" + BARAND_QUOTE + "' — "
+                          "the local drinking-water well was closed and the water is delivered "
+                          "from Kaba by transmission main. The operating base of Kaba (Kaba vm.) "
+                          "is registered with water-type code R (rétegvíz)."),
+                source_name="Báránd Község Önkormányzata — Gazdasági program 2024-2029",
+                source_url=BARAND_URL, year="2024",
+                notes=("settlement-level: the municipality names the settlement the water comes "
+                       "from; the type of that base is read from VGT3 2-1/b (Kaba vm., üzemelő, "
+                       "R, 3,000 m3/day): " + VGT3_URL))
+        elif name in VNAMENY_WORKS_SERVED:
+            row.update(
+                found_category="Groundwater", confidence="medium", status="found",
+                evidence=("Vásárosnamény's municipal development study lists the settlements "
+                          "supplied by the town's regional water works: '" +
+                          VNAMENY_WORKS_QUOTE + "' — the works' serviced settlements include " +
+                          name + ". The same chapter describes the supply: '" +
+                          VNAMENY_SOURCE_QUOTE + "' — the town's water comes from subsurface "
+                          "water abstracted by deep boreholes and treated for iron and manganese."),
+                source_name=VNAMENY_NAME, source_url=VNAMENY_URL, year="2013",
+                notes=("settlement-level: the study names this settlement as supplied by the "
+                       "Vásárosnamény regional works; a works-level description of the supply, "
+                       "not a metered split."))
+        elif name in VNAMENY_OFFICE_SERVED:
+            row.update(
+                found_category="Groundwater", confidence="low", status="found",
+                evidence=("The settlement is one of the 34 settlements of TRV Zrt.'s "
+                          "Vásárosnaményi Üzemmérnökség: '" + VNAMENY_OFFICE_QUOTE + "', and the "
+                          "study's footnote lists it among them. The directorate's works are "
+                          "described in the same chapter: '" + VNAMENY_SOURCE_QUOTE + "' — the "
+                          "water comes from subsurface water abstracted by deep boreholes."),
+                source_name=VNAMENY_NAME, source_url=VNAMENY_URL, year="2013",
+                notes=("utility-level: the operator's district and its 34-settlement list name "
+                       "the settlement, but no page names the works that supplies it "
+                       "individually. The district's bases (Vásárosnamény, Nyírmada, "
+                       "Baktalórántháza) are confined-groundwater bases in VGT3 2-1/b: "
+                       + VGT3_URL))
         elif len(own) and len(typed) < len(own):
             # the settlement has at least one operating base without a water-type code
             parts = "; ".join(f"{t['Vízbázis név']} ({t['Vízbázis típuskódja']})"
