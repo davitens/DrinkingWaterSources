@@ -1,9 +1,12 @@
-# United Kingdom, Scotland (GB-SCT): dataset leads
+# United Kingdom (GB-SCT, GB-NI): dataset leads
 
-Discovery question: "Which datasets or registers identify the drinking-water source (groundwater, loch, river,
-reservoir, which one) per council area, utility or supply zone, covering the whole of Scotland?" Each lead below was
-opened and checked on 2026-12-10 by the GB-SCT search agent. Scotland has one public supplier, Scottish Water, so the
-question is really "which works serves this area, and what does that works take?".
+One file for both GB search regions. The Scotland section was opened and checked on 2026-12-10 by the GB-SCT search
+agent; the Northern Ireland rows were opened and checked on 2026-12-11 by the GB-NI search agent.
+
+Discovery question for Scotland: "Which datasets or registers identify the drinking-water source (groundwater, loch,
+river, reservoir, which one) per council area, utility or supply zone, covering the whole of Scotland?" Scotland has
+one public supplier, Scottish Water, so the question is really "which works serves this area, and what does that works
+take?". The same holds for Northern Ireland with NI Water.
 
 | Lead | URL | Checked | Verdict | What it gives |
 |---|---|---|---|---|
@@ -19,8 +22,34 @@ question is really "which works serves this area, and what does that works take?
 | Council documents: Moray Evidence Report, East Lothian SEA | https://www.moray.gov.uk/media/4pxndqxe/file155614.pdf | 2026-12-10 | partial | Moray's development-plan evidence report lists each works and the settlements it serves (Glenlatterach: Elgin West, Forres ...; Badentinian: Lossiemouth, Fochabers ...; Herricks: Keith ...). East Lothian's environmental report says "Public water in East Lothian is supplied by the Whiteadder, Rosebery, Glencorse or Castle Moffat reservoirs", but its PDF returned an HTML error page when re-opened (https://www.eastlothian.gov.uk/sites/default/files/downloads/TWS_Strategic_Environmental_Assessment_Environment_Report.pdf), so it is quoted in the notes only. |
 | EEA WISE_DWD, water supply zones | http://dd.eionet.europa.eu/datasets/latest/WISE_DWD/tables/DWD_WSZ | 2026-12-10 | wrong level | Supply-zone table with id, name, coordinates and residents only; the element list has no source-type field, so it can link zones to utilities but cannot type them. |
 | Scottish Water open data hub | https://www.scottishwater.co.uk/help-and-resources/open-data | 2026-12-10 | no source type | Only the overflow map API and a general statement of intent; no water-resource or works dataset published there as of 2026-12-10. |
+| NI Water, "Where are our drinking water catchments?" (GB-NI) | https://www.niwater.com/about-your-water/watercatchment/where-are-our-drinking-water-catchments | 2026-12-11 | usable | The best per-area source for Northern Ireland: one block per catchment with "Water comes from:" (e.g. Lough Neagh, Silent Valley and Lough Island Reavy reservoirs, River Faughan, Altnahinch reservoir, Rathlin borewell), "Supplies:" (people) and "Nearest town:". 22 catchments blocks covering 23 works. This page carries the raw water of nearly every NI Water works, so the gap is only works → area, which the regulator's zone list supplies. |
+| NI Water, Drinking Water Quality Annual Report 2025 (GB-NI) | https://www.niwater.com/media/rp0n3ud5/2025-ni-water-drinking-water-quality-annual-report.pdf | 2026-12-11 | usable | Appendix 3 gives, council by council, the "2025 water supply zones wholly or partially within the council area" with zone codes and names ("ZN0401 Dunore Point Antrim"). Zone names carry the supplying works, so this is the works → council link; the report also gives NI Water's input by source type (boreholes 0.1%, impounding reservoirs 43.8%, river abstractions 56.1%) and says Lough Neagh water reaches "Portadown, Antrim, parts of Belfast and parts of Newry". |
+| DWI (NIEA/DAERA), Drinking Water Quality in Northern Ireland 2025, and the 2024 tables | https://www.daera-ni.gov.uk/sites/default/files/2026-11/Drinking%20Water%20Quality%20in%20Northern%20Ireland%2C%202025_0.PDF | 2026-12-11 | partial | The regulator's own versions of the same two things: its 2024 tables give Table 1 (national "Ground 0.1% / Surface 99.9% / Mixed-Other 0%"), Table 2 (zones per council area) and Table 3 (residential population and volume per zone, needed to weigh two works against each other). No per-works source type anywhere, so it types nothing on its own. |
+| DAERA, "Public water supplies" (DWI topic page) | https://www.daera-ni.gov.uk/articles/public-water-supplies | 2026-12-11 | no source type | Says NI Water is the sole public supplier and links the compliance tables, enforcement notices and prosecutions. Nothing about where the water comes from. |
+| NI Water, Water Resource & Supply Resilience Plan, April 2025 | https://www.flipsnack.com/8ECD65DD75E/niw-water-resource-supply-resilience-plan.html | 2026-12-11 | unreachable | The main report, the non-technical summary and the SEA documents are published only as Flipsnack flipbooks (no PDF on niwater.com; the page links seven flipsnack.com viewers). The viewer needs JavaScript, so no text could be read and no source-of-supply table could be checked. A human with a browser could read it: it is the document most likely to list every source per water resource zone. |
+| OpenDataNI, Northern Ireland Water Drinking Water Quality Public Registers | https://admin.opendatani.gov.uk/dataset/ni-water-customer-tap-authorised-supply-point-results | 2026-12-11 | partial | OGL v3 republication of NI Water's registers: "Postcode v Zone Lookup by Year" (a linking layer from postcode to supply zone), the customer-tap registers by zone, the water hardness by zone tables and the annual reports. No source-type field; useful as the zone key, and the copies here are openly licensed where the niwater.com originals are not. |
+| Causeway Coast and Glens Borough Council, Environmental Services report, August 2017 | https://causewaycoastandglens.gov.uk/assets/minutes/ITEM_13_-_170801_ES_Water_Quality_NI_Report_item.pdf | 2026-12-11 | partial | Council committee paper reproducing NI Water's zone reports for the borough's zones. Useful only because it names the works behind a zone's water when reporting a contravention ("ZN0607 - Corrody Derry ... caused by treatment issues at Caugh Hill WTW") - the only page found that connects Corrody to a works. Nothing national. |
+| BRE Group, "Carran Hill water treatment works" case study | https://bregroup.com/case-studies/carran-hill-water-treatment-works | 2026-12-11 | partial | Engineering case study of one works: "The works treats water from nearby Lough Ross". Fills the one NI Water works that has no catchment page. Single site. |
 
-## What this means for the search
+## Northern Ireland (GB-NI): what this means for the search
+
+- There is **no NI equivalent of SINAC either**, but the two halves of the chain are both official and both complete,
+  which is better than Scotland: NI Water publishes the **raw water of each works** (catchment pages) and the
+  **regulator publishes the works behind each supply zone** (zone names, Appendix 3 of the annual report).
+- So the productive pattern is: read the district's supply-zone list from Appendix 3, take the works named in the zone
+  names, and read those works' "Water comes from" lines on the catchment page. 11 districts, 104 zone entries
+  (63 distinct zones, many crossing a boundary), 23 works with a catchment block.
+- Two works sit outside that chain and are handled separately: **Carran Hill** (Lough Ross, from a BRE case study) and
+  **Corrody** (Derry city; no catchment page, and the only page naming its works is a 2017 council paper saying a
+  Corrody contravention came from "treatment issues at Caugh Hill WTW").
+- The national split is published twice and agrees: NI Water 2025 (boreholes 0.1%, impounding reservoirs 43.8%,
+  river abstractions 56.1%) and DWI 2024 Table 1 (ground 0.1%, surface 99.9%). Groundwater is 0.1% of the volume and
+  two borewells (Moneymore in Mid Ulster, Rathlin in Causeway Coast and Glens), so every district is `Surface water`.
+- What is still missing: a zone → works table published as data (the link here is the zone name), and the WR&SR Plan,
+  which is Flipsnack-only. A future pass could also read the postcode → zone lookup on OpenDataNI to weight zones by
+  district, which would let a multi-work district be split properly.
+
+## Scotland (GB-SCT): what this means for the search
 
 - There is **no open zone-by-source register** for Scotland: no SINAC, no SODIS, no VEETI. The public supply is one
   company, and its per-area statements (works + source + served towns) are the only original evidence available.
