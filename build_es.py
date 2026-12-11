@@ -13,6 +13,8 @@ only by its operator's own published majority statement (OPERATOR_MAJORITY), and
 of that kind (OPERATOR_MEMBERS when SINAC does not name the operator: by its published member list); otherwise it
 stays unresolved. A municipality takes the category that serves more than half of its
 supplied population (unresolved networks count in the total), and no value otherwise.
+A few municipalities have no network at all in SINAC (Sevilla, Jerez de la Frontera); for those the operator's own
+statement of where its water comes from is used (NO_SINAC_NETWORK), as it is for the networks with several kinds.
 """
 import re
 import sys
@@ -155,6 +157,25 @@ OPERATOR_MEMBERS = {
          "97 member municipalities listed under 'Los siguientes municipios forman parte del CABB' at "
          "https://www.consorciodeaguas.eus/quienes-somos/el-consorcio/ (Usansolo, created in 2022, is not a LAU 2021 unit)",
          "https://www.consorciodeaguas.eus/gestion-del-agua/embalses/")),
+    # Sixth pass (2026-12-11). The Consorcio de Aguas de la Zona Gaditana sells treated water in bulk to 20 municipalities,
+    # which distribute it; its own page states the origin of everything it delivers and the 2025 volumes name each buyer.
+    "CONSORCIO DE AGUAS DE LA ZONA GADITANA": (
+        set("""11003 11012 11014 11020 11023 11027 11028 11031 11037 11039""".split()),
+        ("Surface water", 2025,
+         "Consorcio de Aguas de la Zona Gaditana: 'El agua que distribuimos a la población … tiene su origen en dos "
+         "embalses, Los Hurones y Guadalcacín … En casos excepcionales, como la sequía de 1995, se emplean además recursos "
+         "subterráneos a través de diversos pozos' (https://www.cazg.es/captacion). It is the bulk supplier of the 20 "
+         "municipalities listed at https://www.cazg.es/entidades-que-lo-integran/ and publishes the volume it bills each "
+         "of them every month ('Volúmenes de agua (m3) suministrados a los municipios … año 2025', "
+         "https://www.cazg.es/wp-content/uploads/2026/06/Suministros-ano-2025.pdf: Cádiz 8.045.767 m³, El Puerto de "
+         "Santa María 10.555.739, San Fernando 5.463.027, Puerto Real 3.685.990, Conil 6.376.197, Jerez 14.473.289, "
+         "Medina Sidonia 1.220.032, Trebujena 737.397, Vejer 849.740, Algar 213.882 — between 58 and 275 m³ per "
+         "inhabitant per year, i.e. the whole urban supply). The 'Río/Embalse/Canal' intakes SINAC lists for them are "
+         "these deliveries; the pozos and manantiales in the same zones are not quantified by any source, so this is a "
+         "utility-level attribution (confidence low). Chiclana (3.0 hm³, 35 m³/inhab) and Tarifa (0.3 hm³, 18 m³/inhab) "
+         "buy only part of their water and stay unresolved, and Barbate and Benalup-Casas Viejas were left out in the "
+         "fifth pass for their own operative wells",
+         "https://www.cazg.es/captacion")),
 }
 
 # Operators that run several supply systems with different origins, one gestor text for all of them: the statement only
@@ -611,6 +632,83 @@ OPERATOR_SYSTEMS["FCC AQUALIA"] = [
       AQUALIA_PAGE + "piedrahita")),
 ]
 
+# Sixth pass (2026-12-11): the operator's own statement of where the water of the system it runs comes from, read on the
+# cited page this pass. All of these are utility-level (confidence low) where the municipality also has local intakes.
+EMAYA_CAPTACION = "https://www.emaya.es/ciclo-agua/ciclo-integral-del-agua/captacion/"
+EMATSA_CAPTACIO = "https://www.ematsa.cat/la-teva-aigua/nostre-paper-cicle-aigua/captacio/"
+MAIRAGA_CICLO = "https://mairaga.es/ciclo-integral-del-agua-uraren-ziklo-osoa-integrala/"
+MAIRAGA_SERIE = "https://mairaga.es/category/agua/instalaciones-de-captacion-hartze-instalazioak/"
+OPERATOR_SYSTEMS["EMAYA"] = [
+    (set(["07040"]),
+     ("Groundwater", 2022,
+      "EMAYA (Palma), 'Captación': 'Procedencia media de las captaciones de Palma (2009-2022)' — the Gorg Blau and Cúber "
+      "reservoirs 'La aportación media es de un 22,53 % del total de las captaciones (2009-2022)', the three natural "
+      "springs (Font de la Vila, Mestre Pere, den Baster) 'Aportan un 17 % del total de las captaciones', and water bought "
+      "from ABAQUA 'procedente mayoritariamente de la planta desaladora … La media de los últimos diez años es del 6,6 %'; "
+      "the remainder (≈53,9 %) is the wells it runs (Borneta, Alaró, Estremera, Pont d'Inca, Na Burguesa). Springs count as "
+      "groundwater, so ≈70,9 % of the captured water is groundwater. Palma's SINAC networks carry Galería, Pozo Entubado "
+      "and Manantial intakes, so the rule applies to them (the fifth pass left it unapplied because the SINAC page had no "
+      "intake rows; it has them now)",
+      EMAYA_CAPTACION)),
+]
+OPERATOR_SYSTEMS["EMATSA"] = [
+    (set("43148 43043 43100 43907".split()),
+     ("Surface water", 2026,
+      "EMATSA (Empresa Municipal Mixta d'Aigües de Tarragona), 'Captació': 'A EMATSA rebem, principalment, l'aigua tractada "
+      "del Consorci d'Aigües de Tarragona, procedent del riu Ebre. També comptem amb una sèrie de recursos alternatius i "
+      "estratègics -pous, mines, etc.- que complementen l'abastament d'aigua potable a Tarragona, la Canonja, els "
+      "Pallaresos i el Catllar' — the Ebro is the main source ('principalment') and the wells and mines of its own list are "
+      "complements; the page separates them explicitly ('Captacions utilitzades en situacions d'emergència': Pou Miró II, "
+      "Pou Ferran, Pou Franquès, Mina P-II). Applied to the four municipalities the operator names, utility-level",
+      EMATSA_CAPTACIO)),
+]
+OPERATOR_SYSTEMS["MANCOMUNIDAD DE MAIRAGA"] = [
+    (set("31051 31191 31202 31205 31227".split()),
+     ("Surface water", 2026,
+      "Mancomunidad de Mairaga (Zona Media de Navarra), 'Ciclo Integral del Agua': 'Captaciones: Embalse de Mairaga, Canal "
+      "de Las Bardenas, Canal de Navarra' — a reservoir on the regata Mairaga ('Con este embalse se abastecen las "
+      "poblaciones situadas al norte de Tafalla') and two irrigation canals fed by the Yesa reservoir on the río Aragón and "
+      "by the Canal de Navarra ('la ETAP de Larrate se abastece de la Acequia de Navarra a través del sistema Bardenas y "
+      "alternativamente del río Aragón … Abastece a las poblaciones del Valle del Bajo Aragón'); its own list of capture "
+      "installations holds no well or spring, so every capture the Mancomunidad runs is surface water. Applied to its "
+      "member municipalities whose SINAC gestor is the Mancomunidad (Beire, Olite, Peralta, Pitillas, Tafalla); the pozos "
+      "and manantiales SINAC also lists for them are not among those installations and no source quantifies them, so "
+      "utility-level, confidence low",
+      MAIRAGA_CICLO + " (installations: " + MAIRAGA_SERIE + ")")),
+]
+OPERATOR_SYSTEMS["AGUAS DE BURGOS"] = [
+    (set(["09059"]),
+     ("Surface water", 2026,
+      "Aguas de Burgos, 'Ciclo integral del agua', phase 1 (captación): 'El agua procede principalmente del embalse de "
+      "Úzquiza. Allí empieza su viaje hacia Burgos' — 'Embalse de Úzquiza — fuente principal de captación, ubicado en el "
+      "entorno natural protegido del río Úzquiza, afluente del Arlanzón', 75 hm³ of capacity and 156.500 m³ processed a day "
+      "at the ETAP; the 'Pozos subterráneos' of the same menu are the complement. 'Principalmente' is a majority, and the "
+      "city's SINAC networks carry a 'Río/Embalse/Canal' intake, so surface water applies (utility-level for the rural "
+      "networks, which the same page shows drawing on springs)",
+      "https://www.aguasdeburgos.com/ciclo-del-agua/")),
+]
+
+# Municipalities for which SINAC has no distribution network at all (no intake row to attach a statement to): the operator
+# of the municipal service states the origin of the water it supplies. Key -> (INE code, rule).
+NO_SINAC_NETWORK = {
+    "41091": ("Surface water", 2025,
+              "Sevilla: SINAC lists no distribution network or intake for the municipality, so the operator's own statement "
+              "is the only evidence. EMASESA (Empresa Metropolitana de Abastecimiento y Saneamiento de Aguas de Sevilla), "
+              "'¿Cómo recogemos el agua?': 'Recogemos el agua de lluvia en los más de 2.280 km² de superficie de las cuencas "
+              "receptoras repartidas entre los 6 embalses de los que disponemos' (Aracena, Zufre, La Minilla, El Gergal, "
+              "Cala, Los Melonares; 101,05 hm³ captured in 2025). Sevilla is the first of the 12 municipalities its "
+              "'Poblaciones abastecidas' page lists",
+              "https://www.emasesa.com/gestion-del-agua/ciclo-integral-del-agua/captacion/"),
+    "11020": ("Surface water", 2025,
+              "Jerez de la Frontera: SINAC lists no distribution network or intake for the municipality. The Consorcio de "
+              "Aguas de la Zona Gaditana, its bulk supplier ('El agua que distribuimos a la población … tiene su origen en "
+              "dos embalses, Los Hurones y Guadalcacín', https://www.cazg.es/captacion), delivered 14.473.289 m³ to Jerez in "
+              "2025 — 68 m³ per inhabitant per year, the whole urban supply — and lists it among its members "
+              "(https://www.cazg.es/entidades-que-lo-integran/); volume: "
+              "https://www.cazg.es/wp-content/uploads/2026/06/Suministros-ano-2025.pdf",
+              "https://www.cazg.es/captacion"),
+}
+
 
 class Fetcher:
     def __init__(self):
@@ -729,7 +827,11 @@ def parse():
             top, w = max(typed.items(), key=lambda kv: kv[1])
             cat = top if w > 0.5 * total else None
         basis = "SINAC networks: intake types, weighted by population served"
-        if rules:
+        if total == 0 and f"{int(muni):05d}" in NO_SINAC_NETWORK:
+            rule = NO_SINAC_NETWORK[f"{int(muni):05d}"]
+            cat, rules["operator"] = rule[0], rule
+            basis = "no SINAC network for the municipality: the operator's own statement of origin"
+        elif rules:
             basis += "; networks with several kinds resolved by the operator's statement: " + " | ".join(
                 f"{r[2]} ({r[3]}, {r[1]})" for r in rules.values())
         rows.append({"country": "ES", "lau_id": f"{int(muni):05d}", "category": cat,
