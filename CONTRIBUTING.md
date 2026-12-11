@@ -39,7 +39,10 @@ git checkout main && git pull
    - has no `data/search/<CC>.csv` on `main` (or, for a split country, still has regions without a file),
    - has no open pull request whose title starts with `[<CC>]` (check the repository's Pull requests tab, or
      `gh pr list --state open`),
-   - has no remote branch `search/<cc>...` (`git ls-remote origin "refs/heads/search/*"`).
+   - has no remote branch `search/<cc>...` with an **open** pull request (`git ls-remote origin "refs/heads/search/*"`,
+     then `gh pr list --state open`). Branches of merged or closed pull requests do not count: continue the country
+     on a new branch (`search/<cc>2`, `search/<cc>-<region>`). Look at `wip/<cc>...` branches first: they hold
+     unfinished work left by an earlier agent that you may continue.
 
    Skip the countries marked "no search needed" in `ASSIGNMENTS.md` (their per-zone datasets are not counted in
    `coverage.csv`). The order of the countries in `ASSIGNMENTS.md` does not matter; only the ranking does. A country listed under "To
