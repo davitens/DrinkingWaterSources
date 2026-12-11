@@ -15,6 +15,7 @@ answer (2026-12-10) plus the maintainer's earlier notes; each opened and checked
 | OpenHi.net | https://openhi.net/en/ | 2026-12-10 | no source type | Hydrometric and water-quality stations on rivers and lakes. Nothing about drinking-water supply. |
 | EDEYA website | https://www.edeya.gr/ | 2026-12-10 | no source type | Union of the municipal utilities: news and a link to YDOR. Use its member list to find each DEYA's own site. |
 | EEA / WISE / EIONET | https://water.europa.eu/ | earlier | wrong level | EU-wide portals; no per-municipality source for Greece (see potential_sources.md, section 1). |
+| EYATH annual report 2025 | https://investors.eyath.gr/wp-content/uploads/2026/09/CP269626CH-EYATH-ESG-Annual-Report_2025_GR_Sep2026.pdf | 2026-12-11 | usable | Thessaloniki (EYATH): Aliakmonas surface water is the main source (p.76); municipalities in its water-supply area (p.20). www.eyath.gr rate-limits automated fetches. |
 
 ## What this means for the search
 
