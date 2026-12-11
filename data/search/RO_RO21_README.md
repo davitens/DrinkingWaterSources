@@ -26,19 +26,29 @@ Romanian LAU_ID values are SIRUTA-based; their leading digits do not encode the 
 
 ## Counts
 
+Ninth pass (2026-12-11, follow-up branch `search/ro-ro21j`): the 451 `found` rows of the eighth pass are
+unchanged; **2 communes were added and 3 rows changed from `no source found` to `needs check`**. The new
+evidence is not a new document type but a **document the earlier passes had not read in full**: the DSP Iași
+county reports of **2021 and 2022** carry the complete table of the county's 11 large supply zones, each with
+the communes and towns it covers and its source statement (the 2024 and 2025 editions read in the sixth pass
+are summary-only). That table types `Grozești` (ZAP Prut, surface) and puts `Oțeleni`, `Sinești` and
+`Alexandru I. Cuza` inside ZAP Timișești, the Timișești/Moldova blend whose share is still unpublished — the
+fate of the 15 blends already in the file. `Ruginoasa` comes from APAVITAL's water-safety-plan (PSA) summary
+of the commune's own system, which describes its two 180 m boreholes.
+
+| Status | Rows |
+|---|---|
+| found | 453 |
+| needs check | 28 (Iași 18, Suceava 4, Bacău 2, Botoșani 2, Neamț 2) |
+| no source found | 71 (Neamț 26, Iași 16, Suceava 16, Vaslui 12, Bacău 1) |
+
+Sourced population: **89.7%** of the file's population (3,577,812 of 3,987,727). Passes 1 → 9:
+56% → 73% → 79% → 83% → 86% → 87% → 89% → 90% → 89.7%.
+
 Eighth pass (2026-12-11, follow-up branch `search/ro-ro21i`): the 443 `found` rows of the seventh pass are
 unchanged and **8 rows were added** — six communes and two `needs check` rows resolved from 2025–2026
 operator permits and commune project files read in the five county environment agencies' media libraries —
 see "Eighth pass" below.
-
-| Status | Rows |
-|---|---|
-| found | 451 |
-| needs check | 25 (Iași 15, Suceava 4, Bacău 2, Botoșani 2, Neamț 2) |
-| no source found | 76 (Neamț 26, Iași 21, Suceava 16, Vaslui 12, Bacău 1) |
-
-Sourced population: **90%** of the file's population (3,569,846 of 3,987,727). Passes 1 → 8:
-56% → 73% → 79% → 83% → 86% → 87% → 89% → 90%.
 
 Seventh pass (2026-12-10, follow-up branch `search/ro-ro21h`): the 424 `found` rows of the sixth pass were
 unchanged and **19 rows were added** from the county environment agencies' document libraries (DJM, ANMAP) —
@@ -70,21 +80,21 @@ Sourced population: **87%** of the file's population (3,467,050 of 3,987,727). P
 
 | Category | Rows |
 |---|---|
-| Groundwater | 330 → 354 |
-| Surface water | 94 → 97 |
+| Groundwater | 330 → 354 → 355 |
+| Surface water | 94 → 97 → 98 |
 | Mixed | 0 |
 
 | Confidence | Rows |
 |---|---|
-| high | 0 → 8 |
-| medium | 291 → 300 |
+| high | 0 → 8 → 9 |
+| medium | 291 → 300 → 301 |
 | low | 133 → 143 |
 
-| County | found (pass 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8) | needs check | no source found |
+| County | found (pass 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9) | needs check | no source found |
 |---|---|---|---|
 | Bacău | 48 → 55 → 63 → 86 → 87 → 87 → 88 → 90 | 2 | 1 |
 | Botoșani | 5 → 68 → 71 → 75 → 75 → 76 → 76 → 76 | 2 | 0 |
-| Iași | 39 → 58 → 60 → 60 → 60 → 60 → 60 → 62 | 15 | 21 |
+| Iași | 39 → 58 → 60 → 60 → 60 → 60 → 60 → 62 → 64 | 18 | 16 |
 | Neamț | 17 → 29 → 49 → 50 → 50 → 50 → 53 → 55 | 2 | 26 |
 | Suceava | 18 → 46 → 55 → 59 → 84 → 84 → 93 → 94 | 4 | 16 |
 | Vaslui | 5 → 30 → 37 → 44 → 60 → 67 → 73 → 74 | 0 | 12 |
@@ -142,6 +152,8 @@ each supply zone) and the regional operators' own source lists:
 | **Vânători (Iași) water-system memorandum** (eighth pass) | commune → project | „Înființarea sistemului de alimentare cu apă” for Crivești village, 2026: „front de captare: 3 foraje de mare cu adâncimea de 200 m”. | https://djmis.anmap.gov.ro/wp-content/uploads/sites/42/2025/07/04-Memoriu-prezentare-comuna-Vanatori.pdf |
 | **Drăgușeni (Iași) PUG environmental report** (eighth pass) | commune → network connection | „s-a executat un branșament la rețeaua de distribuție existentă pe raza comunei Ipatele … în dreptul rezervorului de înmagazinare existent”; the Ipatele reservoir is fed from the Tungujei reservoir (surface) per the APAVITAL booklet. | https://djmis.anmap.gov.ro/wp-content/uploads/sites/42/2025/07/20260303_RM_PUG-Draguseni-IS.pdf |
 | **APAVITAL, „Istoria apei la Iași”** (eighth pass; checked, no row) | city | „sistemul … asigură în prezent cca. 60% din necesarul de apă potabilă si industrială” for the Prut system — a published majority for Iași city, but not per commune, so it does not resolve the 15 blends. | https://www.apavital.ro/istoria-apei-la-iasi |
+| **DSP Iași, county drinking-water reports 2021 and 2022 (docx)** (ninth pass) | supply zone (ZAP) → communes | The complete table of the **11 large zones** with the communes and towns included in each and the zone's source: ZAP 1 Timișești („Sursa subterană Timișești în amestec cu sursa de suprafață râu Moldova”, 20 communes), ZAP 2 Prut („Sursa de suprafață râul Prut și sursa de suprafață Acumularea Chirița”), ZAP 3 the Prut/Timișești blend (Bârnova, Ciurea, Horlești, Voinești, Miroslava, Mogoșești), ZAP 4 Pașcani, 5 Belcești (Acumularea Tansa), 6 Hârlău (Pârcovaci + Deleni groundwater), 7 Gorban (Prut), 8 Vlădeni (Hălceni), 9 Țibănești (Tungujei), 10 Boldești-Hârlău (Pârcovaci + Boldești), 11 Andrieșeni-Bivolari (Stânca-Costești + Hălceni). The 2024 and 2025 editions of the same report are summary-only. **3 rows changed to `needs check`, 1 typed.** | https://dspiasi.ro/wp-content/uploads/2023/03/Raport-judetean-apa-2022.docx |
+| **APAVITAL, „Rezumat plan de siguranță a apei (PSA) pentru sistemul de aprovizionare cu apă Ruginoasa”** (ninth pass) | commune → intake | The operator's own description of the system: „Sursa de apă/ captarea apei - frontul de captare Ruginoasa, alcatuit din 2 foraje”, „o captare subterana de apa ce cuprinde 2 foraje de adancime: captarea Puiești și captarea Bulhac”, both drilled to 180.00 m, network in Ruginoasa, Rediu and Dumbrăvița. One row. | https://dspiasi.ro/wp-content/uploads/2025/03/REZUMAT-PSA-RUGINOASA-12-2024.pdf |
 
 Checked and not usable: data.gov.ro *Captări de apă destinate potabilizării* (a polygon layer of drinking-water
 protection areas with no volumes and no served locality — a proxy, not supply); INS TEMPO (county volumes by
@@ -280,13 +292,72 @@ source, no commune); the national synthesis of the 2024 county reports (insp.gov
   Burdujeni II adduction, whose source is the Suceava system with two kinds), and the Arsura „put forat” file,
   which is again the kindergarten's well.
 
+- Ninth pass, method: the pass went back to the **county public-health reports as zone registers**, not as
+  non-compliance lists. Every Romanian DSP fills the national INSP workbook (the „machete”) with one block per
+  supply zone that lists the zone's localities and its source; the reports print those blocks. The Iași 2021
+  and 2022 editions print all 11 large zones, while the 2024 and 2025 editions read earlier print a summary
+  only — which is why 2021/2022 were looked at last. The same reading was tried on the other four counties:
+  - **Suceava**: the „Macheta ZAP mari” workbooks of 2018–2024 (published with the reports) give the ZAP →
+    localities table and the county split (2018: 86.03% groundwater / 13.97% surface; 2022: 93.66% / 6.34%) but
+    **no source kind per zone**, so nothing could be typed from them.
+  - **Vaslui**: only the 2025 report exists on `dspvs.ro` (the media index hosts no older water report); it
+    describes the 50 small zones with a non-compliance, and none of the 12 open communes appears among them.
+    Its ZAP „Ghermănești” („Sursa de apă: profunzime (foraje Ghermănești)”) could not be attributed to a
+    commune — two Vaslui communes have a village of that name (Drânceni and Banca) and the report names none.
+  - **Neamț**: the operator's 2025 director-evaluation report (APA SERV, 115 pages, scanned, read by OCR) lists
+    the systems and the communes each serves (it confirms an APASERV local system in Tibucani) and repeats the
+    county statement that „Apele subterane reprezintă principala sursa de alimentare cu apă pentru populaţia
+    judeţului”, but gives no per-commune intake.
+  - **Bacău**: the county reports 2014–2024 and the „Lista planurilor de siguranță a apei” cover the
+    CRAB/RAJA/Apa Serv Trotuș zones only; Brusturoasa appears in the master plan's household-consumption table
+    but in none of the 55 system sheets, and it is not among the 21 communes the plan lists without a public
+    system.
+- Ninth pass, `Grozești`: typed from the DSP Iași ZAP Prut list. Both intakes of that zone are surface, so the
+  row does not depend on a share; it is `medium` and says "zone-level".
+- Ninth pass, `Ruginoasa`: the first Iași row outside the master plan and the booklet that rests on the
+  operator's own description of a single commune system; `high`, like the permits of the seventh pass.
+- Ninth pass, **what the three `needs check` rows now rest on**: the DSP Iași 2022 zone table names
+  `Oțeleni`, `Sinești` (both also in the 2021 table) and `Alexandru I. Cuza` (2022 table only) among the
+  localities of ZAP 1 Timișești. That is a better documented negative than the earlier "no source found": a
+  source is named, only the share is missing. The three rows quote the blend and carry no category.
+- Ninth pass, checked and not usable: the Suceava 2026 water-extension decisions of Adâncata („punctul de
+  branșament se va realiza la conducta de aducțiune apă de la rezervorul …”) and Ilișești („Sursa de apă pentru
+  sistemul proiectat sunt rezervoarele de înmagazinare din comuna Ciprian Porumbescu” — storage, and Ciprian
+  Porumbescu's own source is itself `needs check`), the Dorna-Arini and Slatina extension decisions (no intake
+  named), the Drânceni 2026 decision (a transport pipe from the commune's existing main, no intake named), the
+  Păstrăveni PUG report („prin captarea de la Timişeşti”, i.e. the same unresolved blend) and the Botești PUG
+  environmental report (network only).
+- Ninth pass, unreachable: `dspneamt.ro` still does not resolve (direct request; no Wayback snapshot exists),
+  `cjneamt.ro` is offline (no PATJ or county strategy in the archive), and `dspvs.ro`'s older editions are not
+  in its media index. The DSP Bacău PSA list and the Neamț operator page were read but name no intake per
+  commune.
+
 ## What was not searched
 
-Currently 76 municipalities with `no source found`: Neamț 26, Iași 21, Suceava 16, Vaslui 12, Bacău 1, and 25
-`needs check` rows (Iași 15, Suceava 4, Bacău 2, Botoșani 2, Neamț 2) described above. All 16 of the Suceava ones
+Currently 71 municipalities with `no source found`: Neamț 26, Iași 16, Suceava 16, Vaslui 12, Bacău 1, and 28
+`needs check` rows (Iași 18, Suceava 4, Bacău 2, Botoșani 2, Neamț 2) described above. All 16 of the Suceava ones
 are documented negatives from the county master plan (its sheet for the commune names no system and no intake);
 15 of them also have files in the agency library, which name no intake either, and `Poieni-Solca` has none.
-The 15 Iași blends are still the largest unresolved population (about 133,000 people).
+The Iași blends are now the largest unresolved population (about 143,000 people, the 15 earlier blends plus the
+three rows added in the ninth pass).
+
+Ninth pass (2026-12-11): the 101 rows the eighth pass left open were re-read against the *zone tables* of the
+county public-health reports (the register part of the national INSP workbook), which the earlier passes had
+used only as non-compliance lists. That gave 2 `found` rows and moved 3 rows to `needs check`; the other 96
+stayed negative:
+
+- **Iași (16 + 18):** the 2021/2022 zone tables type Grozești (ZAP Prut) and place Oțeleni, Sinești and
+  Alexandru I. Cuza in ZAP Timișești; the remaining 16 communes are outside all 11 large zones and outside the
+  18 small zones (Scânteia, Țibana, Grajduri, Popești, Costuleni, Valea Seacă, Sirețel, Schitu Duca, Șcheia,
+  Cozmești, Dolhești, Heleșteni, Dobrovăț, Mădârjac, Roșcani, Cucuteni). Note that Țibana is **not** the
+  Țibănești commune of ZAP 9 (Tungujei); the two are different UATs and the zone table names Țibănești only.
+- **Neamț (26 + 2):** the operator's 2025 report adds only system names and volumes. The 26 stay negatives.
+- **Suceava (16 + 4):** the ZAP workbooks give localities but no source kind; the DSP wells-and-springs report
+  of 2023 samples public wells in only three of the 16 (Dărmănești, Serbăuți, Bălcăuți), too thin to type the
+  group, so none was typed on that basis.
+- **Vaslui (12):** the 2025 report's 50 described zones do not include any of the 12.
+- **Bacău (1 + 2):** Brusturoasa is still the single negative; the county PSA list covers only the nine large
+  zones of CRAB/RAJA/Apa Serv Trotuș.
 
 Eighth pass (2026-12-11): every one of the 109 rows still open was looked up again in its county agency's media
 library, and the operators' permits were read one by one. The pass produced 8 rows and left 101 documented
@@ -377,12 +448,12 @@ Where the next pass should look:
 
 ## Reuse terms
 
-`data/search/RO/reuse.csv` records 90 source names (for all Romanian regions). Of the 451 `found` rows of this
+`data/search/RO/reuse.csv` records 94 source names (for all Romanian regions). Of the 453 `found` rows of this
 file:
 
 | Reuse | Rows |
 |---|---|
-| not stated | 318 |
+| not stated | 320 |
 | not allowed | 133 |
 
 `not allowed` sources: the AQUAVAS regional-project report and the annex-10 study hosted on `anmap.gov.ro` (the
@@ -410,6 +481,14 @@ and 6 `not allowed` from three new source names and two existing ones — the DJ
 environmental report served from the same site, the APA SERV Neamț operator permits published by DJM Neamț
 (Urecheni, Bârgăuani — same footer), and the DJM Suceava and DJM Vaslui libraries already recorded (Moldovița,
 Solești). Nothing was dropped for its terms.
+
+The ninth pass adds 2 rows, both `not stated` and both from source names already in the file: the DSP Iași county
+report (Grozești — the site carries no licence or terms page) and the DSP Iași PSA summaries (Ruginoasa — same
+site). Four further rows were appended to `RO/reuse.csv` for documents opened in this pass and **not** used for
+a row, so the next agent does not have to look for their terms again: the DSP Suceava ZAP workbooks
+(„Copyright 2012 - 2020 | DSPSV”), the DSP Bacău PSA list („Copyright ©2010 Directia de Sanatate Publica
+Bacau”), the APA SERV Neamț 2025 director-evaluation report (no copyright line found on `adiaquaneamt.ro`) and
+the DSP Vaslui 2025 community-health report („Copyright ©2026 …”) — all `not stated`.
 
 ## Merge warnings
 
@@ -515,3 +594,18 @@ Solești). Nothing was dropped for its terms.
   Popricani 8,468; Bârnova 7,453) and the 21 Iași communes outside every zone (Scânteia 11,005; Țibana 8,232).
 - Eighth pass, merge notes: `water_body` is named for `Drăgușeni` (the Tungujei reservoir, from the booklet the
   Ipatele row already cites) and for none of the seven groundwater rows.
+
+- Ninth pass, merge notes: the two new `found` rows are `Grozești` (`Surface water`, `medium`, zone-level — the
+  DSP Iași ZAP Prut list; water body `Prut; Acumularea Chirița`) and `Ruginoasa` (`Groundwater`, `high`, the
+  operator's PSA summary for the commune's own two 180 m boreholes). The 3 rows moved to `needs check` are
+  `Oțeleni`, `Sinești` and `Alexandru I. Cuza`.
+- Ninth pass, merge notes: the file now has **28** `needs check` rows in one group of 18 Iași communes fed by the
+  Timișești/Moldova blend — the 15 of the second pass plus the 3 added here. They all quote the same sentence
+  („Sursa subterană Timișești în amestec cu sursa de suprafață râu Moldova”); whoever finds the published share
+  can type the whole group at once.
+- Ninth pass, merge note (name collision): `Țibana` (LAU 99673, `no source found`) is **not** the Țibănești
+  commune of ZAP 9 Tungujei (LAU 99673's neighbour, already `found`). The DSP zone table names „Țibănești” only;
+  do not type Țibana from it. The same care applies to `Deleni` (Vaslui, open) against Deleni (Iași, in ZAP 6
+  Hârlău) and Deleni village in Hoceni commune (ZAP in the Vaslui report).
+- Ninth pass, merge note: `Grozești`'s `water_body` has no coordinates — the DSP report names the intakes but
+  gives none.
