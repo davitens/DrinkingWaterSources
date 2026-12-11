@@ -10,40 +10,40 @@ Built with `AT/build_at.py` (curated evidence table + the LAU list). Re-run with
 ## Result in one line
 
 Austria's public drinking water is groundwater or spring water everywhere. 63 rows are
-`high` (a statement for the municipality itself, often with a share), 79 `medium` (a utility
-or association statement without a municipality-specific share, or an older source) and 480
-`low` (a supplier's or association's list of the municipalities it serves). 1,473
+`high` (a statement for the municipality itself, often with a share), 85 `medium` (a utility
+or association statement without a municipality-specific share, or an older source) and 491
+`low` (a supplier's or association's list of the municipalities it serves). 1,456
 municipalities have **no municipality-specific source**; there is no
 open Austrian register that types the supply of every municipality, and no row is left
 `needs check`.
 
 | status | rows |
 |---|---|
-| found | 622 |
+| found | 639 |
 | needs check | 0 |
-| no source found | 1,473 |
+| no source found | 1,456 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 622 |
+| Groundwater | 639 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
 | high | 63 |
-| medium | 79 |
-| low | 480 |
+| medium | 85 |
+| low | 491 |
 
-Population: 5.78 M of 8.93 M (64.7 %) sit in a municipality with a sourced value.
-Median population of a `found` municipality: ~2,700.
+Population: 5.87 M of 8.93 M (65.8 %) sit in a municipality with a sourced value.
+Median population of a `found` municipality: ~2,400.
 
-By province (found rows): Niederösterreich 200, Burgenland 140, Steiermark 134,
-Oberösterreich 87, Salzburg 21, Vorarlberg 16, Kärnten 13, Tirol 10, Wien 1. The second
+By province (found rows): Niederösterreich 205, Burgenland 146, Steiermark 134,
+Oberösterreich 89, Salzburg 21, Vorarlberg 16, Kärnten 15, Tirol 12, Wien 1. The second
 pass of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
 Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52, the
-fourth 62, the fifth 44, the sixth 45, the seventh 24, the eighth 28, the ninth 45 and the
-tenth 77 more — see below.
+fourth 62, the fifth 44, the sixth 45, the seventh 24, the eighth 28, the ninth 45, the
+tenth 77 and the eleventh 17 more — see below.
 
 ## Dataset-first pass — what exists and what does not
 
@@ -621,9 +621,75 @@ of the Wasserverband Gruppenwasserversorgung Perg und Umgebung (three well plant
 Thaya and Waidhofen an der Thaya-Land from the EVN district list that the fourth pass had
 already used for six of their neighbours.
 
+## Eleventh pass, 2026-12-11 (17 more rows)
+
+The open cases the tenth pass named first, then the largest remaining towns.
+
+**The Faaker-See case, now closed.** Finkenstein am Faaker See (9,144) and St. Jakob im
+Rosental (4,280) were left open because the association serves only part of each and the
+cooperatives published nothing. Two routes opened them:
+* the municipality of Finkenstein's own "Wasser & Kanal" page lists **all eight** suppliers
+  (seven cooperatives plus the association), and three of them publish their intakes: the
+  WGAichwald-Faakersee-Süd "wird in den Karawanken am Fuße des Mittagskogels aus fünf
+  Quellen gesammelt ... Es ist reines Quellwasser" (village sheet 2021-09, and its own site
+  names the five springs Trpinjak, Ulbing, Ischnig, Aschem and Makusce), the
+  Wassergenossenschaft Fürnitz "Mit dem Dargebot der wasserrechtlich genehmigten Quellen
+  wird die Wasserversorgung des Versorgungsgebietes sichergestellt" (its one deep well is
+  "Trinkwassernotversorgung"), and the association "hauptsächlich aus Karstquellen";
+* St. Jakob's own cooperative publishes its **Wasserbuch extract** ("Typ: Versorgungsanlage
+  - Trinkwasser", "Fassung der Quelle", "Quellfassung Rosenbachquellen") and its spring
+  yields, and the municipality's 2026 water notice speaks of "einer der beiden
+  Transportleitungen von der Quelle zum Hochbehälter".
+Both are `low`: three of eight and two of two documented suppliers, no per-supplier share.
+
+**Wasserverband Unteres Raabtal — closed (3 rows).** The association owns no source: ORF
+Burgenland (2025-10-02) "Seit über 20 Jahren werden die Gemeinden Jennersdorf, Weichselbaum
+und Mogersdorf als Wasserverband Unteres Raabtal vom Verband Unteres Lafnitztal mit
+Leitungswasser versorgt", and the Lafnitztal "betreibt fast 20 Brunnenanlagen" (its own
+page: "Förderung von Grundwasser aus zahlreichen eigenen Brunnenanlagen"). Jennersdorf,
+Weichselbaum and Mogersdorf are typed `low` from it.
+
+**Wasserverband Bad Tatzmannsdorf-Oberschützen-Mariasdorf — closed (3 rows).** There is
+still no data sheet, but the association's one published description of its water is spring
+water (MeinBezirk 2018 on the Sulzriegel reservoir: "Täglich wird zwischen 300 und 600m³
+Quellwasser eingespeist"), and its 2026 information sheet is signed by the three mayors of
+Bad Tatzmannsdorf, Oberschützen and Mariasdorf — exactly the three municipalities that were
+open. `low`, because no share is published.
+
+**Greisdorf and Schlieb — no new row.** St. Stefan ob Stainz, the only municipality they
+serve, was already typed in the tenth pass; the association and the cooperative still
+publish no intake, and nothing was added. The case stays documented in the tenth-pass text
+rather than producing a second row.
+
+**Largest remaining towns (8 rows).**
+* Rum (9,311) and Aldrans (2,761): IKB's service table gives "davon indirekt ... in Rum und
+  Aldrans", and IKB's water is the Mühlauer Quelle (karst spring) — `low`, utility-level.
+* Deutsch-Wagram (9,018): the NÖ water-right record of the town's own plant is "Brunnenfeld
+  Fabrikstraße, Brunnen I / Brunnen II", "Typ: Brunnen - Trinkwasser" — `medium`.
+* Langenzersdorf (8,084): "Anspeisung durch die WVA 'Bisamberg-Langenzersdorf' (Brunnenfeld
+  Bisamberg)" and "bezieht Wasser von WVA EVN Wasser GesmbH, Rußbachtal" — `medium`.
+* Herzogenburg (7,823): "Gewässer: Grundwasser", "Brunnen Oberndorf Ost / West" — `medium`.
+* Pottendorf (7,322): the joint plant of Ebenfurth and Pottendorf, "Gewässer: ... Grundwasser",
+  wells in Landegg, Pottendorf and Siegersdorf — `medium`.
+* Himberg (7,569): EVN's "Nördliches Wienerfeld" plant, "Gewässer: I. Wiener
+  Hochquellenleitung ... GR Grundwasser" plus wells — `low`, utility-level.
+* Vorchdorf (7,572): OÖ Landesrechnungshof, "Das Wasser wird vom Brunnen im Theuerwanger
+  Forst bezogen", the rest on cooperatives and house wells — `medium`.
+* Ebensee am Traunsee (7,597): OÖ Landesrechnungshof, "die aus Quellen geförderten
+  Wassermengen", 99.39 % connected — `medium`.
+
+**New enumerable route (for the next pass): the NÖ Wasserbuch extracts.** The search form on
+`wis.noe.gv.at/wbo_wbext_search.aspx` has a real municipality dropdown (576 entries) but
+rejects every POST with "Invalid postback or callback argument" (the same event validation
+as the Styrian and Salzburg forms). The plant-by-plant extract *is* indexed by the search
+engine, so "<municipality> Wasserbuch Auszug WVA" returns the public record of the
+municipality's own supply plant — that is how five of this pass's rows were made. Kärnten's
+WISOnline is closed to outsiders ("Fehlende Berechtigung"), and Burgenland's digital
+Wasserbuch and Wasserleitungs-/Kanalkataster are GIS viewers that were not opened yet.
+
 ## Remaining municipalities
 
-`AT/remaining_municipalities.txt` lists all 1,473 `no source found` rows
+`AT/remaining_municipalities.txt` lists all 1,456 `no source found` rows
 (`lau_id<TAB>name`). No row is `needs check` any more. They are not "no water" — they are
 municipalities for which no public statement names the intake, and the tenth pass searched
 none of them one by one (time box): their `notes` keep the file's standard sentence, "No
@@ -658,27 +724,33 @@ What was tried and did not work, so the next pass does not repeat it:
   through the 2026 press report on the Pumpwerk Auen ("Wasser aus den Penkenquellen"). The
   Gemeinderat protocols, the "Wasser & Kanal" page and the Kärnten water-right notice for
   the plant name no source.
-* Finkenstein am Faaker See and St. Jakob im Rosental stay open although the Faaker-See
-  association is one of their suppliers: their own site says it serves only the eastern
-  part of Finkenstein and the western part of St. Jakob, and the six Finkenstein
-  cooperatives (Korpitsch, St. Job, Fürnitz, Gödersdorf, Mallestig, St. Stefan, Aichwald)
-  publish no intake. Rosegg, where the association covers "den Großteil", is typed.
+* Finkenstein am Faaker See and St. Jakob im Rosental were left open in the tenth pass
+  because the Faaker-See association serves only the eastern part of Finkenstein and the
+  western part of St. Jakob. The eleventh pass closed both: the municipality's own page
+  lists all eight suppliers of Finkenstein and three of them name spring intakes, and
+  St. Jakob's cooperative publishes its water-right extract ("Quellfassung
+  Rosenbachquellen") and spring yields. Rosegg, where the association covers "den Großteil",
+  was typed earlier.
 * "Wasserverband Grenzland Süd-Ost" **is** the Wasserverband Wasserversorgung Vulkanland
   (renamed 2019); its supply-zone page was already read in an earlier pass, so the case
   adds nothing new. The 2002 plan's "70 members" is the association of that year.
 * The Plattform WASSER Burgenland has no data sheet for the Wasserverband Unteres Raabtal
-  or the Wasserverband Bad Tatzmannsdorf (both links point to the general member page), so
-  those two stay open; the other six sheets are read.
+  or the Wasserverband Bad Tatzmannsdorf-Oberschützen-Mariasdorf (both links point to the
+  general member page; the four slug variants tested return 404), so the tenth pass left
+  them open. The eleventh pass closed them from other sources: the Raabtal municipalities
+  buy from the Unteres Lafnitztal association (ORF Burgenland 2025), and the Tatzmannsdorf
+  association's published water is spring water (see above).
 * Kitzbühel's works also serve parts of Kirchberg in Tirol, Jochberg and Oberndorf in
   Tirol ("einzelne Gebiete"), which is not enough to type those three.
 
 Practical routes left, in order of yield:
-0. **The two new enumerable registers.** (a) The Plattform WASSER Burgenland data sheets:
-   done for six associations; the remaining Burgenland suppliers are the two above.
-   (b) The NÖ Wasserbuch plant extracts are indexed by the search engine — searching
-   "<municipality> Wasserbuch Auszug WVA" returns the public extract, which gives
-   "Gewässer: Grundwasser" and the wells of that municipality's plant (this is how
-   St. Valentin was typed). That works for any Lower Austrian municipality with a plant.
+0. **The two enumerable registers.** (a) The NÖ Wasserbuch plant extracts are indexed by the
+   search engine — searching "<municipality> Wasserbuch Auszug WVA" returns the public extract
+   of that municipality's own supply plant ("Gewässer: Grundwasser", the wells). Eleven
+   municipalities are typed this way (St. Valentin, Ebreichsdorf in pass 8/10, five in the
+   eleventh). The register's own search form is unusable (POST rejected). (b) The Plattform
+   WASSER Burgenland data sheets: all eight sheets are read and every municipality they name
+   is typed.
 1. EVN Wasser's remaining page and press list — the nature-filter pages are exhausted;
    every EVN municipality they name is typed. What is left of the 219 is the district
    press series (fourth pass) and EVN's postcode water-values tool.
@@ -692,8 +764,9 @@ Practical routes left, in order of yield:
    Stainztal, Lannach-St. Josef, Floing-Puch and Oberes Raabtal and showed that Totes Gebirge
    is a protection association, not a supplier. Still unworked: the
    Gemeindeverband Wasserversorgung Wolkersdorf/Pillichsdorf (postcodes 2120, 2211, 2122,
-   site unser-wasser.at, which did not answer from this host; the next concrete lead) and
-   Wasserverband Greisdorf (members named by its seat municipality, no origin anywhere).
+   site unser-wasser.at, which did not answer from this host; the next concrete lead).
+   Wasserverband Greisdorf and WG Schlieb serve only St. Stefan ob Stainz, which is already
+   typed, so they cannot add a row.
 3. Municipal websites one by one (works, but ~1 request per municipality and the site
    layouts are inconsistent). The AGES inspection reports that municipalities publish
    under §6 Trinkwasserverordnung are the quickest version of this: they give the number
@@ -766,16 +839,35 @@ Wasserversorgungsverband Faaker-See-Gebiet and TU Graz. `AT/reuse.csv` now cover
 `found` row's source name (146 rows; 329 `not checked` remain, the older sources nobody has
 reviewed yet).
 
+The eleventh pass adds the 17 rows' sources: the municipality of Finkenstein and the
+Wassergenossenschaft St. Jakob im Rosental are `not allowed` (their imprints); the
+Wassergenossenschaft Aichwald-Faakersee-Süd and the Wassergenossenschaft Fürnitz are
+`not stated` (the first has no terms page, the second restricts only its images); the
+OÖ Landesrechnungshof reports for Vorchdorf and Ebensee and the ORF Burgenland article are
+`not stated`; the MeinBezirk article on the Tatzmannsdorf reservoir is `not stated`. The
+Innsbrucker Kommunalbetriebe row was re-checked and is now `allowed with conditions`
+(personal, non-commercial use with attribution), replacing the earlier `not checked`
+entry. `AT/reuse.csv` has 154 rows and covers every `found` row's source name; the
+validator's current split is 328 `not checked`, 191 `not allowed`, 117 `not stated` and
+3 `allowed with conditions`. The new `not allowed` publishers are the municipality of
+Finkenstein am Faaker See and the Wassergenossenschaft St. Jakob im Rosental.
+
 ## Merge warnings
 
 * **Do not read `no source found` as "no supply".** The column means no
   municipality-specific statement was found.
-* **All 622 found values are Groundwater.** No Austrian municipality was found whose
+* **All 639 found values are Groundwater.** No Austrian municipality was found whose
   public supply is majority surface water. Rivers and lakes are used for industry,
   hydropower and irrigation, not for drinking water; the Vienna and Innsbruck systems
   are karst springs, not surface water. **No row is `needs check` any more:** Sankt Stefan ob
   Stainz, the last one, is typed groundwater because four of its six suppliers publish spring
   intakes and no well, river or lake intake is documented for any of them (tenth pass).
+* **Seventeen rows of the eleventh pass are utility-level or plant-level, not measured
+  shares:** Finkenstein (3 of 8 suppliers documented), St. Jakob im Rosental (2 of 2
+  documented), Rum and Aldrans (IKB's indirect supply), Himberg (EVN plant), the three
+  Raabtal and three Tatzmannsdorf municipalities (associations). The five NÖ Wasserbuch and
+  two OÖ Landesrechnungshof rows are the municipality's own supply plant, so they are
+  `medium`. All are marked in `notes`.
 * **Three well fields sit in floodplains and could be read as bank filtration:**
   Braunau's Ranney well in the Lachforst, Schwechat's and Tulln's horizontal filter
   wells in the Donauauen, Stockerau's wells in the Stockerauer Au, and Korneuburg's
