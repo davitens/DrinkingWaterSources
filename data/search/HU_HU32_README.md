@@ -16,15 +16,15 @@ the NUTS 2021 level-2 region `HU32` = three counties (level-3 codes `HU321`, `HU
 |---|---|
 | Municipalities (GISCO LAU 2021) | **389** |
 | Population 2021 (LAU list) | 1,435,131 |
-| `found` | **327** (1,361,893 people, **94.9%** of the file) |
+| `found` | **329** (1,366,734 people, **95.2%** of the file) |
 | `needs check` | **4** (Balmazújváros, Jászkisér, Nagykörű, Tiszasüly) |
-| `no source found` | **58** (48,216 people, 3.4%; all 58 `not searched (time box)`) |
+| `no source found` | **56** (46,075 people, 3.2%; all 56 `not searched (time box)`) |
 
 By category (found rows): **Groundwater 319**, **Surface water 8**, `Bank filtration` 0, `Mixed` 0.
 No bank filtration is registered in the region at all: the VGT3 register has **no** `P` (parti szűrés) base
 in HU32 — the only surface intakes are the Szolnok works and one Keleti-főcsatorna base at Balmazújváros.
 
-Confidence: `high` 1 (Debrecen), `medium` 232, `low` 94 (86 of them utility-level).
+Confidence: `high` 1 (Debrecen), `medium` 234, `low` 94 (86 of them utility-level).
 
 Per county, `found` rows share of population: Hajdú-Bihar 94.9%, Jász-Nagykun-Szolnok 97.4%,
 Szabolcs-Szatmár-Bereg 93.2%.
@@ -43,6 +43,27 @@ pass had not found:
 | the same study's footnote 22: the 34 settlements of TRV's Vásárosnaményi Üzemmérnökség | 15 | utility-level (`low`) |
 | **TRV** Felső-Szabolcsi Üzemigazgatóság settlement list (14) + **Nagyhegyes** (1, operator named in a 2025 network-flushing report) | 15 | utility-level (`low`) |
 | **Báránd** economic programme: the town's well was closed, the water comes from Kaba by main | 1 | settlement-level (`medium`) |
+
+### Third pass (2026-12-11)
+
+Turned up **2 more rows / 2,851 people (0.2 points)** — both Groundwater, both from village documents of
+the same kind that closed Báránd in the second pass (a municipality's own economic or environmental
+programme that says where the water comes from):
+
+| Source | Rows | Level |
+|---|---|---|
+| **Kocsord** gazdasági program 2024-2029: "A vízellátást győrteleki kutak biztosítják" — the Győrtelek wells, whose regional works is VGT3 type `R` | 1 | settlement-level (`medium`) |
+| **Mérk** környezetvédelmi program 2011: "Vízbeszerzés a Mérk-Vállaj közös vízműről történik", "A vízműkutak pliocén korú rétegeket szűrőznek" (three wells, bottom depth 318–324 m) | 1 | settlement-level (`medium`) |
+
+What was tried for the other 56, and why it did not close them, is in `data/search/HU/leads.md`
+(the nine new lead rows of 2026-12-11). In short: **no web search engine was usable at all**
+(DuckDuckGo, Bing, Brave, Mojeek, Ecosia, Startpage, Google, Yandex and four searx instances all
+served bot walls or empty pages), so village documents could only be reached by direct domain
+probing and by the Wayback CDX index (which was itself offline for part of the session). The
+TRV wall held: the üzletszabályzat lists no settlements and no kind, and the 15 "műszaki leírás"
+contract annexes are one-page scans without a text layer. The operator **KRISTÁLYVÍZ Kft.
+(Mátészalka)** — named by Mérk and Kocsord — has no reachable website, and a service-area list
+plus a kind statement from it would probably close most of the Szatmár group.
 
 ### How the region list was built
 
@@ -102,11 +123,12 @@ spatial join (`data/search/HU_HU32/build_municipalities.py`):
 
 ## What was not searched, and what is left
 
-**58 municipalities (48,216 people, 3.4%).** The largest are **Kocsord (2,851)**,
-**Porcsalma (2,713)**, **Biharnagybajom (2,508)**, **Mérk (2,040)**, **Nagyrábé (1,933)**,
+**56 municipalities (46,075 people, 3.2%).** The largest are **Porcsalma (2,713)**,
+**Biharnagybajom (2,508)**, **Nagyrábé (1,933)**,
 **Ököritófülpös (1,774)**, **Fábiánháza (1,697)**, **Álmosd (1,672)**, **Pócspetri (1,582)**,
 **Őr (1,477)**, **Tiszabecs (1,372)**, **Tetétlen (1,320)**, **Rohod (1,217)**, **Nyírgelse (1,075)**,
-**Szorgalmatos (973)**. All 58 are `not searched (time box)`.
+**Szorgalmatos (973)**. All 56 are `not searched (time box)`. (Kocsord and Mérk were closed in the
+third pass.)
 
 What is known about the two remaining groups:
 
@@ -179,7 +201,7 @@ Not usable for this task, recorded so nobody repeats it:
 
 | `reuse` | `found` rows |
 |---|---|
-| `not allowed` | 284 (VGT3 register 208; Nyírségvíz 56; Debrecen 1; BÁCSVÍZ 7; Hajdúhadház–Téglás–Bocskaikert 3; Báránd 1 — "Minden jog fenntartva" / "Copyright ©") |
+| `not allowed` | 286 (VGT3 register 208; Nyírségvíz 56; Debrecen 1; BÁCSVÍZ 7; Hajdúhadház–Téglás–Bocskaikert 3; Báránd 1; Kocsord 1; Mérk 1 — "Minden jog fenntartva" / "Copyright ©" / "All rights reserved") |
 | `not stated` | 43 (TRV Zrt. 22; the Vásárosnamény development study 20; no terms page found) |
 
 Sources marked `not allowed`: **VGT3, Annex 2-1/a and 2-1/b** (Országos Vízügyi Főigazgatóság: "A honlapon
@@ -223,3 +245,13 @@ Re-run: download the VGT3 annex, write `data/search/HU_HU32/municipalities.csv` 
 | Nagyvarsány (`33783`) | Groundwater, medium | Vásárosnamény study PDF: "Kisvarsány, Nagyvarsány" in the serviced-settlement sentence and "felszín alatti vizekből" verbatim. |
 | Báránd (`26693`) | Groundwater, medium | Báránd economic programme PDF: "távvezetéken szállítja a vizet Kabáról" verbatim; Kaba's base = `R`, `üzemelő`. |
 | Záhony (`16203`) | Groundwater, low | Világgazdaság page: the Felső-Szabolcsi Üzemigazgatóság settlement list is verbatim and names Záhony. |
+
+## Recheck of five `found` rows after the third pass (2026-12-11)
+
+| Row | Category | What was re-opened |
+|---|---|---|
+| Kocsord (`07445`) | Groundwater, medium | Re-downloaded `kocsord.hu/images/kocsord_gazdasagi_program_2024-2029.pdf`: "A vízellátást győrteleki kutak biztosítják, a szolgáltató a Kristályvíz Kht." is verbatim; VGT3 2-1/b still lists Győrtelek Térségi Vízmű as `üzemelő`, `R Q3 Iv7`, 822 m³/day. |
+| Mérk (`07463`) | Groundwater, medium | Re-downloaded `merk.hu/wp-content/uploads/2025/02/Merk-TKP-program-2011.pdf`: "Vízbeszerzés a Mérk-Vállaj közös vízműről történik." and "A vízműkutak pliocén korú rétegeket szűrőznek." verbatim; the three wells' bottom depths (320.0 / 324.0 / 318.0 m) unchanged. |
+| Báránd (`26693`) | Groundwater, medium | Re-downloaded `barand.hu/…/gazdasagi_program2024_2029.pdf`: "amely a települési ivóvíz kutat megszüntette és távvezetéken szállítja a vizet Kabáról" is verbatim. |
+| Sényő (`04491`) | Groundwater, low | Re-opened `nyirsegviz.hu/ellatott-telepulesek`: the service table still lists "Sényő Igen Igen" (drinking water: yes); the Nyírségvíz `rétegvíz` statement on `/ivoviz-szolgaltatas` is unchanged. |
+| Kunszentmárton (`32504`) | Groundwater, medium | Re-opened the BÁCSVÍZ Kunszentmárton page: "A Tiszazugi Regionális Vízellátó Rendszer részét képező település vízellátása … a csépai vízbázisról biztosított." remains verbatim. |
