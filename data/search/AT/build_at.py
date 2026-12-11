@@ -24,11 +24,14 @@ HEADER = ["country", "lau_id", "municipality", "population", "current_category",
           "water_body", "water_body_lat", "water_body_lon"]
 
 ENAME = {}
+LID = {}          # lau_id -> name, for entries whose name is not unique
 
 
-def add(name, cat, conf, ev, src, url, year, note="", status="found"):
+def add(name, cat, conf, ev, src, url, year, note="", status="found", lau_id=""):
     ENAME[name] = dict(cat=cat, conf=conf, ev=ev, src=src, url=url, year=year,
                        note=note, status=status)
+    if lau_id:
+        LID[lau_id] = name
 
 
 # ---------------------------------------------------------------------------
@@ -2886,6 +2889,30 @@ add("Klein-Neusiedl", "Groundwater", "low", KN_EV,
     "the record gives no share, so the row is `low`.")
 
 
+# ---------------------------------------------------------------------------
+# 14. Fourteenth pass (2026-12-11): the Niederösterreich Wasserbuch crawled
+#     through its related-plant links. Every public plant extract
+#     (wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=…) hyperlinks all related plants
+#     under "bezieht Wasser von" and "liefert Wasser an", so AT/noe_crawl.py
+#     walks the register breadth-first from seven known seeds and
+#     AT/noe_rows.py turns the unambiguous plants into the rows in
+#     AT/noe_evidence.py. A municipality is typed only when every plant of it
+#     in the register resolves to one kind; a delivery-list row (the plant of
+#     the municipality named as a recipient of a groundwater plant) is
+#     `low` and marked utility-level. Municipalities that already have a row
+#     are never overwritten.
+# ---------------------------------------------------------------------------
+sys.path.insert(0, HERE)
+from noe_evidence import ROWS as _NOE_ROWS  # noqa: E402
+from noe_evidence import SRC as _NOE_SRC  # noqa: E402
+from noe_evidence import YEAR as _NOE_YEAR  # noqa: E402
+
+for _r in _NOE_ROWS:
+    if _r["muni"] not in ENAME:
+        add(_r["muni"], _r["cat"], _r["conf"], _r["ev"], _NOE_SRC, _r["url"],
+            _NOE_YEAR, _r["note"], lau_id=_r["lau_id"])
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
@@ -2906,8 +2933,9 @@ def main():
     for r in rows:
         byname.setdefault(norm(r["LAU_NAME"]), []).append(r)
 
-    unresolved = [n for n in ENAME if norm(n) not in byname
-                  or len(byname[norm(n)]) != 1]
+    pinned = set(LID.values())          # names resolved by lau_id instead
+    unresolved = [n for n in ENAME if n not in pinned
+                  and (norm(n) not in byname or len(byname[norm(n)]) != 1)]
     if unresolved:
         print("UNRESOLVED NAMES:", unresolved, file=sys.stderr)
 
@@ -2915,7 +2943,10 @@ def main():
     for r in rows:
         cand = byname.get(norm(r["LAU_NAME"]), [])
         e = None
-        if len(cand) == 1:
+        if r["LAU_ID"] in LID:                 # name shared by two LAU units
+            e = ENAME[LID[r["LAU_ID"]]]
+            used.add(LID[r["LAU_ID"]])
+        elif len(cand) == 1:
             for nm, v in ENAME.items():
                 if norm(nm) == norm(r["LAU_NAME"]):
                     e = v
