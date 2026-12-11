@@ -147,6 +147,280 @@ OPERATOR_MEMBERS = {
          "https://www.consorciodeaguas.eus/gestion-del-agua/embalses/")),
 }
 
+# Operators that run several supply systems with different origins, one gestor text for all of them: the statement only
+# holds for the municipalities of the system it describes. Key -> list of (INE codes of that system, rule).
+GIAHSA_PEM = ("https://www.giahsa.com/documents/d/giahsa/plan-emergencia-sequia")
+GIAHSA_FICHAS = ("https://www.giahsa.com/web/giahsa/giahsa/agua/informaci%C3%B3n-al-ciudadano-sobre-sistemas-de-"
+                 "abastecimiento-por-municipio")
+OPERATOR_SYSTEMS = {
+    "GLOBAL OMNIUM": [
+        (set("""46005 46007 46009 46014 46021 46022 46025 46032 46054 46065 46070 46074 46078 46094 46102 46110
+        46117 46126 46135 46152 46159 46163 46164 46165 46166 46169 46171 46172 46177 46186 46190 46193 46194 46199
+        46204 46205 46207 46212 46216 46223 46230 46237 46244 46250 46260 46903""".split()),
+         ("Surface water", 2025,
+          "EMSHI (Entidad Metropolitana de Servicios Hidráulicos), the bulk supplier of València's metropolitan area: "
+          "'La EMSHI, en virtud de las concesiones otorgadas por la Confederación Hidrográfica del Júcar, capta el agua "
+          "del río Turia y del Canal Júcar-Turia. Todos los recursos hídricos captados por la EMSHI proceden de aguas "
+          "superficiales, preservando con ello los acuíferos', treated at the La Presa (Turia/Júcar-Turia) and El Realón "
+          "(Júcar-Turia) plants and delivered to 'los puntos de entrega municipales de las localidades que forman parte "
+          "del área metropolitana' (45-51 municipalities, 1.6-1.7 M people). The municipalities listed here are the "
+          "members in EMSHI's own 'Listado de municipios' (https://www.emshi.gob.es/quienes-somos/listado-municipios) "
+          "and in the Registro de Entidades Locales entry 07460030 where Global Omnium (EMIMET/Emivasa) runs the "
+          "distribution, so the networked water is the metropolitan surface supply; the wells SINAC also lists for them "
+          "are not quantified by any source, so this is a utility-level attribution (confidence low)",
+          "https://www.emshi.gob.es/que-hacemos/competencias")),
+    ],
+    "GIAHSA": [
+        (set("21002 21011 21035 21060 21063 21070".split()),
+         ("Surface water", 2024,
+          "GIAHSA (Huelva): its drought emergency plan gives the origin per management unit; for the Costa unit, "
+          "'El agua para el abastecimiento a la zona costera procede del sistema de explotación Andévalo-Chanza-Piedras', "
+          "with the capture table 'ETAP Aljaraque – Canal del Piedras', 'ETAP Tinto-Campiña – Anillo Hídrico' (all canals "
+          "from the Chanza, Andévalo and Piedras reservoirs), and the reservoirs hold 'prácticamente el total (99,4%) de "
+          "las demandas localizadas en esta unidad con recurso de origen superficial'. Each municipality's 2025 'ficha de "
+          "abastecimiento' names its zone: 'ETAP DE ALJARAQUE' (Aljaraque, Gibraleón, Punta Umbría, San Bartolomé de la "
+          "Torre) or 'ETAP TINTO - CAMPIÑA' (Beas, Trigueros). The pozos the fichas also tick are the alternative supply "
+          "the plan describes for the summer peak, not the base resource (fichas: " + GIAHSA_FICHAS + ")",
+          GIAHSA_PEM)),
+        (set("21014 21030 21032 21046 21047 21053 21056 21061 21074 21077".split()),
+         ("Surface water", 2024,
+          "GIAHSA (Huelva): 'Esta zona [UGS 3 Condado] … da servicio a 78.695 habitantes, todos abastecidos desde la ETAP "
+          "del Condado. El origen del recurso es principalmente superficial con captación en el embalse del Corumbel Bajo "
+          "y con apoyo de la explotación de recursos subterráneos' and 'Los núcleos de la Zona de Abastecimiento ETAP "
+          "Condado se abastecen principalmente desde la ETAP del Condado con agua bruta del embalse del Corumbel (19Hm3)'. "
+          "The municipal fichas of Bonares, Chucena, Escacena del Campo, Lucena del Puerto, Manzanilla, Niebla, Paterna "
+          "del Campo, Rociana del Condado, Villalba del Alcor and Villarrasa all name the zone 'ETAP CONDADO' (fichas: "
+          + GIAHSA_FICHAS + ")",
+          GIAHSA_PEM)),
+        (set(["21005"]),
+         ("Groundwater", 2024,
+          "GIAHSA (Huelva), Almonte: although the Condado unit as a whole is mainly surface, the plan states that for this "
+          "municipality 'El abastecimiento de Almonte se lleva a cabo desde los pozos de Matalagrana, especialmente "
+          "Matalagrana II de 35lt/sg … y Matalagrana I de 15lt/sg … Almonte también puede abastecerse desde la ETAP como "
+          "aporte complementario y alternativo en periodos de mayor consumo' — the wells are the base resource and the "
+          "reservoir plant the complement (ficha: " + GIAHSA_FICHAS + ")",
+          GIAHSA_PEM)),
+        (set(["21008"]),
+         ("Groundwater", 2024,
+          "GIAHSA (Huelva), Sierra unit: 'Las demandas en esta unidad son atendidas con aguas de origen subterráneo "
+          "procedentes de la masa de agua de Aracena … y Aroche – Jabugo …', with three surface exceptions. Aroche is "
+          "listed under 'Subsistemas abastecidos desde captaciones subterráneas' (manantial El Rocho, pozos Belleza, "
+          "pozos de las aldeas), and the Valdesotella reservoir that SINAC also counts appears only in the emergency "
+          "infrastructure table ('Aroche – Pantano Valdesotella (ETAP Aroche) – Disponible: NO'), so it is a standby "
+          "source, not the base resource (ficha: " + GIAHSA_FICHAS + ")",
+          GIAHSA_PEM)),
+        (set(["21031"]),
+         ("Surface water", 2024,
+          "GIAHSA (Huelva): Encinasola is one of the 'tres subsistemas cuyo abastecimiento es principalmente de origen "
+          "superficial, denominados Encinasola, Cumbres de San Bartolomé y Cueva de la Mora' within the mainly "
+          "groundwater Sierra unit; it is listed in 'Núcleos incluidos en la UGS 5. Sierra. Captaciones de origen "
+          "superficial' with the emergency table naming 'Encinasola – Captación Múrtigas' (ficha: " + GIAHSA_FICHAS + ")",
+          GIAHSA_PEM)),
+    ],
+}
+
+# Aqualia runs a citizen-information page per municipality with the intakes of that supply zone and, where it has them, the
+# origin in its own words. Grouped by the system the page describes; each entry lists only the municipalities whose page
+# states that origin. NOTE: the pages are the operator's own description of the zone it manages, so utility-level.
+AQUALIA_PAGE = "https://www.aqualia.com/informacion-al-ciudadano/ciclo-integral/"
+_AQ = "Aqualia, 'Ciclo integral' page for the municipality (" + AQUALIA_PAGE + "<municipio>): "
+OPERATOR_SYSTEMS["FCC AQUALIA"] = [
+    (set("""16032 16086 16167 16212 16279 45014 45025 45047 45064 45081 45088 45102 45122 45128 45135 45136
+        45185 45188 45203""".split()),
+     ("Surface water", 2026,
+      _AQ + "the IACLM Picadas-Almoguera system supplies it: 'Las captaciones que utiliza IACLM para suministrar son las "
+      "correspondientes al Embalse de Picadas (Madrid) y el Embalse de Almoguera (Guadalajara), y son gestionadas "
+      "directamente por este organismo' / 'La captación está en el embalse de Almoguera (Guadalajara)' / 'No existen "
+      "captaciones propias en el municipio toda el agua que se suministra procede de la captación del embalse de "
+      "Almoguera' / Illescas: 'el agua en alta del sistema de Picadas'. Reservoir water for these Tajo-basin "
+      "municipalities of Toledo, Cuenca and Guadalajara",
+      AQUALIA_PAGE + "illescas")),
+    (set("25007 25120 25189 25220 25254".split()),
+     ("Surface water", 2026,
+      _AQ + "'Este municipio recibe el agua en alta de la Mancomunidad de Pinyana. El punto de captación de la "
+      "Mancomunidad de Pinyana se sitúa a pie de presa del embalse de Santa Ana' (río Noguera Ribagorzana, 250 hm3); "
+      "Lleida's page: 'La obra de toma se encuentra a los pies del Embalse de Santa Ana … La captación se produce "
+      "directamente en superficie'",
+      AQUALIA_PAGE + "lleida")),
+    (set("06005 06010".split()),
+     ("Surface water", 2026,
+      _AQ + "'El origen del agua distribuida al municipio es el embalse de Nogales' (Mancomunidad de Nogales, captación "
+      "'AQC-Presa de Nogales', SINAC 1891)",
+      AQUALIA_PAGE + "la-albuera")),
+    (set(["06014"]),
+     ("Surface water", 2026,
+      _AQ + "'El agua distribuida en Azuaga procede de dos posibles orígenes. La captación principal es el embalse de "
+      "Llerena, además se dispone de una captación alternativa en caso de necesidad por sequía, la captación de "
+      "emergencia en el embalse de Los Molinos' — an emergency alternative, so not counted",
+      AQUALIA_PAGE + "azuaga")),
+    (set(["06018"]),
+     ("Surface water", 2026,
+      _AQ + "'El origen del agua distribuida al municipio de Benquerencia de la Serena es el embalse del Zújar' "
+      "(Mancomunidad de la Serena, captación SINAC 1760)",
+      AQUALIA_PAGE + "benquerencia-de-la-serena")),
+    (set("47011 47085 47104".split()),
+     ("Surface water", 2026,
+      _AQ + "'La captación principal del río Adaja (CAP-Río Adaja-Olmedo, Cod. 1087), cuenta con una caseta y un pozo de "
+      "bombeo … situado junto al margen izquierdo del río Adaja, a una distancia de 800 m del azud … hasta llegar al pozo "
+      "de bombeo' — the Mancomunidad Tierras del Adaja takes river water at an azud and the 'pozo' is the bank pumping "
+      "chamber",
+      AQUALIA_PAGE + "medina-del-campo")),
+    (set(["47075"]),
+     ("Surface water", 2026,
+      _AQ + "'El sistema de abastecimiento de la Mancomunidad de Municipios Río Eresma tiene una única toma en el río "
+      "Eresma (CAP-MANCOMUNIDAD RIO ERESMA-VILLEGUILLO, Cod. 2202), en un azud … La captación se realiza a través de un "
+      "pozo Ranney'",
+      AQUALIA_PAGE + "iscar")),
+    (set(["37046"]),
+     ("Surface water", 2026,
+      _AQ + "the Mancomunidad Embalse de Béjar lists two intakes: 'Captación Río Cuerpo de Hombre' and 'Captación Embalse "
+      "de Navamuño', both surface",
+      AQUALIA_PAGE + "bejar")),
+    (set(["37156"]),
+     ("Surface water", 2026,
+      _AQ + "the Mancomunidad de Guijuelo lists its intakes: '549 CAP-Embalse Santa Teresa-Guijuelo' and '24108 CAP-Pie "
+      "de Presa-Guijuelo', both at the Santa Teresa reservoir on the Tormes",
+      AQUALIA_PAGE + "guijuelo")),
+    (set(["46007"]),
+     ("Surface water", 2026,
+      _AQ + "'El Sistema de Abastecimiento de Albal no dispone de captaciones propias. La procedencia del agua de consumo "
+      "humano es la ETAP de Picassent (Cod 99)' — the metropolitan plant on the Júcar-Turia canal (EMSHI system)",
+      AQUALIA_PAGE + "albal")),
+    (set(["10121"]),
+     ("Surface water", 2026,
+      _AQ + "the municipality's two intakes, 'Charcas Miajadas' (SINAC 2509) and 'Canal Zújar-Miajadas' (SINAC 1518), are "
+      "both typed 'Río / Embalse / Canal' and are 'utilizadas alternativamente a lo largo del año'",
+      AQUALIA_PAGE + "miajadas")),
+    (set(["28131"]),
+     ("Surface water", 2026,
+      _AQ + "the intakes are 'Presa del Tobar … Embalse de los arroyos Pico de Abantos y San Juan (cuenca del Tajo)' and "
+      "the Canal de Isabel II deliveries, both surface",
+      AQUALIA_PAGE + "san-lorenzo-de-el-escorial")),
+    (set(["04013"]),
+     ("Desalinated seawater", 2026,
+      _AQ + "'La fuente de abastecimiento [procede] de la desaladora de agua de mar (IDAM) ubicada en la ciudad de Almería "
+      "y otra pequeña parte proviene de agua subterránea, siendo estos los dos orígenes de agua' (IDAM de Almería, UTE "
+      "ACCIONA Agua-Abengoa), with the Pozos Bernal (8 wells in El Ejido) as the smaller part; the page adds that the "
+      "share changes from network to network",
+      AQUALIA_PAGE + "almeria")),
+    (set(["11902"]),
+     ("Groundwater", 2026,
+      _AQ + "'El agua suministrada a la población procede del manantial de Tempul, AJEMSA-Manantial de Tempul … Desde "
+      "mediados del 2023, provisionalmente el agua procede de pozo, al dejar de aflorar el manantial. El pozo toma del "
+      "mismo acuífero'",
+      AQUALIA_PAGE + "san-jose-del-valle")),
+    (set(["13023"]),
+     ("Groundwater", 2026,
+      _AQ + "'El municipio de Bolaños se abastece principalmente de dos sondeos: Sondeo Cantosal 1 … y Sondeo Cantosal 2 … "
+      "Se trata de dos pozos entubados'",
+      AQUALIA_PAGE + "bolanos-de-calatrava")),
+    (set(["13066"]),
+     ("Groundwater", 2026,
+      _AQ + "'El municipio de Pozuelo de Calatrava se abastece principalmente de dos sondeos: Sondeo Virgen de los Santos "
+      "1 … y Sondeo Virgen de los Santos 2 … dos pozos entubados'",
+      AQUALIA_PAGE + "pozuelo-de-calatrava")),
+    (set(["13098"]),
+     ("Groundwater", 2026,
+      _AQ + "'Captación manantial Los Chorros' with 'Tipo de captación: Manantial'",
+      AQUALIA_PAGE + "viso-del-marques")),
+    (set(["02048"]),
+     ("Groundwater", 2026,
+      _AQ + "'El sistema cuenta dos captaciones: Pozo Minaya … sobre el acuífero número 23 … totalmente entubado' and a "
+      "second well",
+      AQUALIA_PAGE + "minaya")),
+    (set(["24224"]),
+     ("Groundwater", 2026,
+      _AQ + "'La zona de abastecimiento se compone de 3 captaciones: la captación de Villares de Órbigo … un pozo con "
+      "bombas de extracción … la captación manantial de Vi[llares] de Órbigo'",
+      AQUALIA_PAGE + "villares-de-orbigo")),
+    (set(["37135"]),
+     ("Groundwater", 2026,
+      _AQ + "'Existe una captación principal … Por su parte, cada una de las 3 pedanías … disponen a su vez de una "
+      "captación independiente consistente también en un pozo o sondeo'",
+      AQUALIA_PAGE + "la-fuente-de-san-esteban")),
+    (set(["33076"]),
+     ("Groundwater", 2026,
+      _AQ + "'En el servicio de Villaviciosa actualmente están en uso las siguientes captaciones: Manantiales de El "
+      "Carril … el agua es conducida … hasta el depósito' — springs",
+      AQUALIA_PAGE + "villaviciosa")),
+    (set(["36029"]),
+     ("Groundwater", 2026,
+      _AQ + "'Existen dos captaciones … Son captaciones tipo manantial: Manantial de Broullón … Consiste en 8 cámaras "
+      "subterráneas'",
+      AQUALIA_PAGE + "moana")),
+    (set(["43137"]),
+     ("Groundwater", 2026,
+      _AQ + "'El municipio dispone de tres captaciones subterráneas en las que el agua es captada mediante bomba de "
+      "extracción y conducida por una tubería cerrada'",
+      AQUALIA_PAGE + "sant-jaume-dels-domenys")),
+    (set(["45022"]),
+     ("Groundwater", 2026,
+      _AQ + "'El agua proviene de sondeos. Entubado. Situado en el municipio de Buenaventura'",
+      AQUALIA_PAGE + "buenaventura")),
+    (set(["17008"]),
+     ("Groundwater", 2026,
+      _AQ + "'El municipio de Anglès se abastece a través de dos captaciones subterráneas: Pozo 3 Amèlia … Pozo 4 Can "
+      "Pitu … dentro de la masa de agua subterránea Montseny-Guilleries'",
+      AQUALIA_PAGE + "angles")),
+    (set(["17044"]),
+     ("Groundwater", 2026,
+      _AQ + "'El municipio se abastece de 6 captaciones' — 'Pozo 6 (Pineda Fosca), Pozo 14, Pozo 16, Pozo 17, Pozos La "
+      "Verneda', all wells",
+      AQUALIA_PAGE + "cassa-de-la-selva")),
+    (set(["17089"]),
+     ("Groundwater", 2026,
+      _AQ + "the capture table lists only wells: 'Pozo Urbanización Mont Rei', 'Pozo Ayuntamiento', 'Pozo 13', 'Pozo 11'",
+      AQUALIA_PAGE + "llagostera")),
+    (set(["26117"]),
+     ("Groundwater", 2026,
+      _AQ + "'El sistema de abastecimiento dispone de dos captaciones subterráneas: Cantarroyuela y Rioja Baja'",
+      AQUALIA_PAGE + "pradejon")),
+    (set(["37087"]),
+     ("Groundwater", 2026,
+      _AQ + "'La captación de agua bruta se realiza a través de varios sondeos con bombas de extracción'",
+      AQUALIA_PAGE + "carrascal-de-barregas")),
+    (set(["04101"]),
+     ("Groundwater", 2026,
+      _AQ + "the zone's only intake is 'AQS-Santa Fe de Mondújar-Pozo Calderona' (SINAC 15538), a well field",
+      AQUALIA_PAGE + "viator")),
+    (set("11016 11025 11030 11032".split()),
+     ("Surface water", 2026,
+      _AQ + "'No se dispone de captaciones gestionadas por Aqualia … El agua es suministrada en alta por el Consorcio de "
+      "Aguas de la Zona Gaditana (CAZG)' (Chipiona, Rota, Sanlúcar de Barrameda); 'El agua en Paterna de Rivera viene "
+      "tratada directamente del Consorcio de Aguas Zona Gaditana, en la localidad no existen captaciones'. The CAZG's own "
+      "page: 'El agua que distribuimos a la población … tiene su origen en dos embalses, Los Hurones y Guadalcacín … En "
+      "casos excepcionales, como la sequía de 1995, se emplean además recursos subterráneos a través de diversos pozos' "
+      "(https://www.cazg.es/captacion) — reservoirs, with wells only in exceptional droughts",
+      AQUALIA_PAGE + "sanlucar-de-barrameda")),
+    (set(["37274"]),
+     ("Surface water", 2026,
+      _AQ + "'La obra de toma se encuentra situada junto al estribo izquierdo del Azud de Villagonzalo (Cod 1188). Capta "
+      "directamente en el embalse … Dispone además de una toma superficial alternativa … Existe igualmente una Captación "
+      "en el rio Tormes (Cod 8940)' and the water is treated at the ETAP de la Aldehuela; the six wells SINAC also "
+      "lists belong to the other municipalities of supply zone 17296, not to the city's supply",
+      AQUALIA_PAGE + "salamanca")),
+    (set(["05019"]),
+     ("Surface water", 2026,
+      _AQ + "of the 5 intakes of the zone, 'Habitualmente, se usan las captaciones de Rio Mayor (9 meses al año), embalse "
+      "de Becerril y embalse de Voltoya', while 'Las captaciones de los sondeos del Soto y el embalse de Fuentes Claras, "
+      "son captaciones de emergencia, que no se usan de forma habitual, solamente en periodos excepcionales de sequía "
+      "severa' — the habitual supply is river and reservoir water, the well only an emergency source",
+      AQUALIA_PAGE + "avila")),
+    # Municipalities where Aqualia runs the local service but the water is GIAHSA's (the SINAC gestor is Aqualia, so the
+    # GIAHSA entry above does not reach them): their own page says so, and the GIAHSA plan gives the origin of that zone.
+    (set("21013 21054 21064".split()),
+     ("Surface water", 2026,
+      _AQ + "Aqualia does not manage intakes here: 'Aqualia no gestiona captaciones en esta zona de abastecimiento' "
+      "(Bollullos Par del Condado); 'En el municipio de La Palma del Condado no se gestionan captaciones, el agua la "
+      "suministra GIAHSA tratada y clorada hasta la red de distribución'; 'En el municipio de San Juan del Puerto no "
+      "existen captaciones. El agua la suministra GIAHSA tratada y clorada hasta el depósito de regulación'. GIAHSA's "
+      "drought plan places Bollullos Par del Condado and La Palma del Condado in the Condado unit ('todos abastecidos "
+      "desde la ETAP del Condado. El origen del recurso es principalmente superficial con captación en el embalse del "
+      "Corumbel Bajo') and San Juan del Puerto in the Costa unit ('El agua para el abastecimiento a la zona costera "
+      "procede del sistema de explotación Andévalo-Chanza-Piedras') (plan: " + GIAHSA_PEM + ")",
+      AQUALIA_PAGE + "bollullos-par-del-condado")),
+]
+
 
 class Fetcher:
     def __init__(self):
@@ -219,6 +493,11 @@ def parse_red(html):
 
 
 def operator_rule(gestor, kinds, lau_id):
+    for key, systems in OPERATOR_SYSTEMS.items():
+        if key in gestor.upper():
+            for members, rule in systems:
+                if lau_id in members and rule[0] in kinds:
+                    return key, rule
     for key, rule in OPERATOR_MAJORITY.items():
         if key in gestor.upper() and rule[0] in kinds:
             return key, rule
