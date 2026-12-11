@@ -162,7 +162,43 @@ OPERATOR_MEMBERS = {
 GIAHSA_PEM = ("https://www.giahsa.com/documents/d/giahsa/plan-emergencia-sequia")
 GIAHSA_FICHAS = ("https://www.giahsa.com/web/giahsa/giahsa/agua/informaci%C3%B3n-al-ciudadano-sobre-sistemas-de-"
                  "abastecimiento-por-municipio")
+HIDRALIA_IDS = "https://www.hidralia-sa.es/documents/d/hidralia/ids_hidralia_2025_v2_mc"
+PALENCIA_PGOU = ("https://www.aytopalencia.es/sites/default/files/Urbanismo/PGOU-AVANCE%20-REVISION-2026/"
+                 "Documento%20inicial%20estrategico_memoria_signed.diligenciado.pdf")
+CHD_PES_PALENCIA = "https://www.chduero.es/documents/20126/2812815/PES2024_Anexo_6_v00.pdf/bf8a3889-19a0-b077-514f-f50a1e22c5ba"
+CIUDAD_REAL_AQUONA = "https://www.ciudadreal.es/documentos/agua/AQUONA%20_%20CICLO.pdf"
 OPERATOR_SYSTEMS = {
+    "AQUONA": [
+        (set(["34120"]),
+         ("Surface water", 2026,
+          "Palencia's PGOU (Ayuntamiento de Palencia, 2026): 'El sistema de abastecimiento de agua potable de Palencia se "
+          "basa principalmente en la captación de aguas superficiales del río Carrión … La captación de agua se realiza en "
+          "tres puntos … el Ramal de Campos del Canal de Castilla, la Acequia de Palencia y el Ramal Sur del Canal de "
+          "Castilla' (78,412 inhabitants; concession 14,193,621 m³/yr); the CHD's drought plan for the same system adds "
+          "'Dispone, por último, de manantiales, aunque éstos no suponen un volumen significativo de agua' "
+          "(" + CHD_PES_PALENCIA + ")",
+          PALENCIA_PGOU)),
+        (set(["13034"]),
+         ("Surface water", 2026,
+          "The municipality's own 'Conoce el ciclo urbano del agua en Ciudad Real' (Aqualia/Aquona): 'Desde el año 1924 "
+          "Ciudad Real se abastece del Embalse de Gasset, única fuente de agua utilizada, salvo en periodos de sequía, en "
+          "los que se han utilizado … dos sondeos … denominados \"Pozos de Daimiel\"', with the Torre de Abraham reservoir "
+          "connected to Gasset only 'en caso de necesidad de transvase'. The Mancomunidad de Servicios Gasset gives the "
+          "same origin: 'La captación principal de agua bruta para abastecimiento a los municipios de la Mancomunidad se "
+          "encuentra en el Embalse de Gasset' (https://mancomunidadgasset.com/)",
+          CIUDAD_REAL_AQUONA)),
+    ],
+    "HIDRALIA": [
+        (set(["04079"]),
+         ("Desalinated seawater", 2025,
+          "Hidralia, Informe de Desarrollo Sostenible 2025: 'Desde 2016 se suministra agua de origen marino a Roquetas de "
+          "Mar. Actualmente son más de 9,46 Hm3 de agua desalada los que se están introduciendo en la red de agua "
+          "potable, lo que representa un altísimo porcentaje del agua suministrada a la población, reduciéndose así, "
+          "además, el impacto sobre el acuífero del Poniente Almeriense'. The seawater intake is the "
+          "'Costera/Mar/Puerto' one in SINAC and the 11 pozos are the aquifer that water replaced (the same figure "
+          "appears in the 2024 report for the whole Hidralia area, all of it delivered to Roquetas)",
+          HIDRALIA_IDS)),
+    ],
     "GLOBAL OMNIUM": [
         (set("""46005 46007 46009 46014 46021 46022 46025 46032 46054 46065 46070 46074 46078 46094 46102 46110
         46117 46126 46135 46152 46159 46163 46164 46165 46166 46169 46171 46172 46177 46186 46190 46193 46194 46199
@@ -234,6 +270,9 @@ OPERATOR_SYSTEMS = {
 # states that origin. NOTE: the pages are the operator's own description of the zone it manages, so utility-level.
 AQUALIA_PAGE = "https://www.aqualia.com/informacion-al-ciudadano/ciclo-integral/"
 _AQ = "Aqualia, 'Ciclo integral' page for the municipality (" + AQUALIA_PAGE + "<municipio>): "
+MARA = "https://www.algodor.org/quienes-somos"
+MARA_BOE = "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2024-24620"
+GIRASOL_BOE = "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2025-44014"
 OPERATOR_SYSTEMS["FCC AQUALIA"] = [
     (set("""16032 16086 16167 16212 16279 45014 45025 45047 45064 45081 45088 45102 45122 45128 45135 45136
         45185 45188 45203""".split()),
@@ -479,6 +518,97 @@ OPERATOR_SYSTEMS["FCC AQUALIA"] = [
       "ETAP Trapiche' is a 'Fuente de abastecimiento de emergencia … En caso de necesidad por falta de agua en el sondeo "
       "… se compra agua a dicho gestor' (Axaragua), which is mixed in",
       AQUALIA_PAGE + "benamocarra")),
+    (set(["06016"]),
+     ("Surface water", 2026,
+      _AQ + "'En Barcarrota no existen captaciones propias, viniendo el agua tratada de a mancomunidad del Alcarreche' (ZA "
+      "Mancomunidad de Alcarrache, SINAC 736). The system is the Aguijón dam on the río Alcarrache: the CHG's register of "
+      "protected water bodies lists '6016000100 BARCARROTA P. DEL AGUIJON RIO ALCARRACHE' among the surface drinking-water "
+      "abstractions (https://www.chguadiana.es/sites/default/files/2019-10/cap5.pdf), and Promedio, which has run the "
+      "system since 2010, describes the service as 'el nuevo servicio de gestión de agua en alta para el conjunto de "
+      "municipios que se abastecen del Río Alcarrache, que mejorará el suministro desde el pantano del Aguijón hasta los "
+      "depósitos locales', with its ETAP beside the dam "
+      "(https://www.iagua.es/2010/09/promedio-mejora-el-abastecimiento-de-agua-en-ocho-municipios-de-la-zona-del-rio-alcarrache)",
+      AQUALIA_PAGE + "barcarrota")),
+    # Fifth pass (2026-12-11): two groups that the Mancomunidad's own pages settle — the municipalities of the Mancomunidad
+    # del Río Algodor that Aqualia says have no intake of their own, and the ones whose own page names the intake that serves
+    # them together with the operator that runs it.
+    (set("45123 45163 45190 45191 45193 45195 45197".split()),
+     ("Surface water", 2026,
+      _AQ + "'No existen captaciones, el agua llega al depósito directamente de las conducciones de Mancomunidad de Aguas "
+      "del Rio Algodor (M.A.R.A.)' (Ontígola, Villarrubia de Santiago, Villasequilla; Villaminaya and Villamuelas: "
+      "'Conducción desde la ETAP de Noblejas'; Villanueva de Bogas: same, 'Propietario: Mancomunidad del río Algodor'; "
+      "Sonseca: 'Actualmente no hay captaciones en el Municipio', its ZA being 'la de Mancomunidad del Rio Algodor'). "
+      "The Mancomunidad's own page: 'El agua que suministramos proviene del embalse de Almoguera, en Guadalajara. Desde "
+      "allí, llega a la planta potabilizadora de Noblejas, llegando hasta el depósito de Ocaña, que distribuye, en Alta, "
+      "a los 40 municipios que se benefician de este servicio mancomunado' (" + MARA + "); the CHT concession for that "
+      "system is 'concesión de aguas superficiales del río Tajo con destino a uso abastecimiento de 45 municipios de la "
+      "provincia de Toledo (Sistema Algodor), a detraer del embalse de Almoguera', and lists these municipalities among "
+      "the terms to be supplied (" + MARA_BOE + "). So the whole supply of these villages is reservoir water; the pozos "
+      "SINAC counts are the other members' intakes, in the Mancomunidad's shared ZA 1811",
+      MARA)),
+    (set(["45202"]),
+     ("Surface water", 2026,
+      _AQ + "'El municipio de yepes consta de tres captaciones propias: Pozo campo de tiro, pozo cabañas y manantiales, "
+      "entre todos suministran 500 m3 dia. A esto hay que unirle el agua procedente de la mancomunidad de aguas del rio "
+      "algodor (MARA), que suministra el resto demanda (600m3) hasta cubrirla' — 600 of the 1,100 m³/day are the "
+      "Mancomunidad's Tajo/Almoguera reservoir water (MARA page: " + MARA + "), so surface water is 55% of the supply",
+      AQUALIA_PAGE + "yepes")),
+    (set(["29094"]),
+     ("Surface water", 2026,
+      _AQ + "'ETAP Trapiche: Fuente de abastecimiento principal para Vélez-Málaga … Desde este punto se suministra un "
+      "volumen aproximado anual de 4.600.000 m3', while the municipality's own 'Pozos Molino de las Monjas … aporta "
+      "3.300.000 m3 anuales. Actualmente por sequia esta fuera de servicio'. Axaragua, the plant's operator, states what "
+      "it treats: 'Axaragua tiene encomendada la misión de tratar el agua procedente del embalse de la Viñuela para "
+      "hacerla apta para el consumo humano. Este tratamiento se realiza en la Estación Decantadora y en la Estación de "
+      "Filtros, ambas situadas en el Trapiche, en el Término municipal de Vélez Málaga' — the Viñuela reservoir on the "
+      "río Guaro, so the main source is surface water and the well field is out of service",
+      AQUALIA_PAGE + "velez-malaga")),
+    (set(["16203"]),
+     ("Surface water", 2026,
+      _AQ + "'El agua que se recibe en alta desde la tubería de abastecimiento del sistema en \"Alta Girasol\" viene "
+      "tratada desde la ETAP Girasol, propiedad de IACLM'; the second intake 'suministra sólo a la zona industrial de "
+      "Tarancón denominada \"Tarancón Industrial\"' (Sondeo Rozalén). The CHT concession for the Mancomunidad El Girasol "
+      "gives the origin of that water as 'Superficial, Embalse de Almoguera (Río Tajo)' and lists Tarancón among the "
+      "poblaciones it supplies (" + GIRASOL_BOE + ")",
+      AQUALIA_PAGE + "tarancon")),
+    (set(["16249"]),
+     ("Surface water", 2026,
+      _AQ + "'Recientemente se ha puesto en funcionamiento el abastecimiento al municipio desde la tubería de la Llanura "
+      "Manchega cuyo titular es IACLM … El Sondeo Cervaleras sigue siendo de titularidad municipal y ha quedado como "
+      "pozos de emergencia frente a un eventual desabastecimiento desde la tubería a la Llanura Manchega (actual "
+      "captación principal)'. The same pipeline is the surface source already applied to Pedro Muñoz (13061)",
+      AQUALIA_PAGE + "villamayor-de-santiago")),
+    (set(["36004"]),
+     ("Surface water", 2026,
+      _AQ + "the municipality's capture volumes are 'Captación de Hermelo 210.000 m3/año', 'Captación de Cela 115.000 "
+      "m3/año', 'Captación de Río Frade (Río Bispo) 190.000 m3/año' and 'Agua de Pontevedra 285.000 m3/año', the last one "
+      "bought 'desde el Ayuntamiento de Pontevedra … captada a través de la EBAP Norte' (río Lérez). Río Frade plus the "
+      "Pontevedra delivery alone are 475.000 of 800.000 m³ a year (59%), so surface water is the majority even if the "
+      "Hermelo and Cela intakes were springs",
+      AQUALIA_PAGE + "bueu")),
+    (set(["40112"]),
+     ("Surface water", 2026,
+      _AQ + "'La zona de abastecimiento comprende 2 captaciones: CAP-Pontón Alto-Manc. La Atalaya-Palazuelos de Eresma "
+      "(Cód. 1217), CAP-Río Cambrones-Manc. La Atalaya-Palazuelos de Eresma (Cód. 1218)' — the Pontón Alto dam on the "
+      "Eresma and the río Cambrones, both surface — and 'El agua suministrada es tratada en la Estación de Tratamiento de "
+      "Agua Potable de la Mancomunidad de La Atalaya', which delivers to the municipality's deposit at La Lastrilla",
+      AQUALIA_PAGE + "la-lastrilla")),
+    (set(["17032"]),
+     ("Surface water", 2026,
+      _AQ + "'El municipio de Cadaqués se suministra básicamente de agua en alta procedente de la planta potabilizadora de "
+      "Empuriabrava … gestionada por el Consorci d'Aigües Costa Brava Girona', the local wells being only an option "
+      "'durante el período estival … existe la posibilidad de utilizar el agua del pozo municipal'. The Consorci states "
+      "what the Empuriabrava plant treats: 'S'hi tracten les aigües derivades de l'embassament de Darnius-Boadella' and "
+      "that it 'subministra aigua en alta a … Roses, Cadaqués, Llançà' "
+      "(https://www.cacbgi.cat/abastament; the Darnius-Boadella reservoir is on the río Muga)",
+      AQUALIA_PAGE + "cadaques")),
+    (set(["05186"]),
+     ("Surface water", 2026,
+      _AQ + "'Tiene cuatro captaciones. Las dos primeras se trata de captaciones de Arroyo, denominándose Captación de la "
+      "Sierra y Captación de Toriles … Como complemento tiene el Sondeo de Malpartida … La última es la captación de la "
+      "Almohalla, que abastece a esta pedanía … se trata de un sondeo', and 'El agua captada es conducida hasta la ETAP de "
+      "la Piedrahíta' — the two stream intakes are the base resource and the well the complement",
+      AQUALIA_PAGE + "piedrahita")),
 ]
 
 
