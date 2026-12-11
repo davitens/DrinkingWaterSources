@@ -884,6 +884,276 @@ _cht_no_intakes("Sistema Picadas", "45068 45085 45086 45120 45126 45131 45147 45
                 "'El abastecimiento se realiza desde dos fuentes de suministro … el Embalse de Picadas … y … el Embalse de "
                 "Almoguera'.")
 
+# Eighth pass (2026-12-11): the Confederación Hidrográfica del Cantábrico's drought plan (PES 2026, anexo IV) has the same
+# kind of ficha per supply system: the resources with their kind (the document calls springs 'Superficial' in its own
+# classification, so only the named river, reservoir, canal or azud intakes are read as surface, as CONTRIBUTING.md
+# requires) and the 'Municipio / Núcleos atendidos' list. Applied on the CHD/CHT reading: the system's ordinary resources
+# decide and the wells the ficha calls 'de emergencia' do not count.
+CHC_ORIENTAL = "https://www.chcantabrico.es/documents/d/guest/anexo-4-fichas-de-los-sistemas-de-abastecimiento-1"
+
+
+def _chc(system, names, text):
+    return (set(names.split()),
+            ("Surface water", 2026,
+             "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV 'Fichas de los sistemas de abastecimiento', ficha '" +
+             system + "': " + text + " The ficha's 'Municipio / Núcleos atendidos' list names this municipality, so the "
+             "water that reaches it is the system's. Utility-level: the SINAC networks of the municipality also carry "
+             "springs or wells, which the ficha does not list as the system's resources",
+             CHC_ORIENTAL))
+
+
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Mancomunidad de Aguas del Añarbe"] = _chc(
+    "Mancomunidad de Aguas del Añarbe",
+    """20903 20069 20067 20040 20902 20053 20063 20064 20072 20073""",
+    "'La Mancomunidad de Aguas del Añarbe está formada por los Ayuntamientos de Donostia-San Sebastián, Errenteria, "
+    "Hernani, Pasaia, Lezo, Oiartzun, Urnieta y Usurbil, incorporándose … los de Lasarte Oria y Astigarraga. Su finalidad es "
+    "el aprovechamiento de las aguas del embalse del río Añarbe', and its resource table holds a single intake, 'Río Añarbe', "
+    "type 'Superficial' (30,26 hm³ for 318.646 inhabitants). Donostia's own ficha adds that the municipality 'tiene cedidas "
+    "al consorcio todas las captaciones'.")
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Consorcio de aguas de Gipuzkoa, sistema Arriarán"] = _chc(
+    "Consorcio de aguas de Gipuzkoa Sistema Arriarán",
+    """20001 20906 20012 20904 20019 20038 20037 20043 20047 20049 20052 20057 20058 20905 20076 20062 20070 20025 20026""",
+    "'El Sistema Arriaran es el sistema supramunicipal de abastecimiento de la Comarca de Goierri abasteciendo así a "
+    "entidades de población de 19 municipios … formado por el embalse y por los trasvases realizados mediante captación "
+    "superficial', and the ficha sums it up: 'es abastecido en condiciones de normalidad desde 5 tomas superficiales "
+    "(Arriaran, Maleza, Muru, Mariaras y Zabalondo). En caso de emergencia, se puede hacer uso de los pozos de Makinetxe' — "
+    "the wells are emergency only.")
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Consorcio de aguas de Gipuzkoa, sistema Ibiur"] = _chc(
+    "Consorcio de aguas de Gipuzkoa Sistema Ibiur",
+    """20002 20005 20007 20009 20010 20014 20021 20042 20044 20046 20050 20071 20075 20028""",
+    "'El Sistema Ibiur es el sistema supramunicipal de abastecimiento de la Comarca de Tolosaldea abasteciendo así a "
+    "entidades de población de 14 municipios … formado por el embalse y por unos trasvases en la zona de Ikaztegieta, margen "
+    "izquierda del río Oria', and 'cuenta con 6 tomas superficiales situadas sobre los azudes de toma de los trasvases de "
+    "ibiur' (58.523 inhabitants).")
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Servicios de Txingudi"] = _chc(
+    "Servicios de Txingudi, S.A.", "20036 20045",
+    "'Los Municipios de Irun y Hondarribia, acuerdan constituirse en Mancomunidad voluntaria … para la organización y "
+    "prestación en forma asociada de los servicios'; 'El sistema de abastecimiento de Servicios del Txingudi cuenta con una "
+    "captación en el embalse de Endara para atender su demanda. En situaciones excepcionales de sequía es posible activar "
+    "las tomas del monte Jaizkibel … Estas tomas no permiten la plena satisfacción de la demanda'. Irun's ficha: 'solo cuenta "
+    "principalmente con captaciones en los embalses de Domiko y Endara'.")
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Urbide"] = _chc(
+    "Urbide", "01002 01004 01010 01036",
+    "URBIDE, the Álava provincial consortium, 'gestiona en alta el abastecimiento a los municipios de Amurrio, Artziniega, "
+    "Ayala/Aiara y Laudio/Llodio', and 'cuenta con 2 captaciones superficiales (Embalse de Maroño y Río San Miguel - Erbi) "
+    "para atender su demanda. No existe una alternativa razonable a estas tomas' (33.626 inhabitants).")
+
+# The same Añarbe ficha for the member municipalities whose SINAC page carries no intake row at all (the Mancomunidad
+# supplies them in bulk, so there is nothing to attach the statement to): the ficha is then the evidence. Hernani and
+# Oiartzun are left out because SINAC does type their networks (Hernani's own springs), and a typed category is not changed.
+for _ine in "20903 20069 20067 20902 20053 20064 20072 20073".split():
+    SYSTEM_NO_INTAKES[_ine] = (
+        "Surface water", 2026,
+        "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'Mancomunidad de Aguas del Añarbe': 'La Mancomunidad "
+        "de Aguas del Añarbe está formada por los Ayuntamientos de Donostia-San Sebastián, Errenteria, Hernani, Pasaia, Lezo, "
+        "Oiartzun, Urnieta y Usurbil, incorporándose … los de Lasarte Oria y Astigarraga. Su finalidad es el aprovechamiento "
+        "de las aguas del embalse del río Añarbe', and its resource table holds a single intake, 'Río Añarbe', type "
+        "'Superficial'. The municipality's SINAC page carries no intake row, so the system's own statement is the evidence "
+        "(utility-level)",
+        CHC_ORIENTAL)
+
+# Cantábrico Occidental (Asturias, Cantabria), same anexo IV. Asturias: CADASA's central system, whose ficha names the
+# municipalities it reaches; the ones that have their own ficha in the same annex (Gijón, Oviedo, Avilés, Langreo, Mieres,
+# Siero, Castrillón) are left out because that ficha describes their own mix. Cantabria: the regional 'planes hidráulicos'
+# and the Torrelavega system, each with its single river intake and the municipalities it supplies.
+CHC_OCCIDENTAL = "https://www.chcantabrico.es/documents/d/guest/anexo-4-fichas-de-los-sistemas-de-abastecimiento"
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - CADASA Zona Central de Asturias"] = (
+    set("""33020 33042 33035 33025 33014 33006 33032 33060 33030 33039 33040 33069 33076 33067 33015""".split()),
+    ("Surface water", 2026,
+     "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'CADASA Zona Central de Asturias': 'El agua es almacenada "
+     "en los embalses de Tanes y Rioseco … En la margen derecha del río Nalón … se ubica la estación de tratamiento de agua "
+     "potable (ETAP) de Rioseco', with the río Narcea (Canal del Narcea, ETAP de Ablaneda) as support 'en situaciones "
+     "excepcionales'; its resource table assigns 99,97 hm³ to 'Embalse de Tanes/Rioseco' and 82,43 hm³ of demand, with no "
+     "groundwater source. The 'Municipio / Núcleos atendidos' list names this municipality, so the water that reaches it is "
+     "the consortium's. Utility-level: the SINAC networks also carry springs and wells, which the ficha does not list as "
+     "resources of the system",
+     CHC_OCCIDENTAL))
+
+# Municipalities of the same CADASA system whose SINAC page carries no intake row at all.
+for _ine in "33042 33006 33032 33060 33069 33067 33015".split():
+    SYSTEM_NO_INTAKES[_ine] = (
+        "Surface water", 2026,
+        "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'CADASA Zona Central de Asturias': 'El agua es "
+        "almacenada en los embalses de Tanes y Rioseco … se ubica la estación de tratamiento de agua potable (ETAP) de "
+        "Rioseco', with no groundwater source in its resource table, and its 'Municipio / Núcleos atendidos' list names this "
+        "municipality. The municipality's SINAC page carries no intake row, so the system's own statement is the evidence "
+        "(utility-level)",
+        CHC_OCCIDENTAL)
+
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Plan Hidráulico Asón"] = (
+    set("39079 39002".split()),
+    ("Surface water", 2026,
+     "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'Plan Asón': 'El Plan Hidráulico Asón constituye la "
+     "principal fuente de abastecimiento de la zona costera oriental de Cantabria … Se capta el agua del río Asón en la "
+     "captación situada junto al Barrio Tabernilla (Ampuero)' — 'un único origen de recursos … Por lo que no existe una "
+     "alternativa razonable a esta toma'. Its 'Municipio / Núcleos atendidos' list names this municipality (the rest of the "
+     "list is already typed from SINAC's own single-kind networks). Utility-level: the SINAC networks also carry springs",
+     CHC_OCCIDENTAL))
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Plan Castro-Urdiales"] = (
+    set(["39020"]),
+    ("Surface water", 2026,
+     "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'Plan Castro-Urdiales': 'sirve de principal sistema de "
+     "suministro de agua para el abastecimiento del municipio de Castro Urdiales, suponiendo hasta el 76 % del agua consumida "
+     "en el municipio y abasteciendo a más del 83 % de la población. El Plan Castro aprovecha dos captaciones sobre los ríos "
+     "Mioño y Sámano, así como dos sondeos, Castaños y Portugal', and the wells 'solo se ponen en funcionamiento cuando "
+     "existe escasez tanto en Mioño como en Sámano'",
+     CHC_OCCIDENTAL))
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Plan Pas"] = (
+    set("39052 39044".split()),
+    ("Surface water", 2026,
+     "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'Plan Pas': 'abastece parcialmente a los municipios de "
+     "Polanco, Puente Viesgo y Castañeda, y totalmente a los de Piélagos y Miengo' ('excepto en verano, en que Miengo pone en "
+     "marcha una captación municipal'); 'El agua se deriva del río Pas … El Plan Pas dispone de un único origen de recursos "
+     "para atender su demanda … Adicionalmente, en situaciones de alta demanda, cuenta con un sondeo (Mortera)' — the well is "
+     "only for the peak. Polanco, Puente Viesgo and Castañeda are left out as partial",
+     CHC_OCCIDENTAL))
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Plan Santillana"] = (
+    set("39085 39076".split()),
+    ("Surface water", 2026,
+     "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'Plan Santillana': 'abastece en alta a los municipios de "
+     "Suances, Santillana del Mar y las localidades de Puente San Miguel, Villapresente y Helgueras en el municipio de "
+     "Reocín. El agua se capta del río Saja en Villapresente', and 'dispone de un único origen de recursos para atender su "
+     "demanda'. Reocín is left out because the plan serves only three of its localities",
+     CHC_OCCIDENTAL))
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - sistema Torrelavega"] = (
+    set("39087 39018 39054".split()),
+    ("Surface water", 2026,
+     "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'Torrelavega': 'suministra agua a éste municipio y además "
+     "en alta a los de Los Corrales de Buelna, Cartes y Polanco. La captación del agua se realiza fundamentalmente en el azud "
+     "de Corrales de Buelna, ubicado sobre el río Besaya', with the Somahoz and río Cieza intakes on the same river and the "
+     "Autovía del Agua only as an exceptional complement — all surface",
+     CHC_OCCIDENTAL))
+
+
+# Eighth pass (2026-12-11): the Ebro basin's drought plan (PES 2026, anexo VI) has a ficha per supply system over 20,000
+# inhabitants: the intakes with their kind ('Superficial fluyente', 'Superficial regulado', 'Subterránea') and the
+# 'Municipio / Núcleos atendidos' list. Applied on the CHD/CHT reading: the system's ordinary resources decide, and a
+# municipality whose own ficha gives a different mix (Tortosa, Miranda de Ebro) is left out.
+CHE_PES = ("https://chebro.es/documents/20121/2141528/Anexo6_Fichas_Abast_20000_v09.pdf/"
+           "536485f2-f0b9-efdf-6a1b-3f8b153abb71")
+OPERATOR_MEMBERS["CHE PES 2026 - Consorcio de Aguas de Tarragona"] = (
+    set("""43003 43004 43005 43009 43010 43011 43012 43013 43014 43016 43020 43024 43029 43031 43037 43903 43038
+        43042 43043 43047 43050 43051 43901 43054 43066 43074 43081 43086 43088 43092 43095 43100 43103 43104 43108
+        43109 43111 43119 43123 43129 43131 43134 43144 43905 43136 43902 43137 43140 43142 43145 43147 43153 43160
+        43161 43162 43166 43171 43178 43904 43906""".split()),
+    ("Surface water", 2024,
+     "CH Ebro, Plan Especial de Sequía, anexo VI, ficha 'Consorcio de Aguas de Tarragona / Campo de Tarragona (incluye "
+     "Amposta)': 'El CAT dispone actualmente de 58 municipios y 28 grandes industrias consorciadas que son abastecidas de este "
+     "sistema, abasteciendo una totalidad de 800.000 personas … A través del CAT se gestiona y administra la concesión del "
+     "llamado \"mini-trasvase\" del Ebro hacia los municipios e industrias de la provincia de Tarragona', and its resource "
+     "table has only two intakes, 'Canal derecho del Bajo Ebro' and 'Canal izquierdo del Bajo Ebro', 72,1 hm³, "
+     "'Superficial fluyente'. Its 'Municipio / Núcleos atendidos' list names this municipality. Utility-level: the wells "
+     "SINAC also lists for it are its own municipal resources, which no source quantifies; Tortosa is left out because its "
+     "own ficha in the same annex describes a groundwater system and SINAC already types it",
+     CHE_PES))
+OPERATOR_MEMBERS["CHE PES 2026 - Ayuntamiento de Huesca"] = (
+    set("22125 22156".split()),
+    ("Surface water", 2024,
+     "CH Ebro, Plan Especial de Sequía, anexo VI, ficha 'Ayuntamiento de Huesca': 'El abastecimiento de Huesca tiene su toma "
+     "principal en el embalse de Vadiello en el río Guatizalema. Tiene otras tomas alternativas o complementarias de varios "
+     "manantiales, en particular para las pedanías … Por otro lado tiene una toma alternativa en el embalse de Valdabra-Cana "
+     "del Cinca'; its resource table is all 'Superficial fluyente'. Applied to Huesca and Monflorite-Lascasas, the two "
+     "municipalities of its list that SINAC leaves unresolved (Loporzano, Quicena and Tierz are already typed Surface water)",
+     CHE_PES))
+OPERATOR_MEMBERS["CHE PES 2026 - Sistema supramunicipal del bajo Iregua"] = (
+    set("26099 26105 26124 26168".split()),
+    ("Surface water", 2024,
+     "CH Ebro, Plan Especial de Sequía, anexo VI, ficha 'Sistema supramunicipal del bajo Iregua': 'Murillo de Río Leza, "
+     "Navarrete, Ribafrecha, Villamediana de Iregua', with a single 'Superficial fluyente' intake (4,1 hm³ for 32.659 "
+     "inhabitants) — the río Iregua, whose system the ficha describes. Utility-level",
+     CHE_PES))
+OPERATOR_MEMBERS["CHE PES 2026 - Junta Municipal de Aguas de Tudela"] = (
+    set("31062 31070 31106 31108 31232".split()),
+    ("Surface water", 2024,
+     "CH Ebro, Plan Especial de Sequía, anexo VI, ficha 'Junta Municipal de Aguas de Tudela': 'Cabanillas; Castejón; "
+     "Fontellas; Fustiñana; Tudela', supplied from a single 'Superficial fluyente' intake (5 hm³ for 44.531 inhabitants). "
+     "Utility-level",
+     CHE_PES))
+OPERATOR_MEMBERS["CHE PES 2026 - Mancomunidad del Guadalope-Mezquín"] = (
+    set(["44038"]),
+    ("Surface water", 2024,
+     "CH Ebro, Plan Especial de Sequía, anexo VI, ficha 'Mancomunidad del Guadalope-Mezquín / Alcañiz y entorno': 'se "
+     "suministra desde el embalse de Calanda, agua potable de calidad a los municipios de la Comarca del Bajo Aragón', with a "
+     "single intake, 'Embalse de Calanda', 2,8 hm³, 'Superficial regulado'. Belmonte de San José is the only municipality of "
+     "its list that SINAC leaves unresolved",
+     CHE_PES))
+
+
+# Eighth pass (2026-12-11): Acosol, the Mancomunidad de Municipios de la Costa del Sol Occidental's public bulk supplier.
+# The Junta de Andalucía's own note on the costa's supply says where the water comes from, and Acosol's own figures for the
+# last hydrological years put the reservoir above half of the water it delivers (the desalination plant and the Fuengirola
+# and Guadalmansa wells cover the rest).
+ACOSOL = "https://www.juntadeandalucia.es/organismos/consejo/sesion/detalle/248178.html"
+OPERATOR_MEMBERS["ACOSOL"] = (
+    set("29023 29025 29041 29051 29054 29068 29069 29070 29901".split()),
+    ("Surface water", 2024,
+     "Acosol (Mancomunidad de Municipios de la Costa del Sol Occidental), the bulk supplier of these municipalities: the "
+     "Junta de Andalucía's note on its supply states that 'El abastecimiento de agua para consumo doméstico de la Mancomunidad "
+     "de Municipios de la Costa del Sol Occidental se realiza, fundamentalmente, desde el Embalse de la Concepción' "
+     "(" + ACOSOL + "), and Acosol's ETAP 'abastece con agua procedente del embalse de La Concepción a los municipios de la "
+     "Costa del Sol Occidental' (https://www.acosol.es/servicio/servicio-abastecimiento-alta/). Its published shares for the "
+     "last hydrological years put the reservoir at 37,4 hm³ of the water delivered (desalination 20,26%, Fuengirola wells "
+     "9,38%, Guadalmansa wells 1,63%), i.e. about two thirds surface even in a drought year, and the Costa del Sol's own "
+     "balance gives 'around 60% … from La Concepción reservoir' "
+     "(https://www.surinenglish.com/malaga/reclaimed-water-not-only-for-golf-courses-20250807072412-nt.html). Utility-level: "
+     "Istán and Ojén are already typed from their own springs, and the municipal wells SINAC lists for the others are not "
+     "quantified",
+     ACOSOL))
+
+# Eighth pass (2026-12-11): EMMASA, Santa Cruz de Tenerife's mixed company, states the share of the desalination plant in
+# the water it puts into the city's network.
+OPERATOR_MEMBERS["EMMASA"] = (
+    set(["38038"]),
+    ("Desalinated seawater", 2026,
+     "EMMASA (Empresa Mixta de Aguas de Santa Cruz de Tenerife), 'Ciclo integral del agua': 'EMMASA se abastece de recursos "
+     "propios (desaladora, galerías y pozos), y de suministradores privados … 30% por adquisición a suministradores privados "
+     "de agua (pozos y galerías …). 70% procede de recursos propios … De manera más concreta, aproximadamente el 62% proviene "
+     "de la Estación Desaladora de Agua de Mar (EDAM)'. The city's own note repeats it: 'la planta produce aproximadamente el "
+     "62% del agua que consume la ciudad, generando cerca de 33.000 metros cúbicos diarios. El resto procede tanto de pozos y "
+     "galerías propias como privadas de la isla' "
+     "(https://www.santacruzdetenerife.es/web/noticias-y-agenda/noticias/detalle-noticia/una-red-de-38-depositos-en-santa-"
+     "cruz-almacena-mas-de-200000-m3-de-agua-potable). The 'Costera/Mar/Puerto' intakes SINAC lists are that plant",
+     "https://emmasa.es/sobre-nosotros/que-hacemos/ciclo-integral-del-agua"))
+
+# Girona: CATSA, the municipal company of Girona, Salt and Sarrià de Ter, takes its water from the Ter at Pasteral II; the
+# Sitjar wells are the emergency supply drilled for droughts.
+OPERATOR_MAJORITY["AIGUA DEL TER"] = (
+    "Surface water", 2026,
+    "CATSA (Cicle de l'Aigua del Ter, SA), 'Descripció General' of its treatment plant: 'L'ETAP rep l'aigua a tractar a "
+    "través de dues canonades … que provenen de la captació del Pasteral II', and 'L'ETAP subministra aigua potable a les "
+    "xarxes de les ciutats de Girona, Salt i Sarrià de Ter'. Its drought page describes the only other intake as an emergency "
+    "supply: three wells at Vallvera-Sitjar 'com a mesura de proveïment alternatiu d'emergència … en cas que les condicions "
+    "perllongades de sequera no permetin fer-ho en part o totalment a partir de l'aigua del Sistema Sau-Susqueda-Pasteral I i "
+    "Pasteral II' (https://www.catsa.cat/cat/gestio-sequera.html)",
+    "https://www.catsa.cat/cat/etap-descripcio.html")
+
+# Santiago de Compostela: Viaqua runs the Tambre plant, which the concello and the Xunta call the city's main source.
+OPERATOR_MEMBERS["VIAQUA - Santiago de Compostela"] = (    set(["15078"]),
+    ("Surface water", 2026,
+     "Santiago de Compostela's supply comes from the río Tambre: the concello's own notice on the river's level speaks of "
+     "'el nivel del río Tambre en la cuenca de la ETAP en Santiago, principal fuente de abastecimiento de la ciudad' "
+     "(https://www.ondacero.es/emisoras/galicia/santiago/concello-santiago-anima-ciudadanos-consumir-agua-forma-"
+     "responsable_20250808689613298180495aa513eb5c.html), and the Xunta refers to 'la estación de tratamiento de agua "
+     "potable (ETAP) que da servicio a Santiago de Compostela', fed from the Tambre at the point where a spill once forced "
+     "the supply to be cut (https://www.xunta.gal/es/notas-de-prensa/-/nova/028479/xunta-traslada-los-ayuntamientos-oroso-"
+     "tordoia-trazo-santiago-los-buenos-datos). Viaqua (Veolia) runs the plant. The springs and wells SINAC also lists are "
+     "the rural networks; utility-level",
+     "https://www.viaqua.gal/-/restricciones-de-consumo-por-vertido-en-captacion-de-agua-del-rio-tambre"))
+
+# Albacete: the city's whole supply is the Júcar water carried by the Tajo-Segura transfer to the Los Llanos plant, the
+# wells being the alternative for droughts; the MITECO water-use report gives the volumes of the same unit.
+OPERATOR_MAJORITY["AGUAS DE ALBACETE"] = (
+    "Surface water", 2026,
+    "Aguas de Albacete (the city's mixed company), 'Datos significativos': 'El agua suministrada a la ciudad de Albacete, a "
+    "las pedanías de Santa Ana, Los Angujes, El Salobral, Tinajeros y Argamasón proviene del río Júcar a través del trasvase "
+    "Tajo-Segura, pasando por la Estación de Tratamiento de Agua Potable (ETAP) de los Llanos. En cada una de las pedanías "
+    "abastecidas desde la ETAP, existen sondeos como segunda fuente de suministro alternativa' "
+    "(https://www.aguasdealbacete.com/datos-significativos). MITECO's 'Usos del agua en España 2022/23' gives the same split "
+    "for the unit U5090 'Abastecimientos de Albacete y Chinchilla': 13,57 hm³ superficial (regulado) and 0,55 hm³ "
+    "subterráneo (https://libreria.miteco.gob.es/media/miteco/files/book-attachment-312.pdf, anejo IX CH Júcar)",
+    "https://www.aguasdealbacete.com/datos-significativos")
+
+
 # Municipalities where the supply system's own ficha gives the share of the resources by volume (Miño-Sil PES 2026,
 # anexo VIII), which is stronger than the SINAC intake counts: the ficha's volumes decide even where most SINAC networks list
 # only springs (the rural networks), because the statement is for the system that supplies the municipality.
@@ -1063,7 +1333,9 @@ def parse():
             basis = "the supply system's own statement of origin (volumes), which overrides the SINAC intake counts"
         elif total == 0 and f"{int(muni):05d}" in SYSTEM_NO_INTAKES:
             rule = SYSTEM_NO_INTAKES[f"{int(muni):05d}"]
-            cat, rules["CHT PES 2026"] = rule[0], rule
+            source = ("CH Cantábrico PES 2026" if "chcantabrico" in rule[3] else
+                      "CHT PES 2026" if "chtajo" in rule[3] else "supply system ficha")
+            cat, rules[source] = rule[0], rule
             basis = "no SINAC intake rows for the municipality: the supply system's own ficha states the origin"
         elif total == 0 and f"{int(muni):05d}" in NO_SINAC_NETWORK:
             rule = NO_SINAC_NETWORK[f"{int(muni):05d}"]
