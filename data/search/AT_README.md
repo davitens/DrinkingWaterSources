@@ -9,37 +9,37 @@ Built with `AT/build_at.py` (curated evidence table + the LAU list). Re-run with
 
 ## Result in one line
 
-Austria's public drinking water is groundwater or spring water everywhere. 64 rows are
-`high` (a statement for the municipality itself, often with a share), 89 `medium` (a utility
-or association statement without a municipality-specific share, or an older source) and 492
-`low` (a supplier's or association's list of the municipalities it serves). 1,449
+Austria's public drinking water is groundwater or spring water everywhere. 65 rows are
+`high` (a statement for the municipality itself, often with a share), 91 `medium` (a utility
+or association statement without a municipality-specific share, or an older source) and 503
+`low` (a supplier's or association's list of the municipalities it serves). 1,435
 municipalities have **no municipality-specific source**; there is no
 open Austrian register that types the supply of every municipality. One row is `needs check`
 (St. Johann in Tirol, twelfth pass).
 
 | status | rows |
 |---|---|
-| found | 645 |
+| found | 659 |
 | needs check | 1 |
-| no source found | 1,449 |
+| no source found | 1,435 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 645 |
+| Groundwater | 659 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
-| high | 64 |
-| medium | 89 |
-| low | 492 |
+| high | 65 |
+| medium | 91 |
+| low | 503 |
 
-Population: 5.92 M of 8.93 M (66.3 %) sit in a municipality with a sourced value.
+Population: 5.97 M of 8.93 M (66.9 %) sit in a municipality with a sourced value.
 Median population of a `found` municipality: ~2,400.
 
-By province (found rows): Niederösterreich 205, Burgenland 146, Steiermark 135,
-Oberösterreich 91, Salzburg 21, Vorarlberg 17, Kärnten 15, Tirol 14, Wien 1. The second
+By province (found rows): Niederösterreich 216, Burgenland 146, Steiermark 136,
+Oberösterreich 91, Salzburg 21, Vorarlberg 17, Kärnten 17, Tirol 14, Wien 1. The second
 pass of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
 Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52, the
 fourth 62, the fifth 44, the sixth 45, the seventh 24, the eighth 28, the ninth 45, the
@@ -726,9 +726,57 @@ provinces (`wis.tirol.gv.at/wisSrvPublic/wis/wbo_wb_auszug.aspx?ANL_ID=…&TYPE=
 search form needs a Bezirk postback and rejects every POST with "Invalid postback or callback
 argument", so an extract can be read only once its plant id is known.
 
+## Thirteenth pass, 2026-12-11 (14 more rows)
+
+The towns named at the end of the twelfth pass, plus a second mining of the NÖ Wasserbuch
+extracts. **Every search endpoint stayed dead for the whole session** (the "no search" entry
+in `AT/leads.md` was re-tested: DuckDuckGo and its lite/html endpoints bot-challenge, Bing
+answers "Es gibt keine Ergebnisse" and its RSS feed is empty, Mojeek and Ecosia 403, the
+public SearXNG instances bot-wall, Google serves its consent/JS shell, Yandex 302). All rows
+below were therefore read on pages reached directly from the municipality's or the utility's
+own site.
+
+| Municipality | What the source says | Conf. |
+|---|---|---|
+| Ebenthal in Kärnten (8,107) | "Gemeindebetriebe", "Wasserversorgung": **"Wassergewinnung: mehrere Tiefenbrunnen"**; max. 42 l/s, average demand 14 l/s; 2,350 consumers plus several water cooperatives | high |
+| Ferlach (7,206) | Wasserwerk "Daten & Fakten": "2 Wasserversorgungsanlagen (Ferlach und Windisch Bleiberg) ... **16 Quellen** ... 1 Trinkwasserkraftwerk", 4 reservoirs, 7,132 inhabitants | medium |
+| Zeltweg (7,039) | Published "Trinkwasseruntersuchung 2026" (AGROLAB) samples the municipal plant's two wells, **"P1 Brunnen Farrach"** and **"P2 Brunnen Pfaffendorf"**, each "Rückschluß auf Grundwasser JA" | medium |
+| Pressbaum (7,762) | The town publishes EVN Wasser's report; its "Brunnenfeld" column names **"Brunnenfelder Pottenbrunn und Böheimkirchen"** and, at Rekawinkel, **"MA31 Wiener Wasser"** for the Pressbaum supply points | low (utility-level) |
+| Leopoldsdorf (5,250) | NÖ Wasserbuch extract "WVA EVN Wasser GesmbH, Nördliches Wienerfeld BL-1907": "Gewässer: **I. Wiener Hochquellenleitung** ... **GR Grundwasser**"; its "liefert Wasser an" list names "WVA Leopoldsdorf (EVN Wasser GesmbH) BL-2028" | low (utility-level) |
+| Ebergassing (4,006) | same extract, recipients "WVA Ebergassing ... BL-2182" and "WVA Ebergassing, Wienerherberg ... BL-1875" | low (utility-level) |
+| Gramatneusiedl (3,639) | same extract, recipient "WVA Gramatneusiedl (EVN Wasser GesmbH) BL-2071" | low (utility-level) |
+| Schwadorf (2,220) | same extract, recipient "WVA EVN Wasser GesmbH, Schwadorf BL-1905" | low (utility-level) |
+| Maria-Lanzendorf (2,156) | same extract, recipient "WVA EVN Wasser GesmbH, Maria-Lanzendorf BL-1917" | low (utility-level) |
+| Lanzendorf (1,905) | same extract, recipient "WVA EVN Wasser GesmbH, Lanzendorf BL-1981" | low (utility-level) |
+| Moosbrunn (1,778) | same extract, recipient "WVA Moosbrunn (EVN Wasser GesmbH) BL-1908" | low (utility-level) |
+| Zwölfaxing (1,743) | same extract, recipient "WVA Zwölfaxing (EVN Wasser GmbH) BL-1899" | low (utility-level) |
+| Rauchenwarth (775) | same extract, recipient "WVA Rauchenwarth (EVN Wasser GesmbH) BL-1783" | low (utility-level) |
+| Klein-Neusiedl (970) | NÖ Wasserbuch extract "WVA EVN Wasser, An der Leitha BL-837": "Gewässer: **GR Grundwasser**" (well fields Petronell, Hof/Leithagebirge, Reisenberg, Mitterndorf), recipient "WVA EVN Wasser GesmbH, Klein-Neusiedl BL-1968" | low (utility-level) |
+
+**The NÖ Wasserbuch is enumerable after all.** The twelfth pass recorded the register as
+plant-level only, because its search form rejects every POST. This pass found that each
+public extract page **hyperlinks every plant it names** (`ANL_ID=` links under "bezieht
+Wasser von" and "liefert Wasser an"), so the register can be walked from a known plant id.
+Seven seeds (the EVN "An der Leitha", "Nördliches Wienerfeld", Korneuburg, Deutsch-Wagram,
+Langenzersdorf, Herzogenburg and St. Valentin extracts) reached 120 plants before the time
+box ended, with a queue of 111 more still open; that is the route for the next NÖ pass.
+The 14 rows above use the first 14 of those plants.
+
+**Opened and left open in this pass** (URLs in `AT/leads.md`): **Wattens** (municipality site
+wattens.com: "Wasser & Kanal" and "Trinkwasserqualität" give chemistry only; the Vögelsberg
+"Ersatzwasserversorgung" building notice names no source), **Absam**, **Kuchl** and
+**Straßwalchen** (only a "Wassergenossenschaften" list, no origin), **Bad Goisern** (only the
+cooperatives list), **Fohnsdorf** (KWM Versorgungsbetriebe staff page; kwm.at times out),
+**Arnoldstein** (no water page), **Hainburg a.d. Donau**, **Laa an der Thaya**, **Nenzing**,
+**Frastanz**, **Völs**, **Abtenau**, **Reutte** and **Neumarkt am Wallersee** (water pages are
+contacts, tariffs or measured values), **Regau, Timelkam, Micheldorf, Kremsmünster and
+Gunskirchen** (OÖ audit reports carry a "Wasserversorgung" chapter with the connection degree
+but no intake; Timelkam's chapter names the plant but not its source), and **Traismauer**
+(its WVA test reports name the plant, not the intake).
+
 ## Remaining municipalities
 
-`AT/remaining_municipalities.txt` lists all 1,449 `no source found` rows
+`AT/remaining_municipalities.txt` lists all 1,435 `no source found` rows
 (`lau_id<TAB>name`). The one `needs check` row (St. Johann in Tirol) is not in it. They are
 not "no water" — they are
 municipalities for which no public statement names the intake, and the tenth and twelfth
@@ -752,9 +800,12 @@ What was tried and did not work, so the next pass does not repeat it:
 * ZWHS (Hochschwab Süd) publishes its handover points and shareholders but not a
   municipality-by-municipality share; Wasserverband Eferding publishes its members but no
   source statement.
-* Provincial WIS registers and the Wasserbuch are plant-level and not enumerable. The search
-  forms of Steiermark and Salzburg reject every POST ("Invalid postback or callback
-  argument", even unmodified), so only single plant extracts by ANL_ID can be read. A single
+* The search forms of the provincial WIS registers (Steiermark, Salzburg, Tirol,
+  Niederösterreich) reject every POST ("Invalid postback or callback argument", even
+  unmodified), so a register cannot be queried by municipality. **But the NÖ extract pages
+  link every related plant**, so the register is enumerable by following those links from a
+  known ANL_ID (found in the thirteenth pass; 120 plants reached from seven seeds before the
+  time box ended). A single
   extract was used where it is the supply plant of a whole municipality: Deutschlandsberg
   and Gratwein-Straßengel (sixth pass).
 * The Wasserschiene Kärnten is a project (construction from 2028), not an operating
@@ -901,11 +952,22 @@ published by the Marktgemeinde Jenbach (/Impressum returns 404), the Marktgemein
 article. `AT/reuse.csv` has 159 rows and covers every `found` and `needs check` row's source
 name.
 
+The thirteenth pass adds the 14 rows' sources: the Marktgemeinde Ebenthal in Kärnten
+`not allowed` ("Eine weitere öffentliche Verwendung darf nur nach erfolgter Zustimmung
+erfolgen"), the Stadtgemeinde Zeltweg / AGROLAB `not allowed` (use and reproduction only with
+express consent), the Stadtgemeinde Ferlach / Wasserwerk and the Stadtgemeinde Pressbaum /
+EVN Wasser `not stated` (generic clause submitting use to copyright law, no permission), and
+the NÖ Wasserbuch `not stated` (already in the file). `AT/reuse.csv` has 163 rows and covers
+every `found` and `needs check` row's source name; the validator's split is 328 `not checked`,
+193 `not allowed`, 135 `not stated` and 3 `allowed with conditions`. The new `not allowed`
+publishers are the municipality of Ebenthal in Kärnten and the Stadtgemeinde Zeltweg.
+
+
 ## Merge warnings
 
 * **Do not read `no source found` as "no supply".** The column means no
   municipality-specific statement was found.
-* **All 645 found values are Groundwater.** No Austrian municipality was found whose
+* **All 659 found values are Groundwater.** No Austrian municipality was found whose
   public supply is majority surface water. Rivers and lakes are used for industry,
   hydropower and irrigation, not for drinking water; the Vienna and Innsbruck systems
   are karst springs, not surface water. **One row is `needs check`:** St. Johann in Tirol,
@@ -927,7 +989,7 @@ name.
   groundwater. If the merge wants Ranney and horizontal filter wells counted as bank
   filtration, these are the rows to change.
 * **`low` rows are utility/association-level.** If the merge wants originals only,
-  filter `confidence in ('high','medium')` (142 rows). The `low` rows duplicate the
+  filter `confidence in ('high','medium')` (156 rows). The `low` rows duplicate the
   national average's category, so dropping them loses no map colour.
 * **Duplicated evidence is intentional:** the 66 Burgenland rows share one quote and
   one URL, the 41 older EVN rows share one, the 29 Triestingtal rows another, the 19
