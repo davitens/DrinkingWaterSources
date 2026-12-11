@@ -2550,7 +2550,7 @@ for _n in ["Bad Tatzmannsdorf", "Oberschützen", "Mariasdorf"]:
 # Deutsch-Wagram: the public water-right extract of the town's own supply plant
 # names a well field and two wells, nothing else.
 DW_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N232530R3"
-DW_EV = ("NÖ Wasserbuch extract \"SCHUTZGEBIET WVA Deutsch-Wagram, Brunnenfeld Fabrikstraße "
+DW_EV = ("NÖ Wasserbuch extract \"SCHUTZGEBIET WVA Deutsch Wagram, Brunnenfeld Fabrikstraße "
          "GF-3575\": \"WVA Deutsch-Wagram GF-3575 - BRUNNEN Deutsch-Wagram, Brunnenfeld "
          "Fabrikstraße, Brunnen I ... Brunnen II\", \"Typ: Brunnen - Trinkwasser\", "
          "Berechtigter \"Stadtgemeinde Deutsch-Wagram\"; the record's purpose is the "
@@ -2770,6 +2770,120 @@ add("Garsten", "Groundwater", "low", GAR_EV,
     "well in Garsten owned by the association - a well, so groundwater. About 60 % of the "
     "population is on the public network; the rest is on water cooperatives or its own wells, "
     "all groundwater. The association's share per municipality is not published.")
+
+
+# ---------------------------------------------------------------------------
+# 13. Thirteenth pass (2026-12-11): the towns named in the brief, worked
+#     through their own sites (no search engine was reachable from this host,
+#     see AT/leads.md), and a second mining of the NÖ Wasserbuch extracts whose
+#     "liefert Wasser an" lists name the supply plants of further municipalities.
+# ---------------------------------------------------------------------------
+
+# Marktgemeinde Ebenthal in Kärnten: the "Gemeindebetriebe" page states how the
+# municipal water is won.
+EBE_URL = "https://ebenthal-kaernten.gv.at/unser-ebenthal/gemeindebetriebe"
+EBE_EV = ("Marktgemeinde Ebenthal in Kärnten, \"Gemeindebetriebe\", section "
+          "\"Wasserversorgung\": \"Wassergewinnung: mehrere Tiefenbrunnen. Maximale "
+          "Wassermenge: 42 Liter / Sek. Durchschnittsbedarf: 14 Liter / Sek.\"; the town serves "
+          "\"2.350 Einzelabnehmer sowie mehrere Wassergenossenschaften (diese verteilen das "
+          "Wasser an die Haushalte in ihrem Versorgungsbereich)\".")
+add("Ebenthal in Kärnten", "Groundwater", "high", EBE_EV,
+    "Marktgemeinde Ebenthal in Kärnten", EBE_URL, "undated",
+    "The municipality's own statement: several deep wells (Tiefenbrunnen) feed the municipal "
+    "network; wells count as groundwater. A part of the population is served by water "
+    "cooperatives whose sources the town does not name, so their share is not typed from this "
+    "page.")
+
+# Stadtgemeinde Ferlach (Kärnten): "Daten & Fakten" of the Wasserwerk count the
+# springs and the two supply plants.
+FER_URL = ("https://www.ferlach.at/system/web/abteilung.aspx?detailonr=225031678&"
+           "menuonr=225032172")
+FER_EV = ("Stadtgemeinde Ferlach, Wasserwerk, \"Ferlachs Trinkwasser - Daten & Fakten\": "
+          "\"2 Wasserversorgungsanlagen (Ferlach und Windisch Bleiberg) ... 4 Hochbehälter ... "
+          "16 Quellen ... 1 Trinkwasserkraftwerk (HB Unterbergen)\", 164 km of mains and 7,132 "
+          "inhabitants.")
+add("Ferlach", "Groundwater", "medium", FER_EV, "Stadtgemeinde Ferlach, Wasserwerk", FER_URL,
+    "undated",
+    "The plant list counts 16 spring catchments and no well, river or lake intake, so the "
+    "municipal water is spring water (groundwater). The page gives no share between the two "
+    "supply plants (Ferlach and Windisch Bleiberg) and no yield per source, hence `medium`.")
+
+# Stadtgemeinde Zeltweg (Steiermark): the published drinking-water test report
+# samples the two wells of the municipal plant at the source.
+ZEL_URL = "https://www.zeltweg.at/daten/umwelt/Trinkwasseruntersuchung_2026.pdf"
+ZEL_EV = ("Trinkwasseruntersuchung 2026 of the Stadtgemeinde Zeltweg (AGROLAB Austria): "
+          "\"Bezeichnung Anlage Stadtgemeinde Zeltweg 8/330\", sample \"P1 Brunnen Farrach\" "
+          "(Auslaufhahn) and sample \"P2 Brunnen Pfaffendorf\", each with \"Rückschluß auf "
+          "Grundwasser JA\"; the other samples are network points (kindergartens).")
+add("Zeltweg", "Groundwater", "medium", ZEL_EV, "Stadtgemeinde Zeltweg / AGROLAB Austria",
+    ZEL_URL, "2026",
+    "The two sources of the municipal supply named in the report are wells (Brunnen Farrach and "
+    "Brunnen Pfaffendorf), both with a positive groundwater inference; wells count as "
+    "groundwater. The report names no spring, river or lake intake and gives no share. It is "
+    "linked as \"Trinkwasseruntersuchung 2026\" from "
+    "https://www.zeltweg.at/de/umwelt_und_energie/Wasserguete.asp")
+
+# Stadtgemeinde Pressbaum (NÖ): the town publishes EVN Wasser's drinking-water
+# report, whose "Brunnenfeld" column names the sources of each supply point.
+PRE_URL = "https://www.pressbaum.at/Aktuelle_Wasserbefunde_22"
+PRE_EV = ("Stadtgemeinde Pressbaum, \"Aktuelle Wasserbefunde\", publishes EVN Wasser's report "
+          "(\"EVN Wasser - Befund Oktober 2026\", sample of 12 May 2026). Its table gives, per "
+          "\"Abgabestelle\" in Pressbaum, the \"Brunnenfeld\": \"Rekawinkel Kaiserspitz ... MA31 "
+          "Wiener Wasser / Brunnenfelder Pottenbrunn und Böheimkirchen\", \"Preßbaum-Sanatorium "
+          "... Brunnenfelder Pottenbrunn und Böheimkirchen\", \"Altenheim Haitzawinkel ... "
+          "Brunnenfelder Pottenbrunn und Böheimkirchen\".")
+add("Pressbaum", "Groundwater", "low", PRE_EV, "Stadtgemeinde Pressbaum / EVN Wasser", PRE_URL,
+    "2026",
+    "utility-level: the town buys its water from EVN Wasser, and the supply points in Pressbaum "
+    "are fed from EVN's well fields Pottenbrunn and Böheimkirchen and, at Rekawinkel, from "
+    "Vienna's high-spring main (MA31 Wiener Wasser) - wells and karst springs, both groundwater. "
+    "The report gives two possible results per supply point and no share, and a local plant may "
+    "add; hence `low`.")
+
+# NÖ Wasserbuch, "WVA EVN Wasser GesmbH, Nördliches Wienerfeld BL-1907": the
+# "liefert Wasser an" list names the supply plants of nine further municipalities
+# of the Bruck an der Leitha and Mödling districts that were still open. The
+# plant's water is the I. Wiener Hochquellenleitung and groundwater wells.
+EVN2_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N8911321R3"
+EVN2_HEAD = ("NÖ Wasserbuch extract \"WVA EVN Wasser GesmbH, Nördliches Wienerfeld BL-1907\" "
+             "(Alternativname \"WVA Industrieviertel\"), \"Typ: Versorgungsanlage - "
+             "Trinkwasser\": \"Gewässer: I. Wiener Hochquellenleitung (Postzahl NK-1000); GR "
+             "Grundwasser\", with wells in Moosbrunn, Wienerherberg and Maria Enzersdorf. Its "
+             "\"liefert Wasser an\" list names ")
+EVN2_NOTE = ("utility-level: the water-right record of EVN Wasser's plant names the "
+             "municipality's supply plant among its recipients; that water is spring water of "
+             "the I. Wiener Hochquellenleitung and groundwater from EVN's wells, both "
+             "groundwater. The municipality publishes no intake of its own and the record gives "
+             "no share; local wells or cooperatives may add, so the row is `low`.")
+for _name, _plant in [
+        ("Ebergassing", "\"WVA Ebergassing (zus. EVN Wasser GesmbH) BL-2182\" and \"WVA "
+                        "Ebergassing, Wienerherberg (zus. EVN Wasser GesmbH) BL-1875\""),
+        ("Lanzendorf", "\"WVA EVN Wasser GesmbH, Lanzendorf BL-1981\""),
+        ("Maria-Lanzendorf", "\"WVA EVN Wasser GesmbH, Maria-Lanzendorf BL-1917\""),
+        ("Schwadorf", "\"WVA EVN Wasser GesmbH, Schwadorf BL-1905\""),
+        ("Gramatneusiedl", "\"WVA Gramatneusiedl (EVN Wasser GesmbH) BL-2071\""),
+        ("Leopoldsdorf", "\"WVA Leopoldsdorf (EVN Wasser GesmbH) BL-2028\""),
+        ("Moosbrunn", "\"WVA Moosbrunn (EVN Wasser GesmbH) BL-1908\""),
+        ("Rauchenwarth", "\"WVA Rauchenwarth (EVN Wasser GesmbH) BL-1783\""),
+        ("Zwölfaxing", "\"WVA Zwölfaxing (EVN Wasser GmbH) BL-1899\"")]:
+    add(_name, "Groundwater", "low", EVN2_HEAD + _plant + ".", 
+        "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+        EVN2_URL, "2026", EVN2_NOTE)
+
+# Klein-Neusiedl: the same route through EVN Wasser's "An der Leitha" plant,
+# whose extract names the Klein-Neusiedl supply plant among its recipients.
+KN_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N1220465R3"
+KN_EV = ("NÖ Wasserbuch extract \"WVA EVN Wasser, An der Leitha BL-837\", \"Typ: "
+         "Versorgungsanlage - Trinkwasser\": \"Gewässer: GR Grundwasser\", well fields Petronell, "
+         "Hof/Leithagebirge, Reisenberg and Mitterndorf; its \"liefert Wasser an\" list names "
+         "\"WVA EVN Wasser GesmbH, Klein-Neusiedl BL-1968\".")
+add("Klein-Neusiedl", "Groundwater", "low", KN_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    KN_URL, "2026",
+    "utility-level: the water-right record of EVN Wasser's \"An der Leitha\" plant lists the "
+    "municipality's supply plant as a recipient and gives groundwater (\"GR Grundwasser\") as the "
+    "water body, so the row is groundwater. The municipality publishes no intake of its own and "
+    "the record gives no share, so the row is `low`.")
 
 
 def norm(s):

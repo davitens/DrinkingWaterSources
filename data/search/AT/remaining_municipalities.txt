@@ -30,9 +30,7 @@
 20316	St. Stefan im Gailtal
 20320	Gitschtal
 20321	Lesachtal
-20402	Ebenthal in Kärnten
 20403	Feistritz im Rosental
-20405	Ferlach
 20409	Grafenstein
 20412	Keutschach am See
 20414	Köttmannsdorf
@@ -180,17 +178,7 @@
 30713	Hof am Leithaberge
 30716	Mannersdorf am Leithagebirge
 30728	Wolfsthal
-30729	Ebergassing
 30730	Fischamend
-30731	Gramatneusiedl
-30733	Klein-Neusiedl
-30734	Lanzendorf
-30735	Leopoldsdorf
-30736	Maria-Lanzendorf
-30737	Moosbrunn
-30738	Rauchenwarth
-30739	Schwadorf
-30741	Zwölfaxing
 30804	Auersthal
 30805	Bad Pirawarth
 30813	Eckartsau
@@ -420,7 +408,6 @@
 31948	Wölbling
 31949	Gablitz
 31950	Mauerbach
-31951	Pressbaum
 31953	Tullnerbach
 31954	Wolfsgraben
 32001	Gaming
@@ -1057,7 +1044,6 @@
 62032	Sankt Peter ob Judenburg
 62034	Seckau
 62036	Unzmarkt-Frauenburg
-62038	Zeltweg
 62039	Lobmingtal
 62042	Obdach
 62043	Pöls-Oberkurzheim
