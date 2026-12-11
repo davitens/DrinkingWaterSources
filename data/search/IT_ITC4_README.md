@@ -9,27 +9,27 @@ The list is `data/search/IT_ITC4/municipalities.csv`; the generator is `data/sea
 
 | Status | Rows |
 |---|---|
-| found | 1,010 |
-| needs check | 496 |
+| found | 1,011 |
+| needs check | 495 |
 | no source found | 0 |
 | **total** | **1,506** |
 
 | found_category | Rows |
 |---|---|
-| Groundwater | 1,010 |
+| Groundwater | 1,011 |
 | Surface water | 0 |
 | Mixed | 0 |
-| blank (needs check) | 496 |
+| blank (needs check) | 495 |
 
 | Confidence | Rows |
 |---|---|
 | high | 1 (Milano) |
-| medium | 0 |
+| medium | 1 (Brescia) |
 | low | 1,009 |
-| blank (needs check) | 496 |
+| blank (needs check) | 495 |
 
 By province: Bergamo 243 found · Pavia 186 found · Como 146 found + 2 needs check · Varese 138 needs check ·
-Cremona 113 found · Milano 133 found (CAP) + 1 found (Milano, MM) · Brescia 205 needs check ·
+Cremona 113 found · Milano 133 found (CAP) + 1 found (Milano, MM) · Brescia 1 found (Brescia city, A2A) + 204 needs check ·
 Sondrio 77 found · Lecco 84 needs check · Mantova 64 needs check · Lodi 60 found ·
 Monza e Brianza 52 found + 3 needs check.
 
@@ -60,10 +60,11 @@ the dataset, not an abstraction statistic.
 `needs check` was used where the operator's own split mixes kinds and the comune-level share is not
 published:
 
-- **Brescia** (205): Acque Bresciane draws 67.3 Mm³ from 220 wells + 23.1 Mm³ from 319 springs (≈87%
+- **Brescia** (204): Acque Bresciane draws 67.3 Mm³ from 220 wells + 23.1 Mm³ from 319 springs (≈87%
   groundwater) against 14.0 Mm³ from 29 surface intakes (2024), and states that springs serve the hills,
   wells the plain and **lake intakes the comuni facing Lake Garda and Lake Iseo**. Brescia city is served
-  by A2A Ciclo Idrico, not by Acque Bresciane.
+  by A2A Ciclo Idrico, not by Acque Bresciane: 41 deep wells and three springs (Mompiano, Cogozzo), so it is
+  `found`, Groundwater, `medium` (Comune di Brescia, Osservatorio Acqua Bene Comune, 2nd report, 2019).
 - **Lecco** (84): Lario Reti Holding — of 24.78 Mm³/yr, "tra i 12 e i 13 hanno origine dal Lago"; the
   Brianteo aqueduct fed from Lake Como supplies 64 comuni of Lecco, Como and Monza e Brianza.
 - **Varese** (138): Alfa — "L'87% del prelievo è avvenuto tramite acque sotterranee", 303 wells, 366
@@ -91,6 +92,7 @@ published:
 | Pavia Acque, Acquedotto | https://www.paviaacque.it/attivita/acquedotto | Wells 20-200 m, springs in the Oltrepò, no surface intake |
 | Padania Acque, Bilancio di sostenibilità 2025 | https://www.padania-acque.it/allegati/bilancio%20di%20sostenibilit%C3%A0%20padania%20acque%20s.p.a.%202025_260519104944.pdf | "esclusivamente da acqua di falda"; 246 wells |
 | SAL, Report di sostenibilità 2023 | https://www.acqualodigiana.it/wp/wp-content/uploads/2025/01/RS2023-1.pdf | "100% acqua erogata in provincia di Lodi proveniente dalla falda sotterranea" |
+| Comune di Brescia, Osservatorio Acqua Bene Comune, Secondo rapporto (2019) | https://www.comune.brescia.it/s3/906/allegati/docpubbl/amb/osservatorio-acqua-bene-comune/secondo-rapporto-osservatorio-acqua-bene-comune.pdf | Brescia city aqueduct: 41 wells in deep aquifers + Mompiano and Cogozzo springs |
 | Acque Bresciane, Relazione annuale integrata 2024 (sintesi) | https://www.acquebresciane.it/sites/default/files/bilancio-sostenibilita/2025/AB_report_2025_SINTESI_WEB.pdf | Withdrawal by source; wells / springs / lake intakes; 113 comuni |
 | Lario Reti Holding, Acquedotto | https://www.larioreti.it/servizio-idrico/ciclo-idrico-integrato/acquedotto | 24.78 Mm³/yr, 12-13 Mm³ from Lake Como; 83 wells, 437 springs |
 | Alfa, Bilancio di sostenibilità 2024 | https://www.alfavarese.it/sites/default/files/2025-10/Bilancio-di-sostenibilita-2024-CAP3.pdf | "87%" groundwater; 303 wells, 366 springs, 2 lake intakes |

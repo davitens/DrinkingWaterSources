@@ -236,6 +236,18 @@ def main():
     # comuni whose supply is known to come from another operator than the ATO gestore
     special = {
         "015146": MILANO,
+        "017029": row("found", "Groundwater", "medium",
+                      "The Comune di Brescia's water observatory report states that the city aqueduct (A2A "
+                      "Ciclo Idrico) \"is fed by 41 wells spread over the territory, which tap deep aquifers "
+                      "(down to 200 metres)\" [\"Oggi l'acquedotto è alimentato da 41 pozzi diffusi sul "
+                      "territorio, che captano acquiferi profondi\"], and that in addition to the wells the three "
+                      "springs are still used: Mompiano, the most important, and the two at Cogozzo di Villa "
+                      "Carcina.",
+                      "Comune di Brescia, Osservatorio Acqua Bene Comune, Secondo rapporto",
+                      "https://www.comune.brescia.it/s3/906/allegati/docpubbl/amb/osservatorio-acqua-bene-comune/secondo-rapporto-osservatorio-acqua-bene-comune.pdf",
+                      "2019",
+                      "city-level: Brescia is served by A2A Ciclo Idrico, not by Acque Bresciane; its sources are "
+                      "wells and springs only, both groundwater, and no lake or river intake is named."),
         "108024": row("needs check", "", "",
                       "ATS Brianza reports that in the province of Monza e Brianza surface water is "
                       "used \"to a more limited extent\", for example in the comuni of Giussano and "

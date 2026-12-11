@@ -23,6 +23,9 @@ COLS = ["country", "lau_id", "municipality", "population", "current_category", "
 
 SICILIACQUE_URL = "https://www.siciliacque.it/chi-siamo/qualita-dell-acqua/"
 PRGA_URL = "https://www.regione.sicilia.it/system/files/2021-07/all.17%20-%20prga.pdf"
+SR_PDA_URL = "https://www.regione.sicilia.it/system/files/2023-06/ALL.%2017_piano-ato-siracusa_def-v05_EM_signed.pdf"
+ME_PDA_URL = "https://www.dropbox.com/s/1ddbp4pt5dggyku/Relazione%20PDA.pdf"
+PRGA_REL_URL = "https://www.regione.sicilia.it/system/files/2022-01/A.01_Rel_Gen.pdf"
 
 
 def norm(s: str) -> str:
@@ -235,6 +238,95 @@ def main() -> int:
                 "notes": "needs check: " + AMAP_NOTE,
                 "status": "needs check",
             }
+
+    # ---- 5. Piani d'Ambito (ATI plans) for comuni with no other evidence ----
+    # ATI Siracusa: Tabella 9 gives each comune's volume from wells and from
+    # springs (2019 survey); the plan has no reservoir or river source.
+    sr = {
+        "Augusta": (6906384, 0), "Avola": (5581580, 851180), "Buccheri": (0, 406557),
+        "Buscemi": (0, 189216), "Canicattini Bagni": (315360, 1261440), "Carlentini": (1558404, 0),
+        "Cassaro": (0, 189216), "Ferla": (0, 1356048), "Floridia": (3110000, 590000),
+        "Francofonte": (2333664, 0), "Lentini": (4068144, 0), "Melilli": (1702944, 630720),
+        "Noto": (1892160, 1576500), "Pachino": (950000, 810000), "Palazzolo Acreide": (1671408, 147374),
+        "Portopalo di Capo Passero": (614952, 0), "Priolo Gargallo": (2680560, 0),
+        "Rosolini": (3311960, 157000), "Siracusa": (24614102, 0), "Solarino": (1671000, 0),
+        "Sortino": (1665640, 0),
+    }
+    for name, (wells, springs) in sr.items():
+        m = find(name)
+        if not m or m["LAU_ID"] in rows:
+            continue
+        rows[m["LAU_ID"]] = {
+            "category": "Groundwater",
+            "confidence": "medium",
+            "evidence": (f"The ATI Siracusa Piano d'Ambito (Tabella 9, 2019 survey) gives this comune "
+                         f"{wells:,} m3/yr derivable from wells and {springs:,} m3/yr from springs, and states "
+                         "for the whole ATO that \"drinking-water supply comes exclusively from the "
+                         "underground aquifers\" [\"l'approvvigionamento idro-potabile avviene esclusivamente "
+                         "dagli acquiferi sotterranei\"]: 89% wells, 11% springs."),
+            "source_name": "ATI Siracusa, Piano d'Ambito del Servizio Idrico Integrato (Regione Siciliana, 2023)",
+            "source_url": SR_PDA_URL,
+            "year": "2019",
+            "notes": ("comune-level: volumes per comune from the plan's survey of the infrastructure and operators "
+                      "(Ricognizione 2020-2021, data for 2019), mostly operator estimates. Wells and springs are "
+                      "both groundwater; the ATO has no reservoir or river intake for drinking water."),
+        }
+
+    # ATI Messina: the ATO's own production is almost all wells and springs, no
+    # reservoirs. The Aeolian islands (desalination, tankers) are left out.
+    EOLIE = {"083037", "083041", "083043", "083087"}
+    for m in muni:
+        lau = m["LAU_ID"]
+        if not lau.startswith("083") or lau in rows or lau in EOLIE:
+            continue
+        rows[lau] = {
+            "category": "Groundwater",
+            "confidence": "low",
+            "evidence": ("The ATI Messina Piano d'Ambito (2022) states that of the 106.9 Mm3/yr produced by the "
+                         "existing operators, almost all comes \"from wells (74.2 Mm3) and springs (30.2 Mm3) and a "
+                         "small part from desalination (2.5 Mm3)\" [\"per la quasi totalità derivanti da pozzi "
+                         "(74,2 Mm3) e sorgenti (30,2 Mm3) e in minima parte da dissalazione (2,5 Mm3)\"], and that "
+                         "\"almost all water resources are natural (springs and wells), there being no reservoirs "
+                         "and related treatment plants\" [\"non essendo presenti invasi e relativi "
+                         "potabilizzatori\"]; the system relies on small local sources."),
+            "source_name": "ATI Messina, Piano d'Ambito, Relazione (aggiornamento 2022)",
+            "source_url": ME_PDA_URL,
+            "year": "2022",
+            "notes": ("utility-level: ATO-wide statement (98% wells and springs), not a measurement for this comune; "
+                      "the plan's per-source tables (Appendice B) are not published with it. A further ~4.5 Mm3/yr is "
+                      "bought from Siciliacque, whose Messina zones are the Alcantara spring gallery. The four Aeolian "
+                      "comuni (desalination and tankers) are not given this value."),
+        }
+
+    # PRGA update (2010, approved 2012), Tabella 9.1.1: resources of each ATO by
+    # kind. Catania is wells and springs only; Ragusa 99% (one small reservoir).
+    # Only for comuni without Siciliacque or other evidence (Siciliacque's
+    # surface water reaches its own ZFI comuni, which already have a row).
+    PRGA_ATO = {
+        "087": ("The regional water-supply plan update states that \"the resource available in the territory of "
+                "the provinces of Catania and Messina comes exclusively from groundwater bodies\" [\"La risorsa "
+                "disponibile nel territorio delle province di Catania e Messina proviene esclusivamente da corpi "
+                "idrici sotterranei\"]; its Tabella 9.1.1 gives ATO Catania 212.9 Mm3/yr from wells and 47.6 Mm3/yr "
+                "from springs in use, and no reservoir or river diversion."),
+        "088": ("The regional water-supply plan update (Tabella 9.1.1) gives ATO Ragusa 43.0 Mm3/yr from wells and "
+                "10.1 Mm3/yr from springs in use, against 0.6 Mm3/yr from one reservoir and no river diversion: "
+                "99% of the ATO's drinking-water resources are groundwater."),
+    }
+    for m in muni:
+        lau = m["LAU_ID"]
+        if lau[:3] not in PRGA_ATO or lau in rows:
+            continue
+        rows[lau] = {
+            "category": "Groundwater",
+            "confidence": "low",
+            "evidence": PRGA_ATO[lau[:3]],
+            "source_name": "Regione Siciliana, PRGA aggiornamento e revisione, Relazione Generale (novembre 2010)",
+            "source_url": PRGA_REL_URL,
+            "year": "2010",
+            "notes": ("utility-level: ATO-wide resource balance of the regional plan, not a measurement for this "
+                      "comune. The comune is not in Siciliacque's map of bulk-supply zones, the only source of "
+                      "surface water delivered into the province."),
+        }
 
     # ---- write ------------------------------------------------------------
     out = []
