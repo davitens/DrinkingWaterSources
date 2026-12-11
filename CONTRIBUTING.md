@@ -4,7 +4,8 @@ This guide is written for a collaborator's agent (any Claude model; it assumes n
 fetching, Python with pandas, and git). Read it fully before you start, then work through it step by step.
 
 You fill **one country, or one region of a large country, at a time**. For each you write one CSV with the main
-drinking-water source of every municipality, open a pull request, and move on to the next country in your lane.
+drinking-water source of every municipality, open a pull request, and move on to the country in your lane where you can
+add the most of Europe's population (section 1).
 
 ## 0. Read first (in this order)
 
@@ -21,15 +22,35 @@ drinking-water source of every municipality, open a pull request, and move on to
 git checkout main && git pull
 ```
 
-1. Take the **first** country in your lane in `data/search/ASSIGNMENTS.md` that:
-   - has no `data/search/<CC>.csv` on `main`,
+1. **Take the country where you can add the most of Europe's population**: among the countries in your lane in
+   `data/search/ASSIGNMENTS.md`, the one with the most people still without an original value on the map (on a
+   labelled average or on nothing), as a share of Europe's population. Rank them from `data/coverage.csv` on the
+   updated `main`:
+
+   ```python
+   import pandas as pd
+   c = pd.read_csv("data/coverage.csv")
+   europe = c.loc[c.CNTR_CODE == "ALL", "population"].item()
+   c = c[c.CNTR_CODE != "ALL"].assign(gain_pct=lambda d: (d.population - d.population_original) / europe * 100)
+   print(c.sort_values("gain_pct", ascending=False)[["CNTR_CODE", "population", "gain_pct"]].to_string(index=False))
+   ```
+
+   Go down that list and take the first country in your lane that:
+   - has no `data/search/<CC>.csv` on `main` (or, for a split country, still has regions without a file),
    - has no open pull request whose title starts with `[<CC>]` (check the repository's Pull requests tab, or
      `gh pr list --state open`),
    - has no remote branch `search/<cc>...` (`git ls-remote origin "refs/heads/search/*"`).
+
+   Skip the countries marked "no search needed" in `ASSIGNMENTS.md` (their per-zone datasets are not counted in
+   `coverage.csv`). The order of the countries in `ASSIGNMENTS.md` does not matter; only the ranking does. A country listed under "To
+   fix first" still comes first. Say in the claim's pull-request text which country you took and its `gain_pct`.
 2. Decide the size of the job:
    - **Up to about 600 municipalities:** do the whole country in one pull request.
    - **More than about 600:** split by region (NUTS 2 or NUTS 3, a province, or a code prefix of `LAU_ID`), and do one
-     region per pull request, largest population first. Name the region with a short code, e.g. `PT_PT11` or `EL_EL30`.
+     region per pull request. Take the region with the **most people still without an original value** first (its
+     `POP_2021` in `data/search/lau_2021_list.csv`, minus the municipalities that already have an original value:
+     rows of the country's files on `main` with status `found`). Name the region with a short code, e.g. `PT_PT11` or
+     `EL_EL30`.
 3. **Claim it immediately, before any searching.** Create the branch, push it, and open a **draft** pull request:
 
    ```bash
@@ -355,8 +376,8 @@ git diff "$(cat /tmp/rules_before)" HEAD -- CONTRIBUTING.md data/search/BRIEF.md
 If that shows any change, re-read the changed files completely and follow the new version from now on (including
 any instruction to redo earlier work). Tell the user in one line what changed.
 
-Then **go back to step 1** and claim the next region or country. Each new branch starts from this updated `main`, not
-from your previous branch.
+Then **go back to step 1** and claim the next region or country: rank again from `data/coverage.csv` on the updated
+`main`, since every merge changes it. Each new branch starts from this updated `main`, not from your previous branch.
 
 If the maintainer comments on a merged pull request, fix it in a new small pull request for the same file.
 
