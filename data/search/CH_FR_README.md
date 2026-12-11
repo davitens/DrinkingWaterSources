@@ -140,8 +140,8 @@ that does not count.
 
 The ninth pass (2026-12-11, `CH_FR/fill_ch_fr9.py`) **resolved the last open row, Prévondavaux** (72
 people). The commune's own **procès-verbaux** were the missing document: the "Assemblées communales"
-page (`/copie-de-commissions`, absent from the menu and from the sitemap's water pages) links the PV of
-16.12.2025 and the PV of 21.04.2026. The 2026 PV, point « Eau potable », says the protection-zone
+page (the "Assemblées communales" menu item, `/copie-de-commissions`; it is not in the pages sitemap
+and none of its PDFs is linked from a water page) links the PV of 16.12.2025 and the PV of 21.04.2026. The 2026 PV, point « Eau potable », says the protection-zone
 enquiry is finished, the canton will grant the zone, **pumping and treatment will be at La Moutonnerie**
 (the commune-owned building, half of it in zone S1), the pipeline up the hill was built in 2025 and the
 works are due early 2027. The 2025 PV gives the project detail: **STAP and STAT**, « un captage pour 11
