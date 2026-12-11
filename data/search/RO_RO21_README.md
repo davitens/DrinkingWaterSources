@@ -40,6 +40,11 @@ see "Eighth pass" below.
 Sourced population: **90%** of the file's population (3,569,846 of 3,987,727). Passes 1 → 8:
 56% → 73% → 79% → 83% → 86% → 87% → 89% → 90%.
 
+Seventh pass (2026-12-10, follow-up branch `search/ro-ro21h`): the 424 `found` rows of the sixth pass were
+unchanged and **19 rows were added** from the county environment agencies' document libraries (DJM, ANMAP) —
+see "Seventh pass" below. That pass closed at 443 found / 27 needs check / 82 no source found, 89% of the
+population.
+
 Sixth pass (2026-12-11, follow-up branch `search/ro-ro21g`): the 416 `found` rows of the fifth pass are
 unchanged. Two documents that were not reachable before gave 8 new rows:
 
