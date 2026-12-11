@@ -3,9 +3,14 @@
 Search unit: the concelho (18 units). Results are in `PT_D13/units_result.csv`; `expand_units.py` copies each
 concelho's row to its 243 freguesias. Earlier freguesia-level rows are replaced.
 
-**Result: 14 concelhos found (12 Mixed low, utility-level, AdDP; Valongo Surface water low; Marco Mixed medium, operator's own
-site); 3 needs check (Santo Tirso, Trofa, Vila do Conde: Águas do Norte is bulk supplier, no intake named); 1 no source found
-(Póvoa de Varzim: operator not identified). 86% of the district's population is found.**
+**Result (2026-12-11, new category rules): 14 concelhos found, all Surface water (12 AdDP low, utility-level; Valongo low;
+Marco medium); 3 needs check (Santo Tirso, Trofa, Vila do Conde: Águas do Norte is bulk supplier, no intake named); 1 no
+source found (Póvoa de Varzim: operator not identified). 196 of 243 parishes, 86% of the district's population.**
+
+The earlier `Mixed` values are replaced: using both rivers and groundwater is not Mixed. AdDP's Relatório e Contas 2024
+(https://www.addp.pt/content/uploads/2025/04/AdDP-RC-2024-1.pdf, pp. 51-52) gives the municipalities of each subsystem:
+Lever (main source the Douro, about 85% of all water captured), Vale do Sousa (rivers only), Baixo Tâmega (Ovil river).
+Marco: 24147 of 29337 people (82%) on the Torrão reservoir, from the operator's zone figures.
 
 ## Opened sources
 - AdDP clients list, 2025 volumes: https://www.addp.pt/clientes/os-clientes/ . Lists 13 Porto-district concelhos as clients.
@@ -26,17 +31,9 @@ site); 3 needs check (Santo Tirso, Trofa, Vila do Conde: Águas do Norte is bulk
 - Águas do Porto 2016 report, p. 13: bulk supply by AdDP.
 
 ## Caveats
-- The 12 AdDP-based found rows are utility-level. AdDP delivers to them, with no concelho-specific share. Mixed because AdDP
-  uses rivers and groundwater.
-- Amarante and Baião: the AdDP list names Águas do Norte as managing entity; AdDP is still listed as their client.
-- Matosinhos municipal page says water is bought from AdDP, but that text was only in a summary, not verbatim; not used.
-- Valongo and Marco have their own concelho-level statement; Marco's groundwater share is not given, hence medium.
+- The 12 AdDP rows are utility-level. Part of the Lever water comes from sub-alluvial wells beside the Douro; the report
+  counts them as Douro origin.
 
-## Not reached or not identified
-- Póvoa de Varzim: no operator identified. The INDAQUA group list does not include Póvoa; Águas do Cávado's site does not
-  resolve (DNS); the municipal page names no operator; a 1998 paper (not opened) places Póvoa in a Cávado-fed system.
-  Not used as evidence. This is the remaining minimum-work gap.
-- Porto (porto.pt has no water text). Vila Nova de Gaia (gaia.pt parked, cm-gaia.pt 403, gaia.pt/pt 404).
-- Felgueiras and Baião (municipal sites HTTP 503 on retries). Trofa (municipal site DNS). Marco de Canaveses municipal
-  site (DNS).
-- Decreto-Lei 264/2001 body was empty on the fetch; not used.
+## Reuse terms
+All 196 found rows rest on `not allowed` sources ("all rights reserved" or copying prohibited): AdDP, Companhia da Água
+Marco, Câmara Municipal de Valongo. See `PT/reuse.csv`.
