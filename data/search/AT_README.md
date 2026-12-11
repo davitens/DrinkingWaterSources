@@ -9,41 +9,41 @@ Built with `AT/build_at.py` (curated evidence table + the LAU list). Re-run with
 
 ## Result in one line
 
-Austria's public drinking water is groundwater or spring water everywhere. 63 rows are
-`high` (a statement for the municipality itself, often with a share), 85 `medium` (a utility
-or association statement without a municipality-specific share, or an older source) and 491
-`low` (a supplier's or association's list of the municipalities it serves). 1,456
+Austria's public drinking water is groundwater or spring water everywhere. 64 rows are
+`high` (a statement for the municipality itself, often with a share), 89 `medium` (a utility
+or association statement without a municipality-specific share, or an older source) and 492
+`low` (a supplier's or association's list of the municipalities it serves). 1,449
 municipalities have **no municipality-specific source**; there is no
-open Austrian register that types the supply of every municipality, and no row is left
-`needs check`.
+open Austrian register that types the supply of every municipality. One row is `needs check`
+(St. Johann in Tirol, twelfth pass).
 
 | status | rows |
 |---|---|
-| found | 639 |
-| needs check | 0 |
-| no source found | 1,456 |
+| found | 645 |
+| needs check | 1 |
+| no source found | 1,449 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 639 |
+| Groundwater | 645 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
-| high | 63 |
-| medium | 85 |
-| low | 491 |
+| high | 64 |
+| medium | 89 |
+| low | 492 |
 
-Population: 5.87 M of 8.93 M (65.8 %) sit in a municipality with a sourced value.
+Population: 5.92 M of 8.93 M (66.3 %) sit in a municipality with a sourced value.
 Median population of a `found` municipality: ~2,400.
 
-By province (found rows): Niederösterreich 205, Burgenland 146, Steiermark 134,
-Oberösterreich 89, Salzburg 21, Vorarlberg 16, Kärnten 15, Tirol 12, Wien 1. The second
+By province (found rows): Niederösterreich 205, Burgenland 146, Steiermark 135,
+Oberösterreich 91, Salzburg 21, Vorarlberg 17, Kärnten 15, Tirol 14, Wien 1. The second
 pass of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
 Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52, the
 fourth 62, the fifth 44, the sixth 45, the seventh 24, the eighth 28, the ninth 45, the
-tenth 77 and the eleventh 17 more — see below.
+tenth 77, the eleventh 17 and the twelfth 6 more (plus one `needs check`) — see below.
 
 ## Dataset-first pass — what exists and what does not
 
@@ -687,12 +687,53 @@ municipality's own supply plant — that is how five of this pass's rows were ma
 WISOnline is closed to outsiders ("Fehlende Berechtigung"), and Burgenland's digital
 Wasserbuch and Wasserleitungs-/Kanalkataster are GIS viewers that were not opened yet.
 
+## Twelfth pass, 2026-12-11 (6 more rows, one `needs check`)
+
+The largest remaining towns, worked through their own sites, their published inspection
+reports and one waterworks account. The pass was planned around the NÖ Wasserbuch
+extract-by-search route of the eleventh pass, but **every web search endpoint used here
+stopped answering** about a third of the way in (DuckDuckGo bot challenge, Bing "no results",
+Brave 429, Mojeek/Ecosia 403, SearXNG instances behind bot walls), so nothing could be found
+by search after that; only pages reachable directly could be opened. The negative is recorded
+in `AT/leads.md`.
+
+| Municipality | What the source says | Conf. |
+|---|---|---|
+| Landeck (7,686) | Waterworks account "Die Wasserversorgung der Stadtgemeinde Landeck": "Die Stadtgemeinde Landeck bezieht ihr Trinkwasser aus 14 Hochquellen mit einer Jahresschüttmenge von ca. 500.000 m³ und dem Horizontalfilterbrunnen Perfuchsbergerau mit einer jährlichen Fördermenge von ca. 300.000 m³." The old Perjen deep wells are now utility/emergency water | high |
+| Jenbach (7,175) | The municipal supply's inspection report (inaq, 2025) samples "Moosbachquelle (Großvertikalbrunnen)" and "Quellstube (Mühlbacherquelle)" — spring sources by name, no share | medium |
+| Hörbranz (6,636) | "Die Prüfberichte bescheinigen dem untersuchten Quell-, Grund- und Netzwasser ein positives Ergebnis"; "mit ausreichend und sauberem Quell- bzw. Grundwasser versorgt zu sein" | medium |
+| Gratkorn (8,147) | Drinking-water test report PB263477: "Monitoring Brunnen I-III vor UV", "Anlagenteil: Pumpenhaus Murlager", second sample after UV disinfection | medium |
+| Mattighofen (7,098) | OÖ Prüfungsbericht (Direktion Inneres und Kommunales): "Die Wasserversorgung erfolgt aus dem Quellgebiet im Bereich des Siedlbergs über drei Brunnenanlagen", connection degree 99.75 % | medium |
+| Garsten (6,603) | BH Steyr-Land Prüfungsbericht: "Die Gemeinde ist Mitglied des Wasserverbandes Region Steyr und bezieht ihr Wasser aus einem verbandseigenen Brunnen"; "Der Großteil des Wassers wird aus einem Brunnen gefördert, der sich im Gemeindegebiet von Garsten befindet" | low (utility-level) |
+
+**St. Johann in Tirol (9,663) stays `needs check`.** The February 2026 report on the town's
+water supply names one source: "die Neufassung der Quelle 5 im Reintal" with its 270 m
+"Quellableitung", laid by the municipal water department. That shows a spring intake but
+neither a share nor the other sources, and the town's own Trinkwasserversorgung page gives
+contact data only, so the row is not typed groundwater on that basis.
+
+**Opened and left open** (all recorded with URLs in `AT/leads.md`): Altmünster (its
+"Wasser & Kanal" page is a contact box, the 2026 Trinkwasserbefund is still a scan, and the
+OÖ Bezirkshauptmannschaft's audit chapter names the connection degree but not the plant's
+intake), Engerwitzdorf (all four water sub-pages, and its Eurofins summary PDF is a scan whose
+OCR finds sampling points only), Neulengbach (the "Wasserversorgungsanlage" page lists clerks;
+the "Gaiawater GmbH" entry is a private water-treatment firm), Straßwalchen (13 water
+cooperatives listed, no origin), and the municipal sites of Wattens, Absam, Reutte, Axams,
+Traismauer and Pressbaum (no water page with an origin; probing their sitemaps finds none).
+
+**A new partial lead: WIS Tirol.** Tirol has the same public single-plant extract as the other
+provinces (`wis.tirol.gv.at/wisSrvPublic/wis/wbo_wb_auszug.aspx?ANL_ID=…&TYPE=S`), but its
+search form needs a Bezirk postback and rejects every POST with "Invalid postback or callback
+argument", so an extract can be read only once its plant id is known.
+
 ## Remaining municipalities
 
-`AT/remaining_municipalities.txt` lists all 1,456 `no source found` rows
-(`lau_id<TAB>name`). No row is `needs check` any more. They are not "no water" — they are
-municipalities for which no public statement names the intake, and the tenth pass searched
-none of them one by one (time box): their `notes` keep the file's standard sentence, "No
+`AT/remaining_municipalities.txt` lists all 1,449 `no source found` rows
+(`lau_id<TAB>name`). The one `needs check` row (St. Johann in Tirol) is not in it. They are
+not "no water" — they are
+municipalities for which no public statement names the intake, and the tenth and twelfth
+passes searched almost none of them one by one (time box): their `notes` keep the file's
+standard sentence, "No
 municipality-specific source found. Austria's public supply is almost entirely ground and
 spring water (BMLUK); the national groundwater average applies", rather than a bare "not
 searched", because earlier passes did document the negative for many of them. Austria's
@@ -852,14 +893,24 @@ validator's current split is 328 `not checked`, 191 `not allowed`, 117 `not stat
 3 `allowed with conditions`. The new `not allowed` publishers are the municipality of
 Finkenstein am Faaker See and the Wassergenossenschaft St. Jakob im Rosental.
 
+The twelfth pass adds the 7 rows' sources, all `not stated`: the Stadtgemeinde Landeck's
+waterworks PDF (the /Impressum path returns the site's "page removed" notice), the
+Marktgemeinde Gratkorn's test report (its imprint carries contact data only), the inaq report
+published by the Marktgemeinde Jenbach (/Impressum returns 404), the Marktgemeinde Hörbranz's
+"Wasserversorgung" page (imprint without a rights statement) and the MeinBezirk Kitzbühel
+article. `AT/reuse.csv` has 159 rows and covers every `found` and `needs check` row's source
+name.
+
 ## Merge warnings
 
 * **Do not read `no source found` as "no supply".** The column means no
   municipality-specific statement was found.
-* **All 639 found values are Groundwater.** No Austrian municipality was found whose
+* **All 645 found values are Groundwater.** No Austrian municipality was found whose
   public supply is majority surface water. Rivers and lakes are used for industry,
   hydropower and irrigation, not for drinking water; the Vienna and Innsbruck systems
-  are karst springs, not surface water. **No row is `needs check` any more:** Sankt Stefan ob
+  are karst springs, not surface water. **One row is `needs check`:** St. Johann in Tirol,
+  where the only source found names a single spring of the municipal supply without a share.
+  Sankt Stefan ob
   Stainz, the last one, is typed groundwater because four of its six suppliers publish spring
   intakes and no well, river or lake intake is documented for any of them (tenth pass).
 * **Seventeen rows of the eleventh pass are utility-level or plant-level, not measured
@@ -961,3 +1012,15 @@ Finkenstein am Faaker See and the Wassergenossenschaft St. Jakob im Rosental.
 * **The Vulkanland count stays 32 rows** after the eighth pass (30 + Bad Radkersburg and
   Mettersdorf am Saßbach); Fürstenfeld is also a member but is typed from its own waterworks,
   not from the association, so it is not part of that duplicated group.
+* **The twelfth pass's four rows are the municipality's own plant**, not a supplier list:
+  Landeck from the waterworks' account of its 14 springs and one horizontal filter well,
+  Jenbach and Gratkorn from their published drinking-water inspection reports (spring
+  sources by name and wells I-III), Hörbranz from its own "Wasserversorgung" page. None of
+  them gives a percentage; Landeck's figures are annual volumes (about 62 % springs).
+* **This pass is small because web search failed, not because the towns have no source.**
+  From about the middle of the session every search endpoint used here answered with a bot
+  challenge or an error, so the NÖ Wasserbuch extract-by-search route and the routine
+  "<municipality> Wasserwerk" search could not be run. The page-by-page negatives for
+  Altmünster, Engerwitzdorf, Neulengbach, Straßwalchen, Wattens, Absam, Reutte, Axams,
+  Traismauer and Pressbaum are in `AT/leads.md`; a later pass with a working search engine
+  should re-try them, and should try the NÖ extracts and `wis.tirol.gv.at` again.
