@@ -27,7 +27,7 @@ in HU32 — the only surface intakes are the Szolnok works and one Keleti-főcsa
 Confidence: `high` 1 (Debrecen), `medium` 234, `low` 94 (86 of them utility-level).
 
 Per county, `found` rows share of population: Hajdú-Bihar 94.9%, Jász-Nagykun-Szolnok 97.4%,
-Szabolcs-Szatmár-Bereg 93.2%.
+Szabolcs-Szatmár-Bereg 94.1%.
 
 ### Second pass (2026-12-11)
 
