@@ -3,6 +3,8 @@
 The main source of drinking water for each municipality or supply zone in Europe, with the official source behind every
 value. Where no source exists for a municipality, the value is a labelled national or regional average.
 
+<!-- area-done -->**Europe done: 74% of the surface** has a sourced value (84% of the population); the rest shows a labelled average or no data yet. Updated automatically after every merged region.<!-- /area-done -->
+
 ![Map](output/map_europe_lau.png)
 
 The map is rebuilt automatically each time a country is merged (GitHub Action *Rebuild map*). To help fill it, see
@@ -53,7 +55,7 @@ Per country, `data/coverage.csv` gives the municipalities and population with an
 | Country | Source | Unit | Kind of evidence | Areas typed |
 |---|---|---|---|---|
 | France | [SISE-Eaux, Ministère de la Santé](https://www.data.gouv.fr/datasets/5cf8d9ed8b4c4110294c841d) (Licence Ouverte 2.0) | Commune | Supply: nature of the water in each distribution unit (UDI), linked to communes | 34,818 communes |
-| Spain | [SINAC, Ministerio de Sanidad](https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano) | Municipality | Supply: intakes of each distribution network | 2,176 municipalities |
+| Spain | [SINAC, Ministerio de Sanidad](https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano) | Municipality | Supply: intakes of each distribution network (a network with several kinds only through its operator's published majority) | 5,728 municipalities |
 | Germany | [Regionaldatenbank, table 32211-01-02-4](https://www.regionalstatistik.de/datenbank/online/table/32211-01-02-4) | District (Kreis) | Abstraction by kind of water in the district, 2022 (average-like, ranks below supply) | 373 districts (10,945 municipalities) |
 | Germany, 80 large cities | Utility pages, via the [Wikipedia list of German cities' supply](https://de.wikipedia.org/w/index.php?title=Liste_der_Trinkwasserversorgung_deutscher_Gro%C3%9Fst%C3%A4dte&oldid=266819220) | Municipality | Supply: utility statement | 80 cities |
 | Poland | [GUS Bank Danych Lokalnych, subject P3928](https://bdl.stat.gov.pl/bdl/dane/podgrup/temat/9/220/3928) | Gmina | Abstraction for the public network by intakes in the gmina, 2023 | 2,348 gminas |
@@ -129,9 +131,11 @@ All tables use GISCO LAU 2021 municipality codes (`country` + `lau_id`, joined a
 | `data/places_national_average_communes.csv` | National or regional averages for the countries in the table above, `value_type = average` |
 | `data/places_*_zones.gpkg` | Supply-zone polygons (GB, DK, NL) with the same fields |
 | `data/coverage.csv` | Municipalities and population with an original value, and with an average, per country |
+| `data/water_bodies.csv` | For surface-water, bank-filtration and mixed values: the river, lake or reservoir (`water_body`) or intake place (`intake`) named in that value's own evidence, keyed by municipality and source table; applied only when the map uses that table's value. Search files can carry the same in their own `water_body` columns, which take precedence |
+| `data/water_body_gaps.csv` | Surface-water, bank-filtration and mixed values with no water body named yet, largest population first (rewritten by `build_map.py`) |
 | `output/map_europe_lau.png` | The map; averages are drawn in paler shades of their category colour |
 
-`build_map.py` also writes `data/places_communes.gpkg`, every typed municipality with its polygon and source. It is not
+`build_map.py` also writes `data/places_communes.gpkg`, every typed municipality with its polygon, source and, where known, water body. It is not
 in the repository because of its size.
 
 ## Reproducing

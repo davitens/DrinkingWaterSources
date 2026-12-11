@@ -22,3 +22,8 @@ jobs:
           other=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}" | grep -v '^data/search/' || true)
           if [ -n "$other" ]; then echo "Files outside data/search/ changed:"; echo "$other"; exit 1; fi
       - run: python data/search/validate_countries.py
+      - name: Leads file for the countries in this pull request
+        run: |
+          stems=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}" \
+            | sed -nE 's#^data/search/([A-Z]{2}(_[A-Za-z0-9]+)?)\.csv$#\1#p' | sort -u)
+          if [ -n "$stems" ]; then python data/search/validate_countries.py --require-leads $stems; fi

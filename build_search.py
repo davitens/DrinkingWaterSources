@@ -40,11 +40,16 @@ def rows(t):
                     + t["notes"].fillna("").map(lambda n: f" Note: {n}" if n else ""),
         "year": t["year"].where(t["year"] != "undated", ""), "basis": t["source_name"],
         "source_url": t["source_url"], "value_type": "original", "averaging": "",
+        "water_body": t["water_body"], "water_body_lat": t["water_body_lat"], "water_body_lon": t["water_body_lon"],
     })
 
 
 def main():
     t = pd.concat([pd.read_csv(f, dtype=str) for f in SEARCH], ignore_index=True)
+    for c in ("water_body", "water_body_lat", "water_body_lon"):   # older files do not have them
+        if c not in t.columns:
+            t[c] = None
+    t["country"] = t["country"].replace({"EL": "GR"})   # Greek files may use the Eurostat code
     t = t[(t["status"] == "found") & t["found_category"].notna() & t["source_url"].notna()]
     dup = t.duplicated(["country", "lau_id"], keep=False)
     if dup.any():
