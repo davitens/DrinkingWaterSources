@@ -22,13 +22,17 @@ import pandas as pd
 BASE = Path(__file__).resolve().parent
 COLS = ["country", "lau_id", "municipality", "population", "current_category", "current_value_type", "found_category",
         "confidence", "evidence", "source_name", "source_url", "year", "status", "notes"]
+WATER = ["water_body", "water_body_lat", "water_body_lon"]
 
 
 def main(stem):
     cc = stem[:2]
     res = pd.read_csv(BASE / stem / "units_result.csv", dtype=str).fillna("")
-    if list(res.columns) != COLS:
-        sys.exit(f"units_result.csv header must be exactly: {','.join(COLS)}")
+    for c in WATER:                      # older results without the water-body columns
+        if c not in res.columns:
+            res[c] = ""
+    if list(res.columns) != COLS + WATER:
+        sys.exit(f"units_result.csv header must be exactly: {','.join(COLS + WATER)}")
     if res["lau_id"].duplicated().any():
         sys.exit(f"duplicate unit ids: {res.loc[res['lau_id'].duplicated(), 'lau_id'].tolist()}")
     units = pd.read_csv(BASE / "units" / f"{cc}.csv", dtype=str)
@@ -50,7 +54,7 @@ def main(stem):
     out["country"] = "GR" if cc == "EL" else cc
     out = out.rename(columns={"lau_name": "municipality", "pop_2021": "population"})
     out["population"] = out["population"].str.replace(r"\.0$", "", regex=True)
-    out[COLS].to_csv(BASE / f"{stem}.csv", index=False)
+    out[COLS + WATER].fillna("").to_csv(BASE / f"{stem}.csv", index=False)
 
     pop = pd.to_numeric(out["population"], errors="coerce").fillna(0)
     found = out["status"] == "found"

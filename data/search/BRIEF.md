@@ -27,10 +27,12 @@ Read these before searching:
 - **Category:** `Groundwater`, `Surface water`, or `Mixed`.
   - Springs count as **Groundwater**.
   - Artificial recharge counts as **Surface water**.
-  - Majority rule: a kind above 50% wins; otherwise `Mixed`.
+  - Majority rule: a kind above 50% wins; otherwise `Mixed`. "Mainly / essentially" counts as a majority; using both kinds is not `Mixed` (details in `CONTRIBUTING.md`, "How to read the source's words").
 - **Status:** `found` (category + evidence), `needs check` (a source is named but type/share is unclear), `no source found` (documented search, nothing usable).
 - **Confidence:** `high`, `medium`, `low`. Use `low` for utility-level or partial/village-level evidence and say so in `notes`.
 - Do **not** fabricate a category, URL, quote, percentage or population.
+- **Water bodies of values already on the map** are a separate task with its own file (`data/search/water_bodies/<CC>.csv`) and queue (`data/water_body_gaps.csv`): `CONTRIBUTING.md`, "7. Water-body pull requests"; lanes in `ASSIGNMENTS.md`.
+- **Record the reuse terms of every source you use** (licence, terms of use, "all rights reserved") in `data/search/<CC>/reuse.csv` with `reuse` = `allowed`, `allowed with conditions`, `not allowed`, `not stated` or `not checked` (`CONTRIBUTING.md`, "Reuse terms"). The dataset will be public, so the maintainer needs this; **never leave out a row because its source does not allow reuse**.
 - Do **not** add anything to `build_map.py`, `places_*_communes.csv`, or the master search CSV. Your output is a separate country file.
 
 ## Output schema
@@ -38,7 +40,7 @@ Read these before searching:
 Write exactly this header:
 
 ```csv
-country,lau_id,municipality,population,current_category,current_value_type,found_category,confidence,evidence,source_name,source_url,year,status,notes
+country,lau_id,municipality,population,current_category,current_value_type,found_category,confidence,evidence,source_name,source_url,year,status,notes,water_body,water_body_lat,water_body_lon
 ```
 
 - `country`: ISO2 (`AT`, `BE`, `BA`, `ME`).
@@ -52,7 +54,9 @@ country,lau_id,municipality,population,current_category,current_value_type,found
 - `source_url`: direct URL to the page/PDF/table. No search-result URLs.
 - `year`: publication/data year, or `undated`.
 - `status`: `found`, `needs check`, `no source found`.
-- `notes`: caveats, share, utility-level attribution, list-source ID, etc.
+- `notes`: caveats, share, utility-level attribution, list-source ID, etc. Rows filled from a region-wide database start with `region-wide: <dataset name>`.
+- `water_body`: for `Surface water`, `Bank filtration` or `Mixed`, the river, lake, reservoir or canal the water is taken from, as the source names it; several separated by `; `, main one first. Blank if the source does not name one (never guessed) and for groundwater.
+- `water_body_lat`, `water_body_lon`: decimal degrees WGS84 of the intake (or the dam of a reservoir), one per water body in the same order, separated by `; `, only when the source or an official register gives them; source in `notes` as `coords: <URL>` if it is not `source_url`. Blank otherwise (`CONTRIBUTING.md`, "Surface water: name the water body").
 
 Output path: `data/search/<CC>.csv` for a whole country, or `data/search/<CC>_<REGION>.csv` for one region of a large country (e.g. `data/search/AT.csv`, `data/search/PT_PT11.csv`).
 
@@ -71,7 +75,12 @@ Validate at the end with `python data/search/validate_countries.py <CC or CC_REG
 ## Workflow
 
 1. **Build the municipality list** and save it under `data/search/<CC>/municipalities.csv`.
-2. **Dataset-first pass.** Search for a national/regional open dataset with source type per municipality/utility. Check the country's statistical office, water regulator, environment agency, open-data portal, and EU/EEA sources.
+2. **Leads first.** Before any municipality, list and check at least 5 candidate datasets (regulator, health ministry report, utilities' association, largest utilities, open-data portal, river basin management plans, statistical office) and write them to `data/search/<CC>/leads.md` with a verdict each (`CONTRIBUTING.md`, "Leads first"; example `data/search/EL/leads.md`). The pull-request check requires it.
+   - **Region-wide pass:** if a lead is a register of supply zones or networks with their intakes (like SINAC in
+     Spain), read it with a script for the whole region before any municipality, apply the reading rules in the
+     script, then add the largest operators' own statements for networks with several kinds. Start the `notes` of
+     every row filled this way with `region-wide: <dataset name>`; the map hatches them (`CONTRIBUTING.md`,
+     "Region-wide pass").
    - If a dataset covers all/most municipalities, map it carefully. Do not assume a utility-level value applies to a municipality unless the dataset/utility says so; if it is utility-level, set `confidence=low` and explain in `notes`.
 3. **Gap pass.** For municipalities not covered, search municipality by municipality:
    - official municipality site (search for `ujësjellës`/`wasser`/`eau`/`water`, `burim`/`Quelle`/`source`, `pus`/`put`/`Brunnen`, `liqen`/`See`/`lac`, `lum`/`Fluss`/`rivière`),
@@ -79,7 +88,7 @@ Validate at the end with `python data/search/validate_countries.py <CC or CC_REG
    - national/regional statistics,
    - local news only when it names the intake and type.
 4. **Record every municipality**, including `no source found`. A documented negative is valuable.
-5. **Finish with a summary** in `data/search/<CC>_README.md`: counts by status/category/confidence, dataset URLs, coverage gaps, and anything the merge step should know.
+5. **Finish with a summary** in `data/search/<CC>_README.md`: counts by status/category/confidence, dataset URLs, coverage gaps, and anything the merge step should know; a "Reuse terms" section with the number of `found` rows per `reuse` value and the `not allowed` sources.
 
 If you cannot finish every municipality in this session, the CSV must still be valid and you must report exactly which municipalities remain. Do not stop after the first batch.
 
@@ -101,4 +110,5 @@ Return:
 - confidence counts,
 - the main dataset(s) found (URLs),
 - the list of remaining municipalities, if any,
+- the reuse terms: `found` rows per `reuse` value, and the `not allowed` sources,
 - any merge warnings (duplicate IDs, missing populations, utility-level rows).
