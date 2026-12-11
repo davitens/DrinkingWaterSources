@@ -44,25 +44,25 @@ shortlist actually searched.
 
 | Status | Rows |
 |---|---|
-| found | 117 |
+| found | 125 |
 | needs check | 1 (Ménières) |
-| no source found (5 of them `not searched (time box)`, 11 documented) | 16 |
+| no source found (all 8 documented; none left `not searched`) | 8 |
 
 | Category (found rows) | Rows |
 |---|---|
-| Groundwater | 104 |
-| Surface water | 13 |
+| Groundwater | 111 |
+| Surface water | 14 |
 | Mixed | 0 |
 | Bank filtration | 0 |
 | Desalinated seawater | 0 |
 
 | Confidence | Rows |
 |---|---|
-| high | 74 |
-| medium | 11 |
+| high | 79 |
+| medium | 14 |
 | low (32 found + the 1 `needs check` row) | 33 |
 
-**Sourced population: 95.7%** of the file's population (308,131 of 321,831).
+**Sourced population: 97.9%** of the file's population (315,045 of 321,831).
 The first pass reached 74 rows, the second (2026-12-10, `CH_FR/fill_followup.py`) added 30 rows: the ten
 largest communes then open (Düdingen, Châtel-Saint-Denis, Wünnewil-Flamatt, Kerzers, Schmitten,
 Granges-Paccot, Plaffeien, Tafers, Bösingen, Le Mouret) and their neighbours served by the same utilities
@@ -108,6 +108,18 @@ water-table water (100% groundwater). The same page names **CREB** as Ménières
 commune nor the CREB gives a type or share, so Ménières moved from `no source found` to `needs check`.
 The six communes of the canton's water-association list and the postcode search of eaupotable.ch were
 checked first and confirmed that no association or SVGW zone covers the communes still open.
+
+The seventh pass (2026-12-11, `CH_FR/fill_ch_fr7.py`) added **eight found rows** and emptied the
+`not searched (time box)` backlog: **Gruyères, Vaulruz, Chénens, Autigny, Surpierre, Cheiry,
+Montet (Glâne) and Châtillon (FR)** (6,914 people, 97.9% of the file's population). The route was the
+**art. 5 consumer information printed in the communes' own journals, bulletins and annual reports**,
+which small Fribourg communes publish there rather than on a web page: Gruyères in its *Journal Intche No*
+(No 8, 14.08.2026), Vaulruz in its *Journal d'information* (no 39, 2014), Chénens in its *Bulletin
+d'information* (no 61, 2024), Autigny in its *Bulletin* (no 158, 2017), Montet (Glâne) in the *Ursy Info*
+of the merged commune (no 32, 2026), and Surpierre in its *Rapport de gestion 2025*, which balances the
+commune's consumption against its three catchments. Châtillon (FR) came from the **postcode route into
+eaupotable.ch**: the GRAC zone of the Estavayer supplier lists NPA 1473 among its postal codes and states
+« Eau de lac (100%) ».
 
 ## Main datasets found
 
@@ -163,6 +175,13 @@ checked first and confirmed that no association or SVGW zone covers the communes
 | **Commune de Fétigny-Ménières — "Services communaux", Eau** | https://fetigny-menieres.ch/administration-services/administration-services-services-communaux/ | Names each village's supplier: « L'eau consommée à Fétigny est achetée à la commune de Payerne » and « L'eau consommée à Ménières est achetée à l'Association intercommunale des réseaux d'eau de la rive droite de la Broye (CREB) ». Gave Fétigny (with Payerne's page) and put Ménières in `needs check`. |
 | **Ville de Payerne — "Information sur votre eau de consommation"** | https://www.payerne.ch/infrastructures/information-sur-votre-eau-de-consommation | The 2025 provenance table: « Eau de source » 29% (divers captages) + « Eau de nappe » 71% (Corcelles, La Vernaz) = 100% groundwater. Payerne's 2017 Trait d'Union names « 9'674 (Payerne) + 975 (Fétigny) » inhabitants supplied. Typed Fétigny, utility-level. |
 | **Canton de Fribourg — Liste des associations de communes 2024 (PDF)** | https://www.fr.ch/sites/default/files/2024-09/liste-des-associations-de-communes-2024_0.pdf | The canton's 13 drinking-water associations (A7101 CEFREN … A7113 TWB). Confirms that the communes still open run their own communal networks and belong to no water association. |
+| **Commune de Gruyères — « Journal Intche No » No 8 (14.08.2026)** | https://gruyeres.ch/journalintcheno/633262 | **The seventh-pass register for the largest open commune.** The art. 5 notice: « L'eau potable distribuée dans la commune de Gruyères provient des réservoirs du « Rio de l'Enfer » et du « Crêt-de-la-Ville » (eau de source) ainsi que de la STAP du Pont à Epagny (eau de nappe) », with a table per intake. The 2023 issue (https://gruyeres.ch/journalintcheno/426016) repeats it. |
+| **Commune d'Ursy — « Ursy Info » no 32 (avril 2026)** | https://www.ursy.ch/fileadmin/user_upload/Autorites_et_administration/Infos_Ursy/2026/2026_Ursy_Info_N__32_Site_internet.pdf | One art. 5 page with a column per village — including **Montet (Glâne)** — and the provenance « Eau de source et de puits • Eau de l'AGSO (AVGG – Siviriez) ». Gave Montet (Glâne), which merged into Ursy in 2025. |
+| **Commune de Surpierre — « Rapport de gestion » 2025 (assemblée du 21.04.2026)** | https://surpierre-fr.ch/wp-content/uploads/2026/01/ass-21.4-rapport-de-gestion.pdf | A communal annual report that balances consumption against production: « Consommation en m3 / Apport en m3 : Cheiry 29'772 — Basset 28'017 ; Surpierre 28'510 — Gros Marais 22'820 ; Villeneuve 21'660 — Ouches 27'594 », the new Gros Marais supply (June 2025) and the closure of the old Basset wells and spring. Gave Surpierre and, sector-level, Cheiry. |
+| **Commune de Chénens — « Bulletin d'informations communales » no 61 (mai 2024)** | https://chenens.ch/fileadmin/user_upload/public/Administration_Autorites/Assemblees_communales/Bulletin_d_information_no_61_mai_2024_definitif.pdf | « Provenance de l'eau : 1) Eau de la source Les Prés … 2) Eau du puits Le Moulin, route d'Estavayer-le-Gibloux » — spring and well, with the AESO emergency convention in the same bulletin. Gave Chénens. |
+| **Commune d'Autigny — « Bulletin d'information » no 158 (avril–décembre 2017)** | https://www.autigny.ch/wp-content/uploads/2024/01/Bulletin_communal_158.pdf | « Provenance : L'eau provient d'une nappe, situé à Autigny, avec un puits de captage, dit Puits du Moulin. Le distributeur est la Commune de Chénens. » Gave Autigny. |
+| **Commune de Vaulruz — « Journal d'information » no 39 (avril 2014)** | https://www.vaulruz.ch/wp-content/uploads/2017/09/Journal-dinformation-no-39-avril-2014.pdf | « Provenance de l'eau : 100 % eau de source », plus the later « puits du Diron » (Journal no 41) — springs and a well, so groundwater throughout. Gave Vaulruz. |
+| **eaupotable.ch — GRAC zone of the Estavayer supplier (postcode route)** | https://www.eaupotable.ch/fr/distributeur/981/commune-destavayer/2982/default | The zone page carries « Zone NPA : 1470, 1473, 1475, 1541, 1542 » and « Origine et traitement de l'eau : Eau de lac (100%) ». NPA 1473 is Châtillon (FR), so the commune is typed Surface water, utility-level. |
 
 ## Cantonal and regional figures (README only, never in a row)
 
@@ -180,34 +199,30 @@ checked first and confirmed that no association or SVGW zone covers the communes
 
 ## What was not searched
 
-16 communes are `no source found`. 5 of them carry `not searched (time box)` and 11 were searched and
-recorded as documented negatives. One more is `needs check` (Ménières). The largest that were
-tried and could not be read are:
+8 communes are `no source found`, all of them searched and recorded as documented negatives (no row is
+left `not searched (time box)` after the seventh pass). One more is `needs check` (Ménières). What was
+tried again in the seventh pass and still failed:
 
 | Commune | Population | Why it is still open |
 |---|---|---|
-| Gruyères | 2,212 | the 94-URL sitemap and the publications page hold only a 2015 **hardness** sheet ("15-24° fH"), no origin; its one PDF (`info_durete_de_leau.pdf`) is a scanned page not archived by the Wayback Machine, so it could not be read; PSIEau lists its intakes (Le Pont well, Rio de l'Enfer and Crêt de la Ville springs), again abstraction only |
-| Semsales | 1,435 | "Service des eaux" page gives the fontainier and the connection form only; the 105-page *Rapport de gestion 2024* reports leaks and 132,390 m³ consumed but no origin; no TBDV sheet on the site |
-| St. Ursen | 1,345 | "Wasser" page gives fees and the regulation only; its water is operated jointly with Rechthalten ("Trinkwasserversorgung Rechthalten – St. Ursen" notice), but that utility publishes no origin |
-| Rechthalten | 1,108 | no water page found on the site; the joint utility with St. Ursen publishes no origin |
-| Vaulruz | 1,071 | "Édilité / service de l'eau" page gives contacts only; its 2012 water regulation names no source; the only trace is EauSud's note that 20% of the Riaz network is spring water bought from Vaulruz |
+| Semsales | 1,435 | "Service des eaux" page gives the fontainier and the connection form only; the 105-page *Rapport de gestion 2024* reports leaks and 132,390 m³ consumed but no origin; no TBDV sheet on the site; its three protection-zone decrees (sources Pouta-Pierres and Châtelaine, well des Narcisses — handbook.aireon.ch) name the catchments but no supply share, and the scanned decrees carry no supply statement |
+| St. Ursen | 1,345 | "Wasser" page gives fees and the regulation only; the WVGT Wasserbericht 2026 proves the joint Rechthalten–St. Ursen utility holds a 25% share of the « Spitz » **spring** area, but not that springs are its whole supply; the « Brügi » springs and the « Tromoos » well are named only by protection-zone decrees |
+| Rechthalten | 1,108 | no water page on the site; the joint utility with St. Ursen publishes no origin (see above); the « Brügi » decree (Rechthalten/Brünisried/St. Ursen, 2001) covers protection zones, not the supply mix |
 | Plasselb | 1,013 | the "Wasserversorgung" page gives the waterwart and the hardness only; its intake list is in PSIEau (abstraction) and Tafers' 2026 balance books the 145,000 m³ it buys from Plasselb as « Quellwasser » (spring water), a statement about the exported water only |
-| Corbières | 908 | "Évacuation des eaux" page and the 44-page *Journal communal* (autumn 2026) carry no water origin; its Entente Botterens–Corbières–Hauteville is named by the canton but publishes no origin |
-| Chénens | 842 | only SAAV analysis reports; the AESO gives it an "approvisionnement exceptionnel d'un secours" only |
-| Autigny | 796 | the 2026 SAAV analysis reports give chemistry and name the AESO and La Brillaz as suppliers of two sectors, but not the origin of the commune's own sector |
-| Surpierre | 725 | "Eau & épuration" page lists the water-protection zones, plans and regulations only; no origin |
-| Ménières | 437 | **needs check**: the commune now states it buys its water from the CREB (Connexion des Réseaux d'Eau communaux de la rive droite de la Broye), but neither the commune nor the CREB gives the water type or a share |
-| Châtel-sur-Montsalvens | 295 | the Entente Crésuz–Châtel-sur-Montsalvens is named by the canton, but no document of the entente gives an origin; the commune's "Eau & épuration" page covers storm-water retention only |
-| Greng | 173 | "Die Gemeinde bezieht das Trinkwasser von der Gemeinde Courgevaux und IB-Murten" — two suppliers, neither type nor share |
-| Châtillon, Montet (Glâne), Cheiry, Prévondavaux | < 500 each | `not searched (time box)` — small Broye/Glâne communes; their sites have no water page or were not reached |
+| Corbières | 908 | "Évacuation des eaux" page and the 2023–2026 issues of *Le Corbeau et Le Renard* carry no water origin; the 2023 « Règlement communal eau potable » (8-page scan, read by OCR) names no intake; its Entente Botterens–Corbières–Hauteville is named by the canton but publishes no origin |
+| Ménières | 437 | **needs check**: the commune states it buys its water from the CREB (Connexion des Réseaux d'Eau communaux de la rive droite de la Broye), but neither the commune nor the CREB gives the water type or a share; Romont's *Rapport de gestion 2020* shows the CREB buying Romont water, which is not a statement about Ménières |
+| Châtel-sur-Montsalvens | 295 | the "Eau & épuration" page covers storm-water retention and the PGEE only; its 7-page water regulation (2025 scan, read by OCR) names no intake; no art. 5 sheet and no decree of the commune found; the Entente Crésuz–Châtel-sur-Montsalvens publishes nothing |
+| Greng | 173 | "Die Gemeinde bezieht das Trinkwasser von der Gemeinde Courgevaux und IB-Murten" — two suppliers, neither type nor share; Courgevaux is spring water (its own art. 5) but the IB-Murten share is unknown, so no majority can be shown |
+| Prévondavaux | 72 | the commune's site (Wix) has no water page and no publication list; no art. 5 sheet, protection-zone decree or association document naming its supply was found |
 
 Also not usable as a per-commune source: the cantonal **AquaFri** cadastre (infrastructure GIS, no public
 origin data), the **PSIEau** annexes (A2.2 = deficit/surplus maps, A3 = catchments without served areas), the
 cantonal **captages stratégiques** table (abstraction, not supply), **SVGW Wasserstatistik** (member login),
 the **AVGG** site's map of "communes clientes" (a picture, no share), the **ARRIBRU** statutes (members only,
-no origin, and the site does not resolve) and the **GRAC**: no readable document of its own was found (the
-PDF hosted by Cugy is image-only); its water type is taken from its member communes (Estavayer, Lully) and
-applied utility-level.
+no origin, and the site does not resolve) and the **GRAC**: it publishes no readable document of its own (the
+PDF hosted by Cugy is image-only), so its water type comes from the Estavayer zone page and from its member
+communes (Estavayer, Lully) and is applied utility-level. The **OEREBlex** protection-zone decrees are page
+scans and the decree text itself is behind a login.
 
 ## Reuse terms
 
@@ -215,24 +230,29 @@ Recorded in `data/search/CH/reuse.csv` (see the CH README of the country files f
 
 | reuse | found rows in CH_FR.csv |
 |---|---|
-| not allowed | 31 |
-| not stated | 48 |
+| not allowed | 34 |
+| not stated | 52 |
 | not checked | 37 |
-| allowed with conditions | 1 |
+| allowed with conditions | 2 |
 
 `not allowed` sources: **trinkwasser.ch / eaupotable.ch (SVGW)** — "all further rights are reserved" — the
 **communal Impressums** of Düdingen, Schmitten, Bösingen, Ueberstorf, Montagny and Rue ("written consent must
 be obtained before any reproduction" / "Tous droits réservés"), **Vuadens** ("© 2020, Vuadens, tous droits
-réservés"), **Botterens** ("Tous droits réservés © 2026"), **IB-Murten**, **ABV**, and from the sixth pass
+réservés"), **Botterens** ("Tous droits réservés © 2026"), **IB-Murten**, **ABV**, from the sixth pass
 **Lully** ("©2026 Tous droits réservés"), **Fétigny-Ménières** ("©2026 Commune de Fétigny-Ménières | Tous
-droits réservés") and the **Ville de Payerne** ("© 2026 Ville de Payerne, tous droits réservés"). `not stated`:
+droits réservés") and the **Ville de Payerne** ("© 2026 Ville de Payerne, tous droits réservés"), and from
+the seventh pass **Gruyères** (Impressum: written consent required), **Vaulruz** (footer "© 2017 All rights
+reserved Commune de Vaulruz") and **Autigny** ("Copyright © 2023 Commune d'Autigny. Tous droits réservés.").
+`not stated`:
 the
 commune pages and PDFs of Marly, Mont-Vully, Gibloux, Broc, Châtel-Saint-Denis, Granges-Paccot, Siviriez,
 Giffers, Plaffeien, Wünnewil-Flamatt, GAME, Cheyres-Châbles, Cressier, Heitenried, the WVGT report, the
 third-pass sources (the **AVGG** letter and the pages of Bossonnens, Bas-Intyamon, Haut-Intyamon, Remaufens,
-Treyvaux and Vuisternens-devant-Romont), and the fifth-pass sources (Villaz/GAGN, Courgevaux, Pont-la-Ville,
+Treyvaux and Vuisternens-devant-Romont), the fifth-pass sources (Villaz/GAGN, Courgevaux, Pont-la-Ville,
 Nuvilly, Sévaz, Les Montets, St. Silvester, Brünisried, the **GAGN** statutes, the **GAGEC** pages in the
-Vuisternens bulletin and the Mézières SAAV report), none of which carry a licence. `not checked`: the older
+Vuisternens bulletin and the Mézières SAAV report), and from the seventh pass **Chénens**, **Surpierre** and
+**Ursy** (no licence or terms page, no copyright line in the PDF), none of which carry a licence. `not
+checked`: the older
 trinkwasser.ch-area rows of other cantons that were never reviewed, plus the pages of Val-de-Charmey,
 Estavayer, Hauteville, Crésuz, Cugy and Fräschels, whose terms were not read in the time box. Nothing
 here was dropped because of its terms; the maintainer decides what is published.
@@ -285,10 +305,26 @@ here was dropped because of its terms; the maintainer decides what is published.
   information names Fétigny among its supplied inhabitants. No Fribourg-side document states the type.
 - **Cheyres-Châbles is `medium`, not `high`**: the ARRIBRU's water type comes from two other member communes
   (Nuvilly's page, Estavayer's 2024 table), not from the ARRIBRU itself.
+- **The seventh-pass rows rest on the communes' own art. 5 notices** and are the strongest evidence in the
+  file: Gruyères (2026), Chénens (2024), Autigny (2017), Vaulruz (2014), Surpierre (2025 balance) and Montet
+  (Glâne) (Ursy 2026) all quote the distributor's own provenance line, and every one of them names springs
+  and/or wells only. Two caveats: **Vaulruz (`medium`) and Autigny (`high`, but on a 2017 notice)** rest on
+  older statements — later works added a well in Vaulruz and an AESO emergency supply in Autigny, both
+  groundwater, so the category cannot change but the wording is dated — and **Cheiry is `medium`** because
+  the Surpierre report gives the commune's three catchments and a consumption figure per sector, not a source
+  per sector.
+- **Châtillon (FR) is attributed by postcode.** The GRAC zone page of the Estavayer supplier lists the
+  postcodes it covers (1470, 1473, 1475, 1541, 1542) and its origin (« Eau de lac (100%) »); NPA 1473 is
+  Châtillon (FR) in the canton's Annuaire des communes. It is `medium` and utility-level because the zone
+  names no commune, and its `water_body` is blank because « Eau de lac » names no lake.
+- **Montet (Glâne) is typed from the merged commune's notice**: Montet merged into Ursy in 2025 and appears as
+  a column of the Ursy Info art. 5 table; it is not in the list of villages mixed with AGSO water, so it gets
+  the commune's spring and well water. The LAU row is kept.
 - **No `Mixed` rows** and no `Bank filtration` / `Desalinated seawater` rows.
-- **Water bodies** are named for 10 of the 13 surface-water rows (Murtensee ×4, Lac de Neuchâtel ×6). Estavayer,
-  Cugy and Sévaz are left blank: their sources say "eau de lac" or name only the GRAC without naming the
-  lake, and it was not guessed. No coordinates were found in the sources, so the coordinate columns are empty.
+- **Water bodies** are named for 10 of the 14 surface-water rows (Murtensee ×4, Lac de Neuchâtel ×6). Estavayer,
+  Cugy, Sévaz and Châtillon (FR) are left blank: their sources say "eau de lac" or name only the GRAC without
+  naming the lake, and it was not guessed. No coordinates were found in the sources, so the coordinate columns
+  are empty.
 - Rows from the supplier platform start with `region-wide: trinkwasser.ch …` in `notes` (the map hatches them).
 - The 16 communes that already had a trinkwasser.ch value keep it in `current_category` / `current_value_type`
   (`original`); no existing file was modified.
@@ -307,6 +343,7 @@ python data/search/CH_FR/fill_ch_fr4.py            # fourth pass: 12 found (TBDV
 python data/search/CH_FR/notes_ch_fr4.py           # fourth pass: documented negatives + 2 needs check
 python data/search/CH_FR/fill_ch_fr5.py            # fifth pass: 17 found, 2 needs check resolved, 1 new needs check
 python data/search/CH_FR/fill_ch_fr6.py            # sixth pass: Lully + Les Montets resolved, Fétigny found, Ménières needs check
+python data/search/CH_FR/fill_ch_fr7.py            # seventh pass: Gruyères, Vaulruz, Chénens, Autigny, Surpierre, Cheiry, Montet (Glâne), Châtillon (FR)
 python data/search/validate_countries.py --require-leads CH_FR
 ```
 

@@ -2651,6 +2651,127 @@ add("Pottendorf", "Groundwater", "medium", POT_EV,
     "wells in the Pottendorf basin; the record names no spring, river or lake intake.")
 
 
+# ---------------------------------------------------------------------------
+# 12. Twelfth pass (2026-12-11): the largest remaining towns. This pass began
+#     with the NÖ Wasserbuch extract-by-search route, but every web search
+#     engine was unavailable from this host for most of the session (see
+#     AT/leads.md), so the towns were worked through their own sites, their
+#     published inspection reports and one town's waterworks history PDF.
+# ---------------------------------------------------------------------------
+
+# Stadtgemeinde Landeck (Tirol): the waterworks' own account of the supply.
+LAND_URL = "https://www.landeck.gv.at/gemeindeamt/download/219078098_1.pdf"
+LAND_EV = ("Die Wasserversorgung der Stadtgemeinde Landeck (account of the municipal "
+           "waterworks): \"Die Stadtgemeinde Landeck bezieht ihr Trinkwasser aus 14 "
+           "Hochquellen mit einer Jahresschüttmenge von ca. 500.000 m3 und dem "
+           "Horizontalfilterbrunnen Perfuchsbergerau mit einer jährlichen Fördermenge von ca. "
+           "300.000 m3.\" The three old deep wells at Perjen were \"vom Netz getrennt und "
+           "dienen seither als Lösch-, Nutzwasser- und Notversorgungsbrunnen\".")
+add("Landeck", "Groundwater", "high", LAND_EV, "Stadtgemeinde Landeck", LAND_URL, "undated",
+    "The two kinds are both groundwater (14 karst springs and one horizontal filter well in "
+    "the Perfuchsbergerau), so the category does not depend on the split; the springs carry "
+    "about 500,000 of the 800,000 m3 per year (roughly 62 %). The deep wells at Perjen are "
+    "utility and emergency water only and do not count. The PDF is linked as "
+    "\"Wasserversorgungsanlage\" from https://www.landeck.gv.at/Einrichtungen/Infrastruktur/Wasserwerk")
+
+# Marktgemeinde Gratkorn (Steiermark): the drinking-water test report of the
+# municipal plant names the wells and the plant part.
+GRAT_URL = "http://www.gratkorn.com/app/download/11178994297/PB263477.pdf?t=1790745302"
+GRAT_EV = ("Prüfbericht PB263477 of the Marktgemeinde Gratkorn's drinking-water supply "
+           "(sample of 23 September 2026): \"Probenbezeichnung: Monitoring Brunnen I-III vor "
+           "UV; Anlagenteil: Pumpenhaus Murlager\"; the second sample is \"Monitoring Brunnen "
+           "I-III nach UV\" with \"Vorbehandlung: UV-Desinfektion\".")
+add("Gratkorn", "Groundwater", "medium", GRAT_EV, "Marktgemeinde Gratkorn", GRAT_URL, "2026",
+    "The report covers the municipal plant's three wells (Brunnen I-III) at the Pumpenhaus "
+    "Murlager, which are disinfected with UV; wells count as groundwater. The report gives no "
+    "share and the town's \"Wasser\" page "
+    "(http://www.gratkorn.com/umwelt/wasser/) names no intake of its own, so the row is "
+    "`medium`.")
+
+# Marktgemeinde Jenbach (Tirol): the inspection report of the municipal supply
+# plant lists its spring sources.
+JEN_URL = "https://www.jenbach.at/system/web/getDocument.ashx?cts=1754042846&fileid=2723939"
+JEN_EV = ("Prüfbericht PB251108 (inaq - Institut für Analytik und Qualität GmbH, 7 May 2025), "
+          "commissioned by the Marktgemeinde Jenbach, sample 4: \"Probenbezeichnung: "
+          "Moosbachquelle (Großvertikalbrunnen), Quellstube (Mühlbacherquelle), Tauchprobe "
+          "Einlaufbecken\"; the other sample points are the network and the Laufbrunnen at the "
+          "Tenniszentrum.")
+add("Jenbach", "Groundwater", "medium", JEN_EV, "Marktgemeinde Jenbach / inaq", JEN_URL,
+    "2025",
+    "The municipal supply's inspection report samples two spring sources by name (the "
+    "Moosbachquelle and the Mühlbacherquelle) and the network; no well field, river or lake "
+    "intake is named. Springs count as groundwater. The report gives no share, so the row is "
+    "`medium`; it is linked as \"Bericht Trinkwasseruntersuchung\" from "
+    "http://www.jenbach.at/Wasserversorgungsanlage_2")
+
+# Marktgemeinde Hörbranz (Vorarlberg): its "Wasserversorgung" page describes
+# the water as spring and groundwater.
+HOER_URL = "https://www.hoerbranz.at/Buergerservice/Informationen/Wasserversorgung"
+HOER_EV = ("Marktgemeinde Hörbranz, \"Wasserversorgung\": \"Die nunmehr eingelangten "
+           "Prüfberichte bescheinigen dem untersuchten Quell-, Grund- und Netzwasser ein "
+           "positives Ergebnis.\" \"Wir können uns glücklich schätzen, mit ausreichend und "
+           "sauberem Quell- bzw. Grundwasser versorgt zu sein.\"")
+add("Hörbranz", "Groundwater", "medium", HOER_EV, "Marktgemeinde Hörbranz", HOER_URL, "2026",
+    "The municipality describes its water as spring water and groundwater, both of which are "
+    "groundwater, so the category does not depend on the split. The page gives no share and "
+    "names no individual spring or well.")
+
+# Marktgemeinde St. Johann in Tirol: the 2026 press report names one spring of
+# the municipal supply (Quelle 5 in the Reintal) but no share.
+SJT_URL = ("https://www.meinbezirk.at/kitzbuehel/c-lokales/"
+           "wasser-in-st-johann-quellneufassung-und-auszeichnung_a8034367")
+SJT_EV = ("MeinBezirk Kitzbühel, 5 February 2026: \"Ein wichtiger Beitrag für die "
+          "Trinkwasserversorgung und Nachhaltigkeit ist die Neufassung der Quelle 5 im Reintal, "
+          "die erfolgreich und planmäßig abgeschlossen wurde.\" \"Bereits im August hatten "
+          "Mitarbeiter der Wasserabteilung die rund 270 Meter lange Quellableitung verlegt.\"")
+add("St. Johann in Tirol", "", "", SJT_EV, "Marktgemeinde St. Johann in Tirol / MeinBezirk "
+    "Kitzbühel", SJT_URL, "2026", status="needs check",
+    note="The town's water department re-opened \"Quelle 5 im Reintal\", a spring at about "
+         "1,350 m, and laid its 270 m spring main, so the municipal supply draws on springs. "
+         "The article names that one spring but neither a share nor the other sources, and the "
+         "town's own pages (https://www.st.johann.tirol/gemeindeamt/zustaendigkeiten/t/"
+         "trinkwasserversorgung) give contact data only, so the row stays `needs check` "
+         "instead of being typed groundwater.")
+
+
+# Stadtgemeinde Mattighofen (OÖ): the audit report's water chapter names the
+# spring area and its three well plants.
+MAT_URL = ("https://www.land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20IKD/"
+           "Mattighofen_Pruefbericht.pdf")
+MAT_EV = ("Prüfungsbericht der Direktion Inneres und Kommunales des Amtes der "
+          "Oberösterreichischen Landesregierung über die Einschau in die Gebarung der "
+          "Stadtgemeinde Mattighofen, \"Wasserversorgung\": \"Die Wasserversorgung erfolgt aus "
+          "dem Quellgebiet im Bereich des Siedlbergs über drei Brunnenanlagen. Das "
+          "Gemeindegebiet ist mit insgesamt 1.620 Anschlüssen weitestgehend erschlossen. ... ist "
+          "mit einem Anschlussgrad von 99,75 % praktisch Vollversorgung erreicht.\"")
+add("Mattighofen", "Groundwater", "medium", MAT_EV,
+    "Amt der OÖ Landesregierung, Direktion Inneres und Kommunales", MAT_URL,
+    "2011",
+    "The town's water comes from the spring area at the Siedlberg through three well "
+    "installations; springs and wells are both groundwater. 99.75 % of the municipality is "
+    "connected. The report does not give a share of springs against wells, which does not "
+    "change the category.")
+
+# Marktgemeinde Garsten (OÖ): member of the Wasserverband Region Steyr, whose
+# well lies in Garsten.
+GAR_URL = ("https://www.land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20IKD/"
+           "Garsten_Pruefbericht.pdf")
+GAR_EV = ("Prüfungsbericht der Bezirkshauptmannschaft Steyr-Land über die Einschau in die "
+          "Gebarung der Marktgemeinde Garsten: \"Die Gemeinde ist Mitglied des Wasserverbandes "
+          "Region Steyr und bezieht ihr Wasser aus einem verbandseigenen Brunnen.\" The water "
+          "chapter adds: \"Der Großteil des Wassers wird aus einem Brunnen gefördert, der sich "
+          "im Gemeindegebiet von Garsten befindet, jedoch Eigentum des Wasserverbandes Region "
+          "Steyr ist.\"")
+add("Garsten", "Groundwater", "low", GAR_EV,
+    "Bezirkshauptmannschaft Steyr-Land (Amt der OÖ Landesregierung)", GAR_URL,
+    "2013",
+    "utility-level: the municipality buys its water from the Wasserverband Region Steyr "
+    "(members Steyr, St. Ulrich and Garsten) and the majority of that water is pumped from a "
+    "well in Garsten owned by the association - a well, so groundwater. About 60 % of the "
+    "population is on the public network; the rest is on water cooperatives or its own wells, "
+    "all groundwater. The association's share per municipality is not published.")
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
