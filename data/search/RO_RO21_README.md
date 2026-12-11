@@ -550,7 +550,7 @@ The pass changed documents rather than repeating the five DJM libraries: it look
 development strategies** that each regional water association writes for its operator under the service
 contract. For the APAVITAL Iași area that is ARSACIS's „Strategia de dezvoltare a serviciilor publice de
 alimentare cu apă și de canalizare 2023–2028”, which has one fișă per UAT and, in it, an „Infrastructura
-actuală → Sursa” line. Read against the 44 open rows of the two counties it covers:
+actuală → Sursa” line. Read against the open rows of the two counties it covers (Neamț 26 + 2, Iași 16 + 18):
 
 - **Neamț.** `Gherăești` is new: „Captare subterană prin foraje de mică adâncime” (groundwater, medium).
   `Doljești` („Aducțiunea Timișești-Iași”) and `Botești` („Magistrala Timișești II”) are **moved to
@@ -578,7 +578,7 @@ actuală → Sursa” line. Read against the 44 open rows of the two counties it
 Also checked and not usable this pass: the DSP Iași 2023 PDF (a compliance table, unlike the 2021/2022 docx),
 the DSP Bacău 2020 supply report (8 large zones + rural non-compliances, none of our three communes), the
 Poiana Teiului 2022 flood-defence plan (its supply inventory records no centralised operator, no intake), the
-Borca 2018 PUG (two thirds on the network, intake unnamed) and the Udești/Dorna-Arini/Bălăuți project
+Borca 2018 PUG (two thirds on the network, intake unnamed) and the Udești/Dorna-Arini/Bălcăuți project
 memoranda (roads and networks only). `mfe.gov.ro` refused the request (HTTP 403), so its project page was not
 read. The Frătăuții Noi PUG was found by re-listing the DJM Suceava media library with `PUG` as the search term
 — the earlier sweep kept only the eight newest files per commune and had cut it off.
