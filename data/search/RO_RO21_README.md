@@ -701,3 +701,8 @@ rezervate.”, so `not allowed`) and the ABA Siret multiannual synthesis (no lic
   records no centralised system in Români, Războieni and Tupilați, the POIM project itself is the connection,
   and for Costișa (only the village Frunzeni), Pângărați (Pângărăcior, Stejaru) and Tibucani no document names
   an intake at all.
+- Tenth pass, **quote to fix in a later edit** (the row was left untouched, as this pass was told to preserve
+  `found` rows exactly): `Oraş Roznov`'s `evidence` quotes the Neamț master plan as „Sistemul de alimentare cu apa
+  al oraşului Piatra Neamţ alimenteaza şi **comuna** Roznov”, while the plan's sheet 2.10.8 reads „… alimenteaza şi
+  **orasul** Roznov ( si satele Chintinici si Slobozia)”. One word; the category and the utility-level note are
+  unaffected.
