@@ -26,6 +26,34 @@ Romanian LAU_ID values are SIRUTA-based; their leading digits do not encode the 
 
 ## Counts
 
+Eleventh pass (2026-12-11, follow-up branch `search/ro-ro21l`): the 454 `found` rows of the tenth pass are
+unchanged and **four rows were added, two moved to `needs check`**. The new evidence is a document type the
+earlier passes had not read: the **delegation-area development strategy** that the regional water association
+writes for its operator (`arsacis.ro/docuri/Strategie_servicii.pdf`, the APAVITAL Iași area, 2023), which has one
+fișă per UAT with an „Infrastructura actuală → Sursa” line, plus the **2026 PUG environmental report** of
+Frătăuții Noi and the ACET study's STAP Siret sub-system table. See "Eleventh pass" below.
+
+| Status | Rows |
+|---|---|
+| found | 458 |
+| needs check | 29 (Iași 18, Suceava 4, Neamț 4, Bacău 2, Botoșani 1) |
+| no source found | 65 (Neamț 23, Iași 15, Suceava 14, Vaslui 12, Bacău 1) |
+
+Sourced population: **90.2%** of the file's population (3,596,942 of 3,987,727). Passes 1 → 11:
+56% → 73% → 79% → 83% → 86% → 87% → 89% → 90% → 89.7% → 89.8% → 90.2%.
+
+| Category | Rows |
+|---|---|
+| Groundwater | 359 |
+| Surface water | 99 |
+| Mixed | 0 |
+
+| Confidence | Rows |
+|---|---|
+| high | 9 |
+| medium | 304 |
+| low | 145 |
+
 Tenth pass (2026-12-11, follow-up branch `search/ro-ro21k`): the 453 `found` rows of the ninth pass are
 unchanged and **one row was added**: `Prăjeni` (Botoșani) moves from `needs check` to `Surface water`.
 Its `needs check` rested on a conflict between the 2016 master plan (local drains) and the county
@@ -122,13 +150,13 @@ Sourced population: **87%** of the file's population (3,467,050 of 3,987,727). P
 | medium | 291 → 300 → 301 |
 | low | 133 → 143 |
 
-| County | found (pass 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10) | needs check | no source found |
+| County | found (pass 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11) | needs check | no source found |
 |---|---|---|---|
-| Bacău | 48 → 55 → 63 → 86 → 87 → 87 → 88 → 90 → 90 → 90 | 2 | 1 |
-| Botoșani | 5 → 68 → 71 → 75 → 75 → 76 → 76 → 76 → 76 → 77 | 1 | 0 |
-| Iași | 39 → 58 → 60 → 60 → 60 → 60 → 60 → 62 → 64 → 64 | 18 | 16 |
-| Neamț | 17 → 29 → 49 → 50 → 50 → 50 → 53 → 55 → 55 → 55 | 2 | 26 |
-| Suceava | 18 → 46 → 55 → 59 → 84 → 84 → 93 → 94 → 94 → 94 | 4 | 16 |
+| Bacău | 48 → 55 → 63 → 86 → 87 → 87 → 88 → 90 → 90 → 90 → 90 | 2 | 1 |
+| Botoșani | 5 → 68 → 71 → 75 → 75 → 76 → 76 → 76 → 76 → 77 → 77 | 1 | 0 |
+| Iași | 39 → 58 → 60 → 60 → 60 → 60 → 60 → 62 → 64 → 64 → 65 | 18 | 15 |
+| Neamț | 17 → 29 → 49 → 50 → 50 → 50 → 53 → 55 → 55 → 55 → 56 | 4 | 23 |
+| Suceava | 18 → 46 → 55 → 59 → 84 → 84 → 93 → 94 → 94 → 94 → 96 | 4 | 14 |
 | Vaslui | 5 → 30 → 37 → 44 → 60 → 67 → 73 → 74 → 74 → 74 | 0 | 12 |
 
 ## Datasets and documents used
@@ -187,6 +215,10 @@ each supply zone) and the regional operators' own source lists:
 | **APAVITAL, „Istoria apei la Iași”** (eighth pass; checked, no row) | city | „sistemul … asigură în prezent cca. 60% din necesarul de apă potabilă si industrială” for the Prut system — a published majority for Iași city, but not per commune, so it does not resolve the 15 blends. | https://www.apavital.ro/istoria-apei-la-iasi |
 | **DSP Iași, county drinking-water reports 2021 and 2022 (docx)** (ninth pass) | supply zone (ZAP) → communes | The complete table of the **11 large zones** with the communes and towns included in each and the zone's source: ZAP 1 Timișești („Sursa subterană Timișești în amestec cu sursa de suprafață râu Moldova”, 20 communes), ZAP 2 Prut („Sursa de suprafață râul Prut și sursa de suprafață Acumularea Chirița”), ZAP 3 the Prut/Timișești blend (Bârnova, Ciurea, Horlești, Voinești, Miroslava, Mogoșești), ZAP 4 Pașcani, 5 Belcești (Acumularea Tansa), 6 Hârlău (Pârcovaci + Deleni groundwater), 7 Gorban (Prut), 8 Vlădeni (Hălceni), 9 Țibănești (Tungujei), 10 Boldești-Hârlău (Pârcovaci + Boldești), 11 Andrieșeni-Bivolari (Stânca-Costești + Hălceni). The 2024 and 2025 editions of the same report are summary-only. **3 rows changed to `needs check`, 1 typed.** | https://dspiasi.ro/wp-content/uploads/2023/03/Raport-judetean-apa-2022.docx |
 | **APAVITAL, „Rezumat plan de siguranță a apei (PSA) pentru sistemul de aprovizionare cu apă Ruginoasa”** (ninth pass) | commune → intake | The operator's own description of the system: „Sursa de apă/ captarea apei - frontul de captare Ruginoasa, alcatuit din 2 foraje”, „o captare subterana de apa ce cuprinde 2 foraje de adancime: captarea Puiești și captarea Bulhac”, both drilled to 180.00 m, network in Ruginoasa, Rediu and Dumbrăvița. One row. | https://dspiasi.ro/wp-content/uploads/2025/03/REZUMAT-PSA-RUGINOASA-12-2024.pdf |
+
+| **ARSACIS, „Strategia de dezvoltare a serviciilor publice de alimentare cu apă și de canalizare la nivelul ariei delegării, 2023–2028”** (eleventh pass) | UAT → its own system and source | One fișă per UAT of the APAVITAL Iași delegation area (98 Iași UATs plus ten Neamț, Botoșani and Vaslui UATs). The „Infrastructura actuală → Sursa” line names the capture: Gherăești „Captare subterană prin foraje de mică adâncime”, Bozieni a spring drain, Ion Creangă a nine-well front, Doljești „Aducțiunea Timișești-Iași”, Botești „Magistrala Timișești II”, Dumbrăveni „Aducțiunea Siret–Dumbrăveni” (not in this region); and for the communes without a system it names the connection the regional project builds (Chirița, Gorban, Timișești, Brăești–Bocnița). **Types Gherăești and Cucuteni; moves Doljești and Botești to `needs check`.** | https://www.arsacis.ro/docuri/Strategie_servicii.pdf |
+| **Primăria Frătăuții Noi, PUG — raport de mediu 2026** (eleventh pass) | commune → household supply | „Comuna Fratautii Noi nu dispune de sistem centralizat de alimentare cu apa. Alimentarea cu apă a populației și a unităților administrativ teritoriale este asigurată din surse proprii și anume – puțuri săpate ori forate alimentate din pânzele freatice.” The planned centralised system is a drilled-well capture too. **One row.** | https://djmsv.anmap.gov.ro/wp-content/uploads/sites/59/2026/04/Raport-de-mediu-PUG-Fratautii-Noi_Revizuit.pdf |
+| **ACET Suceava, „Studiu de specialitate” update 2025, §2.2.14 — STAP Siret sub-system table** (eleventh pass) | sub-system → plant | The four sub-systems served by the Siret plant after POIM (Siret, Negostina, Grămești, Mușenița) and the plant's groundwater sources: „Puțul Austriac”, called „principala sursă de apă a Orașului Siret”, plus the Dubova and Mihăileni well fields. **Types Mușenița.** | https://campulungmoldovenesc.ro/files/infoPHCL/Anexa_2025-11-17-091156_qvts.pdf |
 
 Checked and not usable: data.gov.ro *Captări de apă destinate potabilizării* (a polygon layer of drinking-water
 protection areas with no volumes and no served locality — a proxy, not supply); INS TEMPO (county volumes by
@@ -367,8 +399,8 @@ source, no commune); the national synthesis of the 2024 county reports (insp.gov
 
 ## What was not searched
 
-Currently 71 municipalities with `no source found`: Neamț 26, Iași 16, Suceava 16, Vaslui 12, Bacău 1, and 27
-`needs check` rows (Iași 18, Suceava 4, Bacău 2, Neamț 2, Botoșani 1) described above. All 16 of the Suceava ones
+Currently 65 municipalities with `no source found`: Neamț 23, Iași 15, Suceava 14, Vaslui 12, Bacău 1, and 29
+`needs check` rows (Iași 18, Suceava 4, Neamț 4, Bacău 2, Botoșani 1) described above. All 16 of the Suceava ones
 are documented negatives from the county master plan (its sheet for the commune names no system and no intake);
 15 of them also have files in the agency library, which name no intake either, and `Poieni-Solca` has none.
 The Iași blends are now the largest unresolved population (about 143,000 people, the 15 earlier blends plus the
@@ -512,15 +544,54 @@ Where the next pass should look:
 - **Iași (23 + 15):** unchanged: the share between the Timișești drains, the Moldova river and the Prut for the
   15 blends, and any document for the 23 communes outside every zone.
 
+## Eleventh pass (2026-12-11)
+
+The pass changed documents rather than repeating the five DJM libraries: it looked for the **delegation-area
+development strategies** that each regional water association writes for its operator under the service
+contract. For the APAVITAL Iași area that is ARSACIS's „Strategia de dezvoltare a serviciilor publice de
+alimentare cu apă și de canalizare 2023–2028”, which has one fișă per UAT and, in it, an „Infrastructura
+actuală → Sursa” line. Read against the open rows of the two counties it covers (Neamț 26 + 2, Iași 16 + 18):
+
+- **Neamț.** `Gherăești` is new: „Captare subterană prin foraje de mică adâncime” (groundwater, medium).
+  `Doljești` („Aducțiunea Timișești-Iași”) and `Botești` („Magistrala Timișești II”) are **moved to
+  `needs check`**: a source is now named, but it is the Timișești blend whose share is still unpublished, so
+  they join the Iași group. `Boghicea` and `Sagna` are already `found` on the 2014 master plan's "no
+  centralised system" sentence; the 2023 strategy shows both now connected (Boghicea to the Timișești I main,
+  Sagna to the Buruienești reservoir). The rows were left untouched as instructed; a reviewer should decide
+  whether to replace them (merge warning below).
+- **Iași.** Five communes without a system get their **planned** source recorded in `notes` but not typed:
+  Scânteia, Costuleni, Dobrovăț and Dolhești from STAP Chirița (Prut + Chirița reservoir, both surface),
+  Cozmești from STAP Gorban (the Prut). Heleșteni and Valea Seacă are fed from the **Timișești** adduction and
+  Popești/Mădârjac from the Brăești–Bocnița adduction; Țibana, Grajduri and Roșcani have systems under
+  execution with no intake named; Șcheia's system is built but not commissioned (its 2026 PUG report), and
+  Sirețel's own drilled wells deliver **industrial** water, not drinking water. None of the 18 blends moved:
+  the PSA summary of the Timișești system gives the drains' flows (300, 450–1,500, 250 and 200 l/s) and the
+  Moldova bank intake with **no flow**, and states that the treated Moldova water is injected into the new
+  drain, so no published share exists.
+- **Suceava.** `Frătăuții Noi` is new from its **2026 PUG environmental report** (own dug/drilled phreatic
+  wells; the planned system is also drilled wells). `Mușenița` is new from the ACET study's STAP Siret
+  sub-system table (Siret's groundwater: Puțul Austriac + Dubova/Mihăileni well fields). Udești and
+  Dărmănești are listed by ACET only as **projects in progress** (Suceava–Bosanci–Udești and
+  Suceava–Rădăuți adductions), and Slatina has a system with no intake named, so they stay negative.
+- **Vaslui and Bacău** were not re-searched beyond the leads below; their rows are unchanged.
+
+Also checked and not usable this pass: the DSP Iași 2023 PDF (a compliance table, unlike the 2021/2022 docx),
+the DSP Bacău 2020 supply report (8 large zones + rural non-compliances, none of our three communes), the
+Poiana Teiului 2022 flood-defence plan (its supply inventory records no centralised operator, no intake), the
+Borca 2018 PUG (two thirds on the network, intake unnamed) and the Udești/Dorna-Arini/Bălcăuți project
+memoranda (roads and networks only). `mfe.gov.ro` refused the request (HTTP 403), so its project page was not
+read. The Frătăuții Noi PUG was found by re-listing the DJM Suceava media library with `PUG` as the search term
+— the earlier sweep kept only the eight newest files per commune and had cut it off.
+
 ## Reuse terms
 
-`data/search/RO/reuse.csv` records 110 source names (for all Romanian regions). Of the 454 `found` rows of this
+`data/search/RO/reuse.csv` records 113 source names (for all Romanian regions). Of the 458 `found` rows of this
 file:
 
 | Reuse | Rows |
 |---|---|
-| not stated | 321 |
-| not allowed | 133 |
+| not stated | 324 |
+| not allowed | 134 |
 
 `not allowed` sources: the AQUAVAS regional-project report and the annex-10 study hosted on `anmap.gov.ro` (the
 site footer says "Toate drepturile rezervate") — 36 Vaslui/Botoșani rows — the APAVITAL booklet (site terms:
@@ -562,6 +633,14 @@ APAVITAL memoriu de prezentare of the Timișești plant and the APA SERV Neamț 
 DJM Neamț, whose footer reads „©2025 - Agenția Națională pentru Mediu și Arii Protejate. Toate drepturile
 rezervate.”, so `not allowed`) and the ABA Siret multiannual synthesis (no licence or copyright line on
 `siret.rowater.ro`, `not stated`). Nothing was dropped for its terms.
+
+The eleventh pass adds 4 rows: 3 `not stated` (Gherăești and Cucuteni from the ARSACIS strategy — the association
+site carries no licence, terms page or copyright notice — and Mușenița from the ACET study, already recorded as
+`not stated`) and 1 `not allowed` (Frătăuții Noi, from a PUG environmental report published on the DJM Suceava
+site, whose footer reads „©2025 - Agenția Națională pentru Mediu și Arii Protejate. Toate drepturile rezervate.”).
+Two further rows were appended for documents opened in this pass and not used for a row: the DSP Bacău 2020
+supply report (`not stated`, same site notice as the 2013 edition) and the ARSACIS strategy itself. Nothing was
+dropped for its terms.
 
 ## Merge warnings
 
@@ -706,3 +785,30 @@ rezervate.”, so `not allowed`) and the ABA Siret multiannual synthesis (no lic
   al oraşului Piatra Neamţ alimenteaza şi **comuna** Roznov”, while the plan's sheet 2.10.8 reads „… alimenteaza şi
   **orasul** Roznov ( si satele Chintinici si Slobozia)”. One word; the category and the utility-level note are
   unaffected.
+
+- Eleventh pass, merge notes: the four new `found` rows are `Gherăești` (`Groundwater`, `medium`, the ARSACIS
+  annex's own „Captare subterană prin foraje de mică adâncime”), `Frătăuții Noi` (`Groundwater`, `medium`, its
+  2026 PUG report's own dug/drilled phreatic wells), `Cucuteni` (`Groundwater`, `low`, utility-level two-step via
+  the Boldești/Hărmănești network) and `Mușenița` (`Groundwater`, `low`, utility-level via the Siret plant).
+  `Doljești` and `Botești` are the two new `needs check` rows: their source is now named (the Timișești–Iași
+  adduction / the Timișești II main) but it is the same blend without a published share.
+- Eleventh pass, **conflict to review** (found rows left untouched): `Boghicea` and `Sagna` are `Groundwater`,
+  `low`, on the 2014 master plan's sentence that the commune had no centralised system. The 2023 ARSACIS
+  strategy shows both connected — Boghicea by „un branșament la Magistrala Timișești I”, Sagna through a stub in
+  the wall of the „rezervor Buruienești” (the reservoir of Doljești's system, which the same strategy feeds from
+  the Timișești adduction). If the reviewer accepts the newer document, both rows become `needs check` (the
+  Timișești blend) rather than `Groundwater`.
+- Eleventh pass, notes only: 20 `no source found` rows gained the 2023/2026 evidence in `notes` (the planned
+  Chirița/Gorban/Timișești/Brăești connections for Iași; systems under execution; Șcheia's built-but-idle
+  system; Sirețel's industrial water; Poiana Teiului's empty supply inventory; Borca's network; Udești,
+  Dărmănești and Slatina). Their status and category are unchanged.
+- Eleventh pass: 50 of the 99 `Surface water` rows name a water body (no change; the four new rows are
+  groundwater).
+- Eleventh pass, merge note: the ARSACIS strategy is one document for several counties — its ten non-Iași
+  annexes (Boghicea, Botești, Bozieni, Doljești, Gherăești, Ion Creangă, Sagna in Neamț; Prăjeni in Botoșani;
+  Bunești-Averești in Vaslui) are also useful to the agents working those regions.
+- Eleventh pass, recheck of five `found` rows (Gherăești, Mușenița, Oraș Siret, Pușcași, Berzunți): URL, quote and
+  category were re-opened and confirmed, with one wording detail for a later edit (the `found` row was left
+  untouched): `Pușcași`'s `evidence` quotes „Sursa de apă: profunzime (nume): profunzime (foraje Pușcași)”, while
+  the 2025 Vaslui report reads „Sursa de apă: profunzime/suprafață (nume): profunzime (foraje Pușcași)”. The
+  category (deep groundwater, local well field) is unaffected.
