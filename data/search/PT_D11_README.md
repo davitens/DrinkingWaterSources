@@ -1,30 +1,33 @@
-# Lisboa district (PT_D11): concelho-level redo
+# Portugal, Lisboa district (LAU_ID prefix 11): main drinking-water source per freguesia
 
-Search unit: the concelho (16 units, all searched). Results are in `PT_D11/units_result.csv`; `expand_units.py` copies
-each concelho's row to its 134 freguesias. Earlier freguesia-level rows are replaced.
+Output: `data/search/PT_D11.csv`, 134 rows, one per GISCO LAU 2021 unit with `LAU_ID` starting `11`.
+Search was done per concelho (`PT_D11/units_result.csv`) and expanded with `expand_units.py PT_D11`.
 
-**Result: 0 found; 5 units needs check (Lisboa city, Cascais, Loures, Odivelas, Vila Franca de Xira; all low, utility-level,
-no category); 11 no source found. Stays a draft: fewer than 5 found.**
+## Result (2026-12-11)
 
-## Opened sources
-- APRH congress paper, 1998 (data 1997), https://www.aprh.pt/congressoagua98/files/com/143.pdf : water "à entrada de Lisboa"
-  from Castelo do Bode, Tejo and Alviela; EPAL system "essencialmente" surface water. No Lisbon-specific share.
-- Matriz da Água de Cascais (2019), pp. 24 and 26: EPAL supplies "82 a 91%" (2013–2017). No EPAL intake mix.
-- SIMAR Loures-Odivelas, quality report 3T 2022, zone LO1: https://www.cm-odivelas.pt/cmodivelas/uploads/document/file/9224/trimestrais_3t_2022_lo1.pdf .
-  Lists the Loures and Odivelas parishes; names EPAL as bulk entity only for "EPAL - Zona 2".
-- SMAS Vila Franca de Xira, Sistema de Abastecimento de Água, https://www.smas-vfxira.pt/pages/348 : supply "na sua totalidade,
-  fornecida 'em Alta' pela empresa EPAL". No intake mix.
+8 concelhos found, all `Surface water`, low confidence, utility-level: Lisboa, Sintra, Cascais, Loures, Amadora, Oeiras,
+Odivelas, Vila Franca de Xira. 70 of 134 freguesias, 87% of the district's population. The other 8 concelhos
+(Alenquer, Arruda dos Vinhos, Azambuja, Cadaval, Lourinhã, Mafra, Sobral de Monte Agraço, Torres Vedras): no source found.
+
+## How the category was set
+
+All eight buy mainly from EPAL (or are served by it directly). EPAL's own presentation gives the Castelo do Bode
+reservoir as 86.5% of the water it captures: https://www.aprh.pt/images/stories/pdf/181018_Benoliel.pdf (p.4).
+
+| Concelho | Evidence that EPAL supplies it |
+|---|---|
+| Lisboa | Same EPAL presentation: direct customers in Lisbon |
+| Sintra | University thesis (2023): 99% bought from EPAL (2021 accounts) |
+| Cascais | Águas de Cascais: about 90.6% from EPAL (2017) |
+| Oeiras, Amadora | Oeiras council minutes, April 2025: EPAL supplies 99% |
+| Vila Franca de Xira | SMAS: all water from EPAL |
+| Loures, Odivelas | SIMAR quality reports name EPAL as bulk supplier of both zones (no share stated) |
 
 ## Caveats
-- Moscavide e Portela (Loures) is not in the LO1 zone list, but the expand step gives it the Loures value. Flagged here
-  because the expand script applies one unit value to every freguesia.
-- The EPAL intake mix (surface vs groundwater) is not stated for any Lisboa-district concelho except as a 1997 EPAL-wide
-  statement, so no category is set.
+- All rows are utility-level. The 86.5% is a share of EPAL's whole system, not measured per concelho.
+- The Sintra source is a thesis; the Oeiras/Amadora one is a statement recorded in council minutes.
+- epal.pt and smas-sintra.pt did not answer.
 
-## Searched, no source
-- Sintra (SMAS site refused the connection; municipal page has no statement).
-- Amadora and Oeiras: SIMAS pages are an index or not reached (cm-oeiras.pt refused). A thesis links Torneiro to SIMAS, not EPAL.
-- Torres Vedras, Mafra (refused), Lourinhã (loading shell), Alenquer (placeholder), Azambuja (TLS error; the municipal
-  regulation's AdVT mention is from a search snippet, not opened), Arruda dos Vinhos (no statement), Sobral de Monte Agraço
-  (placeholder), Cadaval (no text).
-- Lisboa municipal site cm-lisboa.pt: HTTP 403. epal.pt: connection refused (retried once per agent).
+## Reuse terms
+Found freguesias: 44 `not stated`, 22 `not checked`, 4 `not allowed` (Águas de Cascais, "all rights reserved").
+See `PT/reuse.csv`.
