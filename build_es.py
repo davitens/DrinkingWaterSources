@@ -100,6 +100,16 @@ OPERATOR_MAJORITY = {
         "(https://emalsa.es/emalsa-permite-abastecer-a-mas-de-400-000-personas-con-unos-27-000-millones-de-litros-al-ano/); "
         "the remaining 15% is groundwater",
         "https://emalsa.es/la-desalacion-la-fabrica-de-agua-que-sostiene-a-las-palmas-de-gran-canaria/"),
+    "ALJARAFESA": (
+        "Surface water", 2023,
+        "Aljarafesa (Empresa Mancomunada del Aljarafe, the 31 municipalities of the Aljarafe): its drought plan states that "
+        "the supply system lies in the UTE 0201 Rivera de Huelva and that 'El origen del recurso procede de los embalses de "
+        "Aracena, Zufre, La Minilla, El Gergal, Cala y Los Melonares'; the alternative resources are the Huesna and El "
+        "Pintado reservoirs, the Guadalquivir and 'masas de aguas subterráneas' only in drought, and 'Actualmente "
+        "ALJARAFESA no tiene en explotación recursos subterráneos. Las poblaciones que se han ido incorporando al sistema de "
+        "abastecimiento han abandonado estas fuentes' (the groundwater still exploited in urban areas goes to 'riegos y "
+        "baldeo'), so the 'Pozo Entubado' intakes SINAC lists are former municipal sources, not supply",
+        "https://www.aljarafesa.es/wp-content/uploads/2023/12/Plan_Emergencia_Sequia_ALJARAFESA_rev_def.pdf"),
     "EMPRESA PROVINCIAL DE AGUAS DE CÓRDOBA": (
         "Surface water", 2026,
         "Aguas de Córdoba (Emproacsa): 'El agua llega a los municipios de la provincia a través de tres sistemas de "
@@ -419,6 +429,56 @@ OPERATOR_SYSTEMS["FCC AQUALIA"] = [
       "Corumbel Bajo') and San Juan del Puerto in the Costa unit ('El agua para el abastecimiento a la zona costera "
       "procede del sistema de explotación Andévalo-Chanza-Piedras') (plan: " + GIAHSA_PEM + ")",
       AQUALIA_PAGE + "bollullos-par-del-condado")),
+    # Municipalities whose own page names the source of the zone and leaves the other intake(s) out of use or for
+    # emergencies only (fourth pass, 2026-12-11). Each page was opened through r.jina.ai (the site answers a JS challenge).
+    (set(["02037"]),
+     ("Surface water", 2026,
+      _AQ + "the only ordinary intake is 'Río Mundo. Captación directa del Río Mundo … a través de un canal de 30 km de "
+      "longitud', which feeds the ETAP de La Losilla, where 'Todo el agua suministrada es tratada'; the second intake, "
+      "'Pozo del Boquerón', is of 'Uso extraordinario de la captación, ante situaciones de limpieza o mantenimiento del "
+      "canal de regadío'",
+      AQUALIA_PAGE + "hellin")),
+    (set(["21050"]),
+     ("Surface water", 2026,
+      _AQ + "the municipality lies in the 'Zona de Abastecimiento de ETAP Tinto Campiña' and 'El agua procede de la ETAP "
+      "Tinto Campiña, gestionada por otra entidad'; of the four wells of Mazagón 'Este pozo está fuera de uso' (three) and "
+      "the fourth 'podría usarse para casos de emergencia'",
+      AQUALIA_PAGE + "moguer")),
+    (set(["17181"]),
+     ("Surface water", 2026,
+      _AQ + "'La zona se suministra básicamente con agua en alta. Esta proviene de los embalses del río Ter, procedente del "
+      "Pasteral, tratada en la ETAP de Montfullà y suministrada a través del Consorcio de la Costa Brava'; of the local "
+      "wells only 'existe la posibilidad de utilizar el agua de los pozos'",
+      AQUALIA_PAGE + "santa-cristina-de-aro")),
+    (set(["13063"]),
+     ("Surface water", 2026,
+      _AQ + "'El principal consumo de agua de Piedrabuena proviene del embalse de la Torre de Abraham, dónde se capta y se "
+      "suministra hasta los depósitos de Piedrabuena'; the two wells of the town 'se utilizan para captar agua en casos de "
+      "emergencia' (the El Alcornocal spring serves that pedanía, not the main supply)",
+      AQUALIA_PAGE + "piedrabuena")),
+    (set(["45201"]),
+     ("Surface water", 2026,
+      _AQ + "the municipality is in the 'zona de abastecimiento denominada Embalse Picadas' and 'Se trata de captaciones "
+      "superficiales de los embalses de Picadas y Almogueras'",
+      AQUALIA_PAGE + "yeles")),
+    (set(["45071"]),
+     ("Surface water", 2026,
+      _AQ + "'No existen captaciones propias en el municipio toda el agua suministrada procede de la captación del embalse "
+      "de Almoguera' (Mancomunidad del Río Algodor)",
+      AQUALIA_PAGE + "la-guardia")),
+    (set(["13061"]),
+     ("Surface water", 2026,
+      _AQ + "'Recientemente se ha puesto en funcionamiento el abastecimiento desde la tubería de la Llanura Manchega'; the "
+      "municipal wells 'se encuentran parados actualmente y solo se ponen en marcha unas horas al mes para labores de "
+      "mantenimiento … han quedado como pozos de emergencia frente a un eventual desabastecimiento desde la tubería a la "
+      "Llanura Manchega (actual captación)'",
+      AQUALIA_PAGE + "pedro-munoz")),
+    (set(["29027"]),
+     ("Groundwater", 2026,
+      _AQ + "'AQS-Benamocarra-Sondeos Paraje Pedro Gómez … Fuente principal del suministro', while the 'Punto de Entrega "
+      "ETAP Trapiche' is a 'Fuente de abastecimiento de emergencia … En caso de necesidad por falta de agua en el sondeo "
+      "… se compra agua a dicho gestor' (Axaragua), which is mixed in",
+      AQUALIA_PAGE + "benamocarra")),
 ]
 
 
