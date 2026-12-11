@@ -253,13 +253,18 @@ GRAZ_VB = ["Raaba-Grambach", "Vasoldsberg", "Fernitz-Mellach", "Gössendorf",
            "Kalsdorf bei Graz", "Werndorf"]
 for nm in GRAZ_VB:
     add(nm, "Groundwater", "low",
-        "Wasserverband Grazerfeld Südost und Umland Graz, member municipality: the "
-        "association's drinking water \"stammt aus Grundwasserfeldern\" - wells in the "
-        "Grazer Feld gravel aquifer.",
+        "Wasserverband Grazerfeld Südost und Umland Graz, member municipality; the "
+        "association's \"Anlagen & Infrastruktur\" page describes its plant as vertical filter "
+        "wells only: \"Das Wasserwerk Gössendorf verfügt über zwei rund 18 Meter tiefe "
+        "Vertikalfilterbrunnen ... Seit 2024 sind in Thondorf zwei weitere Vertikalfilterbrunnen "
+        "mit 20 Meter Tiefe ... in Betrieb.\"",
         "Wasserverband Grazerfeld Südost und Umland Graz",
-        "https://wasserverband.at/wasserqualitaet", "undated",
+        "https://wasserverband.at/gfso-anlagen-infrastruktur/", "2026",
         "Utility-level attribution: association member, no municipality-specific share "
-        "published.")
+        "published. The association's site was rebuilt in 2026; the earlier citation "
+        "(wasserverband.at/wasserqualitaet, \"stammt aus Grundwasserfeldern\") now returns 404, "
+        "and the plant page above replaces it (re-checked 2026-12-11). Member list: "
+        "https://wasserverband.at/gfso-versorgungsgebiet/")
 
 # ---------------------------------------------------------------------------
 # 3. Wasserleitungsverband Nördliches Burgenland (65 member municipalities)
@@ -2413,6 +2418,237 @@ for _n in ["Naarn im Machlande", "Arbing", "Allerheiligen im Mühlkreis",
            "Mitterkirchen im Machland"]:
     add(_n, "Groundwater", "low", PERG_EV,
         "Wasserverband Gruppenwasserversorgung Perg und Umgebung", PERG_URL, "2021", PERG_NOTE)
+
+
+# ---------------------------------------------------------------------------
+# 11. Eleventh pass (2026-12-11): the open cases named at the end of the tenth
+#     pass, then the largest remaining towns. Finkenstein and St. Jakob i. R.
+#     are the Faaker-See case: the association's own pages name the kinds of
+#     the two parts it supplies, and two of the eight suppliers of Finkenstein
+#     publish their intakes. Unteres Raabtal buys from Unteres Lafnitztal; the
+#     Tatzmannsdorf association has no data sheet either, but its one published
+#     description of the water is spring water.
+# ---------------------------------------------------------------------------
+
+# Finkenstein am Faaker See: the Faaker-See association is one of its eight
+# suppliers ("hauptsächlich Karstquellen"), and two of the seven cooperatives
+# publish their intakes - both spring-only.
+FINK_URL = "https://finkenstein.gv.at/buergerservice/wasser-kanal"
+FINK_AFS = ("https://finkenstein.gv.at/fileadmin/finkenstein/01-Unsere-Gemeinde/"
+            "Mitteilungsblaetter/2021-09-MB.pdf")
+FINK_AFS_SITE = "http://www.aichwald-faakersee-sued.at/quellen.html"
+FINK_FUERNITZ = "https://www.wgfuernitz.at/quellen"
+FINK_EV = ("The municipality's \"Wasser & Kanal\" page lists its eight suppliers: "
+           "seven water cooperatives (Korpitsch, St. Job, Fürnitz u. Umgebung, Gödersdorf, "
+           "Mallestig, St. Stefan, Aichwald-Faakersee-Süd) and the Wasserversorgungsverband "
+           "Faaker-See-Gebiet. Of these, three publish their intakes, all of them springs. "
+           "The village sheet reports: \"Das Trinkwasser der Wassergenossenschaft "
+           "Aichwald-FaakerSee-Süd wird in den Karawanken am Fuße des Mittagskogels aus fünf "
+           "Quellen gesammelt und in das Netz der Wassergenossenschaft eingespeist. Es ist "
+           "reines Quellwasser\" (the cooperative names the five springs Trpinjak, Ulbing, "
+           "Ischnig, Aschem and Makusce). The Wassergenossenschaft Fürnitz u. Umgebung: \"Mit "
+           "dem Dargebot der wasserrechtlich genehmigten Quellen wird die Wasserversorgung des "
+           "Versorgungsgebietes sichergestellt\" (Trunk-, Ustintsch-, Niemetz-, Orasch-, "
+           "Ferlitsch- and Hasslerquelle); its one deep well is only \"Trinkwassernotversorgung\". "
+           "The association states: \"Das Trinkwasser wird hauptsächlich aus Karstquellen in den "
+           "Karawanken gewonnen\" and names Finkenstein among its five member municipalities.")
+FINK_NOTE = ("utility-level: three of the eight suppliers are documented and all three take "
+             "spring water (springs count as groundwater); the other five cooperatives "
+             "(Korpitsch, St. Job, Gödersdorf, Mallestig, St. Stefan) publish no intake, and no "
+             "well field, river or lake intake is documented for any supplier of the "
+             "municipality. No per-supplier share is published, so the row is `low`. "
+             "Association: https://www.wasserversorgungsverband.at/wassergewinnung and "
+             "https://www.wasserversorgungsverband.at/der-verband/versorgungsgebiet. "
+             "Cooperative pages: " + FINK_AFS_SITE + " , " + FINK_FUERNITZ)
+add("Finkenstein am Faaker See", "Groundwater", "low", FINK_EV,
+    "Marktgemeinde Finkenstein am Faaker See / Wassergenossenschaften / WVV Faaker-See-Gebiet",
+    FINK_URL, "2026", FINK_NOTE)
+
+# St. Jakob im Rosental: its own water cooperative's Wasserbuch extract records
+# spring catchments, and the association's page names the second supplier's kind.
+SJ_EV = ("The Wasserbuch extract of the \"WG St. Jakob im Rosental 207/1644\" (\"Typ: "
+         "Versorgungsanlage - Trinkwasser\", \"Sparte: Trinkwasserversorgung durch eine "
+         "Genossenschaft\") records \"Fassung der Quelle\" and \"Quellfassung Rosenbachquellen\" "
+         "for the cooperative's plant, and the cooperative publishes its spring yields "
+         "(\"Quellschüttung - Wasserleistung l/s\", \"Quellmessungen 2023 Rosenbach + Strelz\"). "
+         "The municipality's own notice for the \"Versorgungsbereich der Wassergenossenschaft "
+         "St. Jakob i. Ros.\" speaks of \"einer der beiden Transportleitungen von der Quelle zum "
+         "Hochbehälter\". The second supplier, the Wasserversorgungsverband Faaker-See-Gebiet "
+         "(which names St. Jakob im Rosental as a member municipality), states: \"Das "
+         "Trinkwasser wird hauptsächlich aus Karstquellen in den Karawanken gewonnen.\"")
+SJ_NOTE = ("utility-level: the municipality's own cooperative and the Faaker-See association "
+           "are the two documented suppliers, both springs; the association serves only the "
+           "western part of the municipality and no share per supplier is published, so `low`. "
+           "Wasserbuch extract: https://wgstjakob.at/WB-Auszug/ ; association: "
+           "https://www.wasserversorgungsverband.at/wassergewinnung ; municipal notice: "
+           "http://st-jakob-rosental.gv.at/DRINGENDER_AUFRUF_ZUM_WASSERSPAREN_Versorgung_in_kritischer_Lage_")
+add("St. Jakob im Rosental", "Groundwater", "low", SJ_EV,
+    "Wassergenossenschaft St. Jakob im Rosental / Marktgemeinde St. Jakob im Rosental",
+    "https://wgstjakob.at/WB-Auszug/", "2026", SJ_NOTE)
+
+# Rum and Aldrans: IKB supplies both indirectly, and IKB's water is the
+# Mühlauer Quelle (karst spring).
+IKB_URL = "https://www.ikb.at/wasser"
+IKB_EV = ("Innsbrucker Kommunalbetriebe (IKB), \"Wasser\", table of the persons supplied: "
+          "\"davon indirekt (Haupt- und Nebenwohnsitze sowie Übernachtungen in Rum und Aldrans)\"; "
+          "the same page describes the origin: \"... mehrere Jahre braucht ein Regentropfen, bis "
+          "er die Gesteinsschichten im Berg durchwandert hat und als Trinkwasser bei der Mühlauer "
+          "Quelle austritt\".")
+IKB_NOTE = ("utility-level: IKB counts the inhabitants of this municipality among those it "
+            "supplies indirectly, and IKB's water is the Mühlauer Quelle, a karst spring (springs "
+            "count as groundwater). No share for this municipality is published, and local wells "
+            "may add to it. IKB's own waterworks description: " + IKB_URL)
+for _n in ["Rum", "Aldrans"]:
+    add(_n, "Groundwater", "low", IKB_EV, "Innsbrucker Kommunalbetriebe (IKB)", IKB_URL,
+        "2026", IKB_NOTE)
+
+# Wasserverband Unteres Raabtal: the three member municipalities buy all their
+# water from the Unteres Lafnitztal association, whose wells are documented.
+RAAB_URL = "https://burgenland.orf.at/stories/3323989"
+RAAB_EV = ("ORF Burgenland, 2 October 2025: \"Seit über 20 Jahren werden die Gemeinden "
+           "Jennersdorf, Weichselbaum und Mogersdorf als Wasserverband Unteres Raabtal vom "
+           "Verband Unteres Lafnitztal mit Leitungswasser versorgt.\" \"Der Wasserverband "
+           "Unteres Lafnitztal betreibt fast 20 Brunnenanlagen in den Bezirken Jennersdorf und "
+           "Güssing und versorgt knapp 30.000 Einwohner mit aufbereitetem Wasser.\" The "
+           "association's own description: \"Wassergewinnung: Förderung von Grundwasser aus "
+           "zahlreichen eigenen Brunnenanlagen\".")
+RAAB_NOTE = ("utility-level: the three municipalities form the Wasserverband Unteres Raabtal, "
+             "which owns no source of its own and takes its water from the Unteres Lafnitztal "
+             "association (well plants only, groundwater). No share per municipality is "
+             "published, and local cooperatives may add to it. Lafnitztal: "
+             "https://www.wasserverband-ul.at/ueber-uns ; members of the Raabtal association: "
+             "https://www.austrianwater.at/mitglieder/wasserverband-unteres-raabtal/")
+for _n in ["Jennersdorf", "Weichselbaum", "Mogersdorf"]:
+    add(_n, "Groundwater", "low", RAAB_EV,
+        "ORF Burgenland / Wasserverband Unteres Lafnitztal", RAAB_URL, "2025", RAAB_NOTE)
+
+# Wasserverband Bad Tatzmannsdorf-Oberschützen-Mariasdorf: no data sheet, but
+# the association's one published description of its water is spring water, and
+# its three Verbandsgemeinden are exactly the three open municipalities.
+TATZ_URL = ("https://www.meinbezirk.at/oberwart/c-lokales/"
+            "sanierung-des-hochbehaelters-sulzriegel-sichert-wasserversorgung-fuer-bad-tatzmannsdorf_a2707724")
+TATZ_LETTER = ("https://bad-tatzmannsdorf.at/fileadmin/user_upload/"
+               "Wasserversorgung_2026_-_Information_.pdf")
+TATZ_EV = ("MeinBezirk Oberwart, 25 June 2018, on the association's Sulzriegel reservoir: "
+           "\"Täglich wird zwischen 300 und 600m³ Quellwasser eingespeist, weiß Obmann Manfred "
+           "Ostermann.\" The association's 2026 information sheet is addressed to \"Liebe "
+           "Bürgerinnen, liebe Bürger der Verbandsgemeinden\" and is signed by its Obmann and by "
+           "the mayors of Oberschützen, Bad Tatzmannsdorf and Mariasdorf.")
+TATZ_NOTE = ("utility-level: the association serves these three municipalities and the only "
+             "published description of its water is spring water fed into its reservoirs (springs "
+             "count as groundwater); it publishes no per-municipality share, so `low`. The "
+             "Wasserverband Südliches Burgenland lists the municipality only among its "
+             "\"Teilversorgte Gemeinden\", i.e. \"Wasserversorgung nur bei Bedarf über den WVSB\" "
+             "(https://wvsb.at/teilversorgt), so it is not the main supplier. No data sheet on "
+             "https://wasser-burgenland.at/ueber-uns.html (the link points to the general member "
+             "page). Letter: " + TATZ_LETTER)
+for _n in ["Bad Tatzmannsdorf", "Oberschützen", "Mariasdorf"]:
+    add(_n, "Groundwater", "low", TATZ_EV,
+        "Wasserverband Bad Tatzmannsdorf-Oberschützen-Mariasdorf / MeinBezirk Oberwart",
+        TATZ_URL, "2018", TATZ_NOTE)
+
+# Deutsch-Wagram: the public water-right extract of the town's own supply plant
+# names a well field and two wells, nothing else.
+DW_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N232530R3"
+DW_EV = ("NÖ Wasserbuch extract \"SCHUTZGEBIET WVA Deutsch-Wagram, Brunnenfeld Fabrikstraße "
+         "GF-3575\": \"WVA Deutsch-Wagram GF-3575 - BRUNNEN Deutsch-Wagram, Brunnenfeld "
+         "Fabrikstraße, Brunnen I ... Brunnen II\", \"Typ: Brunnen - Trinkwasser\", "
+         "Berechtigter \"Stadtgemeinde Deutsch-Wagram\"; the record's purpose is the "
+         "\"Erweiterung der zentralen WVA durch Errichtung eines Brunnens auf dem Grundstück "
+         "Nr. 72, KG Helmahof, und einer Verbindungsleitung zum bestehenden Wasserwerk\".")
+add("Deutsch-Wagram", "Groundwater", "medium", DW_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    DW_URL, "2026",
+    "The town's own supply plant is a well field with two wells in the Marchfeld; the record "
+    "names no spring, river or lake intake. It does not publish how much of the municipality it "
+    "covers.")
+
+# Vorchdorf: the OÖ Landesrechnungshof names the municipal well, and the rest of
+# the municipality is on cooperatives and house wells (both groundwater).
+VOR_URL = ("https://land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20IKD/"
+           "Vorchdorf_Pruefbericht.pdf")
+VOR_EV = ("Oberösterreichischer Landesrechnungshof, Prüfbericht Marktgemeinde Vorchdorf, "
+          "\"Wasserversorgung\": \"Das Wasser wird vom Brunnen im Theuerwanger Forst bezogen. "
+          "Zur Sicherstellung der Wasserversorgung mussten zwei Drucksteigerungsanlagen in "
+          "Betrieb genommen werden.\" The same chapter gives the connection degree: the "
+          "municipal plant supplies \"rund 47 % (3.681 Einwohner)\", \"954 Personen beziehen das "
+          "Wasser über Wassergenossenschaften\", \"1.085 Objekte beziehen ihr Wasser aus einem "
+          "eigenen\" Brunnen.")
+add("Vorchdorf", "Groundwater", "medium", VOR_EV,
+    "Oberösterreichischer Landesrechnungshof", VOR_URL, "2016",
+    "The municipal supply is a well in the Theuerwanger Forst; the rest of the municipality is "
+    "on water cooperatives and house wells, all groundwater. The report names no spring, river "
+    "or lake intake.")
+
+# Ebensee am Traunsee: the OÖ Landesrechnungshof reports the public plant's water
+# as drawn from springs.
+EBE_URL = ("https://land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20IKD_"
+           "Gebarungspr%C3%BCfungen/Ebensee%20am%20Traunsee.pdf")
+EBE_EV = ("Oberösterreichischer Landesrechnungshof, Gebarungsprüfung Marktgemeinde Ebensee am "
+          "Traunsee, \"Wasserversorgung\": \"Lt. einem von der Gemeinde aufgestellten Vergleich "
+          "reduzierten sich die aus Quellen geförderten Wassermengen in den letzten 25 Jahren "
+          "deutlich\"; \"An die öffentliche Wasserversorgung sind 7.445 Personen angeschlossen, "
+          "was einem Versorgungsgrad von 99,39 % entspricht.\"")
+add("Ebensee am Traunsee", "Groundwater", "medium", EBE_EV,
+    "Oberösterreichischer Landesrechnungshof", EBE_URL, "2025",
+    "The public plant's water is drawn from springs (springs count as groundwater); 99.4 % of "
+    "the population is connected. The report names no well field, river or lake intake.")
+
+
+# Langenzersdorf and Herzogenburg: the same NÖ Wasserbuch route as
+# Deutsch-Wagram - the public extract of the municipality's own supply plant
+# names a well field or wells.
+LAN_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N7545094R3"
+LAN_EV = ("NÖ Wasserbuch extract \"WVA Langenzersdorf (EVN Wasser GesmbH) KO-1385\", \"Typ: "
+          "Versorgungsanlage - Trinkwasser\", Berechtigter Marktgemeinde Langenzersdorf: "
+          "\"Wasserversorgungsanlage (Ortsnetz) für das Gemeindegebiet Langenzersdorf, wobei die "
+          "Anspeisung durch die WVA 'Bisamberg-Langenzersdorf' (Brunnenfeld Bisamberg), PostZ "
+          "KO-1162, der NÖSIWAG erfolgt\"; the record also states \"bezieht Wasser von WVA EVN "
+          "Wasser GesmbH, Rußbachtal KO-1162\".")
+add("Langenzersdorf", "Groundwater", "medium", LAN_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    LAN_URL, "2026",
+    "The town's supply plant is fed from the Bisamberg well field (and from EVN Wasser's "
+    "Rußbachtal plant); the record names no spring, river or lake intake.")
+
+HRZ_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N236160R3"
+HRZ_EV = ("NÖ Wasserbuch extract \"SCHUTZGEBIET Brunnen Oberndorf Ost und West PL-2060\" (Gde "
+          "31912 Herzogenburg, KG Oberndorf in der Ebene): \"Gewässer: Grundwasser\"; it covers "
+          "\"WVA Herzogenburg PL-2060 - BRUNNEN Herzogenburg, Brunnen Oberndorf Ost PL-2060\" "
+          "and \"... Brunnen Oberndorf West PL-2060\".")
+add("Herzogenburg", "Groundwater", "medium", HRZ_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    HRZ_URL, "2026",
+    "The town's supply plant draws from the two Oberndorf wells; the record names no spring, "
+    "river or lake intake.")
+
+
+HIM_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N8911321R3"
+HIM_EV = ("NÖ Wasserbuch extract \"WVA EVN Wasser GesmbH, Nördliches Wienerfeld BL-1907\" "
+          "(Alternativname \"WVA Industrieviertel\"), \"Typ: Versorgungsanlage - Trinkwasser\", "
+          "with plant parts in Gde 30732 Himberg, KG Gutenhof: \"Gewässer: I. "
+          "Wiener Hochquellenleitung ... GR Grundwasser\", and wells (\"BRUNNEN EVN W...\"). The "
+          "earlier pass already used this plant's \"liefert Wasser an\" list to type ten "
+          "neighbouring municipalities.")
+add("Himberg", "Groundwater", "low", HIM_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    HIM_URL, "2026",
+    "utility-level: the water-right record of EVN's plant names spring water of the I. Wiener "
+    "Hochquellenleitung and groundwater wells (both groundwater); the plant serves Himberg "
+    "among others and the municipality publishes no intake. No share is given and a local well "
+    "may add to it.")
+
+POT_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N1438094R3"
+POT_EV = ("NÖ Wasserbuch extract \"WVA GWVV Ebenfurth-Pottendorf BN-2529\", \"Typ: "
+          "Versorgungsanlage - Trinkwasser\", Berechtigter Gemeindewasserversorgungsverband "
+          "Ebenfurth-Pottendorf: \"Gewässer: SO Wasserversorgungsanlage Pottendorf-Landegg "
+          "(PostZ BN-1412) Grundwasser\"; the record lists \"1 Brunnen Pottendorf III\" and "
+          "further wells in the KG Landegg, Pottendorf and Siegersdorf.")
+add("Pottendorf", "Groundwater", "medium", POT_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    POT_URL, "2026",
+    "The joint municipal supply association of Ebenfurth and Pottendorf draws groundwater from "
+    "wells in the Pottendorf basin; the record names no spring, river or lake intake.")
 
 
 def norm(s):

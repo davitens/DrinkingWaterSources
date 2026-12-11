@@ -4,26 +4,20 @@
 10409	Neuberg im Burgenland
 10413	Sankt Michael im Burgenland
 10418	Hackerberg
-10504	Jennersdorf
 10505	Minihof-Liebau
-10506	Mogersdorf
 10507	Neuhaus am Klausenbach
 10509	Sankt Martin an der Raab
-10510	Weichselbaum
 10512	Mühlgraben
 10712	Mönchhof
 10816	Oberpullendorf
 10817	Pilgersdorf
 10827	Weingraben
-10901	Bad Tatzmannsdorf
 10902	Bernstein
 10904	Grafenschachen
 10905	Großpetersdorf
 10906	Hannersdorf
 10909	Litzelsdorf
-10911	Mariasdorf
 10913	Markt Neuhodis
-10916	Oberschützen
 10918	Pinkafeld
 10919	Rechnitz
 10924	Unterkohlstätten
@@ -110,12 +104,10 @@
 20707	Feistritz an der Gail
 20708	Feld am See
 20710	Ferndorf
-20711	Finkenstein am Faaker See
 20712	Fresach
 20713	Hohenthurn
 20719	Nötsch im Gailtal
 20720	Paternion
-20722	St. Jakob im Rosental
 20723	Stockenboi
 20724	Treffen am Ossiacher See
 20726	Weißenstein
@@ -182,7 +174,6 @@
 30602	Altenmarkt an der Triesting
 30613	Heiligenkreuz
 30616	Klausen-Leopoldsdorf
-30626	Pottendorf
 30701	Au am Leithaberge
 30703	Berg
 30710	Hainburg a.d.Donau
@@ -192,7 +183,6 @@
 30729	Ebergassing
 30730	Fischamend
 30731	Gramatneusiedl
-30732	Himberg
 30733	Klein-Neusiedl
 30734	Lanzendorf
 30735	Leopoldsdorf
@@ -203,7 +193,6 @@
 30741	Zwölfaxing
 30804	Auersthal
 30805	Bad Pirawarth
-30808	Deutsch-Wagram
 30813	Eckartsau
 30814	Engelhartstetten
 30824	Groß-Schweinbarth
@@ -248,7 +237,6 @@
 31119	Röhrenbach
 31121	Rosenburg-Mold
 31208	Hausleiten
-31214	Langenzersdorf
 31224	Rußbach
 31228	Stetteldorf am Wagram
 31301	Aggsbach
@@ -403,7 +391,6 @@
 31909	Hofstetten-Grünau
 31910	Hafnerbach
 31911	Haunoldstein
-31912	Herzogenburg
 31913	Inzersdorf-Getzersdorf
 31915	Kapelln
 31916	Karlstetten
@@ -591,7 +578,6 @@
 40627	Bad Zell
 40701	Altmünster
 40702	Bad Goisern am Hallstättersee
-40704	Ebensee am Traunsee
 40706	Gosau
 40707	Grünau im Almtal
 40708	Gschwandt
@@ -605,7 +591,6 @@
 40717	St. Wolfgang im Salzkammergut
 40718	Traunkirchen
 40719	Scharnstein
-40720	Vorchdorf
 40801	Aistersheim
 40802	Bad Schallerbach
 40804	Eschenau im Hausruckkreis
@@ -1146,7 +1131,6 @@
 70223	Umhausen
 70224	Wenns
 70301	Absam
-70302	Aldrans
 70303	Ampass
 70304	Axams
 70305	Baumkirchen
@@ -1187,7 +1171,6 @@
 70343	Ranggen
 70344	Reith bei Seefeld
 70345	Rinn
-70346	Rum
 70347	St. Sigmund im Sellrain
 70348	Scharnitz
 70349	Schmirn
