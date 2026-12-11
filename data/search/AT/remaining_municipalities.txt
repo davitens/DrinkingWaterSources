@@ -1,87 +1,33 @@
 10306	Leithaprodersdorf
 10320	Loretto
 10321	Stotzing
-10401	Bocksdorf
-10402	Burgauberg-Neudauberg
-10404	Gerersdorf-Sulz
-10405	Güssing
-10407	Heiligenbrunn
-10408	Kukmirn
 10409	Neuberg im Burgenland
-10410	Neustift bei Güssing
-10411	Olbendorf
-10412	Ollersdorf im Burgenland
 10413	Sankt Michael im Burgenland
-10414	Stegersbach
-10415	Stinatz
-10416	Strem
-10417	Tobaj
 10418	Hackerberg
-10419	Wörterberg
-10420	Großmürbisch
-10421	Inzenhof
-10422	Kleinmürbisch
-10423	Tschanigraben
-10424	Heugraben
-10425	Rohr im Burgenland
-10427	Rauchwart
-10501	Deutsch Kaltenbrunn
-10502	Eltendorf
-10503	Heiligenkreuz im Lafnitztal
 10504	Jennersdorf
 10505	Minihof-Liebau
 10506	Mogersdorf
 10507	Neuhaus am Klausenbach
-10508	Rudersdorf
 10509	Sankt Martin an der Raab
 10510	Weichselbaum
-10511	Königsdorf
 10512	Mühlgraben
 10712	Mönchhof
-10801	Deutschkreutz
-10802	Draßmarkt
-10803	Frankenau-Unterpullendorf
-10804	Großwarasdorf
-10805	Horitschon
-10806	Kaisersdorf
-10807	Kobersdorf
-10808	Lackenbach
-10809	Lockenhaus
-10810	Lutzmannsburg
-10811	Mannersdorf an der Rabnitz
-10812	Markt Sankt Martin
-10813	Neckenmarkt
-10814	Neutal
-10815	Nikitsch
 10816	Oberpullendorf
 10817	Pilgersdorf
-10818	Piringsdorf
-10819	Raiding
-10820	Ritzing
-10821	Steinberg-Dörfl
-10822	Stoob
-10823	Weppersdorf
-10824	Lackendorf
-10825	Unterfrauenhaid
-10826	Unterrabnitz-Schwendgraben
 10827	Weingraben
-10828	Oberloisdorf
 10901	Bad Tatzmannsdorf
 10902	Bernstein
 10904	Grafenschachen
 10905	Großpetersdorf
 10906	Hannersdorf
 10909	Litzelsdorf
-10910	Loipersdorf-Kitzladen
 10911	Mariasdorf
-10912	Markt Allhau
 10913	Markt Neuhodis
 10916	Oberschützen
 10918	Pinkafeld
 10919	Rechnitz
 10924	Unterkohlstätten
 10927	Wiesfleck
-10928	Wolfau
 10929	Neustift an der Lafnitz
 20302	Dellach
 20305	Hermagor-Pressegger See
@@ -109,11 +55,9 @@
 20435	Techelsberg am Wörther See
 20441	Zell
 20442	Magdalensberg
-20501	Althofen
 20502	Brückl
 20503	Deutsch-Griffen
 20504	Eberstein
-20505	Friesach
 20506	Glödnitz
 20508	Gurk
 20509	Guttaring
@@ -125,7 +69,6 @@
 20519	Micheldorf
 20520	Mölbling
 20523	St. Georgen am Längsee
-20530	Straßburg
 20531	Weitensfeld im Gurktal
 20534	Frauenstein
 20601	Bad Kleinkirchheim
@@ -172,11 +115,9 @@
 20713	Hohenthurn
 20719	Nötsch im Gailtal
 20720	Paternion
-20721	Rosegg
 20722	St. Jakob im Rosental
 20723	Stockenboi
 20724	Treffen am Ossiacher See
-20725	Velden am Wörther See
 20726	Weißenstein
 20727	Wernberg
 20801	Bleiburg
@@ -227,7 +168,6 @@
 30526	St. Georgen am Reith
 30527	St. Georgen am Ybbsfelde
 30530	St. Peter in der Au
-30531	St. Valentin
 30532	Seitenstetten
 30533	Sonntagberg
 30534	Strengberg
@@ -299,17 +239,14 @@
 30940	Waldenstein
 30942	Weitra
 31016	Hardegg
-31101	Altenburg
 31102	Brunn an der Wild
 31103	Burgschleinitz-Kühnring
 31106	Gars am Kamp
-31109	Horn
 31110	Irnfritz-Messern
 31111	Japons
 31117	Pernegg
 31119	Röhrenbach
 31121	Rosenburg-Mold
-31123	St. Bernhard-Frauenhofen
 31208	Hausleiten
 31214	Langenzersdorf
 31224	Rußbach
@@ -530,9 +467,7 @@
 32209	Karlstein an der Thaya
 32210	Kautzen
 32216	Raabs an der Thaya
-32217	Thaya
 32220	Waidhofen an der Thaya
-32221	Waidhofen an der Thaya-Land
 32222	Waldkirchen an der Thaya
 32301	Bad Fischau-Brunn
 32302	Bad Schönau
@@ -733,8 +668,6 @@
 41014	Neuhofen an der Krems
 41015	Niederneukirchen
 41018	Piberbach
-41101	Allerheiligen im Mühlkreis
-41102	Arbing
 41103	Baumgartenberg
 41104	Dimbach
 41105	Grein
@@ -743,11 +676,8 @@
 41109	Langenstein
 41110	Luftenberg an der Donau
 41111	Mauthausen
-41112	Mitterkirchen im Machland
 41113	Münzbach
-41114	Naarn im Machlande
 41115	Pabneukirchen
-41116	Perg
 41117	Rechberg
 41119	St. Georgen am Walde
 41120	St. Georgen an der Gusen
@@ -856,7 +786,6 @@
 41512	Reichraming
 41514	St. Ulrich bei Steyr
 41515	Schiedlberg
-41516	Sierning
 41517	Ternberg
 41521	Wolfern
 41522	Weyer
@@ -874,7 +803,6 @@
 41628	Vorderweißenbach
 41701	Ampflwang im Hausruckwald
 41702	Attersee am Attersee
-41703	Attnang-Puchheim
 41704	Atzbach
 41705	Aurach am Hongar
 41706	Berg im Attergau
@@ -1115,7 +1043,6 @@
 61444	Scheifling
 61445	Stadl-Predlitz
 61446	Teufenbach-Katsch
-61615	Mooskirchen
 61621	Sankt Martin am Wöllmißberg
 61624	Stallhofen
 61626	Bärnbach
@@ -1170,7 +1097,6 @@
 62146	Sankt Marein im Mürztal
 62202	Bad Blumau
 62205	Buch-St. Magdalena
-62206	Burgau
 62209	Ebersdorf
 62211	Friedberg
 62214	Greinbach
@@ -1281,7 +1207,6 @@
 70366	Wattenberg
 70367	Wattens
 70368	Wildermieming
-70369	Zirl
 70401	Aurach bei Kitzbühel
 70402	Brixen im Thale
 70403	Fieberbrunn
@@ -1292,7 +1217,6 @@
 70408	Jochberg
 70409	Kirchberg in Tirol
 70410	Kirchdorf in Tirol
-70411	Kitzbühel
 70412	Kössen
 70413	Oberndorf in Tirol
 70414	Reith bei Kitzbühel
