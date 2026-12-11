@@ -67,11 +67,71 @@ OPERATOR_MAJORITY = {
         "Canal de Castilla plant 'produce el 70% del agua que se consume en Valladolid' and the San Isidro plant on "
         "the Canal del Duero 'produce el 30% restante' (read 2026-12-10)",
         "https://aquavall.es/captacion/"),
+    "SERVICIOS DE LA COMARCA DE PAMPLONA": (
+        "Surface water", 2024,
+        "Servicios de la Comarca de Pamplona (SCPSA, the Mancomunidad's operator): 'La procedencia del agua en el año "
+        "2024 fue un 40,4% desde la Estación de Tratamiento de Agua Potable (ETAP) de Urtasun (11.702.599 m3), un "
+        "28,8% desde la ETAP Egillor (8.315.530 m3) y 30,8% desde la ETAP Tiebas (8.858.624 m3)' — Urtasun treats the "
+        "Eugi reservoir (río Arga) and Tiebas the Itoiz reservoir/Canal de Navarra, so 71,2% surface; Egillor treats "
+        "the Arteta spring, a groundwater source. The Mancomunidad's 'De dónde viene el agua' page names the same "
+        "three sources (https://www.mcp.es/agua/ciclo-integral/de-donde-viene-el-agua)",
+        "https://www.mcp.es/agua/noticias/en-2024-se-produjeron-28876753-m3-agua-la-cantidad-mas-baja-del-siglo"),
+    "EMASA": (
+        "Surface water", 2023,
+        "EMASA (Málaga): 'un 84,20% [del caudal utilizado en 2023] GUADALHORCE', 'CASASOLA 4,65%', 'LIMONERO "
+        "1,34%', 'RECURSOS PROPIOS (POZOS Y RÍOS) 9,71%' — the Guadalhorce reservoirs (Guadalteba, Casasola, "
+        "Guadalhorce, Conde de Guadalhorce) are surface water, so ~90% of the water EMASA puts into its network is "
+        "surface (Estado de Información No Financiera 2023, pp. 29-31)",
+        "https://www.emasa.es/wp-content/uploads/2024/06/Estado-de-Informacion-No-Financiera-2023-EMASA.pdf"),
+    "EMUASA": (
+        "Surface water", 2024,
+        "EMUASA (Aguas de Murcia): 'La Mancomunidad de Canales del Taibilla suministra anualmente un 75% de la "
+        "producción total' (dosier 'Captación y producción de agua', also on https://www.emuasa.es/captacion) and "
+        "'El abastecimiento de agua potable a la población corresponde en un 25 % al agua del Trasvase Tajo-Segura, "
+        "captada … y tratada a través de la ETAP La Contraparada'; the MCT's own 2024 report splits its water as "
+        "'El 45,2% procedente de la desalación de agua del mar, el 34,6% del Trasvase Tajo-Segura y el 20,2% del río "
+        "Taibilla', so 75% × 54,8% + 25% ≈ 66% comes from rivers and transfers (surface water)",
+        "https://www.emuasa.es/documents/771023/771946/6+CAPTACI%C3%93N+Y+PRODUCCI%C3%93N+DE+AGUA.pdf/5a026cec-1fe1-1887-9698-7032a1babeeb"),
+    "EMALSA": (
+        "Desalinated seawater", 2024,
+        "EMALSA (Las Palmas de Gran Canaria): 'Más del 85% del agua que se consume en la ciudad procede de este "
+        "sistema' [la desalación], and, on its other page, 'Más del 85% del agua que se consume en Las Palmas de Gran "
+        "Canaria procede del mar. En algunas zonas, ese porcentaje alcanza el 100%' "
+        "(https://emalsa.es/emalsa-permite-abastecer-a-mas-de-400-000-personas-con-unos-27-000-millones-de-litros-al-ano/); "
+        "the remaining 15% is groundwater",
+        "https://emalsa.es/la-desalacion-la-fabrica-de-agua-que-sostiene-a-las-palmas-de-gran-canaria/"),
+    "EMPRESA PROVINCIAL DE AGUAS DE CÓRDOBA": (
+        "Surface water", 2026,
+        "Aguas de Córdoba (Emproacsa): 'El agua llega a los municipios de la provincia a través de tres sistemas de "
+        "abastecimiento y distribución: Norte (embalses de Sierra Boyera, Puente Nuevo y La Colada), Oriental "
+        "(embalse de Martín Gonzalo) y Sur (embalse de Iznájar y manantiales de La Hoz y Fuente Alhama)' and 'El agua "
+        "es captada de cuatro embalses y dos manantiales'; its four plants treat reservoir water for 72.364, 5.846, "
+        "42.500 and 251.700 inhabitants, the springs being a complement of the Iznájar system",
+        "https://aguasdecordoba.es/la-empresa/servicios/abastecimiento-en-alta/"),
 }
 
 # Operators whose SINAC "Gestor" text does not name them (Bizkaia networks show "EKUIS…"): applied by the municipalities
 # the operator lists as its members. Key -> (INE codes, rule as in OPERATOR_MAJORITY).
 OPERATOR_MEMBERS = {
+    "ENS D'ABASTAMENT D'AIGUA TER-LLOBREGAT": (
+        set("""08001 08003 08005 08009 08013 08019 08023 08025 08029 08030 08031 08032 08033 08041 08042 08043 08046
+        08051 08054 08063 08066 08068 08069 08072 08074 08075 08076 08086 08088 08091 08094 08096 08102 08105 08106
+        08107 08108 08114 08115 08118 08119 08121 08123 08124 08125 08126 08135 08136 08145 08148 08153 08155 08156
+        08157 08158 08159 08161 08162 08164 08165 08167 08169 08172 08174 08180 08181 08184 08187 08196 08197 08198
+        08205 08206 08208 08209 08214 08219 08222 08227 08230 08231 08234 08238 08240 08245 08248 08249 08252 08256
+        08260 08263 08264 08267 08270 08273 08279 08281 08282 08288 08292 08296 08304 08305 08307 08902 08904 08905
+        17023 25167""".split()),
+        ("Surface water", 2023,
+         "ATL (Ens d'Abastament d'Aigua Ter-Llobregat): its 2023 environmental declaration accounts for the water it "
+         "captures as 'Riu Ter 95,40 hm3 … 42,89%', 'Riu Llobregat 46,34 hm3 … 20,83%', 'Mar Mediterrani 75,42 hm3 "
+         "… 33,91%' and 'Altres 5,26 hm3 … 2,36%' — 63,72% from the Ter and Llobregat rivers, so surface water is the "
+         "majority even in a drought year with the desalination plants at full output (share: "
+         "https://www.atl.cat/declaracio-ambiental-2023_48880.pdf); applied to the municipalities "
+         "the Sindicatura de Comptes lists as receiving ATL water in 2022 (annex 6.3, 'Cabals distribuïts per "
+         "municipi': 110 municipalities, of which 109 are listed here — Barcelona, Montcada i Reixac, Montgat and "
+         "Santa Coloma de Gramenet come under 'AMB Àmbit Agbar'; the joint 'Lloret-Tossa' supply point and the "
+         "industrial 'Martorelles-Cobega' point are left out)",
+         "https://www.sindicatura.cat/documents/36414/85841/2025_12_ca.pdf")),
     "CONSORCIO DE AGUAS BILBAO BIZKAIA": (
         set("""48001 48002 48004 48006 48007 48011 48012 48013 48014 48015 48016 48017 48018 48020 48021 48023 48024
         48025 48026 48027 48028 48029 48030 48031 48032 48033 48035 48036 48037 48038 48040 48041 48042 48043 48044 48045
