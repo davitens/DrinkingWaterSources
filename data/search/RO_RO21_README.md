@@ -383,7 +383,7 @@ than the small communes. Results per county:
   the new drain. They settle the *mechanism* — the surface plant's treated water (600 l/s, 51,840 m³/day, on a
   Moldova bank intake) is injected into the Timișești drain, which is why the zone is a blend — and they list the
   15 communes the **aquifer** capture supplies, but they give no flow for the Moldova intake and no annual
-  volumes, so **no published share exists** and the 18 rows stay `needs check` (27 rows / 27 without a category).
+  volumes, so **no published share exists** and the 18 rows stay `needs check`.
   The 16 communes outside every zone are unchanged.
 - **Neamț (26 + 2):** the DJM Neamț library was swept again for the 2025–2026 files of all 26: they are gas
   networks, street works, afforestation (Doljești), a medical centre (Mărgineni), a creșă (Borca), lighting
