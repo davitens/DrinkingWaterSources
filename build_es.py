@@ -688,6 +688,236 @@ OPERATOR_SYSTEMS["AGUAS DE BURGOS"] = [
       "https://www.aguasdeburgos.com/ciclo-del-agua/")),
 ]
 
+OPERATOR_MEMBERS["MANCOMUNIDAD DE SERVICIOS GASSET"] = (
+    set(["13056", "13031", "13064", "13083", "13007", "13062"]),
+    ("Surface water", 2026,
+     "Mancomunidad de Servicios Gasset, 'Abastecimiento de agua en alta': 'La captación principal de agua bruta para "
+     "abastecimiento a los municipios de la Mancomunidad se encuentra en el Embalse de Gasset'; the Torre de Abraham "
+     "reservoir is used only 'en caso de necesidad' and the Mancomunidad's whole consumption is 'unos 8hm3/año'. Its "
+     "'Ayuntamientos mancomunados' list (https://mancomunidadgasset.com/) names Ciudad Real, Miguelturra, Carrión de "
+     "Calatrava, Poblete, Picón, Alcolea de Calatrava and Torralba de Calatrava, so the water supplied in bulk to these "
+     "six is the Gasset reservoir (utility-level; the pozos in their SINAC networks are municipal resources that no "
+     "source quantifies)",
+     "https://mancomunidadgasset.com/index.php/servicios/abastecimiento-de-agua-en-alta"))
+
+# Ceuta (seventh pass): the basin authority's own description of the city's supply gives the share. The page is the CHG's
+# 'La gestión del agua en Ceuta' (last updated December 2010); the desalination plant has been enlarged since, so the share
+# is a floor. Ceuta's SINAC networks carry a 'Costera/Mar/Puerto' intake, so the statement attaches to them.
+OPERATOR_SYSTEMS["AGUAS DE CEUTA"] = [
+    (set(["51001"]),
+     ("Desalinated seawater", 2010,
+      "Confederación Hidrográfica del Guadalquivir, 'La gestión del agua en Ceuta': 'Actualmente, el consumo a la población "
+      "de la Ciudad Autónoma de Ceuta, asciende a 10.767 hm3/anuales, unos 29.500 m3/día, de los cuales el 75 % es "
+      "suministrado por la Instalación Desalinizadora de agua de mar y un 25 % es suministrado por los embalses del "
+      "Renegado e Infierno a través de la Estación de Tratamiento de Agua Potable' (page last updated December 2010; the "
+      "plant has been enlarged since, so 75% is a floor)",
+      "https://www.chguadalquivir.es/la-gestion-del-agua-en-ceuta")),
+]
+
+# Seventh pass (2026-12-11): the Confederación Hidrográfica del Duero's drought plan (PES 2024, anexo 6) has one ficha per
+# supply system: the water resources it uses (with their kind) and the 'Municipio / Núcleos atendidos' it reaches. A ficha
+# whose only ordinary intakes are rivers, canals or reservoirs types every municipality it names, because the water that
+# reaches them is that system's; the wells or springs the ficha calls emergency or private municipal resources do not count
+# (CONTRIBUTING.md, "Standby or emergency sources do not count"). Where a mancomunidad's members keep their own sources the
+# ficha says so, and those rows are utility-level (confidence low). Applied last, after the operators' own statements.
+CHD_PES = "https://www.chduero.es/documents/20126/2812815/PES2024_Anexo_6_v00.pdf/bf8a3889-19a0-b077-514f-f50a1e22c5ba"
+
+
+def _chd(system, names, text):
+    return (set(names.split()),
+            ("Surface water", 2024,
+             "CHD (Confederación Hidrográfica del Duero), Plan Especial de Sequía 2024, anexo 6 'Fichas de los sistemas de "
+             "abastecimiento', ficha '" + system + "': " + text + " The same ficha lists this municipality under "
+             "'Municipio / Núcleos atendidos', so the water that reaches it is the system's. Utility-level: the SINAC "
+             "networks of the municipality also carry wells or springs, which the ficha describes as emergency or private "
+             "municipal resources and does not count as supply",
+             CHD_PES))
+
+
+OPERATOR_MEMBERS["CHD PES 2024 - sistema Valladolid"] = _chd(
+    "Valladolid", "47010 47052 47217 47231",
+    "'Los recursos para el abastecimiento de este sistema proceden de dos tomas principalmente: … el Ramal Sur del Canal de "
+    "Castilla … el Canal del Duero', with two emergency intakes on the Pisuerga and the Duero and 'otros recursos menores de "
+    "tipo ocasional o de emergencia' (groundwater of Los Arenales, regenerated water, historic springs).")
+OPERATOR_MEMBERS["CHD PES 2024 - sistema Burgos"] = _chd(
+    "Burgos", """09009 09026 09029 09041 09044 09047 09058 09072 09073 09074 09075 09086 09063 09093 09095 09101 09125 09128
+        09133 09167 09177 09180 09181 09198 09206 09236 09241 09249 34121 09250 09262 09275 34141 09287 09288 09301
+        09304 09316 09326 09335 09338 09350 09372 09375 09377 09417 09418 09434 09437 09439 09441 09446 09449 09456
+        09463 09467 09471 09472 34242""",
+    "'Única toma en el Embalse de Úzquiza, en Villasur de Herreros … En situaciones de emergencia cuenta con cuatro sondeos' "
+    "at Villaverde de Peñahorada.")
+OPERATOR_MEMBERS["CHD PES 2024 - sistema Salamanca"] = _chd(
+    "Salamanca", "37023 37032 37085 37117 37192 37354 37362",
+    "'La toma principal se localiza en el río Tormes … a través del azud de Villagonzalo de Tormes … Como emergencia disponen "
+    "de una toma auxiliar en el río Tormes'.")
+OPERATOR_MEMBERS["CHD PES 2024 - sistema Leon"] = _chd(
+    "León", "24089",
+    "'Hay 2 tomas ordinarias … el sistema Órbigo (río Luna con origen recursos en Selga de Ordás) y … el sistema Esla (río "
+    "Porma con regulación del embalse de Porma)', 'tomas superficiales alternativas entre sí'.")
+OPERATOR_MEMBERS["CHD PES 2024 - sistema Palencia"] = _chd(
+    "Palencia", "34077 34217",
+    "'Toma del Canal de Castilla en su ramal Sur … Dispone, por último, de manantiales, aunque éstos no suponen un volumen "
+    "significativo de agua'.")
+OPERATOR_MEMBERS["CHD PES 2024 - sistema Segovia"] = _chd(
+    "Segovia", "40194",
+    "'El sistema de abastecimiento Segovia tiene 2 tomas principales en el embalse de Pontón Alto (río Eresma) y el embalse "
+    "de Puente Alta o Revenga (río Frío) … en situaciones de emergencia, con una serie de sondeos que captan el agua del "
+    "acuífero de Madrona'.")
+OPERATOR_MEMBERS["CHD PES 2024 - ETAP Benavente y Los Valles"] = _chd(
+    "ETAP Benavente y Los Valles",
+    """49021 49019 49025 49026 49028 49033 49041 49052 49075 49082 49109 49116 49117 49118 49128 49159 49170 49171
+        49187 49199 49200 49201 49203 49204 49205 49207 49238 49256 49257 49259 49271""",
+    "'Inicialmente el único recurso de la Mancomunidad de Benavente y los Valles procede del río Tera, de la toma ubicada en "
+    "la localidad de Sitrama de Tera' (concession 'para 45 poblaciones de 29 términos municipales'); 'Las otras captaciones "
+    "que disponen los municipios y núcleos que forman parte de sus sistemas propios de abastecimiento … son privativas de "
+    "dichos municipios'.")
+OPERATOR_MEMBERS["CHD PES 2024 - Mancomunidad Tierras del Adaja"] = _chd(
+    "Mancomunidad Tierras del Adaja", "47005 47074 47082 47095 47123 47132",
+    "'El sistema de abastecimiento de la Mancomunidad Tierras del Adaja toma en el cauce del río Adaja … Cada municipio "
+    "mancomunado conserva sondeos para emergencias … pero son privativos de esas localidades y no de la Mancomunidad'.")
+OPERATOR_MEMBERS["CHD PES 2024 - Mancomunidad de Municipios Rio Eresma"] = _chd(
+    "Mancomunidad de Municipios Río Eresma",
+    """47006 47008 47021 40065 40057 47053 40069 40078 40082 40084 47068 47079 40120 40124 47087 47090 40129 40138
+        47112 47122 47126 40164 40166 40176 40189 40219 40228 40230""",
+    "'El sistema de abastecimiento de la Mancomunidad de Municipios Río Eresma tiene una única toma en el río Eresma, en un "
+    "azud construido ad hoc en las proximidades de Coca'.")
+OPERATOR_MEMBERS["CHD PES 2024 - Mancomunidad Vega de Duero"] = _chd(
+    "Mancomunidad Vega de Duero",
+    """47017 47018 47083 47101 47135 47139 47146 47159 47165 47182 47190 47191 47192 47193 47216 47218""",
+    "'La única infraestructura de captación de la Mancomunidad Vega de Duero se encuentra situada en el río Duero … Existen "
+    "otras captaciones que disponen los municipios y núcleos mancomunados … que son privativas de dichos municipios'.")
+
+# Seventh pass (2026-12-11): the Confederación Hidrográfica del Tajo's drought plan (PES 2026, anexo III) has the same kind
+# of ficha per supply system: the resources it uses and the municipalities it supplies. Applied on the same reading as the
+# CHD fichas above: the ficha's main resource decides, and the wells or springs it calls 'recursos alternativos ...
+# puntualmente' do not count. Where a ficha says the municipalities divide their supply with their own sources in varying
+# proportions (Béjar) or that not all of them use the reservoir ordinarily (Santa Lucía), no rule is added.
+CHT_PES = "https://www.chtajo.es/documents/d/guest/anexos_pes_tajo_v6-0_cna-pdf"
+
+
+def _cht(system, names, text):
+    return (set(names.split()),
+            ("Surface water", 2026,
+             "CHT (Confederación Hidrográfica del Tajo), Plan Especial de Sequía 2026, anexo III 'Fichas de los sistemas de "
+             "abastecimiento', ficha '" + system + "': " + text + " The ficha's 'Municipios' list names this municipality, "
+             "so the water that reaches it is the system's. Utility-level: the SINAC networks of the municipality also "
+             "carry wells or springs, which the ficha describes as occasional or alternative resources, not as the base "
+             "supply",
+             CHT_PES))
+
+
+OPERATOR_MEMBERS["CHT PES 2026 - Mancomunidad del Girasol"] = _cht(
+    "Mancomunidad del Girasol", "16002 16016 16027 16119 16217 16270",
+    "'Los recursos proceden, fundamentalmente, del río Tajo, regulados en los embalses de Entrepeñas y Buendía, con toma en "
+    "el embalse de Almoguera … Como alternativa de recursos, la mancomunidad cuenta con una red de pozos con los que poder "
+    "abastecer a las diferentes poblaciones puntualmente'.")
+OPERATOR_MEMBERS["CHT PES 2026 - Mancomunidad de Aguas del Rio Algodor"] = _cht(
+    "Mancomunidad de Aguas del Río Algodor",
+    """45001 45012 45026 45027 45034 45057 45050 45054 45059 45078 45084 45087 45090 45094 45096 45101 45106 45115
+        45121 45124 45141 45149 45167 45175 45186 45187 45192 45198 45200""",
+    "'Esta mancomunidad abastece a 42 municipios toledanos desde una captación en el embalse de Almoguera en el río Tajo … "
+    "Varios ayuntamientos cuentan con pozos que permiten satisfacer los consumos de manera puntual'.")
+OPERATOR_MEMBERS["CHT PES 2026 - Mancomunidad rio Tajuna"] = _cht(
+    "Mancomunidad río Tajuña", "19142 19150 19194 19212 19225 19266 19297 19299",
+    "'El sistema en alta no dispone de otro recurso que no sea el captado en el río Tajuña a la altura de la ETAP de "
+    "Valfermoso de Tajuña. El único embalse del sistema es el de La Tajera … Diversos municipios disponen de recursos "
+    "alternativos, ya sean tomas en río, manantiales o pozos'.")
+OPERATOR_MEMBERS["CHT PES 2026 - Mancomunidad de Aguas del Sorbe"] = _cht(
+    "Mancomunidad de Aguas del Sorbe",
+    "19024 19046 19058 19117 19130 19151 19171 19189 19230 19286 19319 19331",
+    "'Los recursos proceden del río Sorbe, regulados en el embalse de Beleña, y una toma de refuerzo en el embalse de "
+    "Alcorlo. Diversos municipios disponen de recursos alternativos, fundamentalmente pozos'.")
+OPERATOR_MEMBERS["CHT PES 2026 - Mancomunidad Campina Baja"] = _cht(
+    "Mancomunidad Campiña Baja", "19071 19126 19280 19304",
+    "'Este sistema está conectado directamente a la ETAP de Mohernando, por lo tanto comparte las tomas de Beleña y Alcorlo "
+    "con la Mancomunidad de Aguas del Sorbe. Diversos municipios y urbanizaciones disponen de recursos alternativos, "
+    "fundamentalmente pozos'.")
+OPERATOR_MEMBERS["CHT PES 2026 - Sistema Picadas"] = _cht(
+    "Sistema Picadas",
+    """45002 45004 45008 45013 45015 45018 45019 45021 45031 45032 45035 45036 45037 45038 45039 45040 45041 45046
+        45048 45056 45051 45058 45060 45062 45068 45069 45085 45086 45091 45095 45100 45104 45117 45118 45119 45120
+        45126 45127 45129 45131 45145 45147 45158 45901 45161 45173 45176 45180 45183 45196 45199 45204 45205""",
+    "'El abastecimiento se realiza desde dos fuentes de suministro, por un lado, el Embalse de Picadas, en la provincia de "
+    "Madrid, que recoge las aguas del río Alberche, y por otro, el Embalse de Almoguera, en la provincia de Guadalajara, que "
+    "capta las aguas del río Tajo. Muchos municipios cuentan con pozos para satisfacer el consumo puntualmente'.")
+OPERATOR_MEMBERS["CHT PES 2026 - Mancomunidad Campo Aranuelo"] = _cht(
+    "Mancomunidad Campo Arañuelo", "10019 10026 10058 10122 10131 10140 10905 10173 10904 10199",
+    "'Las tomas principales están en el río Tiétar, aguas abajo del embalse de Rosarito … los pueblos que constituyen la UDU "
+    "“Campo Arañuelo Navalmoral” se abastecen ordinariamente desde el embalse de Navalmoral de la Mata, si bien tienen una "
+    "toma extraordinaria en el río Tiétar'.")
+OPERATOR_MEMBERS["CHT PES 2026 - Mancomunidad de Aguas Rivera de Gata"] = _cht(
+    "Mancomunidad de Aguas Rivera de Gata", "10053 10084 10101 10902",
+    "'Esta Mancomunidad abastece a siete municipios de la provincia de Cáceres desde el embalse de Rivera de Gata'.")
+OPERATOR_MEMBERS["CHT PES 2026 - sistema Caceres"] = _cht(
+    "Cáceres", "10115",
+    "'La fuente de abastecimiento principal es el embalse de Guadiloba … se construyera un bombeo desde el embalse de "
+    "Alcántara hasta la presa de Guadiloba'.")
+
+# The same fichas for the municipalities whose SINAC networks carry no intake row at all (the mancomunidad supplies them in
+# bulk, so the network page has nothing to attach the statement to): the supply system's ficha is then the evidence.
+SYSTEM_NO_INTAKES = {}
+
+
+def _cht_no_intakes(system, names, text):
+    for ine in names.split():
+        SYSTEM_NO_INTAKES[ine] = (
+            "Surface water", 2026,
+            "CHT (Confederación Hidrográfica del Tajo), Plan Especial de Sequía 2026, anexo III, ficha '" + system + "': " +
+            text + " The ficha's 'Municipios' list names this municipality, and its SINAC networks carry no intake row, so "
+            "the system's own statement of origin is the evidence (utility-level)",
+            CHT_PES)
+
+
+_cht_no_intakes("Mancomunidad Campo Arañuelo", "10019 10058 10122 10173 10904 10905",
+                "'Las tomas principales están en el río Tiétar, aguas abajo del embalse de Rosarito … se abastecen "
+                "ordinariamente desde el embalse de Navalmoral de la Mata'.")
+_cht_no_intakes("Mancomunidad de Aguas Rivera de Gata", "10053 10084 10101 10902",
+                "'Esta Mancomunidad abastece a siete municipios de la provincia de Cáceres desde el embalse de Rivera de "
+                "Gata'.")
+_cht_no_intakes("Mancomunidad río Tajuña", "19150 19194 19212 19225 19297 19299",
+                "'El sistema en alta no dispone de otro recurso que no sea el captado en el río Tajuña … El único embalse "
+                "del sistema es el de La Tajera'.")
+_cht_no_intakes("Mancomunidad de Aguas del Sorbe", "19151 19230",
+                "'Los recursos proceden del río Sorbe, regulados en el embalse de Beleña, y una toma de refuerzo en el "
+                "embalse de Alcorlo'.")
+_cht_no_intakes("Sistema Picadas", "45068 45085 45086 45120 45126 45131 45147 45204",
+                "'El abastecimiento se realiza desde dos fuentes de suministro … el Embalse de Picadas … y … el Embalse de "
+                "Almoguera'.")
+
+# Municipalities where the supply system's own ficha gives the share of the resources by volume (Miño-Sil PES 2026,
+# anexo VIII), which is stronger than the SINAC intake counts: the ficha's volumes decide even where most SINAC networks list
+# only springs (the rural networks), because the statement is for the system that supplies the municipality.
+MIS = "https://www.chminosil.es/sites/default/files/images/planificacion/rpes/08_ANEXO_08.pdf"
+MUNICIPAL_STATEMENT = {
+    "36042": ("Surface water", 2026,
+              "CH Miño-Sil, Plan Especial de Sequía 2026, anexo VIII, ficha 'Ponteareas': 'La mayor parte de los recursos "
+              "son de origen superficial. La red cuenta con dos captaciones en el río Tea cuyas aguas son tratadas en la "
+              "ETAP de Ponteareas'; its resource table assigns 3,848 hm³ to 'Superficiales fluyentes' and 0,745 hm³ to "
+              "'Subterráneos' of a total of 4,593 hm³, i.e. 83,8% surface",
+              MIS),
+    "36039": ("Surface water", 2026,
+              "CH Miño-Sil, Plan Especial de Sequía 2026, anexo VIII, ficha 'Consorcio de Louro': 'Se abastece en su mayor "
+              "parte desde el embalse de Eiras', from which 'se abastecen Mos (en parte), O Porriño y … Salceda de Caselas'; "
+              "the resource table assigns 0,7 hm³ to 'Superficiales fluyentes' plus 3,314 hm³ of transfer from the Eiras "
+              "reservoir and 0,69 hm³ to 'Subterráneos' of a total of 4,704 hm³, i.e. 85,3% surface",
+              MIS),
+    "36055": ("Surface water", 2026,
+              "CH Miño-Sil, Plan Especial de Sequía 2026, anexo VIII, ficha 'Consorcio de Louro': 'El ayuntamiento de Tui se "
+              "abastece captando agua del Río Miño, a través de una estación de bombeo'; the consorcio's resources are "
+              "85,3% surface (see the ficha)",
+              MIS),
+    "36033": ("Surface water", 2026,
+              "CH Miño-Sil, Plan Especial de Sequía 2026, anexo VIII, ficha 'Consorcio de Louro': 'Se abastece en su mayor "
+              "parte desde el embalse de Eiras … a la ETAP de Os Valos (Mos), desde la que se abastecen Mos (en parte), O "
+              "Porriño y … Salceda de Caselas'; the consorcio's resources are 85,3% surface (see the ficha)",
+              MIS),
+    "36049": ("Surface water", 2026,
+              "CH Miño-Sil, Plan Especial de Sequía 2026, anexo VIII, ficha 'Consorcio de Louro': the Eiras reservoir water "
+              "reaches 'Salceda de Caselas' through the ETAP de Os Valos; the consorcio's resources are 85,3% surface "
+              "(0,7 hm³ superficial + 3,314 hm³ transfer from the Eiras reservoir against 0,69 hm³ groundwater)",
+              MIS),
+}
+
 # Municipalities for which SINAC has no distribution network at all (no intake row to attach a statement to): the operator
 # of the municipal service states the origin of the water it supplies. Key -> (INE code, rule).
 NO_SINAC_NETWORK = {
@@ -827,7 +1057,15 @@ def parse():
             top, w = max(typed.items(), key=lambda kv: kv[1])
             cat = top if w > 0.5 * total else None
         basis = "SINAC networks: intake types, weighted by population served"
-        if total == 0 and f"{int(muni):05d}" in NO_SINAC_NETWORK:
+        if f"{int(muni):05d}" in MUNICIPAL_STATEMENT:
+            rule = MUNICIPAL_STATEMENT[f"{int(muni):05d}"]
+            cat, rules["CH Miño-Sil PES 2026"] = rule[0], rule
+            basis = "the supply system's own statement of origin (volumes), which overrides the SINAC intake counts"
+        elif total == 0 and f"{int(muni):05d}" in SYSTEM_NO_INTAKES:
+            rule = SYSTEM_NO_INTAKES[f"{int(muni):05d}"]
+            cat, rules["CHT PES 2026"] = rule[0], rule
+            basis = "no SINAC intake rows for the municipality: the supply system's own ficha states the origin"
+        elif total == 0 and f"{int(muni):05d}" in NO_SINAC_NETWORK:
             rule = NO_SINAC_NETWORK[f"{int(muni):05d}"]
             cat, rules["operator"] = rule[0], rule
             basis = "no SINAC network for the municipality: the operator's own statement of origin"
