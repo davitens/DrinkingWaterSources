@@ -12,4 +12,5 @@ bulk suppliers.
 | SNIRH | https://snirh.apambiente.pt/ | 2026-12-11 | unreachable | HTTP 403. |
 | Statistics Portugal (INE) | https://www.ine.pt/ | 2026-12-11 | no source type | Environment indicators; none on drinking-water source. |
 | Águas do Algarve | https://www.aguasdoalgarve.pt/content/disponibilidades-hidricas | 2026-12-11 | partial | Names the Odelouca, Odeleite and Beliche reservoirs; no list of municipalities per reservoir on the pages opened. |
-| EPAL | https://www.epal.pt/ | not yet | not checked | Lisbon-region bulk supplier. |
+| EPAL | https://www.epal.pt/ | 2026-12-11 | unreachable | Connection refused. |
+| EPAL presentation (hosted by APRH) | https://www.aprh.pt/images/stories/pdf/181018_Benoliel.pdf | 2026-12-11 | usable | Castelo do Bode is 86.5% of EPAL's captured water; applies to municipalities shown to buy from EPAL. |
