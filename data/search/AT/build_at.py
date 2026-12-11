@@ -253,13 +253,18 @@ GRAZ_VB = ["Raaba-Grambach", "Vasoldsberg", "Fernitz-Mellach", "Gössendorf",
            "Kalsdorf bei Graz", "Werndorf"]
 for nm in GRAZ_VB:
     add(nm, "Groundwater", "low",
-        "Wasserverband Grazerfeld Südost und Umland Graz, member municipality: the "
-        "association's drinking water \"stammt aus Grundwasserfeldern\" - wells in the "
-        "Grazer Feld gravel aquifer.",
+        "Wasserverband Grazerfeld Südost und Umland Graz, member municipality; the "
+        "association's \"Anlagen & Infrastruktur\" page describes its plant as vertical filter "
+        "wells only: \"Das Wasserwerk Gössendorf verfügt über zwei rund 18 Meter tiefe "
+        "Vertikalfilterbrunnen ... Seit 2024 sind in Thondorf zwei weitere Vertikalfilterbrunnen "
+        "mit 20 Meter Tiefe ... in Betrieb.\"",
         "Wasserverband Grazerfeld Südost und Umland Graz",
-        "https://wasserverband.at/wasserqualitaet", "undated",
+        "https://wasserverband.at/gfso-anlagen-infrastruktur/", "2026",
         "Utility-level attribution: association member, no municipality-specific share "
-        "published.")
+        "published. The association's site was rebuilt in 2026; the earlier citation "
+        "(wasserverband.at/wasserqualitaet, \"stammt aus Grundwasserfeldern\") now returns 404, "
+        "and the plant page above replaces it (re-checked 2026-12-11). Member list: "
+        "https://wasserverband.at/gfso-versorgungsgebiet/")
 
 # ---------------------------------------------------------------------------
 # 3. Wasserleitungsverband Nördliches Burgenland (65 member municipalities)
@@ -1973,27 +1978,35 @@ for _n in ["Stiwoll", "Sankt Bartholomä"]:
         "Land Steiermark (Wasserversorgungsplan) / Wasserverband Weizberg-Jaritzberg", WVP_URL,
         "2002", WZJ_NOTE)
 
-# Sankt Stefan ob Stainz (the municipality of Greisdorf): the 2002 plan gives
-# the origin of one of its six suppliers only, 50 % of that association's
-# spring water, so the majority is still unpublished.
-add("Sankt Stefan ob Stainz", "", "", 
-    "Land Steiermark, Wasserversorgungsplan 2002, Wasserverband Raum Reinischkogel: \"Der "
-    "Wasserverband Raum Reinischkogel gewinnt jährlich ca. 140.000 m3 Wasser aus den Quellen "
-    "beim Aibelwirt am Westhang des Schusterkogels und verteilt das Wasser über eine ca. 14 km "
-    "lange Transportleitung zu 50 % an die Gemeinde St. Stefan o. Stainz, zu 40 % an die "
-    "Wassergenossenschaft Stierhämmer und zu 10 % an die Wassergenossenschaft Gundersdorf.\" "
-    "The municipality's water page names its suppliers (Wasserverband Greisdorf, "
-    "Wassergenossenschaft Greisdorf, Schlieb, Stierhämmer, Gundersdorf and its own plant) but "
-    "no origin for any of them.",
-    "Land Steiermark (Wasserversorgungsplan) / Gemeinde St. Stefan ob Stainz", WVP_URL, "2002",
-    "needs check: only 50 % of the Reinischkogel association's spring water is shown to reach "
-    "the municipality, and that association is one of six suppliers, so no majority is "
-    "documented. The Greisdorf association (members: Wassergenossenschaft Greisdorf Zone 1, "
-    "Wassergenossenschaft Langegg and the municipality, "
-    "https://www.stwv.at/verband/mitglieder/mitglieder-detail/420-wasserverband-greisdorf-dl) "
-    "publishes no intake; the 2015 Styrian water-supply plan lists a transport main \"TL Gem. "
-    "Greisdorf - WV Söding-Lieboch\" as a measure, not as an operating source. Suppliers: "
-    "https://www.st-stefan-stainz.gv.at/wasserversorgung", status="needs check")
+# Sankt Stefan ob Stainz (the municipality of Greisdorf): four of its suppliers
+# are documented, every one of them from springs; no well, river or lake intake
+# is named for the municipality anywhere.
+STS_URL = ("https://www.wasserwirtschaft.steiermark.at/cms/dokumente/12903821_173836314/"
+           "908c5c9c/TW_Interview_Ausgabe18_Gundersdorf2.pdf")
+STS_EV = ("Sankt Stefan ob Stainz buys its water from six suppliers, and the published "
+          "descriptions name spring intakes only: the Wassergenossenschaft Gundersdorf has "
+          "\"Anlagen: 6 Quellen; Quellsammelschacht Stierhämmer (25 m³)\" and a \"10 % Anteil "
+          "am WV Raum Reinischkogel\" (Land Steiermark, Newsletter für kleine Wasserversorger "
+          "18/2021); the Wassergenossenschaft Stierhämmer \"verfügt über drei Quellen, wobei "
+          "eine Quelle etwa zur Hälfte von der Gemeinde St. Stefan genutzt wird\" (H. Tröster, "
+          "Diplomarbeit TU Graz 2002); and the Wasserverband Raum Reinischkogel \"gewinnt "
+          "jährlich ca. 140.000 m3 Wasser aus den Quellen beim Aibelwirt am Westhang des "
+          "Schusterkogels\" and gives 50 % of it to the municipality (Land Steiermark, "
+          "Wasserversorgungsplan 2002). The municipality's own water page names the same six "
+          "suppliers.")
+add("Sankt Stefan ob Stainz", "Groundwater", "low", STS_EV,
+    "Land Steiermark / Wassergenossenschaft Gundersdorf / TU Graz", STS_URL, "2021",
+    "The municipality has six suppliers (its own plant, Wasserverband Greisdorf with "
+    "Wassergenossenschaft Greisdorf Zone 1 and Langegg, and the cooperatives Schlieb, "
+    "Stierhaemmer and Gundersdorf - https://www.st-stefan-stainz.gv.at/wasserversorgung). Four "
+    "are documented and all four draw from springs: the municipal plant takes half of one of "
+    "the three Stierhämmer springs, Gundersdorf has six springs, and the Raum Reinischkogel "
+    "springs serve it with 50 % of that association's water. For the Greisdorf association and "
+    "the Schlieb cooperative no intake is published, but no well, river or lake intake is "
+    "documented for any supplier of the municipality, so the row is typed groundwater with "
+    "`low`. Springs count as groundwater. Stierhämmer: "
+    "https://www.tugraz.at/fileadmin/user_upload/Institute/SWW/3_Unterseite_Lehre/4_Masterarbeiten/DA_Troester.pdf; "
+    "2002 plan: " + WVP_URL)
 
 # NÖ Wasserbuch: EVN Wasser's "An der Leitha" plant extract ("Gewässer: GR
 # Grundwasser", well fields Petronell, Hof/Leithagebirge, Reisenberg,
@@ -2019,6 +2032,623 @@ for _n in ["Bad Deutsch-Altenburg", "Bruck an der Leitha", "Göttlesbrunn-Arbest
     add(_n, "Groundwater", "low", NOE_EV,
         "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
         NOE_URL, "2026", NOE_NOTE)
+
+
+# ---------------------------------------------------------------------------
+# 10. Tenth pass (2026-12-11): the Plattform WASSER Burgenland publishes one
+#     data sheet per member association - its served municipalities and the
+#     number of wells and springs; the associations' own pages add the
+#     municipality lists and the origin of the water. Plus Horn's inspection
+#     report (a text PDF at last) and the springs of Velden-Schiefling.
+# ---------------------------------------------------------------------------
+
+# Wasserverband Mittleres Burgenland: two deep-groundwater well fields and the
+# Sieggraben spring; its "Messdaten unserer Brunnen" page names the places
+# each well field supplies.
+WVMB_URL = "https://www.wvmb.at/trinkwasser/messdaten-unserer-brunnen.html"
+WVMB_EV = ("Wasserverband Mittleres Burgenland, \"Messdaten unserer Brunnen\": the table's "
+           "\"Versorgte Orte\" row names each place per water source - \"Brunnenfeld "
+           "Lackendorf: Lackendorf, Unterfrauenhaid, Lackenbach, Weppersdorf, Kobersdorf, "
+           "Oberpetersdorf, Kalkgruben, Neutal, Stoob, Stoob-Süd, LKH Oberpullend., Ritzing, "
+           "Helenenschacht, Tschurndorf, Markt St. Martin, Neudorf, Landsee, Lindgraben\"; "
+           "\"Brunnenfeld Neckenmarkt: Deutschkreutz, Unterpetersdorf, Haschendorf, Horitschon, "
+           "Neckenmarkt, Großwarasdorf, Kleinwarasdorf, Raiding, Frankenau, Unterpullendorf, "
+           "Großmutschen, Kleinmutschen, Langental, Nebersdorf, Lutzmannsburg, Strebersdorf, "
+           "Kr. Geresdorf, Nikitsch, Kr. Minihof\"; \"In Spitzenzeiten kann es dazu kommen, dass "
+           "die Wässer der verschiedenen Brunnen zur Aufrechterhaltung der Wasserversorgung "
+           "gemischt werden.\" Its member page at the Plattform WASSER Burgenland gives "
+           "\"Brunnen und Quellen (Anz.) 11\" and 18 member municipalities.")
+WVMB_NOTE = ("utility-level: the association names this municipality (or its Ortsteile) among "
+             "the places its well fields supply and draws its water from the deep-groundwater "
+             "well fields Neckenmarkt and Lackendorf plus the Sieggraben spring - all "
+             "groundwater. It does not publish the share it covers, and a local well or "
+             "cooperative may add to it. Association sheet: "
+             "https://wasser-burgenland.at/ueber-uns/mitglieder/wv-mittleres-burgenland.html "
+             "(\"Versorgungsgebiet 2/3 des Bezirkes Oberpullendorf\", 18 member municipalities). "
+             "Well-field details: https://www.meinbezirk.at/oberpullendorf/c-lokales/mittelburgenlands-wasserversorgung-stabil_a8630388 "
+             "(\"Tiefengrundwasser ... aus zwei Brunnenfeldern in Neckenmarkt und Lackendorf ... "
+             "zehn Brunnen\").")
+for _n, _f in [
+        ("Lackendorf", "Lackendorf"), ("Unterfrauenhaid", "Lackendorf"),
+        ("Lackenbach", "Lackendorf"), ("Weppersdorf", "Lackendorf"),
+        ("Kobersdorf", "Lackendorf"), ("Neutal", "Lackendorf"), ("Stoob", "Lackendorf"),
+        ("Ritzing", "Lackendorf"), ("Markt Sankt Martin", "Lackendorf"),
+        ("Deutschkreutz", "Neckenmarkt"), ("Horitschon", "Neckenmarkt"),
+        ("Neckenmarkt", "Neckenmarkt"), ("Großwarasdorf", "Neckenmarkt"),
+        ("Raiding", "Neckenmarkt"), ("Frankenau-Unterpullendorf", "Neckenmarkt"),
+        ("Lutzmannsburg", "Neckenmarkt"), ("Nikitsch", "Neckenmarkt")]:
+    add(_n, "Groundwater", "low", WVMB_EV, "Wasserverband Mittleres Burgenland", WVMB_URL,
+        "2026", WVMB_NOTE + " This municipality appears in the \"Brunnenfeld " + _f +
+        "\" list of the table.")
+
+# Wasser- und Abwasserverband Lockenhaus & Umgebung: eight member
+# municipalities, four springs.
+WAVL_URL = "https://wasser-burgenland.at/ueber-uns/mitglieder/wav-lockenhaus-umgebung.html"
+WAVL_EV = ("Wasser- und Abwasserverband Lockenhaus & Umgebung, data sheet at the Plattform "
+           "WASSER Burgenland: \"Versorgungsgebiet Lockenhaus, Mannersdorf, Oberloisdorf, "
+           "Draßmarkt, Steinberg-Dörfl, Piringsdorf, Unterrabnitz-Schwendgraben, "
+           "Kaisersdorf\"; \"Anzahl der Mitgliedsgemeinden 8\"; \"Brunnen und Quellen (Anz.) 4 "
+           "Quellen\"; \"Versorgte Bevölkerung 10.000\".")
+WAVL_NOTE = ("utility-level: the association names its eight member municipalities and states "
+             "that its water comes from four springs only, i.e. groundwater. It does not give a "
+             "municipality-specific share, and the 2026 ORF survey of Burgenland's suppliers adds "
+             "that some Ortsteile (Pilgersdorf, Langeck, Glashütten) use their own springs as "
+             "well. Source: https://burgenland.orf.at/stories/3347530")
+for _n in ["Lockenhaus", "Mannersdorf an der Rabnitz", "Oberloisdorf", "Draßmarkt",
+           "Steinberg-Dörfl", "Piringsdorf", "Unterrabnitz-Schwendgraben", "Kaisersdorf"]:
+    add(_n, "Groundwater", "low", WAVL_EV,
+        "Wasser- und Abwasserverband Lockenhaus & Umgebung", WAVL_URL, "2026", WAVL_NOTE)
+
+# Wasserverband Thermenland: eight named municipalities, 14 wells and springs.
+WVTH_URL = "https://wasser-burgenland.at/ueber-uns/mitglieder/wv-thermenland.html"
+WVTH_EV = ("Wasserverband Thermenland, data sheet at the Plattform WASSER Burgenland: "
+           "\"Versorgungsgebiet Stegersbach, Bocksdorf, Burgauberg/Neudauberg, Rohr i. Bgld., "
+           "Dt. Kaltenbrunn/Rohrbrunn, Stinatz, Ollersdorf, Burgau (Stmk.)\"; \"Anzahl / "
+           "Mitgliedsgemeinden 8\"; \"Versorgte Bevölkerung Ca. 11.000\"; \"Brunnen und Quellen "
+           "(Anz.) 14\"; \"Leistung WAB I: 2 Straßen mit je 20 l/s, WAB II: 1 Straße mit 18 "
+           "l/s\" (WAB = well field).")
+WVTH_NOTE = ("utility-level: the association lists this municipality in its served area and "
+             "feeds the network from wells and springs only (14 in total) - all groundwater. No "
+             "municipality-specific share is published and a local cooperative may add to it. "
+             "The sheet's \"Dt. Kaltenbrunn/Rohrbrunn\" is read as Deutsch Kaltenbrunn, whose "
+             "Ortsteil Rohrbrunn lies next to Rohr im Burgenland.")
+for _n in ["Stegersbach", "Bocksdorf", "Burgauberg-Neudauberg", "Rohr im Burgenland",
+           "Deutsch Kaltenbrunn", "Stinatz", "Ollersdorf im Burgenland", "Burgau"]:
+    add(_n, "Groundwater", "low", WVTH_EV, "Wasserverband Thermenland", WVTH_URL, "2026",
+        WVTH_NOTE)
+
+# Wasserverband Stögersbachtal: five supply areas, seven wells and one spring.
+WVST_URL = "https://wasser-burgenland.at/ueber-uns/mitglieder/wv-stoegersbachtal-1.html"
+WVST_EV = ("Wasserverband Stögersbachtal, data sheet at the Plattform WASSER Burgenland: "
+           "\"Versorgungsgebiet: Loipersdorf mit Kitzladen, Markt Allhau mit Buchschachen, "
+           "Wolfau, Wörterberg, Stinatz Nord\"; \"Anzahl / Mitgliedsgemeinden 5\"; \"Versorgte "
+           "Bevölkerung 5.300\"; \"Brunnen und Quellen (Anz.) 7 Brunnen 1 Quelle\"; "
+           "\"Geförderte Wassermengen 369.427 m3\".")
+WVST_NOTE = ("utility-level: the association lists this municipality (or its Ortsteile) in its "
+             "served area and draws its water from seven wells and one spring - all "
+             "groundwater. No municipality-specific share is published and a local cooperative "
+             "may add to it. \"Stinatz Nord\" is only the northern part of Stinatz, which is "
+             "already typed from the Thermenland association, so Stinatz is not counted here.")
+for _n in ["Loipersdorf-Kitzladen", "Markt Allhau", "Wolfau", "Wörterberg"]:
+    add(_n, "Groundwater", "low", WVST_EV, "Wasserverband Stögersbachtal", WVST_URL, "2026",
+        WVST_NOTE)
+
+# Wasserverband Unteres Lafnitztal: the 2025 Satzung lists the 18 member
+# municipalities; the association's "Über uns" page names its origin.
+WVUL_URL = "https://www.wasserverband-ul.at/ueber-uns"
+WVUL_SAT = "https://www.wasserverband-ul.at/downloads/wvul_satzungen.pdf"
+WVUL_EV = ("Wasserverband Unteres Lafnitztal, \"Über uns\": \"Wassergewinnung: Förderung von "
+           "Grundwasser aus zahlreichen eigenen Brunnenanlagen - darunter der tiefste "
+           "Trinkwasserbrunnen des Burgenlandes (292 m in Dobersdorf)\"; \"Der Wasserverband "
+           "Unteres Lafnitztal ... versorgt 18 Mitgliedsgemeinden in den Bezirken Jennersdorf "
+           "und Güssing mit Trinkwasser\". Its Satzungen (2025), § 3: \"Mitglieder des Verbandes "
+           "sind die Gemeinden Eltendorf, Gerersdorf-Sulz, Großmürbisch, Güssing, Heiligenbrunn, "
+           "Heiligenkreuz im Lafnitztal, Heugraben, Inzenhof, Kleinmürbisch, Königsdorf, "
+           "Kukmirn, Neustift bei Güssing, Olbendorf, Rauchwart, Rudersdorf, Strem (nur mit den "
+           "Ortsteilen Strem und Sumetendorf), Tobaj und Tschanigraben\".")
+WVUL_NOTE = ("utility-level: the association names this municipality as a member and states "
+             "that it pumps groundwater from its own wells only (two waterworks, Heiligenkreuz "
+             "and Krottendorf); no municipality-specific share is published and the 2026 ORF "
+             "survey notes cooperatives alongside it (Kukmirn has seven). Satzung: " + WVUL_SAT +
+             ". Members page: https://wasser-burgenland.at/ueber-uns/mitglieder/wv-unteres-lafnitztal-1.html "
+             "(18 member municipalities, ca. 30,000 people).")
+for _n in ["Eltendorf", "Gerersdorf-Sulz", "Großmürbisch", "Güssing", "Heiligenbrunn",
+           "Heiligenkreuz im Lafnitztal", "Heugraben", "Inzenhof", "Kleinmürbisch",
+           "Königsdorf", "Kukmirn", "Neustift bei Güssing", "Olbendorf", "Rauchwart",
+           "Rudersdorf", "Strem", "Tobaj", "Tschanigraben"]:
+    add(_n, "Groundwater", "low", WVUL_EV, "Wasserverband Unteres Lafnitztal", WVUL_URL, "2025",
+        WVUL_NOTE + (" Strem is a member only with its Ortsteile Strem and Sumetendorf."
+                     if _n == "Strem" else ""))
+
+# Gemeindeverband Horn für Wasserversorgung: the Eurofins inspection report of
+# October 2025 is a text PDF and names the intakes.
+HORN_URL = ("https://cdn.citiesapps.com/pages/665520c0e306b26e1627e156/page-file-system/"
+            "1775043947153_InspektionsberichtTrinkwasseruntersuchungderWVAHorn10.2025.pdf")
+HORN_EV = ("Inspektionsbericht gemäß ÖNORM M 5874 for \"WVA Horn, GS2-WL-725/120-2019\" "
+           "(Eurofins Umwelt Österreich, 31.10.2025), Ortsbefund: \"Die Wasserversorgung der "
+           "Stadtgemeinde Horn erfolgt über den Gemeindeverband Horn für Wasserversorgung. "
+           "Wasserspender sind bis zu elf Bohrbrunnen, deren Wässer vor der Aufbereitung im "
+           "Wasserwerk gemischt werden.\"")
+add("Horn", "Groundwater", "medium", HORN_EV, "Stadtgemeinde Horn / Eurofins (AGES-Bericht)",
+    HORN_URL, "2025",
+    "The inspection report of the supply plant names bore wells only (up to eleven, 11-75 m "
+    "deep, per the town's 2026 press report), so groundwater; the water is deacidified and "
+    "filtered, not taken from a river. The file is served from the town's CITIES file page; "
+    "horn.gv.at/de/einrichtungen/wasserwerk links it as \"Inspektionsbericht "
+    "Trinkwasseruntersuchung der WVA Horn 10.2025\", while the /media/downloads path of the "
+    "same file returned 404 on 2026-12-11.")
+
+HORNGV_URL = ("https://www.meinbezirk.at/horn/c-lokales/"
+              "690000-kubikmeter-fliessen-durchs-leitungsnetz-der-gemeinde_a8938266")
+HORNGV_EV = ("MeinBezirk Horn, \"Wasser aus Horns Tiefbrunnen\" (7 October 2026): \"Heute "
+             "sichern elf Tiefbrunnen mit Tiefen zwischen 11 und 75 Metern die Versorgung der "
+             "Verbandsgemeinden Altenburg, Horn und St. Bernhard-Frauenhofen.\"")
+HORNGV_NOTE = ("utility-level: the article names the three municipalities of the Gemeindeverband "
+               "Horn für Wasserversorgung and states that eleven deep wells supply them; a deep "
+               "well is groundwater. No share per municipality is published. The Verband's "
+               "inspection report for the WVA Horn says the same: "
+               "\"Wasserspender sind bis zu elf Bohrbrunnen\" ("
+               + HORN_URL + ").")
+for _n in ["Altenburg", "St. Bernhard-Frauenhofen"]:
+    add(_n, "Groundwater", "low", HORNGV_EV,
+        "Gemeindeverband Horn für Wasserversorgung / MeinBezirk Horn", HORNGV_URL, "2026",
+        HORNGV_NOTE)
+
+# Marktgemeinde Velden am Wörther See: both suppliers of the municipality draw
+# from springs. The 2026 report names the Penkenquellen feeding the
+# Velden-Schiefling network (which serves "der Großteil der Gemeinde" per the
+# 2019 ÖEK), the association serves the west from Karstquellen.
+VEL_URL = ("https://www.meinbezirk.at/villach/c-lokales/"
+           "velden-und-schiefling-investieren-in-die-infrastruktur_a8959470")
+VEL_EV = ("MeinBezirk Villach, \"Trinkwasserversorgung wird sicherer: Velden und Schiefling "
+          "investieren in die Infrastruktur\" (21 October 2026): \"Künftig kann Wasser aus den "
+          "Penkenquellen über das Pumpwerk Auen in weitere Teile des verbundenen "
+          "Trinkwassernetzes geleitet werden. Davon profitieren insbesondere Auen, Augsdorf und "
+          "Selpritsch.\" The municipality's 2019 ÖEK: \"Der Großteil der Gemeinde wird über das "
+          "Wasserwerk Velden - Schiefling versorgt\"; the west (Lind, Bach, Rajach, Duel, "
+          "Sternberg, Sonnental, Weinzierl, Fahrendorf) comes from the Wasserversorgungsverband "
+          "Faaker-See-Gebiet, whose water is \"hauptsächlich aus Karstquellen in den Karawanken\" "
+          "gewonnen.")
+add("Velden am Wörther See", "Groundwater", "low", VEL_EV,
+    "Marktgemeinde Velden am Wörther See / MeinBezirk Villach", VEL_URL, "2026",
+    "Every supplier the sources name for the municipality is a spring source: the "
+    "Penkenquellen of the Wasserwerk Velden-Schiefling (plus the Auenquelle and Schlossquelle "
+    "named in the 2018 council protocol), and the Karstquellen of the Faaker-See association in "
+    "the west. No well field, river or lake intake is named, so springs (groundwater) supply the "
+    "municipality. The waterworks' own intake page is still unpublished, hence `low`. ÖEK: "
+    "https://velden.gv.at/fileadmin/velden_am_woerther_see/03-Buergerservice/Bauen/OEEK-Bericht.pdf; "
+    "association: https://www.wasserversorgungsverband.at/wassergewinnung")
+
+# ---------------------------------------------------------------------------
+# 11. Tenth pass, part two: municipality-level statements found while working
+#     the largest remaining places - a Tyrolean town's own share table, an
+#     Upper Austrian audit report with a percentage, the Lower Austrian
+#     water-right record, four Carinthian district towns and the springs of
+#     Mooskirchen and St. Stefan ob Stainz.
+# ---------------------------------------------------------------------------
+
+# Stadtwerke Kitzbühel: 90 % springs, 10 % groundwater.
+KITZ_URL = "https://www.stadtwerke-kitzbuehel.at/de/geschichte.html"
+KITZ_EV = ("Stadtwerke Kitzbühel, \"Geschichte\", Geschäftsbereich Wasserwerk: \"Das Wasserwerk "
+           "besorgt die Wasserversorgung im Gemeindegebiet der Stadtgemeinde Kitzbühel sowie "
+           "einzelnen Gebieten der Gemeinden Kirchberg in Tirol, Jochberg und Oberndorf in Tirol "
+           "im Gesamtausmaß von 48 km² ... Das Trinkwasser wird zu 90 % aus Quellen und zu 10 % "
+           "aus dem Grundwasser gewonnen.\" The utility's magazine \"Kitzbüheler Wasserwelten\" "
+           "(2025) splits it as \"87 % Quellwasser\" (Sonnberg 95 %, Schattberg 2 %, Hahnenkamm "
+           "3 %) and \"13 % Grundwasser\" (Pumpwerk Langau 63 %, Pumpwerk Oberndorf 37 %).")
+add("Kitzbühel", "Groundwater", "high", KITZ_EV, "Stadtwerke Kitzbühel", KITZ_URL, "2026",
+    "Springs and pumped groundwater are both groundwater, so the whole supply is groundwater. "
+    "The town's works also serve parts of Kirchberg in Tirol, Jochberg and Oberndorf in Tirol, "
+    "which are therefore not typed from it. Magazine: "
+    "https://stadtwerke-kitzbuehel.at/media/wasser/Kitzbueheler-Wasserwelten-2025.pdf")
+
+# Stadtgemeinde Attnang-Puchheim: 90-95 % own deep wells (OÖ Landesrechnungshof).
+AP_URL = ("https://www.land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20IKD/"
+          "Attnang_Puchheim_Gutachten.pdf")
+AP_EV = ("Oberösterreichischer Landesrechnungshof, Gutachten Attnang-Puchheim (2017), "
+         "\"Wasserversorgung und Abwasserbeseitigung\": \"Die öffentliche Wasserversorgung in "
+         "Attnang-Puchheim erfolgt zu 90 bis 95 Prozent aus zwei gemeindeeigenen Tiefbrunnen "
+         "(Oberstraß und Steinhübl). Lediglich zur Abdeckung von Spitzen (sowie für die "
+         "Versorgung der Freizeitanlage am Spitzberg, insbesondere Freibad) wird Wasser vom "
+         "Wasserleitungsverband Vöckla-Ager bezogen.\" The town's 2025 magazine: \"Der Brunnen "
+         "Steinhübl ist die Hauptquelle unserer städtischen Wasserversorgung\".")
+add("Attnang-Puchheim", "Groundwater", "high", AP_EV,
+    "Oberösterreichischer Landesrechnungshof / Stadtgemeinde Attnang-Puchheim", AP_URL, "2017",
+    "90-95 % of the public supply comes from two municipal deep wells, i.e. groundwater; the "
+    "peak-supply water of the Wasserleitungsverband Vöckla-Ager comes from its Brunnenfeld "
+    "Grafenbuch well (https://www.wlv.at/?page_id=441), also groundwater. Magazine 06/2025: "
+    "https://www.attnang-puchheim.at/cdn/2025/05/FINAL_AP_Juni25_komprimiert.pdf")
+
+# Stadtgemeinde St. Valentin: its own well in Au and the Erla well field.
+STV_URL = "https://www.sanktvalentin.at/index.php/buergerservice/234-wasser-und-kanal"
+STV_EV = ("Stadtgemeinde Sankt Valentin, \"Wasser und Kanal\": \"Die öffentliche "
+          "Wasserversorgung der Stadtgemeinde St. Valentin ist durch einen gemeindeeigenen "
+          "Brunnen in Au (Gemeinde Sankt Pantaleon) sichergestellt.\" The NÖ water-right record "
+          "of \"WVA St. Valentin, St. Valentin, (zus. Ernsthofen) AM-2416\" lists the plant parts "
+          "\"BRUNNEN WVA St. Valentin, Brunnen Erla 1 ... Erla 4\" and \"Brunnen IX "
+          "Remserstraße\", each with \"Gewässer: Grundwasser\" and \"Motorische "
+          "Grundwasserentnahme\".")
+add("St. Valentin", "Groundwater", "medium", STV_EV,
+    "Stadtgemeinde Sankt Valentin (NÖ Wasserbuch)", STV_URL, "2026",
+    "The town names one municipal well as its supply and the water-right record lists the "
+    "wells of its plant (Erla 1-4, Remserstraße IX) with \"Gewässer: Grundwasser\". Record: "
+    "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N18995404")
+
+# The four district towns of Bezirk St. Veit an der Glan: one regional article
+# names the intake of each.
+SV_URL = ("https://www.meinbezirk.at/st-veit/c-lokales/"
+          "woher-stammt-eigentlich-unser-trinkwasser_a1789309")
+add("Althofen", "Groundwater", "medium",
+    "MeinBezirk St. Veit, \"Woher stammt eigentlich unser Trinkwasser?\" (5 July 2016), "
+    "Althofen: \"Ebenfalls aus der Tiefbrunnenanlage in Kappel am Krappfeld stammt der "
+    "Großteil des Althofener Wassers. 'Zwei Drittel unseres Trinkwassers kommen von dort', "
+    "weiß Hubert Madrian, Amtsleiter in Althofen und meint weiter: 'Das restliche Drittel kommt "
+    "von diversen Quellen am Guttaringberg.'\"",
+    "Stadtgemeinde Althofen / MeinBezirk St. Veit", SV_URL, "2016",
+    "Two thirds from a deep well, one third from springs - both groundwater, so the whole "
+    "supply is groundwater. The statement is from the town's office manager; no newer "
+    "municipal page names the intake.")
+add("Friesach", "Groundwater", "medium",
+    "MeinBezirk St. Veit, \"Woher stammt eigentlich unser Trinkwasser?\" (5 July 2016), "
+    "Friesach: \"Von zwei Tiefbrunnen am Dominikanerfeld gleich in der Nähe des Bauhofes stammt "
+    "der Großteil des Friesacher Wassers.\" ('Wir haben zwei Hochbehälter mit einer Kapazität "
+    "von je 600 Kubikmeter', Wassermeister Peter Stocklauser.)",
+    "Stadtgemeinde Friesach / MeinBezirk St. Veit", SV_URL, "2016",
+    "The majority of the town's water comes from two deep wells (groundwater); the statement "
+    "is qualitative ('der Großteil'), not a percentage. The surrounding villages St. Salvator "
+    "and Zeltschach have their own supply.")
+add("Straßburg", "Groundwater", "medium",
+    "MeinBezirk St. Veit, \"Woher stammt eigentlich unser Trinkwasser?\" (5 July 2016), "
+    "Straßburg: \"Die Straßburger beziehen ihr Trinkwasser von fünf Quellen auf der Sonnseite "
+    "sowie 13 Quellen von der Schattseite. 'Das gesamte Trinkwasser bei uns ist also "
+    "Quellwasser. Von 818 Gemeindehaushalten beziehen etwa zwei Drittel ihr Wasser von diesen "
+    "Quellen', schildert Amtsleiter Helmut Hoi.\"",
+    "Stadtgemeinde Straßburg / MeinBezirk St. Veit", SV_URL, "2016",
+    "18 springs and no well: 'das gesamte Trinkwasser ... ist also Quellwasser' (groundwater). "
+    "Two thirds of the households are on the public network, the rest on their own sources.")
+
+# Marktgemeinde Mooskirchen: all five suppliers draw from springs (TU Graz thesis
+# that describes each of them).
+MOOS_URL = ("https://www.tugraz.at/fileadmin/user_upload/Institute/SWW/3_Unterseite_Lehre/"
+            "4_Masterarbeiten/DA_Troester.pdf")
+MOOS_EV = ("H. Tröster, \"Der kostendeckende Wasserpreis\" (Diplomarbeit TU Graz, 2002), "
+           "chapter 4 on the water suppliers of Mooskirchen: \"Das gesamte Gemeindegebiet wird "
+           "von den Wasserversorgungsunternehmen mit Trink- und teilweise mit Löschwasser "
+           "beliefert\"; each of the five is described - WG Mooskirchen \"Das Trinkwasser wird "
+           "aus sechs Quellen gewonnen\", WG Stögersdorf \"von sieben Quellen\", WG Stierhämmer "
+           "\"über drei Quellen\", WG Rosenberg \"von zwei Quellen\", Wassergemeinschaft "
+           "Rauchegg \"aus fünf Quellen\".")
+add("Mooskirchen", "Groundwater", "medium", MOOS_EV,
+    "Marktgemeinde Mooskirchen (TU Graz, Diplomarbeit Tröster 2002)", MOOS_URL, "2002",
+    "The five suppliers of the municipality are described one by one and all of them draw from "
+    "springs only (6, 7, 3, 2 and 5 springs; no well is named), so groundwater. The statement "
+    "is from 2002, hence `medium`; the municipality's own page repeats that the supply is shared "
+    "by the four cooperatives and the Wassergemeinschaft Rauchegg "
+    "(https://www.mooskirchen.at/wassergenossenschaft-rosenberg-2).")
+
+# Marktgemeinde Rosegg: the Faaker-See association supplies "den Großteil" of it
+# and draws 97 % of its water from four springs.
+ROSE_URL = "https://www.wasserversorgungsverband.at/der-verband/geschichte"
+ROSE_EV = ("Wasserversorgungsverband Faaker-See-Gebiet, \"Geschichte\": the served area covers "
+           "\"den Großteil der Marktgemeinde Rosegg\"; the association's intake page: \"Das "
+           "Trinkwasser wird hauptsächlich aus Karstquellen in den Karawanken gewonnen\", and "
+           "the 2026 press report on the association: \"97 Prozent des benötigten Trink- und "
+           "Löschwassers werden aus vier Quellen im Quellgebiet Mallenitzen ... gewonnen. Im "
+           "Notfall kann Wasser aus dem Horizontalfilterbrunnen Winkl gewonnen werden.\"")
+add("Rosegg", "Groundwater", "low", ROSE_EV,
+    "Wasserversorgungsverband Faaker-See-Gebiet", ROSE_URL, "2026",
+    "utility-level: the association supplies the majority of the municipality and takes 97 % of "
+    "its water from four karst springs (groundwater); the horizontal filter well at Winkl is "
+    "explicitly an emergency source. The rest of the municipality is on local cooperatives whose "
+    "intake is not published. Intake page: "
+    "https://www.wasserversorgungsverband.at/wassergewinnung; 2026 report: "
+    "https://www.meinbezirk.at/villach/c-lokales/die-wasserversorgung-im-bezirk-villach-ist-blackoutsicher_a8516905")
+
+# Zwei weitere Gemeinden des EVN-Bezirksartikels Waidhofen/Thaya, die offen
+# geblieben waren (dieselbe Quelle wie die sechs bereits getippten).
+EVN_WT_URL = "https://www.evn.at/home/wasser/informationen-trinkwasserverordnung"
+EVN_WT_EV = ("EVN Wasser supplies the municipality (listed under \"indirekt versorgte Gemeinden "
+             "- bis zur Ortsgrenze\" in EVN's district list for Waidhofen an der Thaya, "
+             "meinbezirk.at, 31 July 2025: \"Thaya ... Waidhofen-Land\"). EVN Wasser: \"Jährlich "
+             "werden rund 32 Millionen m3 quellfrisches Trinkwasser aus 38 Brunnenfeldern mit 100 "
+             "Brunnen gefördert\" - groundwater only.")
+EVN_WT_NOTE = ("utility-level: EVN Wasser delivers to this municipality (EVN's district list in "
+               "the regional press lists it as indirectly supplied up to the municipal "
+               "boundary); EVN's own water comes from well fields and wells, i.e. groundwater. "
+               "Municipal wells may add a share, so no municipal split is published. District "
+               "list: https://www.meinbezirk.at/waidhofenthaya/c-wirtschaft/so-versorgt-evn-wasser-den-bezirk-waidhofenthaya_a7487497")
+for _n in ["Thaya", "Waidhofen an der Thaya-Land"]:
+    add(_n, "Groundwater", "low", EVN_WT_EV, "EVN Wasser GmbH (Niederösterreich)", EVN_WT_URL,
+        "2025", EVN_WT_NOTE)
+
+# Stadtgemeinde Zirl: two spring sources and a third for the two hamlets.
+ZIRL_URL = "https://www.zirl.gv.at/Service/Aktuelles/Beratungen"
+ZIRL_EV = ("Marktgemeinde Zirl, \"Trinkwasserversorgung und Wasserqualität\": \"Die Marktgemeinde "
+           "Zirl wird mit natürlichem Quellwasser versorgt.\" \"Das Wasser stammt aus den "
+           "Schlossbachquellen und der Sprengmittelstollenquelle ... Den Großteil des Wassers "
+           "liefern die Schlossbachquellen.\" \"Eigenhofen und Dirschenbach werden aus der "
+           "Niederbachquelle versorgt.\"")
+add("Zirl", "Groundwater", "high", ZIRL_EV, "Marktgemeinde Zirl", ZIRL_URL, "2026",
+    "All three supply areas of the municipality are fed by named springs (Schlossbachquellen, "
+    "Sprengmittelstollenquelle, Niederbachquelle), so groundwater; no well or surface intake is "
+    "named. The 2026 boil-water notice concerned distribution, not the source: "
+    "https://www.zirl.gv.at/ABKOCHGEBOT_AUFGEHOBEN_-_Trinkwasserqualitaet_wieder_gegeben")
+
+# Marktgemeinde Sierning: wells and springs, no surface water (OÖ LRH + own plant list).
+SIE_URL = ("https://www.land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20IKD/"
+           "Sierning_Pruefbericht.pdf")
+SIE_EV = ("Oberösterreichischer Landesrechnungshof, Prüfbericht Marktgemeinde Sierning (2012), "
+          "\"Wasserversorgung\": \"Das Gemeindegebiet ist mit einem rd. 100 Kilometer langen "
+          "Wasserleitungsnetz versorgt ... Das Wasser wird aus 4 Quellen in die Wasserleitung "
+          "eingespeist.\" The municipality's own plant list (2026) names \"Brunnen Paichberg\", "
+          "\"Brunnen Neuzeug\", den \"Brunnen Tinsting\" (Wasserverband Region Steyr) und die "
+          "\"Weiderlquelle\".")
+add("Sierning", "Groundwater", "medium", SIE_EV,
+    "Oberösterreichischer Landesrechnungshof / Marktgemeinde Sierning", SIE_URL, "2012",
+    "Springs and wells, all groundwater; no river or lake intake is named. The 2012 report "
+    "counts four springs, the current plant list two wells, the well of the Wasserverband Region "
+    "Steyr and one spring, so the mix has changed but not the kind. Plant list: "
+    "http://www.sierning.at/Verwaltung_Politik/Gemeinde_Service/Wasser")
+
+# Wasserverband Gruppenwasserversorgung Perg und Umgebung: three well plants
+# for five municipalities.
+PERG_URL = "https://www.wasserverbandperg.at/wp-content/uploads/2025/10/Satzungen-24.03.2021.pdf"
+PERG_EV = ("Satzungen des Wasserverbandes Gruppenwasserversorgung Perg und Umgebung (24 March "
+           "2021), § 1: \"Zweck und Aufgabe des Wasserverbandes ist die Sicherung des Trink- und "
+           "Nutzwasserbedarfes in den Gemeindegebieten Allerheiligen im Mühlkreis, Arbing, "
+           "Mitterkirchen im Machland, Naarn im Machland und Perg und die Versorgung dieser "
+           "Gebiete\"; § 5: \"dürfen maximal aus der Gesamtanlage (aller drei Brunnenanlagen) "
+           "3.840 m3 pro Tag ... gefördert werden\". OÖNachrichten on the association's plant: "
+           "\"unsere Brunnen oberflächennahes Grundwasser aus etwa 20 bis 30 Metern Tiefe "
+           "fördern\" (Brunnen Au/Donau und Dirnwagram), plus a 190 m deep well at the Naarn.")
+add("Perg", "Groundwater", "medium", PERG_EV,
+    "Wasserverband Gruppenwasserversorgung Perg und Umgebung", PERG_URL, "2021",
+    "The town's own network is 98 % connected and buys all its water from the association "
+    "(OÖ Landesrechnungshof: \"Das benötigte Wasser wird vom Gruppenwasserverband Perg und "
+    "Umgebung bezogen\", https://www.land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20IKD_Gebarungspr%c3%bcfungen/Perg.pdf), "
+    "which draws from three well plants only, so groundwater. Deep well: "
+    "http://www.nachrichten.at/oberoesterreich/muehlviertel/Neuer-Tiefbrunnen-Qualitaetssprung-bei-Trinkwasser;art69,1672082")
+PERG_NOTE = ("utility-level: the association's Satzung names this municipality as one of the five "
+             "it supplies and states that its whole output comes from three well plants (Brunnen "
+             "Au/Donau, Dirnwagram, Naarn), i.e. groundwater - a deep well and near-surface "
+             "groundwater, no spring, river or lake. It does not publish the share it covers, and "
+             "a local well may add to it. Plant details: "
+             "http://www.nachrichten.at/oberoesterreich/muehlviertel/Neuer-Tiefbrunnen-Qualitaetssprung-bei-Trinkwasser;art69,1672082")
+for _n in ["Naarn im Machlande", "Arbing", "Allerheiligen im Mühlkreis",
+           "Mitterkirchen im Machland"]:
+    add(_n, "Groundwater", "low", PERG_EV,
+        "Wasserverband Gruppenwasserversorgung Perg und Umgebung", PERG_URL, "2021", PERG_NOTE)
+
+
+# ---------------------------------------------------------------------------
+# 11. Eleventh pass (2026-12-11): the open cases named at the end of the tenth
+#     pass, then the largest remaining towns. Finkenstein and St. Jakob i. R.
+#     are the Faaker-See case: the association's own pages name the kinds of
+#     the two parts it supplies, and two of the eight suppliers of Finkenstein
+#     publish their intakes. Unteres Raabtal buys from Unteres Lafnitztal; the
+#     Tatzmannsdorf association has no data sheet either, but its one published
+#     description of the water is spring water.
+# ---------------------------------------------------------------------------
+
+# Finkenstein am Faaker See: the Faaker-See association is one of its eight
+# suppliers ("hauptsächlich Karstquellen"), and two of the seven cooperatives
+# publish their intakes - both spring-only.
+FINK_URL = "https://finkenstein.gv.at/buergerservice/wasser-kanal"
+FINK_AFS = ("https://finkenstein.gv.at/fileadmin/finkenstein/01-Unsere-Gemeinde/"
+            "Mitteilungsblaetter/2021-09-MB.pdf")
+FINK_AFS_SITE = "http://www.aichwald-faakersee-sued.at/quellen.html"
+FINK_FUERNITZ = "https://www.wgfuernitz.at/quellen"
+FINK_EV = ("The municipality's \"Wasser & Kanal\" page lists its eight suppliers: "
+           "seven water cooperatives (Korpitsch, St. Job, Fürnitz u. Umgebung, Gödersdorf, "
+           "Mallestig, St. Stefan, Aichwald-Faakersee-Süd) and the Wasserversorgungsverband "
+           "Faaker-See-Gebiet. Of these, three publish their intakes, all of them springs. "
+           "The village sheet reports: \"Das Trinkwasser der Wassergenossenschaft "
+           "Aichwald-FaakerSee-Süd wird in den Karawanken am Fuße des Mittagskogels aus fünf "
+           "Quellen gesammelt und in das Netz der Wassergenossenschaft eingespeist. Es ist "
+           "reines Quellwasser\" (the cooperative names the five springs Trpinjak, Ulbing, "
+           "Ischnig, Aschem and Makusce). The Wassergenossenschaft Fürnitz u. Umgebung: \"Mit "
+           "dem Dargebot der wasserrechtlich genehmigten Quellen wird die Wasserversorgung des "
+           "Versorgungsgebietes sichergestellt\" (Trunk-, Ustintsch-, Niemetz-, Orasch-, "
+           "Ferlitsch- and Hasslerquelle); its one deep well is only \"Trinkwassernotversorgung\". "
+           "The association states: \"Das Trinkwasser wird hauptsächlich aus Karstquellen in den "
+           "Karawanken gewonnen\" and names Finkenstein among its five member municipalities.")
+FINK_NOTE = ("utility-level: three of the eight suppliers are documented and all three take "
+             "spring water (springs count as groundwater); the other five cooperatives "
+             "(Korpitsch, St. Job, Gödersdorf, Mallestig, St. Stefan) publish no intake, and no "
+             "well field, river or lake intake is documented for any supplier of the "
+             "municipality. No per-supplier share is published, so the row is `low`. "
+             "Association: https://www.wasserversorgungsverband.at/wassergewinnung and "
+             "https://www.wasserversorgungsverband.at/der-verband/versorgungsgebiet. "
+             "Cooperative pages: " + FINK_AFS_SITE + " , " + FINK_FUERNITZ)
+add("Finkenstein am Faaker See", "Groundwater", "low", FINK_EV,
+    "Marktgemeinde Finkenstein am Faaker See / Wassergenossenschaften / WVV Faaker-See-Gebiet",
+    FINK_URL, "2026", FINK_NOTE)
+
+# St. Jakob im Rosental: its own water cooperative's Wasserbuch extract records
+# spring catchments, and the association's page names the second supplier's kind.
+SJ_EV = ("The Wasserbuch extract of the \"WG St. Jakob im Rosental 207/1644\" (\"Typ: "
+         "Versorgungsanlage - Trinkwasser\", \"Sparte: Trinkwasserversorgung durch eine "
+         "Genossenschaft\") records \"Fassung der Quelle\" and \"Quellfassung Rosenbachquellen\" "
+         "for the cooperative's plant, and the cooperative publishes its spring yields "
+         "(\"Quellschüttung - Wasserleistung l/s\", \"Quellmessungen 2023 Rosenbach + Strelz\"). "
+         "The municipality's own notice for the \"Versorgungsbereich der Wassergenossenschaft "
+         "St. Jakob i. Ros.\" speaks of \"einer der beiden Transportleitungen von der Quelle zum "
+         "Hochbehälter\". The second supplier, the Wasserversorgungsverband Faaker-See-Gebiet "
+         "(which names St. Jakob im Rosental as a member municipality), states: \"Das "
+         "Trinkwasser wird hauptsächlich aus Karstquellen in den Karawanken gewonnen.\"")
+SJ_NOTE = ("utility-level: the municipality's own cooperative and the Faaker-See association "
+           "are the two documented suppliers, both springs; the association serves only the "
+           "western part of the municipality and no share per supplier is published, so `low`. "
+           "Wasserbuch extract: https://wgstjakob.at/WB-Auszug/ ; association: "
+           "https://www.wasserversorgungsverband.at/wassergewinnung ; municipal notice: "
+           "http://st-jakob-rosental.gv.at/DRINGENDER_AUFRUF_ZUM_WASSERSPAREN_Versorgung_in_kritischer_Lage_")
+add("St. Jakob im Rosental", "Groundwater", "low", SJ_EV,
+    "Wassergenossenschaft St. Jakob im Rosental / Marktgemeinde St. Jakob im Rosental",
+    "https://wgstjakob.at/WB-Auszug/", "2026", SJ_NOTE)
+
+# Rum and Aldrans: IKB supplies both indirectly, and IKB's water is the
+# Mühlauer Quelle (karst spring).
+IKB_URL = "https://www.ikb.at/wasser"
+IKB_EV = ("Innsbrucker Kommunalbetriebe (IKB), \"Wasser\", table of the persons supplied: "
+          "\"davon indirekt (Haupt- und Nebenwohnsitze sowie Übernachtungen in Rum und Aldrans)\"; "
+          "the same page describes the origin: \"... mehrere Jahre braucht ein Regentropfen, bis "
+          "er die Gesteinsschichten im Berg durchwandert hat und als Trinkwasser bei der Mühlauer "
+          "Quelle austritt\".")
+IKB_NOTE = ("utility-level: IKB counts the inhabitants of this municipality among those it "
+            "supplies indirectly, and IKB's water is the Mühlauer Quelle, a karst spring (springs "
+            "count as groundwater). No share for this municipality is published, and local wells "
+            "may add to it. IKB's own waterworks description: " + IKB_URL)
+for _n in ["Rum", "Aldrans"]:
+    add(_n, "Groundwater", "low", IKB_EV, "Innsbrucker Kommunalbetriebe (IKB)", IKB_URL,
+        "2026", IKB_NOTE)
+
+# Wasserverband Unteres Raabtal: the three member municipalities buy all their
+# water from the Unteres Lafnitztal association, whose wells are documented.
+RAAB_URL = "https://burgenland.orf.at/stories/3323989"
+RAAB_EV = ("ORF Burgenland, 2 October 2025: \"Seit über 20 Jahren werden die Gemeinden "
+           "Jennersdorf, Weichselbaum und Mogersdorf als Wasserverband Unteres Raabtal vom "
+           "Verband Unteres Lafnitztal mit Leitungswasser versorgt.\" \"Der Wasserverband "
+           "Unteres Lafnitztal betreibt fast 20 Brunnenanlagen in den Bezirken Jennersdorf und "
+           "Güssing und versorgt knapp 30.000 Einwohner mit aufbereitetem Wasser.\" The "
+           "association's own description: \"Wassergewinnung: Förderung von Grundwasser aus "
+           "zahlreichen eigenen Brunnenanlagen\".")
+RAAB_NOTE = ("utility-level: the three municipalities form the Wasserverband Unteres Raabtal, "
+             "which owns no source of its own and takes its water from the Unteres Lafnitztal "
+             "association (well plants only, groundwater). No share per municipality is "
+             "published, and local cooperatives may add to it. Lafnitztal: "
+             "https://www.wasserverband-ul.at/ueber-uns ; members of the Raabtal association: "
+             "https://www.austrianwater.at/mitglieder/wasserverband-unteres-raabtal/")
+for _n in ["Jennersdorf", "Weichselbaum", "Mogersdorf"]:
+    add(_n, "Groundwater", "low", RAAB_EV,
+        "ORF Burgenland / Wasserverband Unteres Lafnitztal", RAAB_URL, "2025", RAAB_NOTE)
+
+# Wasserverband Bad Tatzmannsdorf-Oberschützen-Mariasdorf: no data sheet, but
+# the association's one published description of its water is spring water, and
+# its three Verbandsgemeinden are exactly the three open municipalities.
+TATZ_URL = ("https://www.meinbezirk.at/oberwart/c-lokales/"
+            "sanierung-des-hochbehaelters-sulzriegel-sichert-wasserversorgung-fuer-bad-tatzmannsdorf_a2707724")
+TATZ_LETTER = ("https://bad-tatzmannsdorf.at/fileadmin/user_upload/"
+               "Wasserversorgung_2026_-_Information_.pdf")
+TATZ_EV = ("MeinBezirk Oberwart, 25 June 2018, on the association's Sulzriegel reservoir: "
+           "\"Täglich wird zwischen 300 und 600m³ Quellwasser eingespeist, weiß Obmann Manfred "
+           "Ostermann.\" The association's 2026 information sheet is addressed to \"Liebe "
+           "Bürgerinnen, liebe Bürger der Verbandsgemeinden\" and is signed by its Obmann and by "
+           "the mayors of Oberschützen, Bad Tatzmannsdorf and Mariasdorf.")
+TATZ_NOTE = ("utility-level: the association serves these three municipalities and the only "
+             "published description of its water is spring water fed into its reservoirs (springs "
+             "count as groundwater); it publishes no per-municipality share, so `low`. The "
+             "Wasserverband Südliches Burgenland lists the municipality only among its "
+             "\"Teilversorgte Gemeinden\", i.e. \"Wasserversorgung nur bei Bedarf über den WVSB\" "
+             "(https://wvsb.at/teilversorgt), so it is not the main supplier. No data sheet on "
+             "https://wasser-burgenland.at/ueber-uns.html (the link points to the general member "
+             "page). Letter: " + TATZ_LETTER)
+for _n in ["Bad Tatzmannsdorf", "Oberschützen", "Mariasdorf"]:
+    add(_n, "Groundwater", "low", TATZ_EV,
+        "Wasserverband Bad Tatzmannsdorf-Oberschützen-Mariasdorf / MeinBezirk Oberwart",
+        TATZ_URL, "2018", TATZ_NOTE)
+
+# Deutsch-Wagram: the public water-right extract of the town's own supply plant
+# names a well field and two wells, nothing else.
+DW_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N232530R3"
+DW_EV = ("NÖ Wasserbuch extract \"SCHUTZGEBIET WVA Deutsch-Wagram, Brunnenfeld Fabrikstraße "
+         "GF-3575\": \"WVA Deutsch-Wagram GF-3575 - BRUNNEN Deutsch-Wagram, Brunnenfeld "
+         "Fabrikstraße, Brunnen I ... Brunnen II\", \"Typ: Brunnen - Trinkwasser\", "
+         "Berechtigter \"Stadtgemeinde Deutsch-Wagram\"; the record's purpose is the "
+         "\"Erweiterung der zentralen WVA durch Errichtung eines Brunnens auf dem Grundstück "
+         "Nr. 72, KG Helmahof, und einer Verbindungsleitung zum bestehenden Wasserwerk\".")
+add("Deutsch-Wagram", "Groundwater", "medium", DW_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    DW_URL, "2026",
+    "The town's own supply plant is a well field with two wells in the Marchfeld; the record "
+    "names no spring, river or lake intake. It does not publish how much of the municipality it "
+    "covers.")
+
+# Vorchdorf: the OÖ Landesrechnungshof names the municipal well, and the rest of
+# the municipality is on cooperatives and house wells (both groundwater).
+VOR_URL = ("https://land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20IKD/"
+           "Vorchdorf_Pruefbericht.pdf")
+VOR_EV = ("Oberösterreichischer Landesrechnungshof, Prüfbericht Marktgemeinde Vorchdorf, "
+          "\"Wasserversorgung\": \"Das Wasser wird vom Brunnen im Theuerwanger Forst bezogen. "
+          "Zur Sicherstellung der Wasserversorgung mussten zwei Drucksteigerungsanlagen in "
+          "Betrieb genommen werden.\" The same chapter gives the connection degree: the "
+          "municipal plant supplies \"rund 47 % (3.681 Einwohner)\", \"954 Personen beziehen das "
+          "Wasser über Wassergenossenschaften\", \"1.085 Objekte beziehen ihr Wasser aus einem "
+          "eigenen\" Brunnen.")
+add("Vorchdorf", "Groundwater", "medium", VOR_EV,
+    "Oberösterreichischer Landesrechnungshof", VOR_URL, "2016",
+    "The municipal supply is a well in the Theuerwanger Forst; the rest of the municipality is "
+    "on water cooperatives and house wells, all groundwater. The report names no spring, river "
+    "or lake intake.")
+
+# Ebensee am Traunsee: the OÖ Landesrechnungshof reports the public plant's water
+# as drawn from springs.
+EBE_URL = ("https://land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20IKD_"
+           "Gebarungspr%C3%BCfungen/Ebensee%20am%20Traunsee.pdf")
+EBE_EV = ("Oberösterreichischer Landesrechnungshof, Gebarungsprüfung Marktgemeinde Ebensee am "
+          "Traunsee, \"Wasserversorgung\": \"Lt. einem von der Gemeinde aufgestellten Vergleich "
+          "reduzierten sich die aus Quellen geförderten Wassermengen in den letzten 25 Jahren "
+          "deutlich\"; \"An die öffentliche Wasserversorgung sind 7.445 Personen angeschlossen, "
+          "was einem Versorgungsgrad von 99,39 % entspricht.\"")
+add("Ebensee am Traunsee", "Groundwater", "medium", EBE_EV,
+    "Oberösterreichischer Landesrechnungshof", EBE_URL, "2025",
+    "The public plant's water is drawn from springs (springs count as groundwater); 99.4 % of "
+    "the population is connected. The report names no well field, river or lake intake.")
+
+
+# Langenzersdorf and Herzogenburg: the same NÖ Wasserbuch route as
+# Deutsch-Wagram - the public extract of the municipality's own supply plant
+# names a well field or wells.
+LAN_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N7545094R3"
+LAN_EV = ("NÖ Wasserbuch extract \"WVA Langenzersdorf (EVN Wasser GesmbH) KO-1385\", \"Typ: "
+          "Versorgungsanlage - Trinkwasser\", Berechtigter Marktgemeinde Langenzersdorf: "
+          "\"Wasserversorgungsanlage (Ortsnetz) für das Gemeindegebiet Langenzersdorf, wobei die "
+          "Anspeisung durch die WVA 'Bisamberg-Langenzersdorf' (Brunnenfeld Bisamberg), PostZ "
+          "KO-1162, der NÖSIWAG erfolgt\"; the record also states \"bezieht Wasser von WVA EVN "
+          "Wasser GesmbH, Rußbachtal KO-1162\".")
+add("Langenzersdorf", "Groundwater", "medium", LAN_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    LAN_URL, "2026",
+    "The town's supply plant is fed from the Bisamberg well field (and from EVN Wasser's "
+    "Rußbachtal plant); the record names no spring, river or lake intake.")
+
+HRZ_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N236160R3"
+HRZ_EV = ("NÖ Wasserbuch extract \"SCHUTZGEBIET Brunnen Oberndorf Ost und West PL-2060\" (Gde "
+          "31912 Herzogenburg, KG Oberndorf in der Ebene): \"Gewässer: Grundwasser\"; it covers "
+          "\"WVA Herzogenburg PL-2060 - BRUNNEN Herzogenburg, Brunnen Oberndorf Ost PL-2060\" "
+          "and \"... Brunnen Oberndorf West PL-2060\".")
+add("Herzogenburg", "Groundwater", "medium", HRZ_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    HRZ_URL, "2026",
+    "The town's supply plant draws from the two Oberndorf wells; the record names no spring, "
+    "river or lake intake.")
+
+
+HIM_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N8911321R3"
+HIM_EV = ("NÖ Wasserbuch extract \"WVA EVN Wasser GesmbH, Nördliches Wienerfeld BL-1907\" "
+          "(Alternativname \"WVA Industrieviertel\"), \"Typ: Versorgungsanlage - Trinkwasser\", "
+          "with plant parts in Gde 30732 Himberg, KG Gutenhof: \"Gewässer: I. "
+          "Wiener Hochquellenleitung ... GR Grundwasser\", and wells (\"BRUNNEN EVN W...\"). The "
+          "earlier pass already used this plant's \"liefert Wasser an\" list to type ten "
+          "neighbouring municipalities.")
+add("Himberg", "Groundwater", "low", HIM_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    HIM_URL, "2026",
+    "utility-level: the water-right record of EVN's plant names spring water of the I. Wiener "
+    "Hochquellenleitung and groundwater wells (both groundwater); the plant serves Himberg "
+    "among others and the municipality publishes no intake. No share is given and a local well "
+    "may add to it.")
+
+POT_URL = "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N1438094R3"
+POT_EV = ("NÖ Wasserbuch extract \"WVA GWVV Ebenfurth-Pottendorf BN-2529\", \"Typ: "
+          "Versorgungsanlage - Trinkwasser\", Berechtigter Gemeindewasserversorgungsverband "
+          "Ebenfurth-Pottendorf: \"Gewässer: SO Wasserversorgungsanlage Pottendorf-Landegg "
+          "(PostZ BN-1412) Grundwasser\"; the record lists \"1 Brunnen Pottendorf III\" and "
+          "further wells in the KG Landegg, Pottendorf and Siegersdorf.")
+add("Pottendorf", "Groundwater", "medium", POT_EV,
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    POT_URL, "2026",
+    "The joint municipal supply association of Ebenfurth and Pottendorf draws groundwater from "
+    "wells in the Pottendorf basin; the record names no spring, river or lake intake.")
 
 
 def norm(s):
