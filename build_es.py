@@ -1195,6 +1195,103 @@ OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Gijón"] = (
      "embalses de Tanes y Rioseco'. So at least 54% is reservoir water (surface). Utility-level, from allotted volumes",
      CHC_OCCIDENTAL))
 
+# Eleventh pass (2026-12-11): the Deba valley in Gipuzkoa. Its two Consorcio de Aguas de Gipuzkoa systems have no ficha in
+# the CH Cantábrico annex, but the Basque Water Agency's demand studies (URA, March 2004) state, per municipality and
+# population entity, which system supplies it. Urkulu is a reservoir (surface water); Kilimon is springs and wells
+# (groundwater); Eibar and Ermua take the Aixola reservoir's water and streams (surface). Bergara (Urkulu plus the Pol-Pol
+# spring, no share), Mallabia and Leintz-Gatzaga (own intakes) are left out. Old (2004), so low confidence.
+URA_URKULU = ("https://www.uragentzia.euskadi.eus/contenidos/documentacion/demandas_agua/es_demandas/adjuntos/"
+              "ESTUDIO%20DE%20LA%20DEMANDA%20DE%20ABASTECIMIENTO_URKULU.pdf")
+URA_AIXOLA = ("https://www.uragentzia.euskadi.eus/contenidos/documentacion/demandas_agua/es_demandas/adjuntos/"
+              "ESTUDIO%20DE%20LA%20DEMANDA%20AIXOLA-KILIMON.pdf")
+OPERATOR_MEMBERS["URA 2004 - sistema Urkulu"] = (
+    set("20055 20013 20011 20033 20065 20034 20059".split()),
+    ("Surface water", 2004,
+     "URA (Agencia Vasca del Agua), Estudio de la demanda de abastecimiento del sistema de Urkulu (Alto Deba), marzo 2004: "
+     "'En los municipios como son Antzuola, Aretxabaleta, Arrasate, Elgeta y Soraluze se abastecen en su totalidad del "
+     "embalse de Urkulu' and 'en los municipios de Oñati y Eskoriatza, la entidad principal es abastecida desde el Sistema "
+     "de Urkulu y sus entidades autónomas se suministran de sus correspondientes tomas' (its table puts Oñati's 9.067 and "
+     "Eskoriatza's 3.490 inhabitants on 'Sistema Urkulu'). 'El sistema se compone por el embalse de Urkulu y la Estación de "
+     "Tratamiento'. Utility-level and dated: the springs or wells SINAC also lists are the small autonomous entities' "
+     "intakes or occasional ones",
+     URA_URKULU))
+OPERATOR_MEMBERS["URA 2004 - Eibar (Aixola)"] = (
+    set(["20030"]),
+    ("Surface water", 2004,
+     "URA (Agencia Vasca del Agua), Estudio de la demanda de abastecimiento del sistema de Aixola-Kilimon (Bajo Deba), "
+     "marzo 2004: 'el núcleo de Eibar además de abastecerse desde el embalse de Aixola también se suministran de sus "
+     "correspondientes fuentes de abastecimiento (Regata Sagar-Erreka de Soraluce)'; both are surface water. The rest of "
+     "Eibar's small entities have their own intakes. Utility-level and dated",
+     URA_AIXOLA))
+SYSTEM_NO_INTAKES["48034"] = (
+    "Surface water", 2004,
+    "URA (Agencia Vasca del Agua), Estudio de la demanda de abastecimiento del sistema de Aixola-Kilimon, marzo 2004: 'Ermua "
+    "utiliza sus propias fuentes de agua, siendo su principal punto de suministro la toma de la regata Aixola situada aguas "
+    "abajo del embalse de Aixola, en donde capta principalmente el caudal que libera el embalse hacia el río. En los momentos "
+    "de fuerte estiaje se puede abastecer de la red del Duranguesado'. The municipality's SINAC page carries no intake row, "
+    "so the study is the evidence (dated)",
+    URA_AIXOLA)
+for _ine in "20029 20901 20056 20032".split():
+    SYSTEM_NO_INTAKES[_ine] = (
+        "Groundwater", 2004,
+        "URA (Agencia Vasca del Agua), Estudio de la demanda de abastecimiento del sistema de Aixola-Kilimon, marzo 2004: "
+        "'Deba, Mendaro y Mutriku se abastecen en su totalidad de los manantiales y pozos subterráneos de Kilimon' and 'En "
+        "el municipio de Elgoibar, la entidad principal se abastece del Sistema Kilimón, aunque algunas zonas se abastece de "
+        "tomas autónomas' (Kilimon alone: 21.445 inhabitants, Kilimon with own intakes: 10.520, Elgoibar). The "
+        "municipality's SINAC page carries no intake row, so the study is the evidence (dated)",
+        URA_AIXOLA)
+
+# Eleventh pass (2026-12-11): Catalonia's internal basins. The ACA drought plan (PES, consolidated April 2024) assigns every
+# municipality to one of 18 operating units, and "cada usuari queda adscrit a aquella unitat d'explotació de la que
+# procedeixen principalment els seus recursos hídrics" (§3.3; the municipality list is Annex 1). Six units are regulated by
+# reservoirs: their supplies "depenen, primordialment, de les reserves embassades" (surface water); four are aquifer
+# units whose supplies "depenen principalment d'aigües subterrànies provinents d'aqüífers importants" (groundwater). The
+# rainfall-index units (minor aquifers or unregulated river intakes, no kind stated) and the Estany de Banyoles unit are
+# not used. Like every member rule, it only settles a network whose intakes include that kind.
+ACA_PES = ("https://aca.gencat.cat/web/.content/30_Plans_i_programes/30_Pla_sequera/documents-PES/"
+           "PES-consolidat-abril-2024.pdf")
+ACA_UNITS = {
+    "Embassament de Darnius-Boadella": """17005 17030 17032 17047 17066 17074 17093 17151 17152 17182 17226 17230""",
+    "Embassaments Ter-Llobregat": """08001 08003 08005 08006 08007 08009 08013 08015 08019 08020 08023 08025 08027 08029 08030 08032 08033 08035
+08040 08041 08042 08043 08046 08051 08054 08056 08058 08065 08066 08068 08069 08072 08073 08074 08075 08076
+08077 08086 08088 08089 08091 08094 08096 08101 08105 08106 08107 08108 08110 08114 08115 08118 08119 08120
+08121 08123 08124 08125 08126 08135 08136 08145 08148 08153 08154 08155 08156 08157 08158 08159 08161 08162
+08163 08164 08167 08169 08172 08174 08180 08181 08184 08187 08193 08194 08196 08197 08198 08200 08202 08203
+08204 08205 08206 08208 08209 08211 08214 08217 08219 08221 08222 08227 08230 08231 08234 08235 08238 08240
+08244 08245 08248 08249 08251 08252 08256 08259 08260 08261 08263 08264 08266 08267 08270 08273 08279 08281
+08282 08284 08288 08289 08290 08294 08296 08300 08301 08304 08305 08306 08307 08902 08904 08905 17023 17027
+17083 17095 17202""",
+    "Embassaments del Llobregat": """08018 08038 08047 08053 08059 08061 08062 08078 08084 08098 08113 08130 08132 08140 08141 08147 08175 08178
+08182 08192 08213 08218 08229 08262 08274 08308 25075 25146 25151 25167 25186 25207""",
+    "Embassaments del Ter": """17013 17020 17033 17034 17044 17048 17079 17089 17090 17110 17117 17118 17124 17142 17144 17150 17155 17160
+17169 17181 17186 17197 17215""",
+    "Embassaments de Siurana": """43053 43127""",
+    "Consorci d'Aigües de Tarragona": """43002 43003 43004 43005 43011 43012 43013 43016 43020 43024 43029 43037 43038 43042 43043 43047 43050 43051
+43066 43074 43081 43086 43088 43092 43095 43100 43103 43104 43108 43109 43119 43123 43129 43131 43134 43137
+43140 43142 43145 43147 43148 43153 43160 43161 43162 43163 43166 43171 43178 43905 43906 43907""",
+    "Aqüífer Fluvià - Muga": """17001 17011 17042 17064 17077 17086 17100 17106 17120 17128 17129 17132 17158 17175 17176 17178 17198 17210
+17214 17217 17223 17225""",
+    "Aqüífer Carme Capellades": """08028 08044 08048 08102 08103 08104 08122 08143 08152 08165 08250 08257 08286 08292 08302""",
+    "Aqüífer del Baix Ter": """17004 17018 17022 17025 17049 17050 17055 17057 17062 17067 17068 17070 17076 17081 17085 17097 17121 17126
+17153 17166 17191 17195 17199 17203 17204 17205 17209 17211 17901 17902""",
+    "Aqüífer Plioquaternari de Tarragona": """43010 43034 43080 43083 43089 43122 43144 43170""",
+}
+for _unit, _ids in ACA_UNITS.items():
+    _surface = not _unit.startswith("Aqüífer")
+    OPERATOR_MEMBERS["ACA PES 2024 - " + _unit] = (
+        set(_ids.split()),
+        ("Surface water" if _surface else "Groundwater", 2024,
+         "ACA (Agència Catalana de l'Aigua), Pla especial d'actuació en situació d'alerta i eventual sequera (consolidated "
+         "April 2024), Annex 1 assigns this municipality to the unit '" + _unit + "', and §3.3 states that 'cada usuari queda "
+         "adscrit a aquella unitat d'explotació de la que procedeixen principalment els seus recursos hídrics'; " +
+         ("the reservoir-regulated units are those 'on els abastaments depenen, primordialment, de les reserves "
+          "embassades, sigui mitjançant una connexió directa o mitjançant la captació en un riu, aigües avall de la presa'"
+          if _surface else
+          "the aquifer units are those 'on els abastaments depenen principalment d'aigües subterrànies provinents "
+          "d'aqüífers importants'") +
+         ". Utility-level: a unit-wide statement, not a measurement for the municipality",
+         ACA_PES))
+
 # Ninth pass (2026-12-11): Badajoz, the province whose SINAC pages were missing from the cache (147 municipalities absent
 # from places_es_communes.csv). The networks are typed from their intake rows as everywhere else; these are the systems
 # whose own documents state the origin of the water they deliver to the municipality.
