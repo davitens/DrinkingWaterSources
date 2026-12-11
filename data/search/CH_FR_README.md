@@ -44,13 +44,13 @@ shortlist actually searched.
 
 | Status | Rows |
 |---|---|
-| found | 133 |
+| found | 134 |
 | needs check | 0 |
-| no source found (1 documented; none left `not searched`) | 1 (Prévondavaux) |
+| no source found | 0 |
 
 | Category (found rows) | Rows |
 |---|---|
-| Groundwater | 119 |
+| Groundwater | 120 |
 | Surface water | 14 |
 | Mixed | 0 |
 | Bank filtration | 0 |
@@ -58,11 +58,11 @@ shortlist actually searched.
 
 | Confidence | Rows |
 |---|---|
-| high | 83 |
+| high | 84 |
 | medium | 16 |
 | low | 34 |
 
-**Sourced population: 99.98%** of the file's population (321,759 of 321,831).
+**Sourced population: 100%** of the file's population (321,831 of 321,831).
 The first pass reached 74 rows, the second (2026-12-10, `CH_FR/fill_followup.py`) added 30 rows: the ten
 largest communes then open (Düdingen, Châtel-Saint-Denis, Wünnewil-Flamatt, Kerzers, Schmitten,
 Granges-Paccot, Plaffeien, Tafers, Bösingen, Le Mouret) and their neighbours served by the same utilities
@@ -123,7 +123,7 @@ eaupotable.ch**: the GRAC zone of the Estavayer supplier lists NPA 1473 among it
 
 The eighth pass (2026-12-11, `CH_FR/fill_ch_fr8.py`) **closed eight of the nine rows left open** (6,714
 people): **Semsales, St. Ursen, Rechthalten, Plasselb, Corbières, Ménières, Châtel-sur-Montsalvens and
-Greng**. Only **Prévondavaux** stays a documented negative. The route was, again, the art. 5 TBDV notice
+Greng**. Only **Prévondavaux** was left open at that point. The route was, again, the art. 5 TBDV notice
 printed in the communes' own journals and bulletins, which the earlier passes had not found because the
 documents are unlinked PDFs: Semsales' *Trainamanchou* no 72 (décembre 2025), the Rechthalten
 *Mitteilungsblatt* 2025-3 (one notice for the joint Rechthalten–St. Ursen utility, naming both communes)
@@ -137,6 +137,20 @@ Laupersbärgli und Görtseggli », corroborated by the Freiburger Nachrichten of
 bulletin (Nr. 78, décembre 2023) gives 100% Courgevaux spring water; the newer IB-Murten link is the
 **« Notwasserleitung »** described in the 2024 accounts (Info-Bulletin Nr. 81), i.e. an emergency source
 that does not count.
+
+The ninth pass (2026-12-11, `CH_FR/fill_ch_fr9.py`) **resolved the last open row, Prévondavaux** (72
+people). The commune's own **procès-verbaux** were the missing document: the "Assemblées communales"
+page (the "Assemblées communales" menu item, `/copie-de-commissions`; it is not in the pages sitemap
+and none of its PDFs is linked from a water page) links the PV of 16.12.2025 and the PV of 21.04.2026. The 2026 PV, point « Eau potable », says the protection-zone
+enquiry is finished, the canton will grant the zone, **pumping and treatment will be at La Moutonnerie**
+(the commune-owned building, half of it in zone S1), the pipeline up the hill was built in 2025 and the
+works are due early 2027. The 2025 PV gives the project detail: **STAP and STAT**, « un captage pour 11
+litres par minute », a 50 m³ reservoir in two tanks, distribution pipes 80% laid. The protection zone is
+the commune's own **« Règlement des zones de protection des eaux souterraines du puits de la Lembaz,
+propriété de la commune de Prévondavaux »** (2026, https://oereblex.fr.ch/api/attachments/2346), i.e. a
+groundwater well. Until the network is commissioned the commune is supplied « que via des sources
+privées » (La Broye, 25.05.2023) — springs, also groundwater. The 2024 ABV connection study did not lead
+to a connection (the ABV member list does not include Prévondavaux).
 
 ## Main datasets found
 
@@ -203,6 +217,7 @@ that does not count.
 | **Commune d'Autigny — « Bulletin d'information » no 158 (avril–décembre 2017)** | https://www.autigny.ch/wp-content/uploads/2024/01/Bulletin_communal_158.pdf | « Provenance : L'eau provient d'une nappe, situé à Autigny, avec un puits de captage, dit Puits du Moulin. Le distributeur est la Commune de Chénens. » Gave Autigny. |
 | **Commune de Vaulruz — « Journal d'information » no 39 (avril 2014)** | https://www.vaulruz.ch/wp-content/uploads/2017/09/Journal-dinformation-no-39-avril-2014.pdf | « Provenance de l'eau : 100 % eau de source », plus the later « puits du Diron » (Journal no 41) — springs and a well, so groundwater throughout. Gave Vaulruz. |
 | **eaupotable.ch — GRAC zone of the Estavayer supplier (postcode route)** | https://www.eaupotable.ch/fr/distributeur/981/commune-destavayer/2982/default | The zone page carries « Zone NPA : 1470, 1473, 1475, 1541, 1542 » and « Origine et traitement de l'eau : Eau de lac (100%) ». NPA 1473 is Châtillon (FR), so the commune is typed Surface water, utility-level. |
+| **Commune de Prévondavaux — « Assemblées communales » and the two procès-verbaux** (ninth pass) | https://www.prevondavaux.ch/copie-de-commissions · https://www.prevondavaux.ch/_files/ugd/552f4e_f7bc18e5dfe44cb5ab3593feb470c8ab.pdf · https://www.prevondavaux.ch/_files/ugd/552f4e_3bf581a02d864750a7390261d2a9f834.pdf | **The document that closed the file.** PV 21.04.2026, « Eau potable »: « La mise à l'enquête des zones est terminée. La zone de protection sera accordée par le canton d'ici environ 2 mois. Le pompage sera effectué à la Moutonnerie. Le bâtiment se situe pour la moitié en zone 1. Le traitement de l'eau y sera fait. … La canalisation jusqu'en haut de la montagne a été effectuée en 2025. … Échéance des travaux : début 2027. » PV 16.12.2025 (page scan, OCR): STAP/STAT, « un captage pour 11 litres par minute », 50 m³ reservoir, pipes 80% laid. Linked to the commune's 2026 « puits de la Lembaz » protection-zone regulation, this types Prévondavaux as groundwater. |
 
 ## Cantonal and regional figures (README only, never in a row)
 
@@ -220,13 +235,18 @@ that does not count.
 
 ## What was not searched
 
-**One commune is `no source found`** (Prévondavaux), searched and recorded as a documented negative; no
-row is left `not searched (time box)` and there is **no `needs check` row** after the eighth pass. What
-was tried for the last one and still failed:
+**Nothing is left open**: all 134 rows are `found`, no row is `not searched (time box)` and there is **no
+`needs check` row** after the ninth pass. Prévondavaux, the last documented negative of the eighth pass,
+was resolved by the commune's own assembly minutes (see above and the ninth-pass paragraph); its row is a
+first-party statement, not a share.
 
-| Commune | Population | Why it is still open |
-|---|---|---|
-| Prévondavaux | 72 | the commune's Wix site has no water page. La Broye (25.05.2023) says that until then it was supplied only by private springs, and in 2024 the commune voted a study credit for a connection to the ABV network. The canton's OEREBlex holds the commune's 2026 protection-zone regulation for the « puits de la Lembaz » (https://oereblex.fr.ch/api/attachments/2346) and the 1997 zones of the « source du Bois des Charbonnis » (owned by Cremin VD, https://oereblex.fr.ch/api/attachments/289), but neither states that these catchments supply the communal network; no art. 5 notice or supply share was found |
+Earlier attempts that still did not produce a per-commune value (kept for the record): the commune's Wix
+site has no water page; La Broye (25.05.2023) says that until then the commune was supplied only by private
+springs, and in 2024 it voted a study credit for an ABV connection that was not built; the OEREBlex
+protection-zone regulation for the « puits de la Lembaz » (https://oereblex.fr.ch/api/attachments/2346)
+and the 1997 zones of the « source du Bois des Charbonnis » (owned by Cremin VD,
+https://oereblex.fr.ch/api/attachments/289) give no share. The OEREBlex regulation became usable once the
+2026 minutes tied the well to the commune's new network.
 
 Also not usable as a per-commune source: the cantonal **AquaFri** cadastre (infrastructure GIS, no public
 origin data), the **PSIEau** annexes (A2.2 = deficit/surplus maps, A3 = catchments without served areas), the
@@ -244,7 +264,7 @@ Recorded in `data/search/CH/reuse.csv` (see the CH README of the country files f
 | reuse | found rows in CH_FR.csv |
 |---|---|
 | not allowed | 39 |
-| not stated | 54 |
+| not stated | 55 |
 | not checked | 37 |
 | allowed with conditions | 3 |
 
@@ -268,9 +288,11 @@ third-pass sources (the **AVGG** letter and the pages of Bossonnens, Bas-Intyamo
 Treyvaux and Vuisternens-devant-Romont), the fifth-pass sources (Villaz/GAGN, Courgevaux, Pont-la-Ville,
 Nuvilly, Sévaz, Les Montets, St. Silvester, Brünisried, the **GAGN** statutes, the **GAGEC** pages in the
 Vuisternens bulletin and the Mézières SAAV report), from the seventh pass **Chénens**, **Surpierre** and
-**Ursy** (no licence or terms page, no copyright line in the PDF), and from the eighth pass **Greng** (its
+**Ursy** (no licence or terms page, no copyright line in the PDF), from the eighth pass **Greng** (its
 Impressum carries no copyright or reuse clause) and **Membratec SA** (bare "© Aquanest groupe 2026" footer,
-no licence), none of which carry a licence. The eighth-pass **EauSud SA** report is `allowed with
+no licence), and from the ninth pass the **Commune de Prévondavaux** (its Wix footer and PVs carry no
+copyright or terms line) and **OEREBlex FR** (the attachment PDF has no terms and the portal's terms page
+is behind the login), none of which carry a licence. The eighth-pass **EauSud SA** report is `allowed with
 conditions` (non-commercial use only). `not
 checked`: the older
 trinkwasser.ch-area rows of other cantons that were never reviewed, plus the pages of Val-de-Charmey,
@@ -327,6 +349,14 @@ here was dropped because of its terms; the maintainer decides what is published.
   Aumont, Granges-de-Vesin and Montet and Lake Neuchâtel water to Frasses, and the commune's village pages
   (536 / 274 / 587 / 203) make spring water 87%. Vuisternens-devant-Romont and Cheyres-Châbles were resolved
   in the fifth pass.
+- **Prévondavaux (the last row) is a first-party statement, but its public network is new.** The 2023
+  press said the commune was supplied only by private springs; the 2024 ABV connection was only a study
+  credit and the ABV does not list the commune as a member. The 2025–2026 assembly minutes document the
+  commune's own network instead: pumping and treatment at La Moutonnerie, a capture of 11 l/min, a 50 m³
+  reservoir, and the protection zones of its « puits de la Lembaz » (groundwater), works due early 2027.
+  The category is groundwater under both the old (springs) and the new (well) supply, hence `high`; there
+  is no share and no art. 5 notice. If the maintainer prefers only operating networks, it could be
+  `medium`.
 - **Lully is the narrowest majority in the file (53/47) and is `low`**: the category follows the commune's
   village populations, not a measured volume per sector. If the maintainer prefers only volume-based splits,
   Lully should go back to `needs check`; the commune does not publish volumes per sector.
@@ -375,6 +405,7 @@ python data/search/CH_FR/fill_ch_fr5.py            # fifth pass: 17 found, 2 nee
 python data/search/CH_FR/fill_ch_fr6.py            # sixth pass: Lully + Les Montets resolved, Fétigny found, Ménières needs check
 python data/search/CH_FR/fill_ch_fr7.py            # seventh pass: Gruyères, Vaulruz, Chénens, Autigny, Surpierre, Cheiry, Montet (Glâne), Châtillon (FR)
 python data/search/CH_FR/fill_ch_fr8.py            # eighth pass: Semsales, St. Ursen, Rechthalten, Plasselb, Corbières, Ménières, Châtel-sur-Montsalvens, Greng
+python data/search/CH_FR/fill_ch_fr9.py            # ninth pass: Prévondavaux (assembly minutes + Lembaz well)
 python data/search/validate_countries.py --require-leads CH_FR
 ```
 
