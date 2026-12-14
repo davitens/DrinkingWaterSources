@@ -1807,6 +1807,58 @@ OPERATOR_MEMBERS["ELMASA (San Bartolomé de Tirajana)"] = (
      PHGC))
 
 
+# Fourteenth pass (2026-12-14): high-population block. A municipal drought/emergency plan and a municipal water note that
+# give the share of each origin by volume, and the bulk supplier of the Campiña sevillana.
+#
+# El Masnou: the Pla d'emergència en situació de sequera states that the treated water bought from ATL, whose Cardedeu plant
+# takes the river Ter, is about 99% of the supply and that the town's own Pou Meià is the rest. The two SINAC networks of
+# the municipality carry the same population (12,364 each), so the intake counts alone leave it at an exact 50% tie.
+MUNICIPAL_STATEMENT["08118"] = (
+    "Surface water", 2023,
+    "Pla d'emergència en situació de sequera del municipi del Masnou: 'L'abastament d'aigua potable del municipi del Masnou "
+    "actualment, disposa d'una font de subministrament d'aigua, el Pou Meia (captació pròpia d'aigua) i la compra d'aigua en "
+    "alta d'Aigües Ter-Llobregat (ATL), la qual representa la majoria'; 'El subministrament d'aigua al municipi del Masnou "
+    "provinent de la compra en alta d'ATL, des de la planta de Cardedeu és aproximadament del 99%'; and 'L'origen del cabal "
+    "de compra és la planta de tractament que ATL té localitzada en el terme municipal de Cardedeu i que capta l'aigua del "
+    "riu Ter'. The plan's own zone figures are 64% ATL-only and 36% ATL+own well in 2022, so the well is a minor share of "
+    "the volume even in the zone it serves",
+    "http://elmasnou.cat/media/repository/mediambient/sequera/Pla_sequera_El_Masnou_2.pdf")
+
+# Caldes de Montbui: SINAC has the municipality but its network list is 'Sin notificar' (no intake row at all). The town's
+# own note gives the volume share: 90% ATL (the Ter/Llobregat system) and 10% the Pedrera reservoir on the Riera de Caldes.
+MUNICIPAL_STATEMENT["08033"] = (
+    "Surface water", 2025,
+    "Ajuntament de Caldes de Montbui, note of 21 March 2025: 'L'abastiment d'aigua de Caldes de Montbui es fa en un 90% de "
+    "la xarxa d'Aigües Ter Llobregat (ATLL) i el 10% restant de l'embassament de la Pedrera' and 'Segons les dades del "
+    "darrer any, el consum anual de Caldes de Montbui és de 1.277.770 m3, dels quals el 90% ha estat aportada per Aigües "
+    "Ter Llobregat i el 10% restant per l'embassament de la Pedrera'. Both are surface resources: ATL's Ter and Llobregat "
+    "rivers and reservoirs, and the Pedrera reservoir. SINAC lists no distribution network for the municipality ('Sin "
+    "notificar'), so the note is the only evidence",
+    "https://www.caldesdemontbui.cat/actualitat/noticies/tot-i-que-les-reserves-daigua-a-caldes-estan-garantides-cal-"
+    "evitar-el-malbaratament-i-millorar-ne-leficiencia-de-lus-.html")
+
+# Consorcio de Abastecimiento y Saneamiento de Aguas 'Plan Écija' (Sevilla): the consortium's own site states that the raw
+# water is transported from the derivation dam of the river Retortillo, treated at the Écija plant and delivered in bulk to
+# the 16 member municipalities. Its members page lists them; the reservoirs make it surface water. The site was reachable
+# on 2026-12-14 (the eleventh pass recorded no domain for it at all).
+ECIJA = "http://consoraguasecija.es/?%26Aacute%3BMBITO"
+ECIJA_ORIGIN = "http://consoraguasecija.es/?%26Aacute%3BMBITO:6._OTROS%26nbsp%3B:TRATAMIENTO_DEL_AGUA"
+OPERATOR_MEMBERS["CONSORCIO PLAN ÉCIJA"] = (
+    set("""41039 41065 41011 41060 41068 41077 41042 41071 41050 41022 41052 41084 41901 41061 41056""".split()),
+    ("Surface water", 2026,
+     "Consorcio de Abastecimiento y Saneamiento de Aguas 'Plan Écija': 'El agua transportada desde la Presa de Derivación del "
+     "río Retortillo, situada a unos 36 kms. de Écija, es tratada previamente con permanganato potásico, en la Estación "
+     "Elevadora Écija-1' (" + ECIJA_ORIGIN + "); its history page: 'Las obras incluían la conducción desde la presa de "
+     "derivación del Río Retortillo, la construcción de la adecuada planta potabilizadora y la distribución domiciliaria' "
+     "(http://consoraguasecija.es/?HISTORIA), and the 'Plano embalses' page carries the Bembézar and Retortillo reservoirs. "
+     "The members page lists the municipalities it supplies: 'Los Ayuntamientos miembros actualmente son: Écija, La "
+     "Luisiana, Cañada Rosal, Fuentes de Andalucía, La Campana, Marchena, Paradas, Arahal, Morón de la Frontera, "
+     "Lantejuela, Osuna, La Puebla de Cazalla, El Rubio, Marinaleda, Herrera y la E.L.A. Isla Redonda-La Aceñuela' "
+     "(" + ECIJA + "); 125,000 inhabitants served in alta (Acuaes). Utility-level: the consortium does not publish its share "
+     "of each municipality's supply, and the municipal wells SINAC lists are the towns' own sources",
+     ECIJA_ORIGIN))
+
+
 class Fetcher:
     def __init__(self):
         self.s = requests.Session()
