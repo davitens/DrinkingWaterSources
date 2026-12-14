@@ -2954,6 +2954,27 @@ for _r in _SB_ROWS:
 
 
 # ---------------------------------------------------------------------------
+# 19. Eighteenth pass (2026-12-14): Kärnten's Wasserbuch through KAGIS.
+#     The Land Kärnten publishes its water-right register as a queryable ArcGIS
+#     layer set (gis.ktn.gv.at, "WebGIS/Wasserbuch"): layer 31 holds every
+#     Versorgungsanlage with its operator category ("Sparte"), layer 34 every
+#     plant with the municipality of its property and the public WIS extract
+#     URL (info.ktn.gv.at/wbonline/wbo_wb_auszug.aspx?ANL_ID=…). The extract
+#     prints the plant tree with every intake plant and its type, so
+#     AT/ktn_rows.py reads the public supply plants of each open municipality,
+#     requires spring/well/groundwater intakes only, and writes
+#     AT/ktn_evidence.py. Rows are never written over an existing value.
+# ---------------------------------------------------------------------------
+from ktn_evidence import ROWS as _KTN_ROWS  # noqa: E402
+
+for _r in _KTN_ROWS:
+    if _r["muni"] not in ENAME:
+        add(_r["muni"], _r["cat"], _r["conf"], _r["ev"], _r["src"], _r["url"],
+            "2026", _r["note"], status=_r.get("status", "found"),
+            lau_id=_r["lau_id"])
+
+
+# ---------------------------------------------------------------------------
 # 18. Direct pages of the largest remaining towns (2026-12-14).
 # ---------------------------------------------------------------------------
 add("Fohnsdorf", "Groundwater", "medium",
@@ -2967,6 +2988,55 @@ add("Fohnsdorf", "Groundwater", "medium",
     "The foreword calls the supply spring water and names the Flaisenquelle; no share "
     "is given, so `medium`. The supply is run by the municipality's KWM Fohnsdorf "
     "Versorgungsbetriebe GmbH.")
+
+
+# ---------------------------------------------------------------------------
+# 20. Eighteenth pass (2026-12-14): three more open towns read directly.
+#     Two Niederösterreich towns are typed from the public Wasserbuch extract of
+#     their own supply plant (the plant tree lists the wells); Engerwitzdorf
+#     from the mayor's statement in the regional press that the municipality's
+#     own deep wells cover the whole supply. Rows are never written over an
+#     existing value.
+# ---------------------------------------------------------------------------
+add("Melk", "Groundwater", "medium",
+    "NÖ Wasserbuch extract \"WVA StGde Melk ME-445\" (\"Typ: Versorgungsanlage - "
+    "Trinkwasser\", Berechtigter \"Stadtgemeinde Melk\"; \"Gewässer: Grundwasser, "
+    "Pielach\"): its \"Baum\" lists \"BRUNNEN StGde Melk, Brunnen Kolomaniau ME-445\" "
+    "and \"BRUNNEN StGde Melk, Brunnen Spielberg ME-445\", both \"Typ: Brunnen - "
+    "Trinkwasser\" with \"Gewässer: Grundwasser\". The two wells on the Pielach supply "
+    "the town; no river intake is recorded.",
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N3391865R3", "2026",
+    "The plant's own \"Gewässer\" field also names the Pielach, the river the two "
+    "wells stand beside; the plant tree lists wells only, and a bare river name is not "
+    "read as a surface-water intake (same rule as the fourteenth pass). The record "
+    "gives no share, so `medium`.")
+
+add("Ybbs an der Donau", "Groundwater", "medium",
+    "NÖ Wasserbuch extract \"SCHUTZGEBIET Brunnen 2-4, WVA Ybbs/Donau, ME-176\" "
+    "(\"Gewässer: Grundwasser\"): it \"besteht aus\" the three plants of the town's "
+    "waterworks, \"WVA Ybbs an der Donau ME-176 - BRUNNEN WVA Ybbs/Donau, Brunnen 2 / "
+    "Brunnen 3 / Brunnen 4, ME-176\", the last with the alternative name \"WVA "
+    "Ybbs/Donau, Brunnenfeld Göttsbach, HF-Brunnen\".",
+    "Amt der Niederösterreichischen Landesregierung, Wasserbuch (WIS Niederösterreich)",
+    "https://wis.noe.gv.at/wbo_wb_auszug.aspx?ANL_ID=N236989R3", "2026",
+    "The extract is the protection-zone record of the town's well field; it names the "
+    "three wells of the WVA and gives groundwater as the water body. No share is "
+    "published, so `medium`.")
+
+add("Engerwitzdorf", "Groundwater", "medium",
+    "MeinBezirk Urfahr-Umgebung, 3 November 2022: \"Wir sind in der glücklichen Lage, "
+    "dass wir durch unsere eigenen Tiefbrunnen die gesamte Wasserversorgung in der "
+    "Gemeinde abdecken können\", sagt Bürgermeister Herbert Fürst; the article reports "
+    "the new deep well at Weidenweg in Schweinbach (5 l/s) and the earlier deep wells.",
+    "Gemeinde Engerwitzdorf / MeinBezirk Urfahr-Umgebung",
+    "https://www.meinbezirk.at/urfahr-umgebung/c-lokales/neuer-tiefbrunnen-in-schweinbach-errichtet_a5677195",
+    "2022",
+    "The mayor states that the municipality's own deep wells cover the whole supply; "
+    "the OÖ Landesrechnungshof report of 2025 (GA_Gemeinde_Engerwitzdorf) confirms "
+    "\"gemeindeeigenen Brunnenanlagen\" for the municipal network, which serves 75 % of "
+    "the inhabitants, while water cooperatives supply the rest. No share of the wells "
+    "in the total is published, so `medium`.")
 
 
 def norm(s):

@@ -23,121 +23,25 @@
 10924	Unterkohlstätten
 10927	Wiesfleck
 10929	Neustift an der Lafnitz
-20302	Dellach
-20305	Hermagor-Pressegger See
-20306	Kirchbach
-20307	Kötschach-Mauthen
-20316	St. Stefan im Gailtal
-20320	Gitschtal
-20321	Lesachtal
-20403	Feistritz im Rosental
-20409	Grafenstein
 20412	Keutschach am See
-20414	Köttmannsdorf
 20415	Krumpendorf am Wörthersee
-20416	Ludmannsdorf
 20417	Maria Rain
-20418	Maria Saal
 20419	Maria Wörth
-20421	Moosburg
 20424	Pörtschach am Wörther See
-20425	Poggersdorf
-20428	St. Margareten im Rosental
 20432	Schiefling am Wörthersee
-20435	Techelsberg am Wörther See
-20441	Zell
-20442	Magdalensberg
-20502	Brückl
-20503	Deutsch-Griffen
-20504	Eberstein
-20506	Glödnitz
-20508	Gurk
-20509	Guttaring
-20511	Hüttenberg
-20512	Kappel am Krappfeld
-20513	Klein St. Paul
-20515	Liebenfels
-20518	Metnitz
-20519	Micheldorf
-20520	Mölbling
-20523	St. Georgen am Längsee
-20531	Weitensfeld im Gurktal
-20534	Frauenstein
-20601	Bad Kleinkirchheim
-20602	Baldramsdorf
 20603	Berg im Drautal
-20604	Dellach im Drautal
-20605	Großkirchheim
 20607	Flattach
-20608	Gmünd in Kärnten
-20609	Greifenburg
 20610	Heiligenblut am Großglockner
-20611	Irschen
-20613	Kleblach-Lind
-20616	Lendorf
-20618	Mallnitz
-20619	Malta
 20620	Millstatt am See
-20622	Mörtschach
-20624	Mühldorf
-20625	Oberdrauburg
 20627	Obervellach
-20630	Radenthein
-20631	Rangersdorf
-20632	Rennweg am Katschberg
 20633	Sachsenburg
 20634	Seeboden am Millstätter See
-20636	Stall
-20637	Steinfeld
 20638	Trebesing
-20639	Weißensee
-20640	Winklern
-20642	Krems in Kärnten
-20643	Lurnfeld
-20644	Reißeck
-20701	Afritz am See
-20702	Arnoldstein
-20703	Arriach
-20705	Bad Bleiberg
-20707	Feistritz an der Gail
-20708	Feld am See
 20710	Ferndorf
-20712	Fresach
-20713	Hohenthurn
-20719	Nötsch im Gailtal
-20720	Paternion
-20723	Stockenboi
-20724	Treffen am Ossiacher See
-20726	Weißenstein
-20727	Wernberg
-20801	Bleiburg
 20802	Diex
-20803	Eberndorf
-20804	Eisenkappel-Vellach
-20805	Feistritz ob Bleiburg
-20806	Gallizien
-20807	Globasnitz
-20808	Griffen
-20810	Neuhaus
-20812	Ruden
-20813	St. Kanzian am Klopeiner See
-20815	Sittersdorf
 20901	Bad St. Leonhard im Lavanttal
-20905	Frantschach-St.Gertraud
-20909	Lavamünd
 20911	Preitenegg
-20912	Reichenfels
-20914	St. Georgen im Lavanttal
 20918	St. Paul im Lavanttal
-21001	Albeck
-21003	Glanegg
-21004	Gnesau
-21005	Himmelberg
-21006	Ossiach
-21007	Reichenau
-21008	St. Urban
-21009	Steindorf am Ossiacher See
-21010	Steuerberg
 30501	Allhartsberg
 30503	Ardagger
 30504	Aschbach-Markt
@@ -249,7 +153,6 @@
 31521	Mank
 31522	Marbach an der Donau
 31523	Maria Taferl
-31524	Melk
 31525	Münichreith-Laimbach
 31527	Neumarkt an der Ybbs
 31528	Nöchling
@@ -265,7 +168,6 @@
 31542	Schönbühel-Aggsbach
 31543	Schollach
 31546	Weiten
-31549	Ybbs an der Donau
 31550	Zelking-Matzleinsdorf
 31551	Texingtal
 31552	Yspertal
@@ -649,7 +551,6 @@
 41521	Wolfern
 41522	Weyer
 41603	Bad Leonfelden
-41605	Engerwitzdorf
 41607	Gallneukirchen
 41608	Goldwörth
 41615	Oberneukirchen
@@ -731,101 +632,19 @@
 41821	Steinerkirchen an der Traun
 41822	Steinhaus
 41823	Thalheim bei Wels
-50201	Abtenau
-50203	Annaberg-Lungötz
-50204	Golling an der Salzach
-50207	Kuchl
-50210	Rußbach am Paß Gschütt
-50212	Scheffau am Tennengebirge
-50213	Bad Vigaun
-50304	Berndorf bei Salzburg
-50306	Dorfbeuern
 50307	Ebenau
-50308	Elixhausen
-50310	Eugendorf
-50311	Faistenau
-50312	Fuschl am See
-50313	Göming
-50315	Großgmain
-50316	Hallwang
-50317	Henndorf am Wallersee
-50318	Hintersee
-50319	Hof bei Salzburg
-50320	Köstendorf
-50321	Koppl
-50322	Lamprechtshausen
 50323	Mattsee
-50324	Neumarkt am Wallersee
-50325	Nußdorf am Haunsberg
-50326	Oberndorf bei Salzburg
 50328	Plainfeld
-50330	Sankt Gilgen
-50331	Schleedorf
-50335	Straßwalchen
-50336	Strobl
-50337	Thalgau
-50401	Altenmarkt im Pongau
-50402	Bad Hofgastein
-50403	Bad Gastein
-50405	Dorfgastein
-50407	Filzmoos
-50409	Forstau
-50410	Goldegg
-50411	Großarl
-50412	Hüttau
-50413	Hüttschlag
-50414	Kleinarl
-50415	Mühlbach am Hochkönig
 50416	Pfarrwerfen
-50417	Radstadt
-50419	Sankt Martin am Tennengebirge
-50420	Sankt Veit im Pongau
-50421	Schwarzach im Pongau
-50422	Untertauern
-50423	Wagrain
-50424	Werfen
-50425	Werfenweng
 50501	Göriach
-50502	Lessach
 50503	Mariapfarr
-50504	Mauterndorf
-50505	Muhr
-50506	Ramingstein
 50507	Sankt Andrä im Lungau
-50508	Sankt Margarethen im Lungau
-50509	Sankt Michael im Lungau
 50510	Tamsweg
-50511	Thomatal
-50512	Tweng
-50513	Unternberg
-50514	Weißpriach
-50515	Zederhaus
-50601	Bramberg am Wildkogel
 50602	Bruck an der Großglocknerstraße
 50603	Dienten am Hochkönig
-50604	Fusch an der Großglocknerstraße
 50605	Hollersbach im Pinzgau
-50606	Kaprun
 50607	Krimml
-50608	Lend
-50609	Leogang
-50610	Lofer
-50611	Maishofen
-50612	Maria Alm am Steinernen Meer
-50613	Mittersill
-50614	Neukirchen am Großvenediger
-50615	Niedernsill
-50616	Piesendorf
-50617	Rauris
-50618	Saalbach-Hinterglemm
-50620	Sankt Martin bei Lofer
-50621	Stuhlfelden
-50622	Taxenbach
 50623	Unken
-50624	Uttendorf
-50625	Viehhofen
-50626	Wald im Pinzgau
-50627	Weißbach bei Lofer
 60323	Pölfing-Brunn
 60329	Sankt Peter im Sulmtal
 60349	Bad Schwanberg
@@ -921,7 +740,6 @@
 61758	Fladnitz an der Teichalm
 61761	Gutenberg-Stenzengreith
 61763	Passail
-62007	Fohnsdorf
 62008	Gaal
 62010	Hohentauern
 62014	Kobenz
@@ -976,106 +794,42 @@
 62314	Eichkögl
 62330	Jagerberg
 62332	Kapfenstein
-70205	Jerzens
-70208	Längenfeld
-70209	Mieming
 70210	Mils bei Imst
 70212	Nassereith
-70213	Obsteig
-70215	Rietz
-70216	Roppen
-70217	St. Leonhard im Pitztal
-70220	Sölden
 70222	Tarrenz
-70304	Axams
 70308	Flaurling
 70310	Fulpmes
 70311	Gnadenwald
-70313	Gries am Brenner
 70319	Inzing
 70320	Kematen in Tirol
 70322	Kolsass
-70326	Leutasch
 70327	Matrei am Brenner
 70328	Mieders
 70329	Mils
 70330	Mühlbachl
-70333	Navis
-70334	Neustift im Stubaital
-70337	Oberperfuss
-70338	Patsch
 70341	Pfons
-70344	Reith bei Seefeld
 70345	Rinn
-70350	Schönberg im Stubaital
-70352	Sellrain
-70355	Steinach am Brenner
-70356	Telfes im Stubai
-70358	Thaur
-70360	Tulfes
-70361	Unterperfuss
 70364	Völs
-70403	Fieberbrunn
 70408	Jochberg
-70410	Kirchdorf in Tirol
-70413	Oberndorf in Tirol
-70415	St. Jakob in Haus
-70501	Alpbach
 70502	Angath
-70504	Brandenberg
-70508	Ebbs
-70509	Ellmau
 70516	Mariastein
-70517	Münster
 70519	Niederndorferberg
 70521	Rattenberg
-70524	Scheffau am Wilden Kaiser
-70526	Söll
-70527	Thiersee
 70528	Angerberg
 70603	Fiss
-70608	Ischgl
-70609	Kappl
 70612	Kauns
-70615	Nauders
 70618	Pians
 70620	Ried im Oberinntal
 70621	Sankt Anton am Arlberg
-70623	See
-70624	Serfaus
-70707	Dölsach
-70710	Innervillgraten
-70717	Matrei in Osttirol
-70718	Nikolsdorf
-70719	Nußdorf-Debant
-70728	Sillian
-70729	Strassen
-70734	Virgen
-70801	Bach
 70807	Ehrwald
-70808	Elbigenalp
-70813	Häselgehr
 70817	Holzgau
 70819	Kaisers
-70820	Lechaschau
-70821	Lermoos
-70830	Stanzach
-70831	Steeg
-70902	Aschau im Zillertal
 70908	Finkenberg
-70912	Gerlos
 70913	Gerlosberg
-70916	Hippach
-70920	Mayrhofen
-70921	Pill
 70923	Ried im Zillertal
-70927	Schwendau
 70928	Stans
-70931	Stumm
-70932	Stummerberg
 70933	Terfens
 70937	Weer
-70938	Weerberg
 70940	Zell am Ziller
 70941	Zellberg
 80101	Bartholomäberg
