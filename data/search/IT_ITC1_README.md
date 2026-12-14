@@ -222,6 +222,9 @@ Torinese, Varisella, Burolo, Palazzo Canavese, Strambinello, Castello d'Annone a
   `Attuale gestore` of the plan (December 2025) and, where it differs, the OrSII cell.
 - **The ATO 4 register is the 2017-2018 ricognizione**: works commissioned or dismissed after
   it are not in it. The `Tipo` and flows are the plan's, not a 2026 measurement.
+- **Egea Acque was merged into Ireti S.p.A. on 1 December 2026** ("fusa per incorporazione"),
+  and egeacque.it is now a stub pointing at ireti.it: the 30 comuni still marked Egea Acque
+  are served by Ireti, whose per-comune sources were not searched.
 - `population` is POP_2021 from the GISCO LAU 2021 list, not the operator's figure.
 - `lau_id` is the 6-digit ISTAT/GISCO code with leading zeros, untouched; 1,181 of 1,181 covered.
 - No share, year or population was invented; where a source gives only counts (wells, springs,
