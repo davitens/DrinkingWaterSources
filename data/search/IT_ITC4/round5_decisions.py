@@ -154,7 +154,7 @@ D["013032"] = dict(
     notes="comune-level: the PGT relazione adds that \"a tutt'oggi, l'acquedotto comunale attinge esclusivamente dalla presa a lago ubicata in località Crotto del Nino\" (the Pertugio spring is only being restored and its water was used in the past); elaborato 'Brunate_RelazionePGT10' in PGTWEB (piano 20162). Operator LeReti S.p.A.")
 
 D["108053"] = dict(
-    cat="Groundwater", idfile=443877, idpiano=110301, year=2025, water_body="",
+    cat="Groundwater", idfile=443877, idpiano=110301, year=2024, water_body="",
     quote="L’approvvigionamento di acqua potabile per il comune di Cornate d’Adda è garantito da n. 2 pozzi pubblici gestiti da Brianzacque.",
     en="The drinking-water supply of the comune of Cornate d'Adda is guaranteed by 2 public wells managed by BrianzAcque.",
     src="Comune di Cornate d'Adda, PGT — Relazione e norme della componente geologica (ottobre 2024)",
@@ -167,7 +167,7 @@ D["017013"] = dict(
     src="", notes="comune-level: the PGT relazione's services chapter (gas, water, sewer) gives the aqueduct as two municipal wells and names no spring or surface intake; elaborato 'PGT_Re' in PGTWEB (piano 30220).")
 
 D["017017"] = dict(
-    cat="Groundwater", idfile=467572, idpiano=157243, year=2012, water_body="",
+    cat="Groundwater", idfile=467572, idpiano=157243, year=2025, water_body="",
     quote="L’approvvigionamento delle acque e’ garantito da sorgenti naturali (sorgente Fontanoni e sorgente Le Volte) a profondità variabili e da un pozzo di compenso per la sorgente Le Volte (Pozzo Tassara)",
     en="The water supply is guaranteed by natural springs — Fontanoni and Le Volte — and by a compensation well for the Le Volte spring (Pozzo Tassara).",
     src="", notes="comune-level: the VAS rapporto ambientale (§2.2.2 Acqua — Acquedotto) gives the supply as two springs plus a compensation well, all groundwater, and names no surface intake; elaborato 'VAS rapporto ambientale' in PGTWEB (piano 157243).")
