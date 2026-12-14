@@ -11,38 +11,38 @@ No PDF, spreadsheet or crawled page is committed.
 
 | Status | Rows |
 |---|---|
-| found | 252 |
+| found | 335 |
 | needs check | 6 |
-| no source found | 132 |
+| no source found | 49 |
 | **total** | **390** |
 
 | found_category | Rows |
 |---|---|
-| Groundwater | 129 |
+| Groundwater | 212 |
 | Mixed | 99 |
 | Surface water | 24 |
-| blank (needs check / no source found) | 138 |
+| blank (needs check / no source found) | 55 |
 
 | Confidence | Rows |
 |---|---|
-| medium | 62 |
-| low | 190 |
-| blank | 138 |
+| medium | 75 |
+| low | 260 |
+| blank | 55 |
 
 | Province (LAU prefix) | found | needs check | no source found | total |
 |---|---|---|---|---|
 | 081 Trapani | 21 | 0 | 3 | 24 |
 | 082 Palermo | 57 | 6 | 19 | 82 |
-| 083 Messina | 66 | 0 | 42 | 108 |
+| 083 Messina | 104 | 0 | 4 | 108 |
 | 084 Agrigento | 24 | 0 | 19 | 43 |
 | 085 Caltanissetta | 22 | 0 | 0 | 22 |
 | 086 Enna | 16 | 0 | 4 | 20 |
-| 087 Catania | 31 | 0 | 27 | 58 |
-| 088 Ragusa | 7 | 0 | 5 | 12 |
-| 089 Siracusa | 8 | 0 | 13 | 21 |
+| 087 Catania | 58 | 0 | 0 | 58 |
+| 088 Ragusa | 12 | 0 | 0 | 12 |
+| 089 Siracusa | 21 | 0 | 0 | 21 |
 
-Caltanissetta is complete and Enna, Trapani and Palermo are close, because Siciliacque serves them;
-**Messina, Catania, Siracusa, Agrigento and Ragusa are the gaps**.
+Caltanissetta, Catania, Ragusa and Siracusa are complete. **Agrigento (19) and Palermo (19 + 6) are the gaps**,
+with Enna (4), Trapani (3: two islands) and the four Aeolian comuni of Messina.
 
 ## What the evidence is
 
@@ -111,6 +111,25 @@ URLs: `https://www.amapspa.it/impianti-storia-e-progetti/andamento-riserve-idric
 `https://mazara-del-vallo-api.municipiumapp.it/s3/20120/allegati/sito-web/tributi/idrico/carta-servizi-servizio-idrico-integrato.pdf`,
 `https://va.mite.gov.it/File/Documento/667148`.
 
+### 4. ATO plans, for comuni with no evidence above (83 rows, second pass 2026-12-11)
+
+Applied only to comuni that had no Siciliacque, operator or PRGA 2006 row.
+
+| Province | Source | What it says | Rows | Confidence |
+|---|---|---|---|---|
+| Siracusa | ATI Siracusa, Piano d'Ambito (2023), Tabella 9 | volume from wells and from springs **per comune** (2019); "l'approvvigionamento idro-potabile avviene esclusivamente dagli acquiferi sotterranei" (89% wells, 11% springs) | 13 | medium |
+| Messina | ATI Messina, Piano d'Ambito (2022) | ATO production "per la quasi totalità derivanti da pozzi (74,2 Mm3) e sorgenti (30,2 Mm3) e in minima parte da dissalazione (2,5 Mm3)"; "non essendo presenti invasi e relativi potabilizzatori" | 38 | low (utility-level) |
+| Catania | PRGA aggiornamento 2010, Relazione Generale, Tabella 9.1.1 | "La risorsa disponibile nel territorio delle province di Catania e Messina proviene esclusivamente da corpi idrici sotterranei": 212.9 Mm3 wells, 47.6 Mm3 springs | 27 | low (utility-level) |
+| Ragusa | same table | 43.0 Mm3 wells, 10.1 Mm3 springs, 0.6 Mm3 one reservoir (99% groundwater) | 5 | low (utility-level) |
+
+URLs: `https://www.regione.sicilia.it/system/files/2023-06/ALL.%2017_piano-ato-siracusa_def-v05_EM_signed.pdf`,
+`https://www.dropbox.com/s/1ddbp4pt5dggyku/Relazione%20PDA.pdf` (the link the Region lists for the Messina plan),
+`https://www.regione.sicilia.it/system/files/2022-01/A.01_Rel_Gen.pdf`.
+
+Left out on purpose: the Aeolian comuni (Lipari, Leni, Malfa, Santa Marina Salina: desalination and tankers),
+Favignana and Pantelleria (islands), Enna's four (Siciliacque's surface water dominates the province), and
+Agrigento (the plan lists Favara's own wells as not usable without naming its supplier).
+
 ## Datasets and pages examined
 
 | Source | URL | What it gives |
@@ -153,7 +172,7 @@ Iblea publish water-quality pages per comune but not the source of each comune; 
 
 ## What was not searched
 
-- **132 comuni are `no source found` with `notes = not searched (time box)`.** They are mostly the
+- **49 comuni are still `no source found` with `notes = not searched (time box)`** (132 before the second pass; the list below is from the first pass). They are mostly the
   smaller comuni of the provinces of Messina (42), Catania (27), Agrigento (19), Palermo (19, outside
   AMAP and Siciliacque), Siracusa (13), Ragusa (5) and Enna (4). The largest of them are Paternò
   (45,756), Barcellona Pozzo di Gotto (40,263), Favara (32,446), Avola (30,492), Misilmeri (28,587),
