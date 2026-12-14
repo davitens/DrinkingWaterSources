@@ -10,40 +10,40 @@ Helper scripts and the per-source extracts are in `data/search/IT_ITI4/`.
 
 | Status | Municipalities | Population |
 |---|---|---|
-| `found` | 321 | 5,623,721 |
+| `found` | 335 | 5,638,128 |
 | `needs check` | 1 (Ponza) | 3,311 |
-| `no source found` | 56 | 93,764 |
+| `no source found` | 42 | 79,357 |
 | **total** | **378** | **5,720,796** |
 
 | `found_category` | Count |
 |---|---|
-| Groundwater | 316 |
+| Groundwater | 330 |
 | Surface water | 2 (Caprarola, Montefiascone) |
 | Mixed | 2 (Civitavecchia, Ronciglione) |
 | Desalinated seawater | 1 (Ventotene) |
-| blank (`needs check` / `no source found`) | 57 |
+| blank (`needs check` / `no source found`) | 43 |
 
 | `confidence` | Count |
 |---|---|
 | high | 38 |
-| medium | 267 |
-| low | 16 (Acquapendente, Fabrica di Roma, and the 14 utility-level rows of the fourth pass) |
-| blank | 57 |
+| medium | 279 |
+| low | 18 (Acquapendente, Fabrica di Roma, the 14 utility-level rows of the fourth pass, and Filettino and San Biagio Saracinisco in the fifth) |
+| blank | 43 |
 
 By province:
 
 | Province | found | needs check | no source found |
 |---|---|---|---|
-| 056 Viterbo | 41 | 0 | 19 |
-| 057 Rieti | 45 | 0 | 28 |
-| 058 Roma | 115 | 0 | 6 |
+| 056 Viterbo | 44 | 0 | 16 |
+| 057 Rieti | 52 | 0 | 21 |
+| 058 Roma | 117 | 0 | 4 |
 | 059 Latina | 32 | 1 | 0 |
-| 060 Frosinone | 88 | 0 | 3 |
+| 060 Frosinone | 90 | 0 | 1 |
 
 ## What the file rests on
 
 Every `found` row quotes the operator's or the authority's own sentence for that municipality or
-supply zone, with the Italian original next to the English gloss. Eleven sources:
+supply zone, with the Italian original next to the English gloss. Seventeen sources:
 
 | Source | Unit | Rows | URL |
 |---|---|---|---|
@@ -62,6 +62,8 @@ supply zone, with the Italian original next to the English gloss. Eleven sources
 | Acqua Pubblica Sabina S.p.A. (ATO3 Rieti), per-comune interruption notices | Municipality | 3 (Amatrice, Casaprota, Poggio Moiano) | <https://acquapubblicasabina.it/articoli> |
 | Acqua Pubblica Sabina S.p.A., notice on the Consorzio Acquedottistico Marsicano (4/11/2025) | Group of 8 comuni served by one consortium | 4 (utility-level) | <https://acquapubblicasabina.it/articoli/prolungamento-disservizi-consorzio-acquedottistico-marsicano-aps-istituisce-unit/> |
 | Ente di Governo dell'ATO3 Rieti, Piano d'Ambito, annex B-5 (Consorzio Acquedotto tra i comuni della Media Sabina), §1.2 | Group of 10 comuni served by one consortium | 10 (utility-level) | <https://www.ato3rieti.it/wp-content/uploads/2024/12/B-5.pdf> |
+| Ente di Governo dell'ATO3 Lazio Centrale Rieti / Acqua Pubblica Sabina, "Aggiornamento del Piano d'Ambito dell'ATO 3 - Rieti" (14/06/2010), §2.4.4 "Sistemi idrogeologici e distribuzione delle risorse idriche" | Municipality (the comuni the springs of each hydrogeological system are abstracted for) | 6 | <https://acquapubblicasabina.it/media/utenti/pda.pdf> |
+| ISPRA / ISTAT, "Carta Idrogeologica d'Italia 1:500.000" — Tabella Fuori Testo A, "Sorgenti captate - Captured Springs (ISTAT 2022)" | Captured spring, tied to a comune | 6 | <https://sgi3.isprambiente.it/download/idrogeologia/500K/Tabella%20A%20Sorgenti%20ISTAT.pdf> |
 
 Numbers behind the rows:
 
@@ -284,6 +286,90 @@ What did **not** produce rows, and why:
   so no Acea sheet exists for them; searches of the comuni's own sites and of the Lucretili/Aniene
   material returned ordinances and park pages, never a source.
 
+## What the fifth pass (2026-12-14, night) changed
+
+Fourteen comuni moved from `no source found` to `found` (56 → 42), all `Groundwater`: 3 in Viterbo, 7 in
+Rieti, 2 in Roma, 2 in Frosinone. No existing row was changed or removed apart from the three whose `notes`
+gained a corroborating sentence. Two documents did the work: **§2.4.4 of the ATO3 Piano d'Ambito**, which the
+earlier passes had read only for its scheme chapter, and the **ISPRA/ISTAT annex table of captured springs**,
+which had not been looked for at all.
+
+| Comune | Source | What it says |
+|---|---|---|
+| Accumoli (057001) | [ATO3, Piano d'Ambito, §2.4.4, p. 39](https://acquapubblicasabina.it/media/utenti/pda.pdf) | "Alcune di queste sorgenti hanno interesse locale in quanto sono attualmente captate per approvvigionamento idropotabile dei Comune di Amatrice e di Accumoli" (Monti della Laga) |
+| Posta (057057) | same, pp. 40-41 | "risultano captate per approvvigionamento idrico di alcuni Comuni, quali Leonessa, Posta, Rivodutri, Cantalice, Poggio Bustone ed altri" (Monti Reatini); and "altre sono captate per l'approvvigionamento idrico di alcuni Comuni (Cittareale, Posta, Micigliano, Antrodoco, Borgovelino, Castel Sant'Angelo, Cittaducale)" |
+| Cittareale (057017), Micigliano (057037), Antrodoco (057003), Borgo Velino (057008) | same, p. 41 | the same list of comuni supplied by the "sorgenti dell'allineamento orientale", between "Cittareale (nord), Micigliano e Castel Sant'Angelo (sud)"; the plan prints "Borgovelino" |
+| Vallepietra (058108) | [Regione Lazio, Concessioni grandi derivazioni](https://dati.lazio.it/dataset/concessioni-grandi-derivazioni-d-acqua-dell-area-concessioni) | "ACEA ATO 2 (EX CONSORZIO ACQUEDOTTO DEL SIMBRIVIO) - POTABILE - DERIVAZIONI RELATIVE AI SEGUENTI PUNTI: a) SORGENTE CESE DEGLI ANGELI COMUNE DI VALLEPIETRA … f) SORGENTE PANTANO ALTA COMUNE DI VALLEPIETRA" |
+| Grotte di Castro (056030) | same | "CONSORZIO ACQUEDOTTO MEDIO TIRRENO - POTABILE - DERIVAZIONI DALLE SORGENTI CAVAIUOLE (GROTTE DI CASTRO), SAN SAVINO (TUSCANIA), URLI (SAN LORENZO NUOVO)" |
+| Bagnoregio (056003), Lubriano (056033), Monteleone Sabino (057041), Camerata Nuova (058014), Filettino (060034) `low`, San Biagio Saracinisco (060061) `low` | [ISPRA/ISTAT, "Sorgenti captate - Captured Springs (ISTAT 2022)"](https://sgi3.isprambiente.it/download/idrogeologia/500K/Tabella%20A%20Sorgenti%20ISTAT.pdf) | one line per captured spring with the comune, the captured flow and the annual withdrawal: "SORGENTE DEL PIDOCCHIO … 10 … Bagnoregio … 300000"; "SORGENTE SEPPIE … 30 … Lubriano … 946000"; "VENELLE … 11 … Monteleone Sabino … 346000"; "SORGENTE FIOIO … 20 … Camerata Nuova … 630720"; "PERTUSO … 345 … Filettino … 10869353"; "SORGENTE CAPO D'ACQUA … 78 … San Biagio Saracinisco" and "CIPPONE-COLLELUNGO … 68 … San Biagio Saracinisco" |
+
+What made the pass possible:
+
+- **The ATO3 Piano d'Ambito is not "wrong level" after all.** The earlier pass read Tabella 3.2 (which counts
+  "Approvvigionamenti" per comune without their kind) and stopped there; §2.4.4, the hydrogeological chapter,
+  name the comuni the springs of each system are abstracted for. The verdict in `IT/leads.md` is corrected in
+  place and the new entry added below it.
+- **The national census of captured springs was published as an annex to the Hydrogeological Map of Italy.**
+  `sgi3.isprambiente.it/download/idrogeologia/500K/Tabella A Sorgenti ISTAT.pdf` holds 60 Lazio lines with
+  `Denominazione sorgente`, portata captata (L/s), `Comune`, `Provincia`, `Regione` and prelievo annuo
+  (m3/anno). Only the springs table is served (no wells table beside it), so it types a comune where the
+  springs are the drinking-water abstraction the census records there.
+- **The regional great-derivation register already named two of the open comuni.** Its `RIFERIMENTO` field
+  gives the springs of the Simbrivio concession inside Vallepietra and the "sorgenti Cavaiuole (Grotte di
+  Castro)" of the Consorzio Acquedotto Medio Tirreno; the earlier pass had quoted them in `leads.md` without
+  building the rows.
+
+What did **not** produce rows, and why:
+
+- **The 19 (now 16) Viterbo comuni of Talete whose register section holds tanks only** — re-verified: Arlena di
+  Castro (two serbatoi and a depuratore), Cellere (serbatoio alto/basso), Latera (serbatoio and partitore),
+  Piansano (serbatoio nuovo/alto, depuratore), Proceno (partitore, serbatoio), Tessennano (two serbatoi, two
+  partitori, depuratore), Ischia di Castro (three serbatoi), Marta (two partitori, five sollevamenti, a
+  depuratore). Bagnoregio, Castiglione in Teverina, Civitella d'Agliano, Farnese, Gallese, Grotte di Castro,
+  Lubriano, Orte, Sutri, Vasanello and Villa San Giovanni in Tuscia have **no section at all** in the 2024
+  register; Grotte di Castro and Lubriano are now typed from other documents.
+- **Talete's news archive, grepped comune by comune** (594 posts) — the notices name the *network* works
+  ("Serbatoio Pasquino", "Centrale di Bisenzio", "Sorgente principale di Pian Castagnaio") and often the
+  treatment ("Arsenico e Fluoruri", Gallese), never the kind of the capture that feeds the open comuni. The one
+  exception, "sorgente principale di Pian Castagnaio" (09/12/2025), is a frazione of Acquapendente, not a LAU
+  unit.
+- **Acqua Pubblica Sabina's article archive, grepped comune by comune** (715 pages downloaded, of which 20
+  mention a spring or a well) — the per-comune interruption notices name the ENEL/condotta works, not the
+  capture; the only spring sentences are the Le Capore, Sette Fondi/Caprini and Liri/Verrecchie ones already
+  used in the fourth pass.
+- **ATO3 annexes B-1, B-2, B-3, B-4, B-5 and B-7** — B-2 is the transcript of the Conferenza dei Sindaci of
+  28/12/2017 and gives the drought and tanker-water lists per comune ("Antrodoco, Ascrea, Borbona, Borgorose,
+  …"), never a source; B-1, B-3, B-4 and B-7 carry no per-comune source data at all.
+- **AUBAC, all four Lazio reports** (Sept 2024, May 2025, Sept 2025, July 2026) — grepped for all 56 open
+  comuni: the only hits are the new-abstraction sentence ("nuove opere di captazione sui comuni di Civita
+  Castellana, Bagnoregio, … Farnese, … Civitella d'Agliano"), which says works are being built, not what feeds
+  the comune today, plus the San Biagio Saracinisco springs now used and the Peschiera/Capore statements.
+- **Comunità Montana della Sabina, "Piano di Emergenza Intercomunale di Protezione Civile" (2017, 169 pp.)** —
+  the inter-municipal civil-protection plan was the route that typed Onano, so it was tried for Mompeo,
+  Salisano and the other nine comuni it covers: its "servizi" table names the water operator per comune
+  ("Consorzio Acquedotto Media Sabina", ACEA), never the source.
+- **Comune di Cineto Romano, "Piano di Emergenza Comunale"** — the comune publishes the PEC (2.22 MB) but the
+  page and the plan's own description carry no acquedotto chapter; the historical "Pozzo delle Morge" page on
+  the same site quotes Pliny and Frontinus.
+- **Municipal sites of the four Roma comuni still open and of Paliano** — the homepages of Camerata Nuova,
+  Riofreddo, Roccagiovine and Vivaro Romano answer 200 but the supply statement is not on them (the site
+  sitemaps of Vivaro Romano and San Biagio Saracinisco were walked in full, 247 URLs, with no "acquedotto",
+  "sorgente" or "pozzo" page). Paliano's site redirects, Vallepietra's and Filettino's do not resolve on
+  `comune.<name>.<prov>.it`.
+
+## Re-checked at the end of the fifth pass
+
+Five `found` rows were reopened on 2026-12-14 and the URL, quote and category confirmed (all answered 200
+with `application/pdf`):
+
+| Municipality | Category | Sheet | What it says |
+|---|---|---|---|
+| Bagnoregio (056003) | Groundwater | [ISPRA/ISTAT, Tabella A](https://sgi3.isprambiente.it/download/idrogeologia/500K/Tabella%20A%20Sorgenti%20ISTAT.pdf), line 468 | "SORGENTE DEL PIDOCCHIO … 10 … Bagnoregio … Viterbo … Lazio … 300000" |
+| Posta (057057) | Groundwater | [ATO3, Piano d'Ambito](https://acquapubblicasabina.it/media/utenti/pda.pdf), §2.4.4, p. 41 | "altre sono captate per l'approvvigionamento idrico di alcuni Comuni (Cittareale, Posta, Micigliano, Antrodoco, Borgovelino, Castel Sant'Angelo, Cittaducale)" |
+| Vallepietra (058108) | Groundwater | [Regione Lazio, Concessioni grandi derivazioni](https://dati.lazio.it/dataset/concessioni-grandi-derivazioni-d-acqua-dell-area-concessioni), row PROVINCIA=RM | "a) SORGENTE CESE DEGLI ANGELI COMUNE DI VALLEPIETRA … f) SORGENTE PANTANO ALTA COMUNE DI VALLEPIETRA" |
+| Filettino (060034) | Groundwater (`low`) | ISPRA/ISTAT, Tabella A, line 517 | "PERTUSO … 345 … Filettino … Frosinone" — the springs the Acea Ato 2 Simbrivio/Doganella concession draws |
+| Viterbo (056059) | Groundwater | [Talete, Elenco impianti](https://taletespa.svelto.tech/wp-content/uploads/2024/06/elenco-impianti.pdf), p. 29 | section "Comune di VITERBO": "M 082 - C.1 SORGENTE MENSA ALTA" and 28 further capture works, springs and wells |
+
 ## Re-checked at the end of the fourth pass
 
 Five `found` rows were reopened on 2026-12-14 and the URL, quote and category confirmed:
@@ -314,35 +400,35 @@ Five `found` rows were reopened on 2026-12-14 and the URL, quote and category co
 
 ## Not searched, and why
 
-**56 municipalities have `no source found` / "not searched (time box)".** In practice:
+**42 municipalities have `no source found` / "not searched (time box)".** In practice:
 
-- **Viterbo province, 19 of 60.** The operator, Talete S.p.A. (ATO1 Lazio Nord), still has no reachable
+- **Viterbo province, 16 of 60.** The operator, Talete S.p.A. (ATO1 Lazio Nord), still has no reachable
   per-comune quality sheet, but its **"Elenco impianti" plant register** (2024), its **2024
-  sustainability report** and its **news archive** type 28 VT comuni (see above). The 19 still open are
-  those whose register section holds only tanks and interconnections, or has no section at all, and whose
-  works neither the sustainability report nor a notice distinguishes (`Arlena di Castro`, `Bagnoregio`,
-  `Castiglione in Teverina`, `Cellere`, `Civitella d'Agliano`, `Farnese`, `Gallese`, `Grotte di Castro`,
-  `Ischia di Castro`, `Latera`, `Lubriano`, `Marta`, `Orte`, `Piansano`, `Proceno`, `Sutri`, `Tessennano`,
-  `Vasanello`, `Villa San Giovanni in Tuscia`).
-- **Rieti province, 28 of 73.** Acqua Pubblica Sabina's "Qualità dell'acqua per comune" page
+  sustainability report** and its **news archive** type 28 VT comuni (see above), and the ISPRA/ISTAT
+  captured-springs table and the regional concession register type Bagnoregio, Grotte di Castro and
+  Lubriano. The 16 still open are those whose register section holds only tanks and interconnections, or
+  has no section at all, and whose works neither the sustainability report nor a notice distinguishes
+  (`Arlena di Castro`, `Castiglione in Teverina`, `Cellere`, `Civitella d'Agliano`, `Farnese`, `Gallese`,
+  `Ischia di Castro`, `Latera`, `Marta`, `Orte`, `Piansano`, `Proceno`, `Sutri`, `Tessennano`, `Vasanello`,
+  `Villa San Giovanni in Tuscia`).
+- **Rieti province, 21 of 73.** Acqua Pubblica Sabina's "Qualità dell'acqua per comune" page
   (<https://acquapubblicasabina.it/qualita-2/shop/qualita-dell-acqua-per-comune>) returns 200 but the body
   is an iframe to `protocollo.acquapubblicasabina.it`: it is a fountain-by-fountain quality lookup (918
-  sampling points, all "F.P. …"), with one certificate PDF per point that names no capture. Its Piano
-  d'Ambito (2010) gives the *number* of supply works per comune but never their kind; annex B-5 types the
-  ten Media Sabina comuni at group level and the operator's notices type 7 more (see above). The 28 still
-  open are the small Cicolano/Sabina comuni whose supply is neither in B-6 (which has a section for 11
-  comuni) nor in a notice: Accumoli, Antrodoco, Belmonte in Sabina, Borbona, Borgo Velino, Castel di Tora,
-  Castelnuovo di Farfa, Cittareale, Colle di Tora, Concerviano, Fara in Sabina, Longone Sabino, Micigliano,
-  Mompeo, Monte San Giovanni in Sabina, Monteleone Sabino, Montenero Sabino, Montopoli di Sabina, Orvinio,
-  Poggio San Lorenzo, Posta, Pozzaglia Sabina, Rocca Sinibalda, Salisano, Scandriglia, Torricella in
-  Sabina, Turania, Varco Sabino.
-- **Roma province, 6**: Camerata Nuova, Cineto Romano, Riofreddo, Roccagiovine, Vallepietra,
-  Vivaro Romano — all on Acea Ato 2's own "AUTOGESTIONE" list (the utility does not serve them), so the
-  answer is in a municipal document. Magliano Romano and Mazzano Romano are typed from Talete.
-- **Frosinone, 3**: Filettino, Paliano, San Biagio Saracinisco. Acea Ato 5 does not serve Paliano (its
-  Carta dei servizi still lists the acquisition as outstanding) nor San Biagio Saracinisco (back to direct
-  municipal management since October 2009); Rocca d'Arce is now typed from the operator's basin sheet
-  `RARC01.pdf`, which the ATO5 basin map had been read without.
+  sampling points, all "F.P. …"), with one certificate PDF per point that names no capture. Annex B-5 types
+  the ten Media Sabina comuni at group level, B-6 has a section for 11 comuni, the operator's notices type
+  7 more, and §2.4.4 of the Piano d'Ambito plus the ISPRA/ISTAT captured-springs table type 7 more (see
+  above). The 21 still open are the small Cicolano/Sabina comuni whose supply none of those documents
+  states: Belmonte in Sabina, Borbona, Castel di Tora, Castelnuovo di Farfa, Colle di Tora, Concerviano,
+  Fara in Sabina, Longone Sabino, Mompeo, Monte San Giovanni in Sabina, Montenero Sabino, Montopoli di
+  Sabina, Orvinio, Poggio San Lorenzo, Pozzaglia Sabina, Rocca Sinibalda, Salisano, Scandriglia, Torricella
+  in Sabina, Turania, Varco Sabino.
+- **Roma province, 4**: Cineto Romano, Riofreddo, Roccagiovine, Vivaro Romano — all on Acea Ato 2's own
+  "AUTOGESTIONE" list (the utility does not serve them), so the answer is in a municipal document.
+  Vallepietra is now typed from the Simbrivio concession and Camerata Nuova from the captured-springs
+  table; Magliano Romano and Mazzano Romano are typed from Talete.
+- **Frosinone, 1**: Paliano. Acea Ato 5 does not serve it (its Carta dei servizi still lists the
+  acquisition as outstanding). Filettino and San Biagio Saracinisco are now typed from the captured-springs
+  table (`low`, see the fifth pass); Rocca d'Arce was typed from the operator's basin sheet `RARC01.pdf`.
 
 The remaining rows are honest gaps, not documented negatives, unless `notes` says otherwise (the eight
 rows where the operator itself states that it does not serve the comune now say so).
@@ -391,6 +477,14 @@ rows where the operator itself states that it does not serve the comune now say 
   fonti" indicator is drawn by JavaScript and is not in the HTML, so it cannot be quoted.
 
 ## Merge warnings
+
+15b. **Eight rows rest on a register of abstraction sites, not on a statement about a network.** Vallepietra
+   and Grotte di Castro come from the regional great-derivation register and six more from the ISPRA/ISTAT
+   captured-springs table. Like the 26 Talete rows, they record the *kind of the drinking-water works located
+   in the comune*; `notes` says so for each. Filettino and San Biagio Saracinisco are `low` because the springs
+   recorded there plainly feed a large external scheme (the Simbrivio/Doganella aqueducts and the Asta Aurunci)
+   rather than a proven municipal network. No row rests on a guess about a volume share: neither document
+   publishes one.
 
 1. **No utility-level rows.** Every `found` row is a statement about that municipality or one of its
    supply zones; none applies a whole-utility figure to a municipality. The only utility-wide figure
