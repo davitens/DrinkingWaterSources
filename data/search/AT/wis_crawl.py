@@ -33,7 +33,7 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-OUTDIR = "/tmp/opencode"
+OUTDIR = os.environ.get("AT_WORK", "/tmp/opencode")
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/124.0 Safari/537.36")
 

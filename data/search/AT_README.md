@@ -29,26 +29,26 @@ check` (St. Johann in Tirol, twelfth pass).
 
 | found_category | rows |
 |---|---|
-| Groundwater | 935 |
+| Groundwater | 1,081 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
 | high | 65 |
-| medium | 322 |
-| low | 548 |
+| medium | 445 |
+| low | 571 |
 
-Population: 6.50 M of 8.93 M (72.8 %) sit in a municipality with a sourced value.
+Population: 6.86 M of 8.93 M (76.8 %) sit in a municipality with a sourced value.
 Median population of a `found` municipality: ~2,122.
 
-By province (found rows): Niederösterreich 327, Tirol 176, Burgenland 146, Steiermark 136,
-Oberösterreich 91, Salzburg 24, Vorarlberg 17, Kärnten 17, Wien 1. The second
+By province (found rows): Niederösterreich 327, Tirol 240, Burgenland 146, Steiermark 136,
+Salzburg 106, Oberösterreich 91, Kärnten 17, Vorarlberg 17, Wien 1. The second
 pass of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
 Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52, the
 fourth 62, the fifth 44, the sixth 45, the seventh 24, the eighth 28, the ninth 45, the
 tenth 77, the eleventh 17, the twelfth 6, the thirteenth 14, the fourteenth 111 and the
-sixteenth 165 more (plus one `needs check`) — see below.
+sixteenth 165 more (plus one `needs check`) and the seventeenth 146 more — see below.
 
 ## Dataset-first pass — what exists and what does not
 
@@ -1346,3 +1346,44 @@ checked`, 249 `not stated`, 165 `allowed with conditions` and 193 `not allowed`.
 * **The Tirol evidence comes through a CC BY 4.0 open-data layer.** The data.tiris layer was
   used only to find the plant ids; the category rests on the WIS extract quoted in each
   `source_url`.
+
+## Seventeenth pass, 2026-12-14 (146 more rows)
+
+This pass took the sixteenth pass's two routes further and added a third.
+
+**Tirol, 64 rows.** The first harvest had only looked at the layer's reservoirs and at
+springs/wells whose *name* contains "WVA", and its operator check accepted only water rights
+"für eine Gemeinde", so it stopped at 162 rows. Two gaps were closed:
+
+* `AT/wis_verify.py` now also accepts "Versorgungsanlage - Trinkwasser **für eine
+  Wassergenossenschaft**". A cooperative is a public drinking-water supply (the register's
+  own category, `Sparte` "Trinkwasserversorgungsanlage"), unlike "für Private", "für
+  Einzelne" and "für einen Betrieb", which stay excluded. 70 of the 1,056 water rights read
+  are cooperatives.
+* `AT/tirol_harvest2.py` reads every plant of the open municipality that can carry a supply
+  right — `Grundwasserentnahme` wells, springs, reservoirs — and takes the well or spring
+  itself as the intake when its extract names the water right it belongs to ("Teil von: VZ
+  Dorf (3/469 WVA Kolsass)") and that right names the municipality. 2,157 extracts for 261
+  municipalities.
+
+All 64 new rows are groundwater, 44 `medium` (municipal water right) and 20 `low`
+(cooperative, utility-level). They close most of the remaining Tyrolean small towns, e.g.
+Jerzens, Längenfeld, Axams, Navis, Fieberbrunn, Mayrhofen, Tux and Zell am Ziller.
+
+**Salzburg, 82 rows.** The register has no index by municipality, but the Land Salzburg
+publishes its supply areas as open data:
+[Wasserversorgungsgebiete Land Salzburg](https://service.salzburg.gv.at/ogd/client/showDetail/6a7b2b6a-48ab-4256-a3eb-accb331e0af1)
+(CC BY 4.0, OGD portal of the Land). Every polygon is one supply plant, with its WIS
+`ANL_ID` and its annual output to the network (`VRS_AGV_J`, m³/a). `AT/sb_rows.py` assigns
+each polygon to the municipality it lies in (geopandas join with the GISCO LAU 2021 layer),
+reads the public WIS extract of the plant and weights it by its share of the municipality's
+published volume; a municipality takes a kind only when resolved plants of that kind carry
+more than 50 % of the volume. 84 rows (82 new), 62 `medium` and 22 `low`, all groundwater;
+the largest are Bad Gastein, Bad Hofgastein, Abtenau, Straßwalchen, Oberndorf, Radstadt and
+Saalfelden's neighbours. 14 municipalities stay open: their supply plants list no intake
+inline (`TWA GD Ebenau`, `TWA GD Plainfeld`) or the volumes of the plants with a kind stay
+below half (`Tamsweg`, `Bruck an der Großglocknerstraße`, `Krimml` — private hut and alpine
+works dominate the volume).
+
+**Reuse.** The Salzburg OGD layer is CC BY 4.0; the WIS extract pages carry no licence
+statement, as for the other provinces (see `AT/reuse.csv`).
