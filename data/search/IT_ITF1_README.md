@@ -11,23 +11,25 @@ former ATOs.
   `data/search/lau_2021_list.csv` on the prefixes 066–069)
 - Utility per comune: `data/search/IT_ITF1/gestori.json` (transcribed from ERSI, Tabella 2)
 - Build: `python data/search/IT_ITF1/build_it_itf1.py`
+- Second pass (the 22 rows below): `python data/search/IT_ITF1/round2.py`
 - Validate: `python data/search/validate_countries.py IT_ITF1`
 
 ## Counts
 
 | Status | Rows | Population |
 |---|---|---|
-| `found` | 261 | 1,154,960 |
-| `needs check` | 30 | 120,567 |
+| `found` | 283 | 1,269,099 |
+| `needs check` | 8 | 6,428 |
 | `no source found` | 14 | 9,729 |
 | **Total** | **305** | **1,285,256** |
 
-Sourced population: **90%** of the file.
+Sourced population: **99%** of the file.
 
-| `found_category` (261 rows) | Confidence `medium` | Confidence `low` |
+| `found_category` (283 rows) | Confidence `medium` | Confidence `low` |
 |---|---|---|
-| Groundwater | 142 | 119 |
-| Surface water / Mixed / Bank filtration / Desalinated | 0 | 0 |
+| Groundwater | 158 | 119 |
+| Mixed | 0 | 6 |
+| Surface water / Bank filtration / Desalinated | 0 | 0 |
 
 `needs check` rows carry `confidence=low` (a source is named but its type is not documented);
 `no source found` rows carry no confidence.
@@ -96,7 +98,8 @@ Giardino spring at Popoli 1,155 l/s, S. Rocco well field at Bussi sul Tirino 558
 spring at Pretoro 548 l/s, Mortaio d'Angri 249 l/s and Vitella d'Oro 334 l/s (the two springs
 that feed the Tavo aqueduct), Pietra Rossa-Nora 30 l/s, La Morgia 145 l/s, Rocca di Ferro 35 l/s.
 Its one unclassified entry is "ORFENTO, Scafa, Altro Acquedotto, 0.58 l/s", which is why the three
-comuni whose main source is the Orfento aqueduct are `needs check`.
+comuni whose main source is the Orfento aqueduct were `needs check` in the first pass; the second
+pass typed two of them from ACA's per-comune spring archive (dataset 9).
 
 ### 5. Ruzzo Reti S.p.A. — Fonti di approvvigionamento and I Comuni
 
@@ -120,8 +123,9 @@ misura molto ridotta, pozzi e impianti che utilizzano acque superficiali". The a
 also lists the 19 comuni "non alimentati dall'ex Consorzio Acquedottistico, ma da acquedotti
 locali" (Bomba, Borrello, Castelguidone, Castiglione Messer Marino, Civitaluparella,
 Colledimacine, Colledimezzo, Fallo, Fraine, Gamberale, Montazzoli, Monteferrante, Pietraferrazzana,
-Pizzoferrato, Quadri, Roio del Sangro, Rosello, Schiavi di Abruzzo, Torrebruna) — they are
-`needs check`, because the type of those local sources is not stated.
+Pizzoferrato, Quadri, Roio del Sangro, Rosello, Schiavi di Abruzzo, Torrebruna) — the first pass
+left them `needs check` because the type of those local sources is not stated there. The second
+pass typed 14 of them from the operator's per-comune lab reports (dataset 8); 5 remain.
 
 ### 7. CAM — I Comuni Serviti
 
@@ -131,17 +135,71 @@ Pizzoferrato, Quadri, Roio del Sangro, Rosello, Schiavi di Abruzzo, Torrebruna) 
 Civitella Roveto non hanno trasferito la gestione del Servizio Idrico Integrato al CAM SpA".
 Used to document the negative for those two comuni.
 
+### 8. SASI — per-comune lab reports of the internal controls ("Le nostre sorgenti sono… Dati 2026")
+
+<https://sasispa.it/qualita-dellacqua/> · <https://drive.google.com/drive/folders/1lWOKPbtMmOsRU_qAqXBrv8MocUxdADCH>
+
+Second-pass source. The quality page ends with "Le nostre sorgenti sono…" and one public Google
+Drive folder per year; inside, **one folder per comune**, split into "Controlli Interni SASI SpA"
+(one sub-folder per month) and "Controlli Esterni ASL2". The operator's own reports give, for the
+comune, both the origin and the sampling point: "Descrizione: Comune di Bomba - sorgente Cannella",
+"Punto Prelievo: 069006-1 - Uscita Serbatoio"; where the report comes from the external laboratory
+the same two fields read "Luogo prelievo: Comune di Quadri (CH) - Loc. Capoluogo - Sorgente
+Paolucci - Acquedotto extra comunale" and "Punti di prelievo: Uscita serbatoio".
+
+This is the per-comune statement dataset 6 was missing, and it is what types 12 of the 19 SASI
+comuni fed by local aqueducts (the archive also covers Pietraferrazzana and Rosello in the 2025
+edition). The "Controlli Esterni ASL2" reports, by contrast, name only "Rete in distribuzione" and a
+public fountain, i.e. no source. 82 comuni have a folder in 2026 and 84 in 2025; Borrello,
+Colledimezzo, Fallo, Monteferrante and Roio del Sangro have none, so they stay `needs check`.
+
+### 9. ACA — per-comune quality archive with "Sorgenti" and "Serbatoi"
+
+<https://www.aca.pescara.it/informazioni-sulla-qualita-dell-acqua.html>
+
+Second-pass source. The page embeds a public Google Drive folder ("ACQUE POTABILI") with one folder
+per year and one per comune, each split into **"Sorgenti"** and **"Serbatoi"**: the sub-folder names
+*are* the sources (Caramanico Terme: Fonte Cantarella, Fonte dello Zingaro, Fonte grande alta, Fonte
+La Valle, Fonte Matrice, San Benedetto; Salle: Sorgente Le Fratte) and the lab reports name the
+pre-chlorination point ("Comune: Caramanico Terme / Punto di prelievo: Sorgente pre clorazione Fonte
+Matrice / Codice: CAR4"). No surface intake appears among the sources of either comune, which
+settles the "Orfento" aqueduct that ACA's Allegato A (dataset 4) leaves as "Altro Acquedotto".
+San Valentino in Abruzzo Citeriore has no folder in the archive and stays `needs check`.
+
+### 10. AUBAC report — per-comune "Attivazioni fonti integrative" tables
+
+<https://cms.aubac.it/sites/default/files/2026-05/Contributo_Abruzzo_28_05_2026.pdf>
+
+Second-pass source, already in the file as dataset 2. Besides the "Comuni serviti" pages, each
+sub-ambito has an "INTERVENTI E AZIONI DI CONTRASTO" slide whose last column lists, **comune by
+comune**, which *additional* source was activated and for how many users. The Teramano table
+(Ruzzo Reti, 01.03.2026–30.04.2026) reads "Attivazioni fonti integrative: potabilizzatore di Colle
+di Croce per una portata media a marzo pari a 508 litri/s ed aprile pari a 239 litri/s" and lists
+Alba Adriatica 12.122, Giulianova 13.788, Martinsicuro 13.791, Pineto 9.611, Roseto degli Abruzzi
+14.025 and Tortoreto 10.886 utenti — exactly the six coastal comuni left `needs check`. The
+Chietino table does the same for the emergency derivation from the Trigno (San Salvo, Vasto) and for
+the "Campo pozzi VERDE, n.4 pozzi integrativi"; the Pescarese table for the Bussi sul Tirino well
+field. Used to type the six coastal comuni `Mixed`.
+
 ## How the category was derived
 
 - **No row is a measured share.** Every `found` row rests on a statement of *which works supply
-  the comune or its aqueduct*, all of which are springs and well fields.
-- **`medium` (142 rows).** The source names the comune and its aqueduct/source: the regional water
-  report's "Comuni serviti" tables (Aquilano, Marsicano, Peligno) and ACA's per-comune table.
-- **`low` (119 rows).** The utility is documented but only at utility level: SASI (72), Ruzzo Reti
-  (33) and 13 comuni of the Aquilano/Marsicano/Peligno sub-ambiti whose aqueduct the regional
-  report does not name individually, plus Bussi sul Tirino. Notes say "utility-level".
+  the comune or its aqueduct*, all of which are springs and well fields — except the six coastal
+  comuni, which receive both spring water and potabilised Vomano water.
+- **`medium` (158 rows).** The source names the comune and its aqueduct/source: the regional water
+  report's "Comuni serviti" tables (Aquilano, Marsicano, Peligno), ACA's per-comune table, and — 
+  from the second pass — SASI's per-comune lab reports (14 rows) and ACA's per-comune "Sorgenti"
+  archive (2 rows).
+- **`low` (119 Groundwater rows).** The utility is documented but only at utility level: SASI (72),
+  Ruzzo Reti (33) and 13 comuni of the Aquilano/Marsicano/Peligno sub-ambiti whose aqueduct the
+  regional report does not name individually, plus Bussi sul Tirino. Notes say "utility-level".
+- **`Mixed`, `low` (6 rows).** The six coastal Teramo comuni. The per-comune table of dataset 10
+  shows the Colle di Croce plant feeding them, and dataset 2 describes the plant as working on
+  Vomano river water and the rest of the Ruzzo scheme as water from the Gran Sasso springs. Both
+  kinds therefore reach the comune and no share is published, so the category is Mixed with
+  `confidence=low` and the notes say so.
 - **Springs are Groundwater** (project rule). Every spring and well field in the region is typed
-  Groundwater; there is no surface-water row.
+  Groundwater.
 
 ## What was not searched / remains open
 
@@ -149,41 +207,46 @@ Used to document the negative for those two comuni.
   Capitignano, Castel del Monte, Civitella Roveto, Fano Adriano, Pacentro, Pennadomo, Rocca Pia,
   Villetta Barrea, Canistro. All but Canistro/Civitella Roveto are in the 18 "gestioni in
   economia" (the comune runs its own aqueduct); Campotosto and Pennadomo are in no utility
-  perimeter at all. Their own sites were not reached inside the time box.
-- **30 `needs check` comuni**, in four groups:
-  1. the six coastal comuni of the Teramo province (Roseto degli Abruzzi, Giulianova,
-     Martinsicuro, Pineto, Alba Adriatica, Tortoreto): the Ruzzo scheme is spring-fed overall, but
-     the Colle di Croce plant on Vomano river water mainly feeds the coastal strip and no share is
-     published;
-  2. Montereale and Cagnano Amiterno: main supply bought from Lazio (ex CITT) of unstated type;
-  3. Caramanico Terme, Salle and San Valentino in Abruzzo Citeriore: main source the Orfento
-     aqueduct, whose intake ACA does not classify;
-  4. the 19 SASI comuni fed by local aqueducts (see dataset 6).
+  perimeter at all. They are outside the SASI and ACA archives (which cover the ex-ATO Chietino,
+  Pescarese and Teramano perimeters) and none of the regional reports names them, so their own
+  sites are the remaining route.
+- **8 `needs check` comuni** (6,428 residents):
+  1. Montereale and Cagnano Amiterno: "alimentato dall'acqua acquistata dalla Regione Lazio Ex CITT
+     integrata da sorgenti e pozzi locali" (dataset 10). Every named *local* source is a spring or a
+     well; the type of the water bought from Acqua Pubblica Sabina is not stated for this delivery,
+     so no category is claimed even though APS's own supply is the spring-and-well Peschiera-Capore
+     system (leads).
+  2. San Valentino in Abruzzo Citeriore: main source the Orfento aqueduct; the two other Orfento
+     comuni are shown to be spring-fed by dataset 9, but this comune has no folder in the ACA
+     archive and no other statement was found.
+  3. Borrello, Colledimezzo, Fallo, Monteferrante and Roio del Sangro: SASI comuni fed by local
+     aqueducts that have no folder in the SASI lab-report archive (dataset 8).
 - **Not done, in order of value for a later pass:**
-  - the 18 comuni in economia (their acquedotti comunali are almost certainly spring-fed, but no
-    statement was found);
-  - the ARERA/ERSI district tariff files and the six utilities' *carte dei servizi*, which may give
-    per-comune volumes and therefore shares;
+  - the municipal sites of the 18 comuni in economia and of the 5 comuni above (a "Piano di
+    protezione civile" or a PGT/Piano regolatore normally names the sources of the acquedotto
+    comunale);
+  - the ASL/ARTA per-comune reports on the SASI archive for the comuni whose internal report is
+    missing — they name the network and the fountain, not the source, so they cannot settle these;
   - the regional *Piano di Tutela delle Acque* (approved 2016), which should hold an acqueduct
     cadastre;
-  - ARPA Abruzzo water-quality reports, which name the supply zone of each sample;
-  - the 2024 edition of the regional water report
-    (<https://cms.aubac.it/sites/default/files/2024-06/Contributo_Abruzzo_24_06_2024.pdf>),
-    downloaded but not read.
+  - the ARERA/ERSI district tariff files and the six utilities' *carte dei servizi*, which may give
+    per-comune volumes and therefore shares (Ruzzo's Carta was read in the second pass: no source).
 
 ## Warnings for the merge
 
 - **No `high` confidence and no measured share anywhere.** If the merge prefers the labelled
   regional average (ISTAT 2020: Abruzzo 94% groundwater, 6% surface) over utility- and
   aqueduct-level evidence, the whole file can be treated as `low`.
-- **All 261 found rows are Groundwater**, including the 30 `needs check` rows that would probably
-  also be Groundwater. The regional 6% surface share is not represented at comune level: the only
-  documented surface source is the Ruzzo Colle di Croce plant (Vomano river), which serves the
-  coastal strip, and it is the reason those six comuni are `needs check` rather than `found`.
-- **Utility-level rows**: the 151 `low` rows are utility-level or partial. They say which company
-  supplies the comune and what that company's sources are, not what reaches the single comune.
+- **Six rows are `Mixed`** (the coastal Teramo comuni) and **277 are Groundwater**. The regional 6%
+  surface share is still not represented as a share anywhere: the only documented surface source
+  reaching a comune is the Ruzzo Colle di Croce plant (Vomano river), which is why those six are
+  `Mixed` and not `Groundwater`, and why they carry `confidence=low`.
+- **Utility-level rows**: the 119 `low` Groundwater rows are utility-level or partial. They say
+  which company supplies the comune and what that company's sources are, not what reaches the
+  single comune.
 - **`current_category` / `current_value_type`** are left blank: this file contains no averages. The
   existing ISTAT regional average is for the maintainer to apply to the comuni left grey.
+
 - **Population** is GISCO `POP_2021` for every row, no blanks.
 - **IDs** are GISCO LAU 2021 with leading zeros (066001 … 069XXX); 305 unique, all present in
   `lau_2021_list.csv`, none duplicated.
