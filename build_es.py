@@ -2306,6 +2306,62 @@ SYSTEM_NO_INTAKES["39075"] = (
     SANTANDER_PEM)
 
 
+# Nineteenth pass (2026-12-14). Alicante: Aguas Municipalizadas de Alicante E.M. (AMAEM) publishes, on its open-data portal,
+# the volumes it receives each month by origin — "Agua suministrada origen MCT" (the Taibilla bulk supplier), "Agua
+# suministrada origen subterráneo" (its Villena and Vinalopó wells) and "Agua desalinizadora origen IDAM Mutxamel". 2024:
+# 25.164.423 + 9.072.397 + 7.434.860 m³ = 41.671.680 m³, i.e. 60,4% MCT, 21,8% groundwater and 17,8% desalinated; 2025
+# (January–October): 22.318.122 + 8.222.271 + 5.080.650 m³ = 35.621.043 m³, i.e. 62,7% / 23,1% / 14,3%. The MCT's own 2025
+# mix is 62,5% continental surface water and 37,5% desalinated (MCT_2025), so AMAEM's supply is about 39% surface, 38%
+# desalinated and 23% groundwater — no kind above half, which CONTRIBUTING.md types "Mixed" ("the source gives shares with
+# no kind above 50%"). The four towns keep the same SINAC intake set (6 río/embalse/canal, 1 lago, 5–6 costera/mar/puerto,
+# 18 pozos entubados, 1 manantial), so they draw on the one system the series describe. Petrer and Monforte del Cid, the
+# other two towns AMAEM runs, are wholly groundwater (their networks carry only Pozos Entubados) and stay Groundwater.
+AMAEM_OPEN_DATA = "https://datosabiertos.aguasdealicante.es/dataset/agua-suministrada-origen-mct"
+OPERATOR_MEMBERS["AMAEM (Aguas de Alicante) - volumes by origin 2024/2025"] = (
+    set("03014 03050 03119 03122".split()),
+    ("Mixed", 2025,
+     "Aguas Municipalizadas de Alicante E.M. (AMAEM), open-data portal, the monthly series of the water it receives by "
+     "origin — 'Agua suministrada origen MCT' (m³), 'Agua suministrada origen subterráneo' (m³, 'Agua producida origen "
+     "subterráneo por la empresa') and 'Agua desalinizadora origen IDAM Mutxamel' (m³): 2024 adds up to 25.164.423 m³ from "
+     "the MCT, 9.072.397 m³ of groundwater and 7.434.860 m³ from the Mutxamel plant, 60,4% / 21,8% / 17,8% of 41.671.680 "
+     "m³; 2025 (January–October) to 22.318.122 / 8.222.271 / 5.080.650 m³, 62,7% / 23,1% / 14,3% of 35.621.043 m³. "
+     + MCT_2025_SPLIT.replace("the MCT's Memoria de Gestión del Servicio 2025", "The MCT's Memoria de Gestión del Servicio 2025")
+     + ". With that mix AMAEM's supply is about 39% surface water, 38% desalinated seawater and 23% groundwater: no kind "
+     "is above half, so the municipality is Mixed, not Groundwater (its 18 boreholes) nor Surface water (the MCT). Its "
+     "SINAC networks carry the same intake set in all four towns (6 Río/Embalse/Canal, 1 Lago, 5–6 Costera/Mar/Puerto, 18 "
+     "Pozo Entubado, 1 Manantial), so they draw on the one system the series describe. Utility-level, low confidence: the "
+     "series are company-wide (the portal's spatial coverage is 'Alacant/Alicante') and no per-municipality volume is "
+     "published; the aggregate also carries the wholly-groundwater systems of Petrer and Monforte del Cid, and re-basing "
+     "for those two leaves about 42% surface, 40% desalinated and 18% groundwater — still no majority",
+     AMAEM_OPEN_DATA))
+
+# El Ejido: the 2012 PGOU balance ("esta demanda se ve satisfecha en un 100% por recursos procedentes del Acuífero Inferior
+# del Campo de Dalías") is superseded — the Campo de Dalías desalination plant now feeds the town through the Balerma and
+# San Rafael intakes — but the town's own Plan de Emergencia por Sequía (March 2024, approved by the plenary in October 2024)
+# quantifies both sources as they stand: desalinated water is capped at "2,2-2.4 Hm3 año" by the existing connections (85 l/s at the Balerma and San
+# Rafael intakes, against the 7,5 hm³/year assigned to the municipality) while the western lower aquifer wells deliver
+# "unos 6 Hm3 al año (190 l/s)", i.e. about 71% groundwater. The Junta de Andalucía's "Garantía de Abastecimiento en Alta
+# de Agua Desalada" works (12 núcleos, 85% executed in September 2026, completion in the first quarter of 2027) will move
+# that balance; the plan is the latest statement of the current one.
+EJIDO_PEM = ("https://transparencia.elejido.es/wp-content/uploads/files/TablonEdictos/opublicas/"
+             "Anexo_1%20_idanuncio_4257.pdf")
+MUNICIPAL_STATEMENT["04902"] = (
+    "Groundwater", 2024,
+    "Ayuntamiento de El Ejido, Plan de Emergencia por Sequía (exp. 2576_2022, March 2024, approved by the plenary in "
+    "October 2024), §4 'Captaciones': the municipality has 'captaciones de agua para abastecimiento urbano de dos orígenes "
+    "diferentes; aguas subterráneas y aguas desaladas'; §6 'Análisis de los recursos disponibles': of the desalinated water, "
+    "'el ayuntamiento de El Ejido está tramitando una concesión de 7,5 Hm3 de agua desalada … aunque con las "
+    "infraestructuras disponibles no se pueden aducir más de 2,2-2.4 Hm3 año, con un caudal máximo en continuo de 85 "
+    "litros/segundo (50 Toma de Balerma y 35 Toma de San Rafael)', while the municipal wells of the acuífero inferior "
+    "occidental 'representan en la actualidad … unos 6 Hm3 al año (190 l/s)'. Six of 8,2–8,4 hm³ is 71–73% groundwater, a "
+    "clear majority, and the plan adds that the nuclei supplied exclusively with groundwater are 'El Ejido, Santa María "
+    "del Águila, Las Norias, San Agustín y San Silvestre … y en menor medida la zona oriental del Almerimar' (only Balerma, "
+    "Guardias Viejas and Matagorda are '100% desalada'). The 2012 PGOU's '100% acuífero' balance is superseded and the "
+    "desalination works of 2026 are not finished, so this is the current split. The municipality's own plan, so not "
+    "utility-level; medium confidence because it reads capacities rather than metered abstraction",
+    EJIDO_PEM)
+
+
 class Fetcher:
     def __init__(self):
         self.s = requests.Session()
