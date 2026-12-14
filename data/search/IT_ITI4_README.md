@@ -10,40 +10,40 @@ Helper scripts and the per-source extracts are in `data/search/IT_ITI4/`.
 
 | Status | Municipalities | Population |
 |---|---|---|
-| `found` | 287 | 5,537,127 |
+| `found` | 321 | 5,623,721 |
 | `needs check` | 1 (Ponza) | 3,311 |
-| `no source found` | 90 | 180,358 |
+| `no source found` | 56 | 93,764 |
 | **total** | **378** | **5,720,796** |
 
 | `found_category` | Count |
 |---|---|
-| Groundwater | 282 |
+| Groundwater | 316 |
 | Surface water | 2 (Caprarola, Montefiascone) |
 | Mixed | 2 (Civitavecchia, Ronciglione) |
 | Desalinated seawater | 1 (Ventotene) |
-| blank (`needs check` / `no source found`) | 91 |
+| blank (`needs check` / `no source found`) | 57 |
 
 | `confidence` | Count |
 |---|---|
 | high | 38 |
-| medium | 248 |
-| low | 1 (Acquapendente) |
-| blank | 91 |
+| medium | 267 |
+| low | 16 (Acquapendente, Fabrica di Roma, and the 14 utility-level rows of the fourth pass) |
+| blank | 57 |
 
 By province:
 
 | Province | found | needs check | no source found |
 |---|---|---|---|
-| 056 Viterbo | 30 | 0 | 30 |
-| 057 Rieti | 23 | 0 | 50 |
+| 056 Viterbo | 41 | 0 | 19 |
+| 057 Rieti | 45 | 0 | 28 |
 | 058 Roma | 115 | 0 | 6 |
 | 059 Latina | 32 | 1 | 0 |
-| 060 Frosinone | 87 | 0 | 4 |
+| 060 Frosinone | 88 | 0 | 3 |
 
 ## What the file rests on
 
 Every `found` row quotes the operator's or the authority's own sentence for that municipality or
-supply zone, with the Italian original next to the English gloss. Eight sources:
+supply zone, with the Italian original next to the English gloss. Eleven sources:
 
 | Source | Unit | Rows | URL |
 |---|---|---|---|
@@ -52,9 +52,16 @@ supply zone, with the Italian original next to the English gloss. Eight sources:
 | Acqualatina S.p.A. (ATO4 Lazio Meridionale), "Qualità dell'acqua per Comune" | Municipality (some split into 2–3 zones) | 37 | <https://www.acqualatina.it/qualita-dellacqua-per-comune/> |
 | Autorità di Bacino Distrettuale dell'Appennino Centrale (AUBAC), Osservatorio permanente sugli utilizzi idrici, report of May 2025 | Municipality (statements of the operator / the district authority) | 30 | <https://cms.aubac.it/sites/default/files/2025-06/Presentazione%20Osservatorio%20AUBAC%20Maggio%202025.pdf> |
 | ATO 2 Lazio Centrale Roma, per-comune handover report ("Valore Residuo della gestione" of the operator that preceded Acea Ato 2) | Municipality | 1 (Ardea) | <https://ato2roma.it/sites/default/files/2025-07/16-12-2024_09-24_VR%20Idrica%20SpA%20al%2031.12.2023.pdf> |
-| Talete S.p.A. (ATO1 Lazio Nord), "Elenco impianti" — register of the production sites per municipality | Municipality (the works that stand in it) | 26 | the file linked from <https://taletespa.eu/i-nostri-impianti/>, served at <https://taletespa.svelto.tech/wp-content/uploads/2024/06/elenco-impianti.pdf> |
+| Talete S.p.A. (ATO1 Lazio Nord), "Elenco impianti" — register of the production sites per municipality | Municipality (the works that stand in it) | 27 | the file linked from <https://taletespa.eu/i-nostri-impianti/>, served at <https://taletespa.svelto.tech/wp-content/uploads/2024/06/elenco-impianti.pdf> |
+| Talete S.p.A. (ATO1 Lazio Nord), "Bilancio di sostenibilità 2024" — "Ubicazione dei siti" table (code, plant name, address of every site) | Plant group, tied to a comune through its code or its plant names | 5 (Gradoli, Graffignano, Tuscania, Valentano, Vitorchiano) | <https://taletespa.portaletrasparenza.net/download/attachment/1398/6aa905bfa7e2b6.73464521.pdf> |
+| Autorità di Bacino Distrettuale dell'Appennino Centrale (AUBAC), Osservatorio permanente sugli utilizzi idrici, report of September 2024 | Municipality (statements of the operator / the district authority) | 2 (Montalto di Castro, Monte Romano) | <https://cms.aubac.it/sites/default/files/2024-09/Presentazione%20Osservatorio%20Settembre%202024.pdf> |
+| Ente di Governo dell'ATO3 Lazio Centrale Rieti / Acqua Pubblica Sabina S.p.A., Piano d'Ambito — "Qualità tecnica e programma degli interventi" (B-6), §2.2 per-comune reconnaissance | Municipality | 5 (Poggio Mirteto, Cittaducale, Poggio Nativo, Frasso Sabino, Collevecchio) | <https://www.ato3rieti.it/wp-content/uploads/2024/12/B-6.pdf> |
 | ARPA Lazio (Sezione di Viterbo), "Attività di contrasto al degrado della qualità delle acque del lago di Vico" (2012) | Lake intake inside a municipality | 2 (Caprarola, Montefiascone) | <https://www.arpalazio.it/documents/20124/69790/Vico2012.pdf> |
 | Municipal documents naming the intake: Comune di Mandela (notices on the water service), Comune di Ronciglione (ordinanza 13/2026), Comune di Onano (piano di protezione civile) | Municipality | 3 | see `source_url` of each row |
+| Talete S.p.A. (ATO1 Lazio Nord), per-comune service notices in the operator's news archive (WordPress REST API) | Municipality (the work the notice is about) | 3 (Bassano Romano, Bassano in Teverina, Fabrica di Roma) | <https://taletespa.svelto.tech/wp-json/wp/v2/posts> |
+| Acqua Pubblica Sabina S.p.A. (ATO3 Rieti), per-comune interruption notices | Municipality | 3 (Amatrice, Casaprota, Poggio Moiano) | <https://acquapubblicasabina.it/articoli> |
+| Acqua Pubblica Sabina S.p.A., notice on the Consorzio Acquedottistico Marsicano (4/11/2025) | Group of 8 comuni served by one consortium | 4 (utility-level) | <https://acquapubblicasabina.it/articoli/prolungamento-disservizi-consorzio-acquedottistico-marsicano-aps-istituisce-unit/> |
+| Ente di Governo dell'ATO3 Rieti, Piano d'Ambito, annex B-5 (Consorzio Acquedotto tra i comuni della Media Sabina), §1.2 | Group of 10 comuni served by one consortium | 10 (utility-level) | <https://www.ato3rieti.it/wp-content/uploads/2024/12/B-5.pdf> |
 
 Numbers behind the rows:
 
@@ -71,11 +78,26 @@ Numbers behind the rows:
   Contigliano, Greccio, Forano, Magliano Sabina, Castel Sant'Angelo, Cantalupo in Sabina, Stimigliano,
   Tarano, Toffia, Borgorose, plus Morro Reatino and Labro from the sentence on the Acqua Grossa spring
   ("comuni serviti Rivodutri, Morro Reatino, Labbro e Colli sul Velino").
-- **Talete (ATO1)** — the register has 37 pages and 41 sections "Comune di X"; 26 of them have capture
-  works (`- C.n` codes) and are typed here (24 in Viterbo province, 2 in Roma province). 3 comuni (`Marta`, `Tuscania`, `Ischia di Castro` … ) have no
-  capture work in the register, only tanks, and stay `no source found`. `Acquapendente` is the only `low`
-  row because the same section also records an "Acquedotto Hortus (SIIT)" interconnection whose origin
-  the register does not give.
+- **Talete (ATO1)** — the register has 37 pages and 41 sections "Comune di X"; 27 of them have capture
+  works (`- C.n` codes) and are typed here (25 in Viterbo province, 2 in Roma province). The other comuni
+  whose section holds only tanks (`Marta`, `Ischia di Castro`, `Cellere`, `Arlena di Castro`, `Latera`,
+  `Piansano`, `Proceno`, `Tessennano` …) stay `no source found` unless another document types them.
+  `Acquapendente` is the only `low` row because the same section also records an "Acquedotto Hortus (SIIT)"
+  interconnection whose origin the register does not give. Five comuni that the June 2024 register left
+  with tanks only (`Gradoli`, `Tuscania`, `Valentano`, `Graffignano`, `Vitorchiano`) are typed from
+  Talete's 2024 sustainability report, which lists the same code prefixes with the wells added.
+- **Talete (ATO1), sustainability report** — the "Ubicazione dei siti" table has three columns only
+  (code, plant name, address) and **no comune**. The code prefix (`E126`, `L310`, `L569` …) is therefore
+  tied to a comune through the "Comune di X" headings of the June 2024 register, or, where the register
+  has no section for the comune (Graffignano, Valentano, Vitorchiano), through plant names that the
+  register, the AUBAC reports or the operator's own notices place in that comune (`TRATTAMENTO FLUORURI
+  GRAFFIGNANO`, `SERBATOIO TARDANI`/`COSTE RUFINE`, `SERBATOIO VALENTANO`, `SERBATOIO TRUCCA` and
+  `DEPURATORE … PAPARANO`). Each of those five `notes` says which link was used.
+- **ATO3 (Rieti)** — annex B-6 of the Piano d'Ambito carries a section per comune acquired after 2010,
+  each with a "SORGENTI:" bullet that names the sources: "il Comune si approvvigiona mediante una sorgente
+  in località Tancia (Comune di Monte San Giovanni in Sabina)", "grazie a quattro sorgenti comunali (Ponzano
+  Alta, Ponzano Bassa, Arco di San Lorenzo e Ciommaniconi)". Eleven comuni have their own section; the
+  "Comuni della Sabina Romana" and "ex-SOGEA" sections are group statements and typed nothing.
 
 A note on the ATO5 category: Acea Ato 5's 2025 sustainability report describes its sources as
 "75 active, divided between wells, wellfields and springs" and its water as "about 51% from wells,
@@ -151,41 +173,188 @@ says so.
   the plants and the new wells, but the text layer of the PDF is partly redacted, so no quotable
   per-comune sentence could be taken from it.
 
+## What the third pass (2026-12-14, late) changed
+
+Thirteen comuni moved from `no source found` to `found` (90 → 77), all `Groundwater`, all `medium`. No
+existing row was changed or removed.
+
+| Comune | Source | What it says |
+|---|---|---|
+| Soriano nel Cimino (056048) | Talete, "Elenco impianti", p. 26 | the section "Comune di SORIANO NEL CIMINO", missed in the earlier parse, lists seven springs ("SORGENTE ONTANETO", "SORGENTE VASUCCINO", "SORGENTE ACQUASPASA" …) and eight wells ("POZZO CICELLE", "POZZO S. EGIDIO 1", "POZZO CHIA CHIA" …) with two arsenic-removal plants |
+| Gradoli (056028) | Talete, "Bilancio di sostenibilità 2024", p. 14 | "E126 - C1 POZZO CAMPO SPORTIVO", "E126 - C2 POZZO SAN VITTORE", "E126 - C3 POZZO PAOLOTTA" |
+| Graffignano (056029) | same, p. 14 | "E128 - C2 POZZO 1 COSTE RUFINE", "C3 POZZO 2 COSTE RUFINE", "C4 POZZO SAN LORENZO", "C5 POZZO CORRADO", with "E128 - T1 TRATTAMENTO FLUORURI GRAFFIGNANO" and "SERBATOIO TARDANI" |
+| Montalto di Castro (056035) | AUBAC, September 2024 | "da circa 26 l/s a 8 l/s di una delle sorgenti (Fontalsano) a servizio della rete idrica del centro storico … riattivazione in emergenza di un vecchio pozzo dismesso" |
+| Monte Romano (056037) | same | "Monteromano: la sorgente di Grignano, in comune con Vetralla … deve essere sopperita dai pozzi" |
+| Tuscania (056052) | Talete, "Bilancio di sostenibilità 2024", pp. 21 and 58 | "L 310 - C2 POZZO GUADIGLIOLO", "L 310 - C3 SORGENTE SAN SAVINO", "L 310 - C4 POZZO SOFIA", "L 310 - C1 POZZI LE QUERCETTE (N.2 POZZI)"; and "la sorgente e l'impianto di potabilizzazione San Savino, nel Comune di Tuscania" |
+| Valentano (056053) | same, p. 21 | "L 569 - C.3 POZZO ROGGETTI", with "L 569 - A.1 SERBATOIO VALENTANO" |
+| Vitorchiano (056060) | same, p. 26 | "M 086 - C1 POZZO BACHICO", "C2 POZZO SPINACETO 2", "C3 POZZO TRUCCA 1", "C4 POZZO TRUCCA 2", "C5 POZZO SPINACETO" feeding "M 086 - A1 SERBATOIO TRUCCA" |
+| Cittaducale (057016) | ATO3, Piano d'Ambito, B-6, §2.2.6 | "quattro sorgenti comunali (Ponzano Alta, Ponzano Bassa, Arco di San Lorenzo e Ciommaniconi)" |
+| Collevecchio (057021) | same, §2.2.13 | "fonti proprie grazie al Pozzo Torretta … viene acquistata acqua dal Consorzio della Bassa Sabina" |
+| Frasso Sabino (057030) | same, §2.2.12 | "Il Comune non dispone di fonti proprie; l'approvvigionamento avviene esclusivamente dalle sorgenti Le Capore (ACEA)" |
+| Poggio Mirteto (057053) | same, §2.2.4 | "una sorgente in località Tancia (Comune di Monte San Giovanni in Sabina)" |
+| Poggio Nativo (057055) | same, §2.2.8 | "fonti proprie soltanto in situazioni di emergenza attraverso un pozzo in loc. Scalette … l'approvvigionamento principale" is bought from "il Consorzio Le Capore (ACEA)" |
+
+Two host discoveries made the Viterbo block possible: **`taletespa.portaletrasparenza.net` answers 200 again**
+(it was a 301 to google.com in the earlier pass) and serves the operator's sustainability reports, and the
+"Elenco impianti" was re-parsed page by page, which recovered the Soriano nel Cimino section the first parse
+had lost (the section spans the bottom of p. 26 with wrapped plant names).
+
+What did **not** produce rows, and why:
+
+- **ATO3 Rieti, annexes B-1 … B-7** — only B-6 carries per-comune sentences. B-5 (Consorzio Media Sabina)
+  stays at group level ("tre pozzi realizzati in agro di Casperia" + "dodici sorgenti comunali"), so
+  Casperia, Configni, Cottanello, Montasola, Montebuono, Poggio Catino, Roccantica, Selci, Torri in Sabina
+  and Vacone cannot be typed from it.
+- **AUBAC, Rapporto luglio 2026 (Lazio)** — the longest per-comune list for ATO3, but nearly every comune it
+  names already had a row; it confirmed the Rieti rows and added none.
+- **Regione Lazio, DGR 14/2026 (sorgente del "Pertuso")** — the safeguard study was filed by Acea Ato 2, so
+  the spring feeds the Rome scheme, not the aqueduct of Filettino (which is on Acea's AUTOGESTIONE list):
+  it cannot type Filettino, Trevi nel Lazio or Vallepietra.
+- **Fara in Sabina and Montopoli di Sabina** — B-6 says both are supplied "attraverso forniture da terzi",
+  without naming the kind: left `no source found`.
+- **Scandriglia** — B-6 names "Sorgente Le Capore; Sorgente Castagnaro; Presa Acqua Pescara; Pozzo
+  Montebello; Pozzo Montecalvo di Sotto": springs, a well and a "presa" the document does not define, so
+  the kind cannot be settled; left `no source found`.
+- **Grotte di Castro** — the sustainability report lists "POZZO GROTTE DI CASTRO" under an E128 code (the
+  Graffignano group) next to the "POTABILIZZATORE GROTTE DI CASTRO", and also a "SOLLEVAMENTO GROTTE DI
+  CASTRO LAGO" that may be a sewage lift; the attribution is too uncertain, so the comune was left out.
+- **Soriano, Gradoli, Tuscania, Valentano, Vitorchiano** rest on Talete's own register/report; the report has
+  no comune column, so each `notes` field records how the code prefix was tied to the comune.
+
+## What the fourth pass (2026-12-14, late evening) changed
+
+Twenty-one comuni moved from `no source found` / `no source found` to `found` (77 → 56), all
+`Groundwater`: 17 in Rieti province, 3 in Viterbo, 1 in Frosinone. No existing row was changed or
+removed. Fourteen of the 21 are **utility-level** rows (`low`, and the word "utility-level" is in
+`notes`), because the document speaks for a consortium or a supplier rather than for the comune's own
+works.
+
+| Comune | Source | What it says |
+|---|---|---|
+| Casaprota (057011), Poggio Moiano (057054) | Acqua Pubblica Sabina, interruption notice of 21/10/2025 | "per lavori programmati di manutenzione del gestore ENEL presso le sorgenti "ACEA LE CAPORE" … sarà temporaneamente sospesa l'erogazione dell'acqua nel Comune di X … Le zone interessate sono: Intero territorio Comunale" — the whole municipality stops when those springs stop |
+| Amatrice (057002) | same operator, notice of 01/11/2025 | "a causa del periodo stagionale di massima magra delle sorgenti … le sorgenti di Sette Fondi e Caprini stanno evidenziando un notevole calo … Le frazioni coinvolte, tutte servite dal medesimo acquedotto, sono: Preta, Cornillo Nuovo, Rocca Passa e Nommisci" |
+| Pescorocchiano (057049), Nespolo (057046), Collalto Sabino (057018), Marcetelli (057036) | same operator, notice of 04/11/2025 on the Consorzio Acquedottistico Marsicano | "L'emergenza idrica del Consorzio Acquedottistico Marsicano (CAM), causata dello scarso livello delle sorgenti "Liri" e "Verrecchie" … I disservizi del CAM … generano ricadute negative sul servizio nei comuni di Petrella Salto, Fiamignano, Borgorose, Pescorocchiano, Nespolo, Collalto Sabino, Collegiove e Marcetelli serviti dallo stesso Consorzio" — the only kinds named for that consortium are two springs |
+| Casperia (057012), Configni (057024), Cottanello (057026), Montasola (057039), Montebuono (057040), Poggio Catino (057052), Roccantica (057061), Selci (057065), Torri in Sabina (057070), Vacone (057072) | ATO3, Piano d'Ambito, annex B-5 (§1.2) | the Consorzio Acquedotto tra i comuni della Media Sabina, which §1.1 names as the operator of these ten comuni, draws "dai tre pozzi realizzati in agro di Casperia … (15/29/19 lt/s)" and "da 12 sorgenti comunali … circa 15 lt/s": wells plus springs, both groundwater, so the category does not depend on the share the annex withholds |
+| Bassano Romano (056005) | Talete, notice of 18/07/2025 | "sono stati ultimati i lavori relativi al nuovo pozzo Montecastello … Per procedere con la messa in rete definitiva del nuovo pozzo … si renderà necessaria l'interruzione dell'impianto di distribuzione idrica" |
+| Bassano in Teverina (056006) | Talete, notice of 27/03/2026 | "verrà effettuata una videoispezione del pozzo Crocicchia … sospensione temporanea dell'erogazione dell'acqua su tutto il territorio comunale" — one well's maintenance stops the whole comune |
+| Fabrica di Roma (056024) — `low` | Talete, storm report of 03/07/2026 + Regione Lazio, Piano di azione arsenico e fluoruri, §3.2 | "il pozzo Selva a Fabrica di Roma"; "I 6 impianti presenti sul territorio n.6 sono tutti in funzione … Si prevede la realizzazione di un nuovo pozzo in località Salvani della portata di almeno 30 l/s" |
+| Rocca d'Arce (060059) | Acea Ato 5, sheet RARC01 (1st semester 2026) | "La zona è servita dalla fonte: Madonna di Canneto + Forestelle + Cippone + Collelungo", with "la sorgente Madonna di Canneto sita nel comune di Settefrati" in the disinfection note; AUBAC lists the same four as "Sorgenti" |
+
+Three host facts made the pass possible:
+
+- **Talete's news archive is readable in bulk.** `taletespa.eu` still times out, but the same WordPress
+  tree on `taletespa.svelto.tech` answers `/wp-json/wp/v2/posts` (494 posts, 2021-2026). Its per-comune
+  notices name the production works (pozzi Montecastello, Crocicchia, Selva; the "Pozzo Pasquina" of
+  Celleno, the "sorgente Grignano" of Vetralla), which is the only per-comune statement the operator
+  publishes for the comuni whose register section holds tanks only.
+- **Acqua Pubblica Sabina publishes one page per service notice** (`/articoli/<slug>/`, 1,041 pages, all
+  fetched). For ATO3 these notices are the per-comune statement the Piano d'Ambito never gives.
+- **Annex B-5 of the ATO3 plan does type the ten Media Sabina comuni.** The third pass recorded it as
+  "group level, cannot be typed"; that is right about the *split* and wrong about the *kind*: the only
+  works the annex attributes to the consortium are three wells and twelve springs, so no share is needed.
+
+What did **not** produce rows, and why:
+
+- **Regione Lazio, "Piano di azione per arsenico e fluoruri" (2025)** — one section per comune in
+  infraction (Bagnoregio, Civitella d'Agliano, Fabrica di Roma, Farnese, Ronciglione, Tuscania) with the
+  plants and the *new* wells planned ("realizzazione nuovo pozzo", "Trattamento FLUORO E ARSENICO"), but
+  the text layer is partly redacted and no section says which kind of works feeds the comune today:
+  used once, for Fabrica di Roma only, and as `low`.
+- **Regione Lazio, DGR 1059/2025 and 380/2026 (surface waters designated for potabilisation)** — the
+  regional list has five water bodies (Bolsena-Orto del Piatto at Montefiascone, Vico-Casilino at
+  Ronciglione, Vico-S. Lucia at Caprarola, Mignone at Canale Monterano, Tevere-Grottarossa at Roma) and
+  confirms the three `Surface water`/`Mixed` rows; it types nothing else.
+- **AUBAC, all nine reports archived in `/tmp/opencode/aubac/`** — read again for every missing comune:
+  the per-spring sentences repeat the May 2025 and July 2026 lists and name no new comune.
+- **ATO3 annex B-6 group sections ("Comuni della Sabina Romana", "Comuni ex-SOGEA")** — both say only
+  that "nessun Comune è autonomo" / "l'approvvigionamento principale deriva da fonti proprie", without
+  the kind; Fara in Sabina and Montopoli di Sabina stay third-party-only statements.
+- **Talete, "Elenco impianti", sections of the 19 Viterbo comuni still open** — re-parsed page by page:
+  Arlena di Castro, Cellere, Ischia di Castro, Latera, Piansano, Proceno, Tessennano and Marta have
+  sections that list tanks, partitors and sewage works only (`MARTA` lists five partitori and two
+  sollevamenti, no capture). Bagnoregio, Castiglione in Teverina, Civitella d'Agliano, Farnese, Gallese,
+  Lubriano, Orte, Sutri, Vasanello and Villa San Giovanni in Tuscia have no section at all.
+- **Talete's per-comune quality sheets** — still not served on the technical host; `/qualita-delle-acque/`
+  carries the general arsenic/fluoride text only.
+- **Acqua Pubblica Sabina's sustainability report** — the 2023 report is announced by a news item but its
+  PDF is not linked from the article or the trasparenza pages reachable here.
+- **The six Roma-province comuni (Camerata Nuova, Cineto Romano, Riofreddo, Roccagiovine, Vallepietra,
+  Vivaro Romano)** — Acea Ato 2's 2025 report confirms the seven comuni "hanno una gestione autonoma delle
+  attività ai sensi del comma 5 dell'art. 148" and that in 2025 only Canterano and Percile were acquired,
+  so no Acea sheet exists for them; searches of the comuni's own sites and of the Lucretili/Aniene
+  material returned ordinances and park pages, never a source.
+
+## Re-checked at the end of the fourth pass
+
+Five `found` rows were reopened on 2026-12-14 and the URL, quote and category confirmed:
+
+| Municipality | Category | Sheet | What it says |
+|---|---|---|---|
+| Viterbo (056059) | Groundwater | [Talete, Elenco impianti](https://taletespa.svelto.tech/wp-content/uploads/2024/06/elenco-impianti.pdf), p. 29 | section "Comune di VITERBO": "M 082 - C.1 SORGENTE MENSA ALTA", "C.2 SORGENTE MENSA BASSA", "C.3 SORGENTE RONCONE", "C.5 SORGENTE VOTAMARE" … among 29 capture works |
+| Casperia (057012) | Groundwater | [ATO3, B-5](https://www.ato3rieti.it/wp-content/uploads/2024/12/B-5.pdf), §1.2 | "L'approvvigionamento idrico del Consorzio avviene con prelievo di acqua all'ingrosso dalle condotte di Acea per 25 lt/s e dai tre pozzi realizzati in agro di Casperia …" |
+| Casaprota (057011) | Groundwater | [APS notice, 21/10/2025](https://acquapubblicasabina.it/articoli/avviso-di-interruzione-idrica-comune-di-casaprota-giorno-21-10-2025/) | "per lavori programmati di manutenzione del gestore ENEL presso le sorgenti "ACEA LE CAPORE"" |
+| Bassano in Teverina (056006) | Groundwater | [Talete notice, 27/03/2026](https://taletespa.svelto.tech/blog/videoispezione-pozzo-crocicchia-comune-di-bassano-in-teverina/) | "verrà effettuata una videoispezione del pozzo Crocicchia" |
+| Rocca d'Arce (060059) | Groundwater | [RARC01.pdf](https://www.aceaato5.a-acqua.it/content/dam/acea-ato5/pdf/mappe-qualita/RARC01.pdf) (1st semester 2026) | "La zona è servita dalla fonte: Madonna di Canneto + Forestelle + Cippone + Collelungo" |
+
+All five URLs answered 200 on 2026-12-14 (`application/pdf` for the register, B-5 and RARC01;
+`text/html` for the two operator notices).
+
+## Re-checked at the end of the third pass
+
+Five `found` rows were reopened on 2026-12-14 and the URL, quote and category confirmed (all answered 200,
+`application/pdf`):
+
+| Municipality | Category | Sheet | What it says |
+|---|---|---|---|
+| Viterbo (056059) | Groundwater | [Talete, Elenco impianti](https://taletespa.svelto.tech/wp-content/uploads/2024/06/elenco-impianti.pdf), p. 29 | the section "Comune di VITERBO" runs from "M 082 - C.1 SORGENTE MENSA ALTA" to "M 082 - C.28 POZZO SANTA MARIA GROTTE SANTO STEFANO", with the springs Mensa Alta/Bassa, Roncone, Capelaqua, Votamare, Respoglio, Settecannelle, Montecalvello, Pidocchio and the wells Balletti, Riotrae, Pratoleva 1-2, Monte Jugo 1-5 … |
+| Morro Reatino (057045) | Groundwater | [AUBAC, May 2025](https://cms.aubac.it/sites/default/files/2025-06/Presentazione%20Osservatorio%20AUBAC%20Maggio%202025.pdf) | "Sorgente Acqua Grossa – Comune di Rivodutri – comuni serviti Rivodutri, Morro Reatino, Labbro e Colli sul Velino" |
+| Affile (058001) | Groundwater | [affile_zona_1.pdf](https://www.aceaato2.a-acqua.it/content/dam/acea-ato2/pdf/it/mappe-qualita/affile_zona_1.pdf) (July 2026) | "L'intero Comune di Affile è servito dall'acquedotto del Simbrivio NASC, costituito da una collezione di fonti sotterranee riferibili ad acquiferi di natura calcarea." |
+| Caprarola (056015) | Surface water | [ARPA Lazio, Vico 2012](https://www.arpalazio.it/documents/20124/69790/Vico2012.pdf), §2.2.1 | "1) opera di presa in loc. Santa Lucia – comune di Caprarola – lago di Vico" (drinking-water abstraction points of Lake Vico) |
+| Sgurgola (060067) | Groundwater | [SGU02.pdf](https://www.aceaato5.a-acqua.it/content/dam/acea-ato5/pdf/mappe-qualita/SGU02.pdf) (1st semester 2026) | "La zona è servita dalla fonte: Tufano" |
+
 ## Not searched, and why
 
-**90 municipalities have `no source found` / "not searched (time box)".** In practice:
+**56 municipalities have `no source found` / "not searched (time box)".** In practice:
 
-- **Viterbo province, 30 of 60.** The operator, Talete S.p.A. (ATO1 Lazio Nord), still has no reachable
-  per-comune quality sheet, but its **"Elenco impianti" plant register** was found on the operator's
-  technical host and types 24 VT comuni (see above). The 30 still open are those whose register section
-  holds only tanks and interconnections or has no section at all (`Arlena di Castro`, `Bagnoregio`,
-  `Bassano Romano`, `Bassano in Teverina`, `Castell'Azzara`, `Castiglione in Teverina`, `Cellere`,
-  `Civitella d'Agliano`, `Fabrica di Roma`, `Farnese`, `Gallese`, `Gradoli`, `Graffignano`,
-  `Grotte di Castro`, `Ischia di Castro`, `Latera`, `Lubriano`, `Marta`, `Montalto di Castro`,
-  `Monte Romano`, `Orte`, `Piansano`, `Proceno`, `Soriano nel Cimino`, `Sutri`, `Tessennano`, `Tuscania`,
-  `Valentano`, `Vasanello`, `Villa San Giovanni in Tuscia`, `Vitorchiano`).
-- **Rieti province, 50 of 73.** Acqua Pubblica Sabina's "Qualità dell'acqua per comune" page
+- **Viterbo province, 19 of 60.** The operator, Talete S.p.A. (ATO1 Lazio Nord), still has no reachable
+  per-comune quality sheet, but its **"Elenco impianti" plant register** (2024), its **2024
+  sustainability report** and its **news archive** type 28 VT comuni (see above). The 19 still open are
+  those whose register section holds only tanks and interconnections, or has no section at all, and whose
+  works neither the sustainability report nor a notice distinguishes (`Arlena di Castro`, `Bagnoregio`,
+  `Castiglione in Teverina`, `Cellere`, `Civitella d'Agliano`, `Farnese`, `Gallese`, `Grotte di Castro`,
+  `Ischia di Castro`, `Latera`, `Lubriano`, `Marta`, `Orte`, `Piansano`, `Proceno`, `Sutri`, `Tessennano`,
+  `Vasanello`, `Villa San Giovanni in Tuscia`).
+- **Rieti province, 28 of 73.** Acqua Pubblica Sabina's "Qualità dell'acqua per comune" page
   (<https://acquapubblicasabina.it/qualita-2/shop/qualita-dell-acqua-per-comune>) returns 200 but the body
-  is an iframe to `protocollo.acquapubblicasabina.it`, which was read in full on 2026-12-14: it is a
-  fountain-by-fountain quality lookup (918 sampling points, all "F.P. …"), with one certificate PDF per
-  point that names no capture. Its Piano d'Ambito (2010) gives the *number* of supply works per comune but
-  never their kind. So only the municipalities named in the AUBAC reports could be typed.
+  is an iframe to `protocollo.acquapubblicasabina.it`: it is a fountain-by-fountain quality lookup (918
+  sampling points, all "F.P. …"), with one certificate PDF per point that names no capture. Its Piano
+  d'Ambito (2010) gives the *number* of supply works per comune but never their kind; annex B-5 types the
+  ten Media Sabina comuni at group level and the operator's notices type 7 more (see above). The 28 still
+  open are the small Cicolano/Sabina comuni whose supply is neither in B-6 (which has a section for 11
+  comuni) nor in a notice: Accumoli, Antrodoco, Belmonte in Sabina, Borbona, Borgo Velino, Castel di Tora,
+  Castelnuovo di Farfa, Cittareale, Colle di Tora, Concerviano, Fara in Sabina, Longone Sabino, Micigliano,
+  Mompeo, Monte San Giovanni in Sabina, Monteleone Sabino, Montenero Sabino, Montopoli di Sabina, Orvinio,
+  Poggio San Lorenzo, Posta, Pozzaglia Sabina, Rocca Sinibalda, Salisano, Scandriglia, Torricella in
+  Sabina, Turania, Varco Sabino.
 - **Roma province, 6**: Camerata Nuova, Cineto Romano, Riofreddo, Roccagiovine, Vallepietra,
   Vivaro Romano — all on Acea Ato 2's own "AUTOGESTIONE" list (the utility does not serve them), so the
-  answer is in a municipal document. Magliano Romano and Mazzano Romano are now typed from Talete.
-- **Frosinone, 4**: Filettino, Paliano, Rocca d'Arce, San Biagio Saracinisco. Acea Ato 5 does not serve
-  Paliano (its Carta dei servizi still lists the acquisition as outstanding) nor San Biagio Saracinisco
-  (back to direct municipal management since October 2009); none of the four is in its basin map.
+  answer is in a municipal document. Magliano Romano and Mazzano Romano are typed from Talete.
+- **Frosinone, 3**: Filettino, Paliano, San Biagio Saracinisco. Acea Ato 5 does not serve Paliano (its
+  Carta dei servizi still lists the acquisition as outstanding) nor San Biagio Saracinisco (back to direct
+  municipal management since October 2009); Rocca d'Arce is now typed from the operator's basin sheet
+  `RARC01.pdf`, which the ATO5 basin map had been read without.
 
 The remaining rows are honest gaps, not documented negatives, unless `notes` says otherwise (the eight
 rows where the operator itself states that it does not serve the comune now say so).
 
 ## What was tried on 2026-12-14 and did not give a per-municipality source
 
-- **Talete S.p.A. (ATO1), the public domain** — `taletespa.eu`, `ato1vt.it` and
-  `taletespa.portaletrasparenza.net` are all unusable from here (timeouts, or a 301 to google.com), and
-  the Wayback copies of the quality section hold only scanned images. The register PDF was never archived
-  either; it was reached on the operator's technical host instead (see the second-pass section above).
+- **Talete S.p.A. (ATO1), the public domain** — `taletespa.eu` and `ato1vt.it` are unusable from here
+  (timeouts), and the Wayback copies of the quality section hold only scanned images. The register PDF was
+  never archived either; it was reached on the operator's technical host instead (see the second-pass
+  section above). *Corrected at the end of the third pass:* `taletespa.portaletrasparenza.net`, which
+  answered 301 to google.com earlier the same day, answers 200 and serves the sustainability reports; it is
+  where the five new Talete rows come from.
 - **Acqua Pubblica Sabina (ATO3), the per-comune quality portal** — opened and read on 2026-12-14; it
   gives sampling points and certificates, never a capture. Carta dei servizi 2024 and Piano d'Ambito 2010
   give no per-comune source type.
@@ -258,6 +427,26 @@ rows where the operator itself states that it does not serve the comune now say 
 11. **Spelling in the register.** The section headings read `Civitacastellana` (LAU `Civita Castellana`),
     `CASTEL'S.ELIA` (LAU `Castel Sant'Elia`) and `BARBARANO ROMANO`; the rows quote the heading as printed.
     `Piancastagnaio` has its own section but is a frazione of Acquapendente, not a LAU unit, and is left out.
+12. **Documents without a comune column.** Talete's "Bilancio di sostenibilità 2024" lists plants by code,
+    name and address only, and annex B-6 of the ATO3 plan writes `Comune di X` in a section title, not in a
+    table. The five Talete rows built on the report say in `notes` how the code was tied to the comune; the
+    two ATO3 rows that would have needed an inference on the kind of source (Scandriglia, Montopoli di
+    Sabina) were left out instead. No row rests on a guess about a volume share: none of these documents
+    publishes one.
+13. **Fourteen utility-level rows (added 2026-12-14, fourth pass).** The ten Media Sabina comuni rest on
+    one sentence of ATO3 annex B-5 and the four CAM comuni on one sentence of an Acqua Pubblica Sabina
+    notice: in both cases the statement is about the consortium that supplies them, not about the comuni's
+    own works. They are `low`, and each `notes` field begins "utility-level". The categories are safe
+    because every kind named in the two documents is groundwater (three wells and twelve springs for the
+    Media Sabina; two springs, "Liri" and "Verrecchie", for CAM), so no share between kinds is needed.
+14. **Scandriglia and Montopoli di Sabina stay open on purpose.** B-6 names springs, a well and an
+    undefined "presa" for Scandriglia, and the operator's notice of 13/02/2026 supplies only its frazioni
+    Ponticelli and Poggio Corese from the Le Capore springs; Montopoli di Sabina is "esclusivamente
+    attraverso forniture da terzi". Both wait for a document that types the source of the whole comune.
+15. **One `low` row rests on two documents.** Fabrica di Roma (`low`) is typed from a Talete news item
+    naming the "pozzo Selva" and from §3.2 of the Regione Lazio arsenic/fluoride plan, which adds a planned
+    well; neither says the well supplies the whole comune. The plan's own text layer has the plant names
+    redacted, so no better quotation exists in it.
 
 ## Re-checked before committing
 
