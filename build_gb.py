@@ -50,6 +50,22 @@ DCW = "https://www.dwrcymru.com/en/our-services/water/water-resources/draft-wate
 HDD = "https://www.hdcymru.co.uk/content/dam/dwrmp-hd/HDdWRMP24-Appendix-A-Supply-How-Much-Water-We-Have.pdf"
 AW_DP = ("https://prod-swd.anglianwater.co.uk/siteassets/household/corporate/drought-plan/"
          "aws-draft-drought-plan-2027--appendix-1-wrzs.pdf")
+AW_WRZ = ("https://www.anglianwater.co.uk/siteassets/household/corporate/wrmp24/wrmp24--wrz-reports/"
+          "wrmp24-wrz-summary-%s-supporting-document.pdf")
+AFW24 = "https://affinitywater.uk.engagementhq.com/4398/widgets/107738/documents/71001"
+AFW_APP8 = "https://affinitywater.uk.engagementhq.com/4398/widgets/107738/documents/70989"
+AFW19 = ("https://www.affinitywater.co.uk/docs/water_resources/archives/"
+         "affinity-water-resources-management-plan-2019.pdf")
+SEW24 = ("https://cdn.southeastwater.co.uk/SewHousehold/Documents/WRMP2023/Final/"
+         "2B_Water_Resource_Zone_integrity_assessment.pdf")
+DCW24 = ("https://www.dwrcymru.com/-/media/project/files/page-documents/corporate/environment/"
+         "water-resources/water-resources-management-plan-2024/"
+         "final-water-resources-management-plan-2024/main-report/fwrmp24-full-document-v30.ashx")
+DCW_DP25 = ("https://www.dwrcymru.com/-/media/project/files/page-documents/corporate/environment/"
+            "water-resources/final-drought-plan-2025/"
+            "01-final-drought-plan-2025-main-technical-report.ashx")
+HDD_A = ("https://www.hdcymru.co.uk/content/dam/dwrmp-hd/"
+         "HDdWRMP24-Appendix-A-Supply-How-Much-Water-We-Have.pdf")
 
 # RZCode: (category, evidence, URL). Severn Trent and Southern Water rows were read from the PDF text
 # (data/raw/gb_wrmp); the others come from search results and are not yet checked against the page text.
@@ -113,6 +129,50 @@ ZONES = {
     "AWSLNE": ("Groundwater", "Lincs Chalk groundwater, about 75% groundwater and 25% surface water", AW_DP),
     "AWSLNN": ("Groundwater", "Supplied from the Sherwood Sandstone aquifer, 100% groundwater", AW_DP),
     "AWSSUE": ("Mixed", "Suffolk and Essex Chalk groundwater with River Gipping water pumped into Alton Water", AW_DP),
+    # Round 3 (GB-WRZ2): Anglian Water WRMP24 per-zone "WRZ summary" reports, section 3.1 "Resource Zone geography".
+    # Text read from the Internet Archive capture of each company PDF (the live host answers 403 to this client).
+    "AWSNBR": ("Groundwater", "Water is supplied from groundwater abstractions from the Norfolk Chalk aquifer", AW_WRZ % "nbr"),
+    "AWSNED": ("Groundwater", "Water is supplied from groundwater abstractions from the Norfolk Chalk aquifer", AW_WRZ % "ned"),
+    "AWSNEH": ("Groundwater", "The zone is supplied by groundwater abstractions from the Suffolk Chalk aquifer", AW_WRZ % "neh"),
+    "AWSNHL": ("Groundwater", "The zone is supplied by groundwater abstractions from the Suffolk Chalk aquifer", AW_WRZ % "nhl"),
+    "AWSNNC": ("Groundwater", "It is supplied from groundwater abstractions in the Norfolk Chalk aquifer", AW_WRZ % "nnc"),
+    "AWSNWY": ("Groundwater", "Water is supplied from groundwater abstractions from the Norfolk Chalk aquifer", AW_WRZ % "nwy"),
+    "AWSSUI": ("Groundwater", "Supplied by a single source works which abstracts from Suffolk chalk aquifer", AW_WRZ % "sui"),
+    "AWSSUS": ("Groundwater", "This zone is supplied by abstractions from the Essex Chalk aquifer", AW_WRZ % "sus"),
+    "AWSSUT": ("Groundwater", "Water is primarily supplied from abstractions in the Suffolk Chalk aquifer", AW_WRZ % "sut"),
+    "AWSSWC": ("Groundwater", "The zone abstracts from the Suffolk and Essex Chalk aquifers", AW_WRZ % "swc"),
+    "AWSEXC": ("Groundwater", "The water resource for this WRZ is entirely dependent on abstraction from the Suffolk Chalk aquifer", AW_WRZ % "exc"),
+    "AWSRTN": ("Surface water", "This zone is supplied solely from surface water, with abstractions from the River Nene filling Pitsford and Rutland Water", AW_WRZ % "rtn"),
+    "AWSRTC": ("Surface water", "No supply sources of its own: supplied by transfers from Ruthamford North and Ruthamford South WRZs", AW_WRZ % "rtc"),
+    "AWSRTW": ("Surface water", "No sources of its own: supplied by transfers from Ruthamford North WRZ", AW_WRZ % "rtw"),
+    # Round 3 (GB-WRZ2): South East Water WRMP24 Water Resource Zone integrity assessment, section 2 (one section per WRZ).
+    "SEWTW1": ("Groundwater", "The zone consists entirely of groundwater sources", SEW24),
+    "SEWFN5": ("Groundwater", "The zone consists entirely of groundwater sources", SEW24),
+    "SEWAF8": ("Groundwater", "The zone consists entirely of groundwater sources", SEW24),
+    "SEWHH2": ("Mixed", "A mixture of surface water sources, groundwater sources and bulk transfers: River Ouse into Ardingly reservoir, and Southern Water bulk supplies", SEW24),
+    "SEWEB3": ("Mixed", "A mixture of surface water sources, groundwater sources and bulk transfers: River Cuckmere into Arlington reservoir and Southern Water bulk supplies", SEW24),
+    "SEWBK4": ("Mixed", "A mixture of surface water, groundwater sources and bulk transfers: River Thames at Bray plus Affinity Water bulk supply", SEW24),
+    "SEWMT6": ("Mixed", "A mixture of surface water sources, groundwater sources and bulk transfers: only groundwater works in the zone, plus Southern Water's River Medway surface supply", SEW24),
+    "SEWCB7": ("Mixed", "A mixture of surface water, groundwater sources and bulk transfers: solely groundwater abstractions in the zone, plus Southern Water's River Medway water stored in Bewl Reservoir", SEW24),
+    # Round 3 (GB-WRZ2): Southern Water WRMP24 Annex 8, Tables 2.1/2.4/2.6 (Eastern area).
+    "SWSKTH": ("Groundwater", "Table 2.1: DO for KTZ driven by the East Kent groundwater model; no surface-water model for KTZ in Table 2.6", SWS),
+    "SWSKME": ("Mixed", "Table 2.4 lists only borehole sources for KME; Table 2.6 links KME to the River Medway surface-water model", SWS),
+    # Round 3 (GB-WRZ2): Affinity Water WRMP24 (Appendix 8.1 problem characterisation; WRMP19 section 3.2 for the zone split).
+    "AFWBR8": ("Groundwater", "80% of the East Region's supply comes from groundwater resources", AFW_APP8),
+    "AFWDR7": ("Groundwater", "'The assessments use a simple sum of groundwater capability for the Dour'; the Dour is 'entirely licence constrained'", AFW24),
+    # Round 3 (GB-WRZ2): Essex and Suffolk Water WRMP24 customer summary, "Where your water comes from".
+    "ESWBLY": ("Groundwater", "The water supplied here is sourced from underground water-bearing rock known as the Chalk and Crag aquifers", ESW),
+    "ESWHRT": ("Groundwater", "As in Blyth, all the water supplied here is sourced from the Chalk and Crag aquifers", ESW),
+    "ESWNCT": ("Surface water", "The majority of the water supplied here comes from the River Waveney, the River Bure and groundwater-fed lakes; the rest from the Chalk aquifer", ESW),
+    # Round 3 (GB-WRZ2): Hafren Dyfrdwy WRMP24 Appendix A (Table A2.1 zone types; bulk imports from Severn Trent).
+    "HDDLAL": ("Groundwater", "Table A2.1: Groundwater Only; the deployable output of the operational groundwater sources in Llandinam and Llanwrin WRZ", HDD_A),
+    "HDDLLF": ("Mixed", "Supplied solely via bulk supply transfers from Severn Trent, whose Shelton zone is 'Conjunctive Use ... both groundwater and surface water supplies' (ST WRMP24 Table A2.1)", HDD_A),
+    "HDDSAL": ("Mixed", "Supplied solely via bulk supply transfers from Severn Trent, whose Chester zone is 'Surface water and groundwater supplies' (ST WRMP24 Table A2.1)", HDD_A),
+    # Round 3 (GB-WRZ2): Dwr Cymru Welsh Water WRMP24 and final drought plan 2025.
+    "DCWHRF": ("Surface water", "Hereford has 'a much more resilient source of water from the River Wye'; its only groundwater is 'our small (c1 Ml/d) groundwater source at Leintwardine'", DCW24),
+    "DCWALW": ("Surface water", "Table 8: drought actions for Alwen Dee are based on Alwen reservoir; also a river abstraction at Poulton on the Gelyn", DCW_DP25),
+    "DCWVWH": ("Groundwater", "The aquifer which supports our groundwater source at Vowchurch; customers accustomed to 'harder' water supplies from groundwater", DCW24),
+    "DCWPLH": ("Groundwater", "Table 7: Pilleth - 'Borehole yield not restricted as hydraulically connected to the river'", DCW_DP25),
 }
 NON_POTABLE = {"UUXBAR"}           # Barepot: river water for industry, not drinking water
 

@@ -1523,6 +1523,178 @@ NO_SINAC_NETWORK = {
               "https://www.cazg.es/captacion"),
 }
 
+# Twelfth pass (2026-12-14): the Consorcio de Aguas y Residuos de La Rioja (CARR), which runs the region's supramunicipal
+# systems. Each of its pages lists the "Municipios integrados" and the "Cabecera del sistema" (the intake the treated water
+# comes from). Four systems take their water from one reservoir, pond or river intake and have no other source in their
+# header, so they are Surface water for every member municipality.
+CARR = "https://www.larioja.org/consorcio-aguas/es/abastecimientos-supramunicipales"
+OPERATOR_MEMBERS["CARR - Mancomunitat del Yalde"] = (
+    set("""26009 26010 26015 26016 26022 26030 26046 26075 26076 26079 26092 26096 26129 26145 26152 26154 26157
+        26160 26163""".split()),
+    ("Surface water", 2026,
+     "Consorcio de Aguas y Residuos de La Rioja, Subsistema Yalde (" + CARR + "/yalde): 'Municipios integrados: Alesanco, "
+     "Alesón, Arenzana de Abajo, Arenzana de Arriba, Azofra, Bezares, Cenicero, Hormilla, Hormilleja, Huércanos, Manjarrés, "
+     "Medrano, San Asensio, Sotés, Torrecilla sobre Alesanco, Torremontalbo, Tricio, Uruñuela y Ventosa', and 'Cabecera del "
+     "sistema: Embalse de Castroviejo. Capacidad de 3,62 Hm3', treated at the ETAP Río Yalde. A single reservoir is the "
+     "system's only header; the dug wells SINAC also lists are the villages' old municipal sources. Utility-level",
+     CARR + "/yalde"))
+OPERATOR_MEMBERS["CARR - Subsistema Bajo Iregua"] = (
+    set("26002 26006 26019 26051 26059 26064 26084 26099 26105 26124 26168".split()),
+    ("Surface water", 2026,
+     "Consorcio de Aguas y Residuos de La Rioja, Subsistema Bajo Iregua (" + CARR + "/bajo-iregua): 'Municipios integrados: "
+     "Agoncillo, Alberite, Arrúbal, Clavijo, Entrena, Fuenmayor, Lardero, Murillo, Navarrete, Ribafrecha, Villamediana', and "
+     "'Cabecera del sistema: El agua se capta en el margen izquierdo del río Iregua a la altura de Castañares de las "
+     "Cuevas', treated at the ETAP Bajo Iregua. Utility-level: the springs and wells SINAC also lists are the villages' "
+     "municipal sources",
+     CARR + "/bajo-iregua"))
+OPERATOR_MEMBERS["CARR - Subsistema Alto Leza"] = (
+    set("26082 26035".split()),
+    ("Surface water", 2026,
+     "Consorcio de Aguas y Residuos de La Rioja, Subsistema Alto Leza (" + CARR + "/alto-leza): 'Municipios integrados: "
+     "Laguna y Cabezón de Cameros', and 'Cabecera del sistema: Balsa de abastecimiento de Laguna de Cameros y captaciones "
+     "de La Venta y El Santo', the latter on the arroyo del Santo; surface water stored in the pond and diverted from the "
+     "streams. Neither municipality has an intake row in SINAC. Utility-level",
+     CARR + "/alto-leza"))
+OPERATOR_MEMBERS["CARR - Subsistema Valle de Ocón"] = (
+    set("26108 26123 26066 26053".split()),
+    ("Surface water", 2026,
+     "Consorcio de Aguas y Residuos de La Rioja, Subsistema Valle de Ocón (" + CARR + "/valle-ocon): 'Municipios integrados: "
+     "Aldealobos, Pipaona, Los Molinos de Ocón, El Redal, Galilea y Corera' — the first three are villages of the "
+     "municipality of Ocón — and 'Cabecera del sistema: Balsa de abastecimiento de San Julián y captaciones de San Andrés'. "
+     "Utility-level",
+     CARR + "/valle-ocon"))
+
+# The Ebro drought plan's ficha for the Mancomunidad Intermunicipal de Pinyana (Lleida and its surroundings): a single
+# intake, the Santa Ana reservoir, for Lleida and 17 villages. Only five of them were already typed from SINAC.
+OPERATOR_MEMBERS["CHE PES 2026 - Mancomunidad de Pinyana"] = (
+    set("""25008 25012 25013 25015 25016 25021 25023 25053 25078 25112 25120 25174 25189 25233 25228 25231 25254
+        25251""".split()),
+    ("Surface water", 2024,
+     "CH Ebro, Plan Especial de Sequía, anexo VI, ficha 'Mancomunidad Intermunicipal de Pinyana / Lleida y entorno': 'La "
+     "Mancomunidad Intermunicipal de Pinyana integra a Lleida y a varios municipios del entorno. Toma del embalse de Santa "
+     "Ana hasta la ETAP de les Basses'; its 'Municipio / Núcleos atendidos' list names these municipalities and its only "
+     "resource is 'Embalse de Santa Ana', 18,3 hm³, 'Superficial regulado'. Utility-level: the local wells SINAC also lists "
+     "are the municipalities' own sources, which no source quantifies",
+     CHE_PES))
+
+# The same annex's ficha for the Mancomunidad de la Comarca de Pamplona names its 43 municipalities (48 LAU units). Its
+# three sources are the Arteta spring and the Eugui and Itoiz reservoirs, and the operator's own 2024 volumes put the two
+# reservoirs at 71,2% of the water produced (the statement already used by OPERATOR_MAJORITY for the networks whose gestor
+# SINAC names as the Mancomunidad's company).
+OPERATOR_MEMBERS["CHE PES 2026 - Mancomunidad de la Comarca de Pamplona"] = (
+    set("""31007 31018 31016 31017 31023 31905 31901 31049 31052 31902 31903 31056 31060 31075 31083 31085 31089
+        31098 31101 31109 31118 31121 31122 31124 31126 31131 31136 31140 31147 31172 31180 31186 31188 31906
+        31228 31229 31234 31236 31246 31040 31076 31086 31088 31194 31201 31258 31262 31907 31253""".split()),
+    ("Surface water", 2024,
+     "CH Ebro, Plan Especial de Sequía, anexo VI, ficha 'Mancomunidad de la Comarca de Pamplona': 'El sistema de "
+     "abastecimiento de la Comarca de Pamplona comprende 43 municipios y 178 localidades … se emplean tres fuentes de "
+     "suministro: manantial de Eguíllor, embalse de Eugui sobre el río Arga, el embalse de Itóiz, sobre el río Irati a través "
+     "del canal de Navarra', and its 'Municipio / Núcleos atendidos' list names these; the operator's own 2024 figures "
+     "(Servicios de la Comarca de Pamplona) put 40,4% of the water on the Urtasun plant and 30,8% on Tiebas (both "
+     "reservoirs) against 28,8% on the Egillor spring, i.e. 71,2% surface. Utility-level",
+     CHE_PES))
+
+# The Mancomunidad de Aguas del Sorbe (MAS) supplies 44 municipalities of the Corredor del Henares (43 in Guadalajara plus
+# Alcalá de Henares) with water "procedente sobre todo del río Sorbe", stored in the Beleña reservoir and treated at its
+# Mohernando plant; the Alcorlo reservoir and the Maluque pumping are the drought alternatives. "Sobre todo" is the
+# majority wording of the reading rules, so the 20 municipalities it leaves unresolved are typed Surface water.
+SORBE = "http://aguasdelsorbe.es/web/text.php?id_button=11&id_section=2"
+OPERATOR_MEMBERS["MAS - Mancomunidad de Aguas del Sorbe"] = (
+    set("""19005 19015 19024 19046 19058 19066 19070 19071 19088 19098 19102 19113 19117 19120 19126 19130 19133
+        19138 19151 19167 19171 19173 19189 19193 19196 19228 19229 19230 19239 19263 19274 19279 19280 19286
+        19290 19298 19304 19319 19323 19325 19331 28005""".split()),  # Valdeaveruelo (19300) left out: its own wells dominate
+    ("Surface water", 2026,
+     "Mancomunidad de Aguas del Sorbe (MAS), 'Qué es la MAS': 'La Mancomunidad de Aguas del Sorbe nació en 1970 para "
+     "gestionar el abastecimiento de agua, procedente sobre todo del río Sorbe, a las poblaciones mancomunadas … "
+     "Actualmente, la MAS suministra agua potable a un total de 44 municipios: 43 en la provincia de Guadalajara y uno, "
+     "Alcalá de Henares, de la Comunidad de Madrid', and it lists the members of the Mancomunidad Campiña Baja and "
+     "Mancomunidad La Muela that it also serves. Its water is stored in the Beleña reservoir on the Sorbe and treated at "
+     "the Mohernando plant, with the Alcorlo reservoir and the Maluque pumping on the Henares canal only for droughts. "
+     "Utility-level: the local wells SINAC lists are the villages' own sources, which no source quantifies",
+     SORBE))
+
+# The Mancomunidad Cabeza de Horno (north-west Salamanca, comarca de Vitigudino): its ETAP takes the water from the Almendra
+# reservoir on the Tormes and distributes it to the mancomunidad's localities. The Diputación's 2026 note states the capture
+# and the service; the Junta's 2014 note lists the localities it supplies. The many wells and springs SINAC repeats for the
+# whole zone are the villages' own sources, which no source quantifies.
+CABEZA_HORNO = ("http://www.lasalina.es/lasalina/presidencia/comunicacion/notasdeprensa/"
+                "filtro_mancomunidad_cabeza_de_horno")
+CABEZA_HORNO_2014 = ("https://comunicacion.jcyl.es/web/jcyl/Comunicacion/es/Plantilla100Detalle/1284877984309/"
+                     "ConsejoGobierno/1284336760333/Comunicacion")
+OPERATOR_MEMBERS["MANCOMUNIDAD CABEZA DE HORNO"] = (
+    set("""37003 37004 37039 37049 37055 37058 37101 37116 37120 37123 37126 37132 37137 37150 37154 37160 37165
+        37173 37180 37198 37208 37223 37248 37249 37257 37262 37266 37283 37285 37293 37311 37329 37360 37363
+        37366 37368 37369 37370 37376 37377""".split()),
+    ("Surface water", 2026,
+     "Diputación de Salamanca, note on the Mancomunidad Cabeza de Horno: 'La Mancomunidad Cabeza de Horno, que abastece a más "
+     "de un centenar de localidades del noroeste de la provincia … El sistema de abastecimiento capta el agua en el embalse de "
+     "Almendra y la impulsa hasta la estación de tratamiento, donde se somete a diferentes procesos de floculación, "
+     "desinfección y filtración' (" + CABEZA_HORNO + "). The Junta de Castilla y León's 2014 note on the same system names "
+     "the localities it supplies — 'suministra agua de calidad a las localidades de Ahigal de Villarino, Brincones … "
+     "Villaseco de los reyes, Vitigudino … Encina de San Silvestre, Doñinos de Ledesma, Peralejos de Abajo, Peralejos de "
+     "Arriba, Sando, Santa María de Sando, Villasdardo, Villaseco de los Gamitos' (" + CABEZA_HORNO_2014 + "), and the "
+     "2026 note lists Vitigudino, Ahigal de los Aceiteros, Bañobárez, Bermellar, Bogajo, Cerralbo, Encinasola, "
+     "Escuernavacas, Fuenteliante, Gema, Guadramiro, Hinojosa del Duero, La Fregeneda, La Redonda, Lumbrales, Moronta, "
+     "Olmedo de Camaces, Pedro Álvaro, Picones, Pozo de Hinojo, San Felices de los Gallegos, Sobradillo, Traguntía, "
+     "Villares de Yeltes, Villavieja de Yeltes and Yecla de Yeltes. Utility-level: the wells and springs SINAC repeats for "
+     "the zone are the villages' own sources, not quantified",
+     CABEZA_HORNO))
+
+# The no-intake path: municipalities whose SINAC networks carry no intake row at all, supplied by a system whose own page
+# states the source. Same evidence as the member rules above.
+for _lid in "26010 26016 26030 26152".split():
+    SYSTEM_NO_INTAKES[_lid] = (
+        "Surface water", 2026,
+        "Mancomunitat del Yalde (Consorcio de Aguas y Residuos de La Rioja): 'Cabecera del sistema: Embalse de Castroviejo' "
+        "and the municipality is one of its 'Municipios integrados'; the municipality's SINAC networks carry no intake row, "
+        "so the system's page is the evidence (" + CARR + "/yalde)",
+        CARR + "/yalde")
+for _lid in "26082 26035".split():
+    SYSTEM_NO_INTAKES[_lid] = (
+        "Surface water", 2026,
+        "Subsistema Alto Leza (Consorcio de Aguas y Residuos de La Rioja): 'Balsa de abastecimiento de Laguna de Cameros y "
+        "captaciones de La Venta y El Santo', and the municipality is one of its 'Municipios integrados'; its SINAC "
+        "networks carry no intake row (" + CARR + "/alto-leza)",
+        CARR + "/alto-leza")
+for _lid in "26108 26123 26066 26053".split():
+    SYSTEM_NO_INTAKES[_lid] = (
+        "Surface water", 2026,
+        "Subsistema Valle de Ocón (Consorcio de Aguas y Residuos de La Rioja): 'Balsa de abastecimiento de San Julián y "
+        "captaciones de San Andrés', serving Ocón (Aldealobos, Pipaona, Los Molinos de Ocón), El Redal, Galilea and Corera; "
+        "the municipality's SINAC network carries no intake row (" + CARR + "/valle-ocon)",
+        CARR + "/valle-ocon")
+# Galilea and Corera: their only SINAC intake row is the label '- Desconocido -', so the CARR statement above is the
+# evidence instead (there is no kind in SINAC to weigh against it).
+for _lid in "26066 26053".split():
+    MUNICIPAL_STATEMENT[_lid] = (
+        "Surface water", 2026,
+        "Subsistema Valle de Ocón (Consorcio de Aguas y Residuos de La Rioja): 'Municipios integrados: Aldealobos, Pipaona, "
+        "Los Molinos de Ocón, El Redal, Galilea y Corera', and 'Cabecera del sistema: Balsa de abastecimiento de San Julián y "
+        "captaciones de San Andrés'. The SINAC network's only intake label is '- Desconocido -', so the system's own page is "
+        "the evidence. Utility-level",
+        CARR + "/valle-ocon")
+
+# Miranda de Ebro: its own ficha in the Ebro drought plan names the main intake (Valverde, a groundwater capture in the
+# Pancorbo-Conchas de Haro aquifer) among the Oroncillo river and Zadorra resources. No share, but the source calls Valverde
+# the main one, which is the majority wording of the reading rules.
+MUNICIPAL_STATEMENT["09219"] = (
+    "Groundwater", 2024,
+    "CH Ebro, Plan Especial de Sequía, anexo VI, ficha 'Ayuntamiento de Miranda de Ebro / Miranda de Ebro': 'El "
+    "abastecimiento de Miranda tiene su toma principal en la captación de Valverde, que capta agua potable en origen "
+    "mediante un tratamiento mínimo de cloración', regulated by its own 1.000 m³ deposit; the resource table types Valverde "
+    "and La Laguna as 'Subterraneo' (masa Pancorbo-Conchas de Haro, ES091MSBT006) beside the Oroncillo river and the "
+    "Zadorra. 'Toma principal' is a majority wording. Utility-level",
+    CHE_PES)
+
+for _lid in "31049 31126 31194 31040 31140".split():
+    SYSTEM_NO_INTAKES[_lid] = (
+        "Surface water", 2024,
+        "Mancomunidad de la Comarca de Pamplona, on the CH Ebro drought plan's list of its 43 municipalities; its sources "
+        "are the Arteta spring and the Eugui and Itoiz reservoirs, and the operator's 2024 volumes put 71,2% on the two "
+        "reservoirs. The municipality's SINAC network carries no intake row; the system's own statement is the evidence "
+        "(" + CHE_PES + ")",
+        CHE_PES)
+
 
 class Fetcher:
     def __init__(self):
@@ -1643,12 +1815,19 @@ def parse():
         basis = "SINAC networks: intake types, weighted by population served"
         if f"{int(muni):05d}" in MUNICIPAL_STATEMENT:
             rule = MUNICIPAL_STATEMENT[f"{int(muni):05d}"]
-            cat, rules["CH Miño-Sil PES 2026"] = rule[0], rule
-            basis = "the supply system's own statement of origin (volumes), which overrides the SINAC intake counts"
+            key = ("CH Miño-Sil PES 2026" if "chminosil" in rule[3] else
+                   "CHE PES 2026" if "chebro" in rule[3] else
+                   "CARR 2026" if "larioja" in rule[3] else "municipal statement")
+            cat, rules[key] = rule[0], rule
+            basis = ("the supply system's own statement of origin (volumes), which overrides the SINAC intake counts"
+                     if "chminosil" in rule[3] else
+                     "the supply system's own statement of origin, which overrides the SINAC intake counts")
         elif total == 0 and f"{int(muni):05d}" in SYSTEM_NO_INTAKES:
             rule = SYSTEM_NO_INTAKES[f"{int(muni):05d}"]
             source = ("CH Cantábrico PES 2026" if "chcantabrico" in rule[3] else
-                      "CHT PES 2026" if "chtajo" in rule[3] else "supply system ficha")
+                      "CHT PES 2026" if "chtajo" in rule[3] else
+                      "CHE PES 2026" if "chebro" in rule[3] else
+                      "CARR 2026" if "larioja" in rule[3] else "supply system ficha")
             cat, rules[source] = rule[0], rule
             basis = "no SINAC intake rows for the municipality: the supply system's own ficha states the origin"
         elif total == 0 and f"{int(muni):05d}" in NO_SINAC_NETWORK:
