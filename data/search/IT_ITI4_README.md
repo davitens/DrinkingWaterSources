@@ -72,7 +72,7 @@ Numbers behind the rows:
   Tarano, Toffia, Borgorose, plus Morro Reatino and Labro from the sentence on the Acqua Grossa spring
   ("comuni serviti Rivodutri, Morro Reatino, Labbro e Colli sul Velino").
 - **Talete (ATO1)** — the register has 37 pages and 41 sections "Comune di X"; 26 of them have capture
-  works (`- C.n` codes) and are typed here. 3 comuni (`Marta`, `Tuscania`, `Ischia di Castro` … ) have no
+  works (`- C.n` codes) and are typed here (24 in Viterbo province, 2 in Roma province). 3 comuni (`Marta`, `Tuscania`, `Ischia di Castro` … ) have no
   capture work in the register, only tanks, and stay `no source found`. `Acquapendente` is the only `low`
   row because the same section also records an "Acquedotto Hortus (SIIT)" interconnection whose origin
   the register does not give.
@@ -157,14 +157,13 @@ says so.
 
 - **Viterbo province, 30 of 60.** The operator, Talete S.p.A. (ATO1 Lazio Nord), still has no reachable
   per-comune quality sheet, but its **"Elenco impianti" plant register** was found on the operator's
-  technical host and types 26 comuni (see above). The 30 still open are the comuni whose register section
-  holds only tanks and interconnections (`Arlena di Castro`, `Bassano Romano`, `Bassano in Teverina`,
-  `Bagnoregio`, `Castell'Azzara`, `Castiglione in Teverina`, `Cellere`, `Civitella d'Agliano`,
-  `Fabrica di Roma`, `Farnese`, `Gallese`, `Gradoli`, `Graffignano`, `Grotte di Castro`,
-  `Ischia di Castro`, `Latera`, `Lubriano`, `Marta`, `Montalto di Castro`, `Monte Romano`, `Onano`,
-  `Orte`, `Piansano`, `Proceno`, `Soriano nel Cimino`, `Sutri`, `Tessennano`, `Tuscania`, `Valentano`,
-  `Villa San Giovanni in Tuscia`, `Vitorchiano`): their water arrives through works registered elsewhere
-  or through interconnections the register does not type.
+  technical host and types 24 VT comuni (see above). The 30 still open are those whose register section
+  holds only tanks and interconnections or has no section at all (`Arlena di Castro`, `Bagnoregio`,
+  `Bassano Romano`, `Bassano in Teverina`, `Castell'Azzara`, `Castiglione in Teverina`, `Cellere`,
+  `Civitella d'Agliano`, `Fabrica di Roma`, `Farnese`, `Gallese`, `Gradoli`, `Graffignano`,
+  `Grotte di Castro`, `Ischia di Castro`, `Latera`, `Lubriano`, `Marta`, `Montalto di Castro`,
+  `Monte Romano`, `Orte`, `Piansano`, `Proceno`, `Soriano nel Cimino`, `Sutri`, `Tessennano`, `Tuscania`,
+  `Valentano`, `Vasanello`, `Villa San Giovanni in Tuscia`, `Vitorchiano`).
 - **Rieti province, 50 of 73.** Acqua Pubblica Sabina's "Qualità dell'acqua per comune" page
   (<https://acquapubblicasabina.it/qualita-2/shop/qualita-dell-acqua-per-comune>) returns 200 but the body
   is an iframe to `protocollo.acquapubblicasabina.it`, which was read in full on 2026-12-14: it is a
@@ -284,8 +283,8 @@ Warnings from the 2026-12-14 pass:
 2. The 26 Talete rows added on 2026-12-14 rest on the operator's register of the works located in each
    comune, not on a per-comune quality sheet; the two AUBAC rows rest on the Acqua Grossa sentence. Each
    `notes` field says so.
-3. Ten `found` rows in Viterbo province still come from municipal or ARPA documents rather than from
-   Talete (Onano, Ronciglione, Caprarola, Montefiascone, Oriolo Romano, Vejano).
+3. Six `found` rows in Viterbo province still come from municipal, ARPA Lazio or Acea Ato 2 documents
+   rather than from Talete (Onano, Ronciglione, Caprarola, Montefiascone, Oriolo Romano, Vejano).
 
 All 228 distinct `source_url` values present in the CSV on 2026-12-10 were requested then and returned
 HTTP 200 (the one 404, `MSGC01.pdf` for Monte San Giovanni Campano, is replaced by the zone-map page for
