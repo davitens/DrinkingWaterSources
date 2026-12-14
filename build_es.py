@@ -1571,6 +1571,12 @@ GDN_ANEXO4 = {
     "16277": (0.013, "Las Pedroñeras y municipios de su entorno", "Zafra de Záncara", "ATS"),
     "21902": (0.139, "Mancomunidad de Aguas Costa de Huelva - ETAP Andévalo", "Zarza-Perrunal, La", "E. Andévalo"),
     "45075": (0.015, "Hontanar", "Hontanar", "Sondeo (Fuera de masa)"),
+    # Twenty-second pass: three rows of the same table whose origin names one kind only and whose municipality was still
+    # blank (they had been left out with the mixed rows of their systems in the twenty-first pass).
+    "06051": (0.202, "Fuenlabrada de los Montes y Garbayuela", "Fuenlabrada de los Montes",
+              "Río Guadalemar (E. Fuenlabrada de los Montes)"),
+    "13016": (0.085, "Almuradiel", "Almuradiel", "E. Santa María (CHGuadalquivir)/E. Fresneda (CHGuadalquivir)"),
+    "10048": (0.010, "Mancomunidad de Cornalbo", "Carrascalejo (El)", "E. Alange"),
 }
 
 
@@ -2529,6 +2535,67 @@ MUNICIPAL_STATEMENT["37139"] = (
     "says the reservoir is the municipality's only supply overrides the wells and springs its SINAC pages list",
     CHT_PES)
 
+# Twenty-second pass (2026-12-14). The CHG's PES 2026 also publishes, in anexo IX, one ficha per supply system over 20,000
+# inhabitants with the volume assigned to each source; for systems whose water is (almost) all one kind and whose
+# municipalities the ficha names, that is the per-municipality split the anexo IV table does not give. And the
+# Comunidad de Usuarios del Embalse de Montoro (Ciudad Real) states the origin of the five municipalities it supplies.
+OPERATOR_MEMBERS["CH Guadiana PES 2026 - Campo de Montiel"] = (
+    set("13008 13090 13093".split()),
+    ("Surface water", 2026,
+     "CH Guadiana, Plan Especial de Sequía 2026, anexo IX 'Fichas de sistemas de abastecimiento de más de 20.000 "
+     "habitantes', ficha 'Sistema de abastecimiento de Campo de Montiel': '1. Embalse de La Cabezuela en el río Jabalón, con "
+     "volumen de 1,08 hm3/año. 2. Sondeos fuera de masa en la UTE 4, con volumen de 0,07 hm3/año' — 93,9% of the water "
+     "allocated to the system is the reservoir, and its 'Municipio / Núcleos atendidos' list names Albadalejo, Alcubillas, "
+     "Almedina, Cózar, Pozo de la Serna, Puebla del Príncipe, Santa Cruz de los Cañamos, Villamanrique and Villanueva de los "
+     "Infantes. The anexo IV row of each of these three municipalities mixes the reservoir with 'Sondeo (fuera de masa)', so "
+     "the ficha's volume split is what decides. Utility-level (confidence low): the pozos SINAC also lists for them are not "
+     "quantified by any source. Cózar is left out because its own anexo IV row gives it a sondeo as its only origin",
+     GDN_PES))
+
+PUERTOLLANO_IDS = ("https://www.aguasdepuertollano.com/documents/1831964/1833368/AGUAS_PUERTOLLANO_IDS+2021_DIGITAL.pdf/"
+                   "a5c30448-a328-5d39-0c06-5e4a450a79f1")
+PUERTOLLANO_POUM = "https://www.puertollano.es/wp-content/uploads/2017/07/02_anexo_i_memoria_de_infraestructuras.pdf"
+OPERATOR_MEMBERS["AGUAS DE PUERTOLLANO"] = (
+    set("13015 13026 13048 13055 13071".split()),
+    ("Surface water", 2021,
+     "Aguas de Puertollano (Sociedad Mixta Aguas de Puertollano, Aquona), Informe de Desarrollo Sostenible 2021: 'Los "
+     "recursos hídricos disponibles en el municipio de Puertollano para el abastecimiento de agua potable tienen un único "
+     "origen, el Embalse de Montoro, que mediante dos estaciones de bombeo capta el agua desde distintos niveles de "
+     "profundidad'. The Ayuntamiento de Puertollano's PGOU (anexo I, memoria de infraestructuras, 2017) adds that the supply "
+     "is managed jointly with Almodóvar del Campo, Mestanza, Hinojosas de Calatrava and Cabezarrubias del Puerto, and that "
+     "the CHG's concession for the 'Comunidad de Usuarios Abastecimiento del Embalse de Montoro (integrada por los "
+     "municipios de Puertollano, Almodóvar del Campo, Mestanza, Hinojosas de Calatrava y Cazarrubias del Puerto)' is 7,70 "
+     "hm3/yr of surface water from that reservoir, distributed as Puertollano 83,00%, Almodóvar del Campo 7,60%, Mestanza "
+     "3,97%, Cabezarrubias del Puerto 2,78% and Hinojosas de Calatrava 2,65% — the whole estimated demand of each member. "
+     "Municipal operator for Puertollano; for the other four it is utility-level (confidence low), since the pozos SINAC "
+     "also lists are not part of the concession and no source quantifies them",
+     PUERTOLLANO_IDS))
+
+# Balearic Islands (twenty-second pass): the Direcció General de Recursos Hídrics publishes, per municipality and year, the
+# volume supplied from each origin in hm3 (Subterránea, Desalinizada, Superficial, Potabilizada, Indiferenciada). 2024 gives
+# the split for all 67 municipalities of the islands, so it is a region-wide register: a kind above half of the volume
+# supplied is the municipality's category (Potabilizada and Indiferenciada count in the denominator as unresolved, like the
+# unresolved networks of SINAC). It agrees with the categories already on the map for almost every municipality and with the
+# Observatori de l'Aigua's 2024 report on four of the five Eivissa municipalities; the five that it leaves blank (the three
+# Mallorcan ones and the two big Eivissa ones) are the rows below.
+BALEARIC = "https://www.caib.es/sites/aigua/es/abastecimiento_distribucian_potabilizacian/"
+BALEARIC_SUPPLY = {
+    # Mallorca
+    "07005": ("Desalinated seawater", "subterránea 0,507 hm³, desalinizada 1,704 hm³ (77,1%), superficial 0 (Andratx)"),
+    "07008": ("Surface water", "subterránea 0,206 hm³, superficial 0,232 hm³ (53,0%), desalinizada 0 (Binissalem)"),
+    "07011": ("Desalinated seawater", "subterránea 5,208 hm³, desalinizada 7,408 hm³ (58,7%), superficial 0 (Calvià)"),
+    # Eivissa
+    "07026": ("Desalinated seawater", "subterránea 0,201 hm³, desalinizada 4,923 hm³ (96,1%), superficial 0 (Eivissa)"),
+    "07046": ("Desalinated seawater",
+              "subterránea 1,342 hm³, desalinizada 1,744 hm³ (56,5%), superficial 0 (Sant Antoni de Portmany)"),
+    "07048": ("Desalinated seawater", "subterránea 0,961 hm³, desalinizada 4,313 hm³ (81,8%), superficial 0 (Sant Josep)"),
+    "07050": ("Groundwater", "subterránea 0,379 hm³ (63,9%), desalinizada 0,214 hm³, superficial 0 (Sant Joan de Labritja)"),
+    "07054": ("Groundwater", "subterránea 4,236 hm³ (74,5%), desalinizada 1,450 hm³, superficial 0 (Santa Eulària des Riu)"),
+}
+
+
+
+
 
 class Fetcher:
     def __init__(self):
@@ -2660,6 +2727,13 @@ def parse():
             basis = ("the supply system's own statement of origin (volumes), which overrides the SINAC intake counts"
                      if "chminosil" in rule[3] else
                      "the supply system's own statement of origin, which overrides the SINAC intake counts")
+        elif f"{int(muni):05d}" in BALEARIC_SUPPLY:
+            cat, detail = BALEARIC_SUPPLY[f"{int(muni):05d}"]
+            rules = {"Govern de les Illes Balears - abastecimiento urbano 2024": (cat, 2024, "", BALEARIC)}
+            basis = ("region-wide: Direcció General de Recursos Hídrics (Govern de les Illes Balears), 'Datos de suministro "
+                     "urbano, consumos y pérdidas de agua por municipios' 2024 — the volume supplied from each origin is "
+                     + detail + ", so " + cat.lower() + " is above half of the water supplied; the SINAC networks of the "
+                     "municipality carry intakes of that kind (" + BALEARIC + ", 2024)")
         elif f"{int(muni):05d}" in GDN_ANEXO4 and gdn_kind(GDN_ANEXO4[f"{int(muni):05d}"][3]):
             vol, udu, name, origin = GDN_ANEXO4[f"{int(muni):05d}"]
             cat = gdn_kind(origin)
