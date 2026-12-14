@@ -9,9 +9,10 @@ municipality it serves and its intakes by type with a count, e.g. "Río/Embalse/
 Counts are intakes, not volumes, so they are not used as weights: a network takes one category when all its intakes
 are of that kind. A network with intakes of several kinds (or of an unknown kind) is not "Mixed": having both kinds
 says nothing about which is above 50% (CONTRIBUTING.md, "How to read the source's words"). Such a network is resolved
-only by its operator's own published majority statement (OPERATOR_MAJORITY), and only when the network has an intake
-of that kind (OPERATOR_MEMBERS when SINAC does not name the operator: by its published member list); otherwise it
-stays unresolved. A municipality takes the category that serves more than half of its
+only by its operator's own published statement (OPERATOR_MAJORITY) — a majority of one kind, or that the two kinds are
+about equal, which types the network "Mixed" — and only when the network has an intake of that kind (OPERATOR_MEMBERS when
+SINAC does not name the operator: by its published member list); otherwise it stays unresolved. A municipality takes the
+category that serves more than half of its
 supplied population (unresolved networks count in the total), and no value otherwise.
 A few municipalities have no network at all in SINAC (Sevilla, Jerez de la Frontera); for those the operator's own
 statement of where its water comes from is used (NO_SINAC_NETWORK), as it is for the networks with several kinds.
@@ -1988,6 +1989,247 @@ OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Castrillón"] = (
      CHC_OCCIDENTAL))
 
 
+# Sixteenth pass (2026-12-14): the Júcar and Segura basins' drought plans now publish, like the Duero, Tajo, Cantábrico and
+# Ebro ones, one ficha per supply system: the municipalities it serves and the kind of each of its ordinary intakes. The
+# Júcar plan's anejo 11 is the document the twelfth pass could not read (it had judged the anejos PDF "wrong level"): its
+# fichas name the system's municipalities and state in the description which resource is the base one.
+CHJ_PES = ("https://www.chj.es/es-es/medioambiente/gestionsequia/Documents/Plan%20Especial%20Sequias%202026/"
+           "PES_2026_DHJ_Anejos.pdf")
+CHS_PES = ("https://chsegura.es/export/sites/chs/descargas/cuenca/sequias/revision2023/docsdescarga/"
+           "documentos_definitivos/PES/Anexo-V.-Planes-emergencia-abastecimiento_Modif_v4.pdf")
+
+# Consorcio de Aguas Camp de Morvedre: the ficha says the consortium's demand is met from the Júcar system through the
+# Júcar-Turia canal since 2000, and the plan's own demand table gives the volume split of its urban demand unit (U3015):
+# 8,41 hm³ surface against 1,60 hm³ groundwater of 10,02 hm³. Two sources that agree, so the 16 municipalities are surface.
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Consorcio de Aguas Camp de Morvedre"] = (
+    set("""12011 46010 46024 46028 46030 46052 46058 46082 46101 46103 46120 46122 46134 46192 46220 46245""".split()),
+    ("Surface water", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Consorcio de Aguas Camp de Morvedre': 'El municipio de "
+     "Sagunto representa aproximadamente el 80% de la demanda del consorcio, que desde el año 2000 se ve satisfecha a partir "
+     "de recursos superficiales del sistema Júcar a través del Canal Júcar-Turia. El sistema dispone de la ETAP de Sagunto, "
+     "que abastece de agua potable a los núcleos de Sagunto Ciudad, Puerto de Sagunto y otros municipios del Camp de "
+     "Morvedre. Además dispone de captaciones de pozos …'; the plan's own table 'Demanda urbana por UDU y por origen' (Tabla "
+     "2, from the PH 2023) gives its urban demand unit U3015 'Abastecimientos del Consorcio de Aguas de Camp de Morvedre' "
+     "8,41 hm³ of surface water against 1,60 hm³ of groundwater of a total of 10,02 hm³, i.e. 84% surface. Its 'Municipio / "
+     "Núcleos atendidos' list names the 16 municipalities. Utility-level: no per-municipality share is published, so low "
+     "confidence",
+     CHJ_PES))
+
+# Mancomunitat de la Ribera Alta (Alberic, l'Alcúdia, Benimuslem, Guadassuar, Massalavés): "exclusivamente" groundwater.
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Mancomunitat de la Ribera Alta"] = (
+    set("46011 46019 46064 46139 46162".split()),
+    ("Groundwater", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Mancomunitat de la Ribera Alta': 'El sistema se abastece "
+     "exclusivamente de aguas subterráneas provenientes, mayoritariamente, de la masa de agua subterránea Las Pedrizas y, "
+     "en mucha menor medida, de la masa de agua Plana de Valencia Sur', for 'cinco municipios de esta comarca (Alberic, "
+     "l'Acudia, Benimuslem, Guadassuar y Massalavés)'. Utility-level: the intake table holds only wells and sondeos",
+     CHJ_PES))
+
+# Comunidad de Usuarios de Agua Potable AL-MA'AN (Alginet, Almussafes, Benifaió, Sollana): groundwater of La Contienda.
+OPERATOR_MEMBERS["CH Júcar PES 2026 - AL-MA'AN"] = (
+    set("46031 46035 46060 46233".split()),
+    ("Groundwater", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha \"Comunidad de Usuarios de Agua Potable AL-MA'AN\": 'El "
+     "sistema se abastece de recursos subterráneos de la masa de agua La Contienda de Picassent provenientes de varias "
+     "tomas', for the four municipalities 'Alginet, Almussafes, Benifaió y Sollana'. Its intake table holds only wells "
+     "(BARRANCO HONDO 1 y 2, EL PORTELL). Utility-level",
+     CHJ_PES))
+
+# EMSHI: the plan's own member list (51 municipalities, "el servicio en alta"). The system's two plants treat Turia and
+# Júcar water and EMSHI states that all the resources it captures are surface; the wells its ficha also inventories (the
+# Turia subálveos and the member municipalities' own wells) are not quantified by any source. The 32 members whose SINAC
+# gestor is Global Omnium already take this rule through OPERATOR_SYSTEMS; this entry reaches the other 19.
+OPERATOR_MEMBERS["CH Júcar PES 2026 - EMSHI"] = (
+    set("""46005 46007 46009 46013 46014 46015 46021 46022 46025 46026 46032 46054 46065 46074 46078 46093 46094 46102
+        46110 46117 46126 46135 46152 46156 46159 46163 46164 46165 46166 46169 46171 46172 46176 46177 46186 46190
+        46193 46194 46199 46204 46205 46207 46212 46216 46223 46230 46237 46244 46250 46260 46903""".split()),
+    ("Surface water", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Entidad Metropolitana de Servicios Hidráulicos (EMSHI)': "
+     "'La entidad proporciona el servicio en alta a una población de cerca de 1.620.000 habitantes equivalentes, repartida "
+     "en 51 municipios a lo largo de 840 km². Dispone de dos plantas potabilizadoras, la ETAP de La Presa y la ETAP de El "
+     "Realón. La ETAP de La Presa toma recursos del río Turia y el canal Júcar - Turia … Por su parte, la ETAP de El "
+     "Realón, toma recursos del río Júcar', and 'varios de los municipios abastecidos por la entidad cuentan con acceso a "
+     "aguas subterráneas de las masas de agua Plana de València Norte, Terciarios de Chiva-Montserrat, Llíria - Casinos, "
+     "Plana de València Sur, Alfaris-La Escala y Las Pedrizas'. EMSHI's own page: 'Todos los recursos hídricos captados por "
+     "la EMSHI proceden de aguas superficiales, preservando con ello los acuíferos' "
+     "(https://www.emshi.gob.es/que-hacemos/competencias). The 'Municipio / Núcleos atendidos' list is the 51 members, and "
+     "the plan's own table 'Demanda urbana por UDU y por origen' (Tabla 2, from the PH 2023) gives its urban demand unit "
+     "U4070 'Abastecimientos de la EMSHI' 114,31 hm³ of surface water against 22,52 hm³ of groundwater of a total of 136,83 "
+     "hm³, i.e. 83,5% surface, so the municipal wells SINAC also lists for the members are a minor, unquantified share. "
+     "Utility-level (confidence low)",
+     CHJ_PES))
+
+# Dénia: "en su mayor parte" groundwater of Ondara-Dénia, the rest a direct intake on the río Molinell.
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Dénia"] = (
+    set(["03063"]),
+    ("Groundwater", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Dénia': 'La demanda tiene una fuerte componente estacional y "
+     "se abastece en su mayor parte de recursos subterráneos de la masa de agua subterránea Ondara-Denia. El resto proviene "
+     "de una toma de agua directa sobre el río Molinell'. 'En su mayor parte' is the majority wording of the reading rules; "
+     "the ficha's intake table holds nine wells and the single river intake. Utility-level",
+     CHJ_PES))
+
+# Mancomunidad de Calpe, Murla y Vall de Laguart - Pozo Lucifer: "casi exclusivamente" groundwater.
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Pozo Lucifer"] = (
+    set("03047 03091 03137".split()),
+    ("Groundwater", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Mancomunidad de Calpe, Murla y Vall de Laguart - Pozo "
+     "Lucifer': 'El sistema se abastece casi exclusivamente de aguas subterráneas provenientes, en su mayor parte, de la "
+     "masa de agua Mediodía, y, en menor medida, de las masas de agua Gorgos y Depresión de Benissa. El volumen restante de "
+     "su suministro, casi residual, proviene de manantiales' — and springs count as groundwater. Its intake table is the "
+     "Lucifer well field plus two small springs. Utility-level",
+     CHJ_PES))
+
+# Mutxamel: the ficha states the supply is groundwater; desalination is only "la posibilidad de acceder".
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Mutxamel"] = (
+    set(["03090"]),
+    ("Groundwater", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Mutxamel': 'El municipio de Mutxamel … se abastece de "
+     "recursos subterráneos procedentes de las masas de agua Villena-Beneixama, Sierra Lácera, Sierra del Cid, Peñarrubia, "
+     "Jumilla-Villena, Argüeña - Maigmó y Bajo Vinalopó. Dispone también de la posibilidad de acceder a recursos de "
+     "desalinización provenientes de la IDAM de Mutxamel' — a possibility, not the base resource. Utility-level",
+     CHJ_PES))
+
+# Murcia (CH Segura): the basin plan's Tabla 62 assigns each municipality to an MCT demand unit and Tabla 75 gives the
+# water rights held by anyone other than the MCT in that unit: UDU 5 'MCT-Lorca-Águilas' has 584 m³/year against a demand
+# of 20,88 hm³ (Tabla 74), i.e. the unit's water is the MCT's. The MCT's 2025 mix then gives the kind.
+OPERATOR_MEMBERS["CHS PHDS UDU 5 MCT-Lorca-Águilas + MCT 2025 mix"] = (
+    set("30001 30006 30008 30023 30030 30033 30039".split()),
+    ("Surface water", 2025,
+     "CH Segura, Plan Hidrológico 2022-2027, anejo 3 'Usos y demandas', Tabla 62: UDU 5 'MCT-Lorca-Águilas' is 'Águilas, "
+     "Aledo, Alhama de Murcia, Librilla, Lorca, Puerto Lumbreras y Totana'; the plan's Tabla 75 gives the water rights held "
+     "by anyone other than the MCT in that unit as 584 m³/year against a demand of 20,88 hm³ (Tabla 74), so the unit's "
+     "water is the MCT's. The MCT's own Plan Especial de Sequía 2026, anexo V, fichas 'Alhama de Murcia' and 'Totana' state "
+     "'Abastecido por la Mancomunidad Canales del Taibilla, MCT' and list only the MCT's resources (" + CHS_PES + "); " +
+     MCT_2025_SPLIT +
+     ", so about 62,5% of the water reaching these municipalities is surface. Utility-level: no per-municipality share is "
+     "published, so low confidence",
+     CHS_A03))
+
+# The same fichas for the two members whose SINAC page carries no intake row at all: the system's own ficha is then the
+# evidence.
+SYSTEM_NO_INTAKES["46152"] = (
+    "Surface water", 2026,
+    "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Entidad Metropolitana de Servicios Hidráulicos (EMSHI)': 'La "
+    "ETAP de La Presa toma recursos del río Turia y el canal Júcar - Turia … la ETAP de El Realón, toma recursos del río "
+    "Júcar', and its 'Municipio / Núcleos atendidos' list names Llocnou de la Corona; EMSHI states that 'Todos los recursos "
+    "hídricos captados por la EMSHI proceden de aguas superficiales' "
+    "(https://www.emshi.gob.es/que-hacemos/competencias). The municipality's SINAC page carries no intake row, so the "
+    "system's own statement is the evidence (utility-level)",
+    CHJ_PES)
+SYSTEM_NO_INTAKES["03091"] = (
+    "Groundwater", 2026,
+    "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Mancomunidad de Calpe, Murla y Vall de Laguart - Pozo "
+    "Lucifer': 'El sistema se abastece casi exclusivamente de aguas subterráneas provenientes, en su mayor parte, de la "
+    "masa de agua Mediodía … El volumen restante de su suministro, casi residual, proviene de manantiales', and its "
+    "'Municipio / Núcleos atendidos' list names Murla. The municipality's SINAC page carries no intake row, so the system's "
+    "own ficha is the evidence (utility-level)",
+    CHJ_PES)
+
+
+# Sixteenth pass (2026-12-14): Asturias. The Principado's Plan Director de Abastecimiento 2020-2030 (November 2021) lists
+# the 81 main municipal supply systems, one per concejo (four for Siero), with the "Naturaleza recurso" of each: "Manantial",
+# "Superficial", "Mixta", or the same plus "-CADASA" where the council also takes the consortium's water. Springs count as
+# groundwater (CONTRIBUTING.md), so "Manantial" is Groundwater and "Superficial" (and "Superficial-CADASA", surface in both
+# parts) is Surface water; "Mixta" and "Manantial-CADASA" have no majority and are not used. Regional plan, so utility-level
+# and low confidence.
+PLAN_ASTURIAS = ("https://medioambiente.asturias.es/documents/646140/0/Versi%C3%B3n+Final+Plan+Director+Abastecimiento."
+                 "pdf/60a1d7e5-5c54-99af-5c00-16e64bcd9fa6")
+_AST = ("Principado de Asturias, Plan Director de Abastecimiento 2020-2030 (noviembre 2021), tabla de los 81 sistemas "
+        "principales de abastecimiento municipales ('12.5.4', columna 'Naturaleza recurso'): ")
+AST_MANANTIAL = (
+    "Groundwater", 2021,
+    _AST + "the main supply system of this concejo is typed 'Manantial', i.e. spring water, which counts as groundwater "
+    "(CONTRIBUTING.md). Utility-level: the SINAC networks of the concejo also list small wells or river intakes, which the "
+    "plan does not count as the system's resource",
+    PLAN_ASTURIAS)
+AST_SUPERFICIAL = (
+    "Surface water", 2021,
+    _AST + "the main supply system of this concejo is typed 'Superficial' (or 'Superficial-CADASA', whose two parts — the "
+    "council's surface intake and the CADASA reservoirs of Tanes and Rioseco — are both surface water), so the water it "
+    "distributes is river or reservoir water. Utility-level: the springs and wells the SINAC networks also list are the "
+    "small rural supplies, which the plan does not count as the system's resource",
+    PLAN_ASTURIAS)
+OPERATOR_MEMBERS["Plan Director de Abastecimiento de Asturias - Manantial"] = (
+    set("33001 33010 33036 33038 33055 33058 33072 33029 33050 33064 33048 33078".split()), AST_MANANTIAL)
+OPERATOR_MEMBERS["Plan Director de Abastecimiento de Asturias - Superficial"] = (
+    set("33011 33026 33041 33070 33017 33027".split()), AST_SUPERFICIAL)
+# The same plan for the concejos whose SINAC page carries no intake row at all.
+for _ine in "33001 33010 33038 33058 33072 33029 33050 33064 33048 33078".split():
+    SYSTEM_NO_INTAKES[_ine] = AST_MANANTIAL
+SYSTEM_NO_INTAKES["33027"] = AST_SUPERFICIAL
+# Ribera de Arriba: the plan types its system's resource as 'Suministro Oviedo', and Oviedo's own ficha in the CH
+# Cantábrico annex gives 16,14 hm³ of spring water of a 23,01 hm³ demand (see the Oviedo rule above).
+SYSTEM_NO_INTAKES["33057"] = (
+    "Groundwater", 2021,
+    _AST + "the main supply system of this concejo is 'Soto de Ribera', whose 'Naturaleza recurso' is 'Suministro Oviedo', "
+    "i.e. it is supplied from Oviedo's system; that system's own ficha in the CH Cantábrico drought plan gives the Aramo "
+    "canal springs 16,14 hm³ against a demand of 23,01 hm³, about 70% groundwater (" + CHC_OCCIDENTAL + "). The "
+    "municipality's SINAC page carries no intake row, so the plan is the evidence (utility-level)",
+    PLAN_ASTURIAS)
+
+
+# Seventeenth pass (2026-12-14): the two MCT towns whose CH Júcar ficha the sixteenth pass had not read, and the three
+# systems whose own ficha says that surface and groundwater are about equal. CONTRIBUTING.md: "Use Mixed only when the
+# source gives shares with no kind above 50%, or says both are about equal", so a 53-56% edge in the plan's volume table
+# against a ficha that describes the same split as "similar" is not a clear majority.
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Aspe y Santa Pola (MCT)"] = (
+    set("03019 03121".split()),
+    ("Surface water", 2025,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, fichas 'Aspe' and 'Santa Pola' (the same sentence with each "
+     "municipality as the subject): 'El municipio se abastece exclusivamente de recursos procedentes de la Mancomunidad de "
+     "Canales del Taibilla', and neither ficha's intake table holds a source of the municipality's own; " + MCT_2025_SPLIT +
+     ", so about 62,5% of the water that reaches them is continental surface water. Aspe had been left out of the fifteenth "
+     "pass because the MCT's own 'Zona Geográfica' page describes its incorporation as 'parcialmente'; the basin plan's "
+     "ficha reads the whole municipality and says it is exclusive. Utility-level: no per-municipality share is published, "
+     "so low confidence",
+     CHJ_PES))
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Consorcio de Aguas de la Marina Baja"] = (
+    set("03018 03094 03139".split()),
+    ("Mixed", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Consorcio de Aguas de la Marina Baja': 'Se trata de un "
+     "sistema complejo que presenta una alta integración de recursos de variado origen, superficial y subterráneo … En "
+     "periodo de normalidad se estima que su demanda se satisface de forma similar entre recursos de aguas superficiales y "
+     "recursos subterráneos', and 'un complejo sistema donde interrelacionan los recursos superficiales y los recursos "
+     "subterráneos en proporciones casi similares'. The plan's own table 'Demanda urbana por UDU y por origen' (Tabla 2) "
+     "gives its urban demand unit U8010 'Abastecimientos del Consorcio de Aguas de la Marina Baja' 10,56 hm³ of surface "
+     "water against 9,38 hm³ of groundwater, 53% / 47% of 19,94 hm³: the two kinds are about equal and neither is clearly "
+     "above half. Its 'Municipio / Núcleos atendidos' list names Altea, la Nucia and Villajoyosa among the eight members. "
+     "Utility-level: the towns' own wells and springs are not quantified, so low confidence",
+     CHJ_PES))
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Teruel"] = (
+    set(["44216"]),
+    ("Mixed", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Teruel': 'El sistema se abastece en proporciones similares a "
+     "partir de recursos superficiales procedentes del embalse del Arquillo de San Blas y de recursos subterráneos de las "
+     "masas de agua Hoya de Alfambra, Arquillo y Hoya de Teruel'; the plan's table 'Demanda urbana por UDU y por origen' "
+     "(Tabla 2) gives its urban demand unit U4015 'Abastecimiento de Teruel' 2,18 hm³ of surface water against 1,72 hm³ of "
+     "groundwater of 3,90 hm³ (56% / 44%), so no kind is clearly above half. Utility-level: the SINAC networks carry one "
+     "river intake and seven boreholes, which the ficha does not quantify separately",
+     CHJ_PES))
+
+
+# The Ribera del Júcar system: its ficha states the system is supplied "principalmente" from the Júcar system and "en menor
+# medida" from three aquifers, and points out which members have wells of their own — "Además, los municipios de Algemesí,
+# Alzira y Carcaixent disponen de pozos propios". Those three are left out (that is what pulls the plan's own table U5080 to
+# 10,09 hm³ of groundwater against 6,51 hm³ of surface water); for the rest, the system's water is the majority surface
+# water, and one member (Polinyà de Xúquer) has no SINAC intake row, so the ficha is its evidence.
+RIBERA_JUCA = (
+    "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Comunidad de Usuarios de la Ribera del Júcar': 'El sistema se "
+    "abastece, principalmente, de aguas superficiales provenientes del sistema Júcar y, en menor medida, de las masas de "
+    "agua subterránea de Plana de Valencia Sur y Sierra de las Agujas. A través del Canal Júcar-Turia se suministra a la "
+    "planta potabilizadora de la ETAP de la Ribera. Además, los municipios de Algemesí, Alzira y Carcaixent disponen de "
+    "pozos propios.' 'Principalmente' is a majority (CONTRIBUTING.md, 'How to read the source's words'). Algemesí, Alzira "
+    "and Carcaixent are left out because the ficha gives them wells of their own, which is also why the plan's table "
+    "U5080 'Abastecimientos de la Comunidad de Usuarios de la Ribera del Júcar' shows 6,51 hm³ of surface water against "
+    "10,09 hm³ of groundwater. Its 'Municipio / Núcleos atendidos' list names this municipality. Utility-level: the "
+    "system's minor groundwater is not quantified, so low confidence")
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Comunidad de Usuarios de la Ribera del Júcar"] = (
+    set("46008 46098 46105 46123 46125 46155 46215 46235 46197".split()),
+    ("Surface water", 2026, RIBERA_JUCA, CHJ_PES))
+SYSTEM_NO_INTAKES["46197"] = ("Surface water", 2026, RIBERA_JUCA, CHJ_PES)
+
+
 class Fetcher:
     def __init__(self):
         self.s = requests.Session()
@@ -2059,16 +2301,20 @@ def parse_red(html):
 
 
 def operator_rule(gestor, kinds, lau_id):
+    """A statement applies only to a network that carries an intake of the kind it names (CONTRIBUTING.md); a statement
+    that both kinds are about equal ("Mixed") applies to a network that carries both, since that is what it describes."""
+    def fits(rule):
+        return rule[0] in kinds or (rule[0] == "Mixed" and len(kinds - {None}) >= 2)
     for key, systems in OPERATOR_SYSTEMS.items():
         if key in gestor.upper():
             for members, rule in systems:
-                if lau_id in members and rule[0] in kinds:
+                if lau_id in members and fits(rule):
                     return key, rule
     for key, rule in OPERATOR_MAJORITY.items():
-        if key in gestor.upper() and rule[0] in kinds:
+        if key in gestor.upper() and fits(rule):
             return key, rule
     for key, (members, rule) in OPERATOR_MEMBERS.items():
-        if lau_id in members and rule[0] in kinds:
+        if lau_id in members and fits(rule):
             return key, rule
     return None, None
 
@@ -2119,6 +2365,9 @@ def parse():
             source = ("CH Cantábrico PES 2026" if "chcantabrico" in rule[3] else
                       "CHT PES 2026" if "chtajo" in rule[3] else
                       "CHE PES 2026" if "chebro" in rule[3] else
+                      "CH Júcar 2026" if "chj.es" in rule[3] else
+                      "CH Segura 2026" if "chsegura" in rule[3] else
+                      "Plan Director de Abastecimiento de Asturias" if "asturias.es" in rule[3] else
                       "CARR 2026" if "larioja" in rule[3] else "supply system ficha")
             cat, rules[source] = rule[0], rule
             basis = "no SINAC intake rows for the municipality: the supply system's own ficha states the origin"
