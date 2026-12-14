@@ -168,9 +168,9 @@ def main():
     # 1. ATO Mantova: every comune of the province (LAU prefix 020)
     for r in rows:
         if r["lau_id"].startswith("020") and r["status"] != "found":
-            note = ("ATO-level (utility-level): the Piano d'Ambito covers all 64 comuni of the province; Mantova city "
-                    "and the Oltrepò comuni are run by AIMAG, the rest by Tea/AqA, and the plan names no surface or "
-                    "spring intake for drinking water. The plan's Table D.2 'Prelievi da pozzi per uso idropotabile' "
+            note = ("ATO-level (utility-level): the Piano d'Ambito covers all 64 comuni of the province; the comuni are "
+                    "run by Tea/AqA in most of the province and by AIMAG in the Oltrepò, and the plan names no surface "
+                    "or spring intake for drinking water. The plan's Table D.2 'Prelievi da pozzi per uso idropotabile' "
                     "lists the drinking-water wells of the province.")
             if r["municipality"] in MN_IMPORT:
                 note += (" This comune is fed from the Cognento di Modena well field (10 wells) per D.2.3.")
@@ -237,7 +237,7 @@ def main():
                  year="2014", status="found",
                  notes="scheme-level: the ATO inventory (ricognizione 2012-2014) names the comuni of each aqueduct "
                        "scheme and its intakes; the scheme(s) serving this comune have wells and/or springs only. "
-                       "Alfa has been the gestore unico since 2018.")
+                       "Alfa is the gestore unico of the ATO.")
         touched.append(r["municipality"])
 
     # 3. Acque Bresciane PSA
