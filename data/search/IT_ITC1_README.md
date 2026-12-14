@@ -9,26 +9,57 @@ Piemonte provinces (`LAU_ID` prefixes 001 Torino, 002 Vercelli, 003 Novara, 004 
 
 | Status | Rows | Population |
 |---|---|---|
-| found | 949 | 3,882,099 |
-| needs check | 196 | 375,709 |
+| found | 993 | 3,917,597 |
+| needs check | 152 | 340,211 |
 | no source found | 36 | 15,402 |
 | **total** | **1,181** | **4,273,210** |
 
 | found_category | Rows |
 |---|---|
-| Groundwater | 941 |
+| Groundwater | 985 |
 | Surface water | 8 |
 | Mixed | 0 |
-| blank (needs check / no source found) | 232 |
+| blank (needs check / no source found) | 188 |
 
 | Confidence | Rows |
 |---|---|
 | medium | 207 (141 from the ATO 2 register, 66 from the ATO 4 register) |
-| low | 742 (utility-level operator statements) |
-| blank | 232 |
+| low | 786 (utility-level operator statements) |
+| blank | 188 |
 
-Session of 2026-12-14 (this pass): found 743 → **949**, needs check 402 → **196**,
-no source found 36 (unchanged), population found 3,304,924 → **3,882,099**.
+Sessions of 2026-12-14: first pass found 743 → **949**, needs check 402 → **196**;
+second pass (this one) found 949 → **993**, needs check 196 → **152**, no source found 36
+(unchanged), population found 3,882,099 → **3,917,597**.
+
+### Second pass: the operator-level statement, used as such
+
+The 44 rows added in this pass do **not** rest on a per-comune register. Their comune has no
+work of its own in either Piano d'Ambito (it is fed by adduction), so what the source says is
+about the **operator's registered network**: "the annex registers 35 works for AM+ S.p.A., all
+of them wells, and no surface intake anywhere in the ATO". They are therefore `confidence=low`
+with "utility-level" in the notes, exactly like the 742 earlier utility-level rows, and the
+share is not claimed: the counts are the register's own per-work lines
+(`data/search/IT_ITC1/operators_ato2_ato4.py`).
+
+- **AM+ S.p.A.** (9 comuni: Balzola, Borgo San Martino, Bozzole, Giarole, Morano sul Po, Pecetto
+  di Valenza, Ticineto, Valmacca, Villanova Monferrato): ATO 2 annex, 35 works in use, **all
+  "Pozzo"**, no spring, no "Acque superficiali" → Groundwater.
+- **ASM Vercelli S.p.A.** (2: Palazzolo Vercellese, Tronzano Vercellese): ATO 2 annex, 43 works
+  registered, **28 in use and all "Pozzo"** → Groundwater.
+- **ALSE S.p.A.** (9), **SISI S.r.l.** (3), **Alpi Acque S.p.A.** (4): the ATO 4 annex registers
+  21+7, 6+1 and 35+24 "Sorgente"+"Pozzo" works respectively and **not one "Presa" to any of the
+  three gestori** in the whole province → Groundwater.
+- **CALSO S.p.A.** (17): the operator itself describes its acquedotto as "costituito da
+  captazione da falde artesiane e pozzi" and its network as "una rete di collettamento
+  dell'acqua da una serie di sorgenti naturali localizzate tra la Liguria e il Piemonte"
+  (calso.org); the ATO 4 register agrees (11 wells, 10 springs, no "Presa") → Groundwater.
+
+What this does **not** settle: the 30 Egea/AETA comuni, because TECNOEDIL — the gestore the ATO 4
+register names for the 54 wells of the three inter-municipal fields of Monteu Roero, S. Stefano
+Roero and Sommariva Perno — also holds **the only "Presa" of the whole register, the Tanaro intake
+at Alba**. The Egea scheme is therefore mixed and no flow share is published; the three host
+comuni of the well fields are left needs check too, because the annex gives no "Comune servito"
+for those plants and nothing says the host comune itself is served by them.
 
 ## What the evidence is, and what it is not
 
@@ -38,7 +69,7 @@ Two kinds of rows, in this order of quality:
    Piani d'Ambito of ATO 2 and ATO 4 publish one line per intake with its comune, its type
    (`Sorgente`, `Pozzo`, `Acque superficiali` / `Presa`) and its flow, exactly the "tank
    register" the country brief asks for. Neither of them is an average: they give the works.
-2. **Utility-level statements** (742 rows, `confidence=low`, "utility-level" in `notes`). The
+2. **Utility-level statements** (786 rows, `confidence=low`, "utility-level" in `notes`). The
    operator of the ATO says what its whole network distributes; it is not a measurement for
    the comune. The operator of each comune is read from the per-comune table "DETTAGLIO
    GESTIONI PER COMUNE" of the Regione Piemonte *Osservatorio regionale dei servizi idrici
@@ -58,9 +89,11 @@ Annex **A1.2.2 "Tabelle impianti - Fonti di approvvigionamento"** of the ATO 2 P
   different kinds: **Biella** (29.82 l/s from 30 springs against 6.50 l/s from the Furia, but
   the 65 l/s Oropa intake has no mean flow), **Donato**, **Sordevolo**, **Ailoche**.
 - Only intakes standing in the comune are counted, so a comune fed by another comune's field
-  would not appear: that is why 32 ATO 2 comuni (AM+ 9, Cordar Biella 9 and Biella with it,
-  SII 5, Cordar Valsesia 3, ASM Vercelli 2, 4 rows with a garbled operator cell) are still
-  `needs check`.
+  would not appear. That is the case of the 19 ATO 2 comuni still `needs check` for this reason
+  (Cordar Biella 9 and Biella with it, SII 5, Cordar Valsesia 3, 4 rows with a garbled operator
+  cell); AM+ (9) and ASM Vercelli (2) were settled by reading the annex as an operator-level
+  statement instead (`operators_ato2_ato4.py`), and the 33 CALSO/ALSE/SISI/Alpi Acque comuni of
+  ATO 4 on the same principle.
 - The 8 `Surface water` rows carry the water body in the new `water_body` columns: Sagliano
   Micca (Presa Cervo), Vocca (ten rii), Caprile (Tassere), Valduggia (Stronella), Coggiola
   (Rio Ardeccia), Tollegno (Rio Stono), Andorno Micca (Rio Sobbia), Muzzano (Presa Janca).
@@ -81,42 +114,52 @@ comune it serves (the `Comune servito` cell is empty on a third of the rows).
   and wells only, mean flows summed in the row.
 - ACDA's 980 works dominate the register; the rows still name the `Gestore` the annex gives.
 
-### Operator statements (742 rows, unchanged this session)
+### Operator statements (786 rows, all `confidence=low`)
 
 | Operator (comuni) | What the source says | Category |
 |---|---|---|
 | SMAT (292, ATO 3 Torinese) | "il 64% del volume dell'acqua distribuita proviene da pozzi, il 17% da sorgenti ed il 19% da fonti di origine superficiale" → 81% groundwater | Groundwater |
-| Acqua Novara.VCO (136, ATO 1) | "442 sorgenti naturali", "275 pozzi", "39 punti di captazione (derivazioni) da torrenti e laghi" — 717 of 756 works groundwater | Groundwater |
+| Acqua Novara.VCO (136, ATO 1) | "442 sorgenti naturali", "275 pozzi", "39 punti di prelievo (derivazioni) da torrenti e laghi" — 717 of 756 works groundwater | Groundwater |
 | ACDA (106, ATO 4 Cuneese) | 2024: 34.51 Mm³ springs + 7.06 Mm³ wells, and "non vi è stato alcun prelievo da corsi d'acqua, laghi o bacini artificiali" | Groundwater |
 | Consorzio Comuni Acquedotto Monferrato (96, ATO 5) | "Il sistema acquedottistico del Consorzio è alimentato dal campo pozzi di Cascina Giarrea" (Saluggia, VC) | Groundwater |
 | Amag / SoGeRI (59, ATO 6) | 83 wells, 30 springs, 5 intakes from surface watercourses, 1 artificial lake | Groundwater |
 | Acquedotto Valtiglione (35, ATO 5) | well field at località Daghina, Ferrere, plus imports from ASP (Cantarana) and CCAM (Cascina Giarrea) | Groundwater |
 | Acquedotto della Piana (18, ATO 5) | eleven well fields, no spring or surface intake | Groundwater |
+| CALSO (17, ATO 4) | "captazione da falde artesiane e pozzi", water collected "da una serie di sorgenti naturali" (added this session) | Groundwater |
+| AM+ (9, ATO 2) | 35 works in use, all "Pozzo", no spring, no surface intake (added this session) | Groundwater |
+| ASM Vercelli (2, ATO 2) | 28 works in use, all "Pozzo" (added this session) | Groundwater |
+| ALSE (9), SISI (3), Alpi Acque (4) (ATO 4) | 28, 7 and 59 works respectively, springs and wells only, **no "Presa"** (added this session) | Groundwater |
 | ASP (1, Asti) | "ha origine dal campo pozzi di Cantarana … tredici pozzi" — the utility serves only Asti | Groundwater (city-level) |
 
-`needs check` (196) is used where the operator is known but neither a per-comune register nor a
+`needs check` (152) is used where the operator is known but neither a per-comune register nor a
 published share exists:
 
 - **Gestione Acqua** (69, ATO 6): "131 pozzi", "98 punti di captazione" and three capture
   types, including the sub-riverbed of the Scrivia at Bettole di Novi, which the operator
   itself describes as "come se fosse di natura superficiale"; no volume share. The ATO 6 site
-  publishes no Piano d'Ambito annex (see `IT/leads.md`), so these stay open. **This is the
+  publishes no Piano d'Ambito annex and the group's sustainability report covers only the
+  sister company AMAG Reti Idriche (see `IT/leads.md`), so these stay open. **This is the
   single biggest remaining block.**
-- **Egea Acque** (30), **CALSO** (17), **ALSE** (9), **Alpi Acque** (4), **SISI** (3): their
-  comuni are not in the ATO 4 register at all, i.e. they are supplied by works standing in
-  another comune (Egea/Tecnoedil draws for Alba and Bra from plants in Monteu Roero, S. Stefano
-  Roero and Sommariva Perno, which the register lists under the plant name and not under a
-  comune, so they were left out rather than attributed by inference).
+- **Egea Acque** (30, ATO 4): the 54 wells of the three "Impianto Intercomunale" fields are all
+  TECNOEDIL's, and TECNOEDIL also holds the **only "Presa" of the register, the Tanaro intake at
+  Alba**: the scheme is mixed and no flow share is published. The three host comuni of the well
+  fields (Monteu Roero, S. Stefano Roero, Sommariva Perno) stay needs check too, because the
+  annex gives no "Comune servito" for those plants.
 - **Idrablu** (16, ATO 1, Val d'Ossola) and **Comuni Riuniti Belforte** (12, ATO 6): their
-  operators publish no source statement and neither ATO's register covers them.
-- **AM+** (9), **Cordar Biella** (9, incl. Biella), **SII** (5), **Cordar Valsesia** (3),
-  **ASM Vercelli** (2): ATO 2 comuni with no intake of their own in the ATO 2 register.
-- 3 Co.Ge.S.I. comuni of the same register that carry a surface `Presa` in their "Comune
-  servito" and are not settled by a flow (Alba plus the two below).
-- 11 comuni whose operator cell is garbled in the OrSII PDF (`148, D.lgs. 152/2006)`,
-  `depurazione`, `omuni Riuniti …`, `Consiglio Comunale n. 37 del`, `Consorzio CAP acquedotto`,
-  `CUARAP acquedotto`, `unknown`) or that run their own acquedotto through a tiny cooperative
-  (Società Cooperativa Acqua Potabile di Chiaverano e Bienca).
+  operators publish no source statement (Belforte's per-comune "Analisi acquedotto" are lab
+  reports on the tap water, not on the source) and neither ATO's register covers them.
+- **Cordar Biella** (9, incl. Biella), **SII** (5), **Cordar Valsesia** (3): ATO 2 comuni with no
+  intake of their own in the ATO 2 register, whose operator does hold surface intakes elsewhere
+  (449 springs + 27 wells + 9 surface intakes for Cordar Biella; 331 + 14 + 32 for Cordar
+  Valsesia), so the operator-level test that settled AM+ and ASM Vercelli does not apply.
+- 4 comuni of the ATO 2 register whose mean flow and installed capacity point at different
+  kinds (Biella, Donato, Sordevolo, Ailoche): the annex's own "Portata media" and "Portata
+  massima" columns disagree, so no share can be claimed — see the numbers in the notes of the
+  four rows.
+- 8 comuni whose operator cell is garbled in the OrSII PDF (`148, D.lgs. 152/2006)` ×4,
+  `omuni Riuniti …` ×2, `Consiglio Comunale n. 37 del`, `unknown` ×2) or that run their own
+  acquedotto through a tiny cooperative (Società Cooperativa Acqua Potabile di Chiaverano e
+  Bienca).
 
 `no source found` (36): comuni in "gestione in economia" that were not searched individually
 (`not searched (time box)`): Anzola d'Ossola, Baceno, Formazza, Gurro, Trasquera, Vanzone con
@@ -143,6 +186,8 @@ Torinese, Varisella, Burolo, Palazzo Canavese, Strambinello, Castello d'Annone a
 | SII, L'azienda e lo statuto | https://www.siispa.it/l-azienda/l-azienda-e-lo-statuto | "sorgenti, acque superficiali, invasi e falde profonde" |
 | ACOS, Company profile 2025 | https://www.acosspa.it/wp-content/uploads/2026/03/Bochure_Definitiva-2025_compressed.pdf | Gestione Acqua: 98 capture points, 131 wells, 73 comuni |
 | ACOS, "Progetto: acqua da bere" (FestACOS 2024) | https://www.acosspa.it/wp-content/uploads/2019/05/FestACOS-presentazione-acqua.pdf | 131 wells, 98 capture points, the three capture types (pozzo, sorgente, subalveo) |
+| CALSO, Chi siamo | https://calso.org/azienda/chi-siamo/ | "captazione da falde artesiane e pozzi"; the network collects water "da una serie di sorgenti naturali localizzate tra la Liguria e il Piemonte" — used for the 17 CALSO comuni |
+| SIRI, WFS `decsiraogc_derivazioni:Derivazione` (Regione Piemonte) | https://gisserver.territorio.csi.it/geoserver/decsiraogc_derivazioni/ows | 1,680 drinking-water concessions with flow, holder and point; the linked works are withheld from the public `operecaptazione` layers, so no comune can be attributed — see `IT/leads.md` |
 
 ## Helper scripts
 
@@ -151,6 +196,9 @@ Torinese, Varisella, Burolo, Palazzo Canavese, Strambinello, Castello d'Annone a
 - `data/search/IT_ITC1/ato4_fonti.py` — reads the ATO 4 annex with `pdfplumber.extract_tables()`.
 - `data/search/IT_ITC1/add_water_bodies.py` — adds the `water_body` columns and fills them for
   the surface-water rows (names + UTM32N→WGS84 coordinates from the ATO 2 annex).
+- `data/search/IT_ITC1/operators_ato2_ato4.py` — reads the two Piani d'Ambito annexes as an
+  **operator-level** statement (works per gestore and per type) and fills the 44 rows whose
+  comune has no work of its own; documents the counting rules in its docstring.
 - `data/search/IT_ITC1/make_csv.py`, `parse_gestori.py`, `dl_wfs.py` — the first pass (operator
   per comune).
 
@@ -196,17 +244,20 @@ Torinese, Varisella, Burolo, Palazzo Canavese, Strambinello, Castello d'Annone a
   ("Impianto Intercomunale di Monteu Roero loc. S. Bernardo", 7 wells; "… di S. Stefano Roero
   loc. Vareglio", 6; "… di Sommariva Perno loc. Sappelletto", 4) — attributing them to a comune
   needs the operator's own list of served comuni, which was not found.
-- **32 ATO 2 comuni without an intake of their own**: AM+, Cordar Biella and SII comuni that
-  ATO 2 feeds by adduction; the annex has no row for them.
-- Per-comune water-safety plans and per-comune quality reports were not harvested.
+- **19 ATO 2 comuni without an intake of their own**: Cordar Biella (9, Biella included), SII
+  (5) and Cordar Valsesia (3) comuni that ATO 2 feeds by adduction, plus 4 rows with a garbled
+  operator cell. Their operators do hold surface intakes elsewhere (Cordar Biella 9, Cordar
+  Valsesia 32), so only a per-comune statement can settle them.
+- Per-comune water-safety plans were not harvested; the per-comune quality pages that were
+  opened (Gestione Acqua, Idrablu, Comuni Riuniti Belforte, BCV Acque) carry no source type.
 - No comune website was opened individually in this session.
 
 ## Reuse terms
 
-- 949 `found` rows; the 207 register rows come from the two Piani d'Ambito, whose sites carry a
-  privacy notice only (`reuse = not stated` in `data/search/IT/reuse.csv`), the 742
+- 993 `found` rows; the 207 register rows come from the two Piani d'Ambito, whose sites carry a
+  privacy notice only (`reuse = not stated` in `data/search/IT/reuse.csv`), the 786
   utility-level rows from operators whose pages are also `not stated` (SMAT, ANVCO, ACDA,
-  ASP, ACOS) — no `not allowed` source is used.
+  ASP, ACOS, CALSO) — no `not allowed` source is used.
 
 ## Merge warnings
 
@@ -215,8 +266,9 @@ Torinese, Varisella, Burolo, Palazzo Canavese, Strambinello, Castello d'Annone a
   "Portata media [l/s]" column (arithmetic on the source's per-work data, not an average over
   comuni). Imports from neighbouring comuni are not counted, so a comune can draw on a kind
   the register does not show.
-- **742 rows are utility-level** (`low`): they say what the operator distributes over its whole
-  network, not what a measurement for that comune says.
+- **786 rows are utility-level** (`low`): they say what the operator distributes, or (for the
+  44 rows added in the second pass) what its registered works are made of, over its whole
+  network — not what a measurement for that comune says.
 - **Operator boundaries are not provincial.** ATO 2 = Biella + Vercelli + Casale Monferrato;
   ATO 5 = Asti + part of Alessandria; ATO 6 = Alessandria; ATO 1 = Novara + VCO; ATO 3 =
   Torino; ATO 4 = Cuneo. `lau_id` prefix therefore does not identify the operator.
