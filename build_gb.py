@@ -54,6 +54,15 @@ AW_WRZ = ("https://www.anglianwater.co.uk/siteassets/household/corporate/wrmp24/
           "wrmp24-wrz-summary-%s-supporting-document.pdf")
 AFW24 = "https://affinitywater.uk.engagementhq.com/4398/widgets/107738/documents/71001"
 AFW_APP8 = "https://affinitywater.uk.engagementhq.com/4398/widgets/107738/documents/70989"
+AFW_TABLES = "https://affinitywater.uk.engagementhq.com/4398/widgets/107738/documents/104533"
+AW_TABLES = ("https://www.anglianwater.co.uk/siteassets/household/corporate/wrmp24/"
+             "wrmp24-data-tables.xlsx")
+AW_SF = ("https://www.anglianwater.co.uk/siteassets/household/corporate/wrmp24/"
+         "wrmp24-supply-forecast.pdf")
+SWW_APP1 = ("https://www.southwestwater.co.uk/siteassets/documents/about-us/wrmp/revised-wrmp/"
+            "sww-dwrmp24-appendix-1-supply-forecast.pdf")
+VWPL24 = ("https://countryuk.sitefactory.veolia.com/sites/g/files/dvc1681/files/document/2026/10/"
+          "VWPL%20WRMP24%20Main%20Report%20%281%29.pdf")
 AFW19 = ("https://www.affinitywater.co.uk/docs/water_resources/archives/"
          "affinity-water-resources-management-plan-2019.pdf")
 SEW24 = ("https://cdn.southeastwater.co.uk/SewHousehold/Documents/WRMP2023/Final/"
@@ -173,8 +182,36 @@ ZONES = {
     "DCWALW": ("Surface water", "Table 8: drought actions for Alwen Dee are based on Alwen reservoir; also a river abstraction at Poulton on the Gelyn", DCW_DP25),
     "DCWVWH": ("Groundwater", "The aquifer which supports our groundwater source at Vowchurch; customers accustomed to 'harder' water supplies from groundwater", DCW24),
     "DCWPLH": ("Groundwater", "Table 7: Pilleth - 'Borehole yield not restricted as hydraulically connected to the river'", DCW_DP25),
+    # Round 4 (GB-WRZ3): the last 16 blanks. Affinity's six Central zones come from the company's own
+    # WRMP24 planning tables, "1. Base Year Licences": Table 1a/1b give each licence's "Source type"
+    # (GW / SW:river / SW:reservoir) and its DYAA deployable output. Group rows are skipped (their child
+    # rows carry the real source type). See data/search/GB_WRZ/wrz3_sources.py.
+    "AFWMS1": ("Groundwater", "Planning tables, '1. Base Year Licences': every own-source row is 'Source type' 'GW' (BATC, SPRI, NORM, MILL ...), DYAA deployable output 104.3 Ml/d, all groundwater", AFW_TABLES),
+    "AFWCN2": ("Groundwater", "Planning tables, '1. Base Year Licences': every own-source row is 'Source type' 'GW' (NETH, GROV, EAST, HOLY ...), DYAA deployable output 122.1 Ml/d; its water balance records zero raw and potable imports", AFW_TABLES),
+    "AFWLE3": ("Groundwater", "Planning tables, '1. Base Year Licences': every own-source row is 'Source type' 'GW' (DYAA deployable output 150.6 Ml/d); the zone also imports 77.4 Ml/d of raw water, but groundwater would still be 66% if the whole import were surface water", AFW_TABLES),
+    "AFWPN4": ("Surface water", "Planning tables, '1. Base Year Licences': 'Source type' 'SW' for the Iver river source (DYAA deployable output 225.0 Ml/d) against 33.0 Ml/d from groundwater sources; surface water 87%", AFW_TABLES),
+    "AFWST5": ("Groundwater", "Planning tables, '1. Base Year Licences': every own-source row is 'Source type' 'GW' (DYAA deployable output 53.5 Ml/d); the water balance's only potable import is 0.3 Ml/d, from Cambridge", AFW_TABLES),
+    "AFWWY6": ("Surface water", "Planning tables, '1. Base Year Licences': 'Source type' 'SW' for the Chertsey, Egham and Walton river sources (EGH S 115.29, WAL S 33.27, CHE S 29.0 Ml/d) against 27.4 Ml/d groundwater; surface water 87%", AFW_TABLES),
+    # Round 4 (GB-WRZ3): Anglian Water WRMP24 per-zone summaries and the WRMP24 data tables/supply forecast.
+    "AWSLNC": ("Mixed", "The zone 'includes groundwater abstraction from the Lincolnshire Limestone and a surface water abstraction from the River Trent'; the report gives no share", AW_WRZ % "lnc"),
+    "AWSNTB": ("Mixed", "Water is supplied from groundwater abstractions in the Norfolk Chalk aquifer and surface water abstraction from the River Wensum; the report gives no share", AW_WRZ % "ntb"),
+    "AWSHPL": ("Groundwater", "The WRZ summary names no source, but the WRMP24 data tables, '1. Base Year Licences', list 11 sources, all 'Source type' 'GW' (Dalton Piercy, Amerston Hall, Waterloo, Hartlepool 1-4 ...), DYAA deployable output 38.34 Ml/d", AW_TABLES),
+    "AWSNHA": ("Mixed", "The zone 'has no actual supply sources of its own'; Supply Forecast Table 14 lists the 'Norwich and the Broads WRZ to Happisburgh Transfer (East Ruston/Witton)' among the WRMP19 supply-side investments carried into the WRMP24 balance, so it takes Norwich & the Broads water, which is groundwater and River Wensum surface water", AW_SF),
+    # Round 4 (GB-WRZ3): Severn Trent's Rutland bulk import, traced through Anglian's donor zone.
+    "SVTRTL": ("Surface water", "Rutland is 'Entirely supplied by bulk import' (ST WRMP24 Appendix A); the import is Anglian Water's 'Ruthamford North (Rutland – Wing)' export (18 Ml/d), and Anglian's Ruthamford North zone 'is supplied solely from surface water, with abstractions from the River Nene filling Pitsford and from Rivers Nene and Welland filling Rutland Water reservoirs respectively'", SVT),
+    # Round 4 (GB-WRZ3): Dwr Cymru Ross-on-Wye, traced to Severn Trent's donor zone.
+    "DCWROW": ("Mixed", "Ross-on-Wye: 'The Ross on Wye import from Severn Trent provides the whole of the supply for that WRZ'; Severn Trent's export comes 'From our Forest and Stroud WRZ', a 'Conjunctive Use' zone with 'Both groundwater and surface water supplies'", DCW24),
+    # Round 4 (GB-WRZ3): South West Water dWRMP24 Appendix 1 (Isles of Scilly WRZ).
+    "SWWIOS": ("Mixed", "'In the Isles of Scilly WRZ a mix of groundwater and desalination is used to supply our customers'; Table 6 gives 1.18 of 1.60 Ml/d DYAA without groundwater (74% desalination, 26% groundwater). Desalination has no category of its own in this layer", SWW_APP1),
+    # Round 4 (GB-WRZ3): Veolia Water Projects' Tidworth inset WRMP24 main report.
+    "VWPTDW": ("Groundwater", "'In Tidworth, water is abstracted from three (3) groundwater abstraction boreholes, known as Borehole 2 (BH2), Borehole 3 (BH3) and Chalkpit (CKP)'; the Tidworth inset 'represents a single WRZ' and all its customers receive this water", VWPL24),
 }
-NON_POTABLE = {"UUXBAR"}           # Barepot: river water for industry, not drinking water
+# South Humber Bank is Anglian's Elsham non-potable bulk export, split out as a WRZ of its own:
+# WRMP24 planning tables show 60.8 Ml/d of non-potable supply and zero population or potable demand
+# in AWSSHB ("The Elsham non-potable bulk export has been extracted from Central Lincs and made into a
+# standalone WRZ, South Humber Bank", Supply Forecast section 9). Like Barepot, it supplies industry,
+# not drinking water, so it is left out of the layer.
+NON_POTABLE = {"UUXBAR", "AWSSHB"}   # Barepot, South Humber Bank: water for industry, not drinking water
 
 
 def main():
