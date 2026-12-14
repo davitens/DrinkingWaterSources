@@ -2953,6 +2953,22 @@ for _r in _SB_ROWS:
             "2026", _r["note"], lau_id=_r["lau_id"])
 
 
+# ---------------------------------------------------------------------------
+# 18. Direct pages of the largest remaining towns (2026-12-14).
+# ---------------------------------------------------------------------------
+add("Fohnsdorf", "Groundwater", "medium",
+    "Gemeindezeitung Fohnsdorf 06/2026, foreword of the mayor: \"Ein weiterer "
+    "Schwerpunkt ist derzeit die nachhaltige Sicherung der Fohnsdorfer "
+    "Wasserversorgung mit wertvollem Quellwasser. Hier laufen aktuell die "
+    "Vorarbeiten zum geplanten Wiederanschluss der Flaisenquelle in Sillweg an das "
+    "örtliche Wasserversorgungsnetz.\" Spring water is groundwater.",
+    "Marktgemeinde Fohnsdorf, Gemeindezeitung 06/2026",
+    "https://fohnsdorf.at/de/gemeindezeitung/index.asp?file_id=2407&id=7270", "2026",
+    "The foreword calls the supply spring water and names the Flaisenquelle; no share "
+    "is given, so `medium`. The supply is run by the municipality's KWM Fohnsdorf "
+    "Versorgungsbetriebe GmbH.")
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
