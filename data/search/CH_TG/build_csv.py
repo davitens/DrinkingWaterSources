@@ -249,19 +249,367 @@ FOUND.update({
         body=""),
 })
 
+# ---- trinkwasser.ch supplier pages, new URL scheme (2026-12-14 pass) --------------------
+# `/de/versorger/<supplier-id>/<supplier-slug>/<area-id>/<area-slug>` states, per supply
+# area, the origin in the "Herkunft und Aufbereitung des Wassers" tab ("Quellwasser (x%)",
+# "Grundwasser (y%)", "Seewasser (z%)", "Zugekauft (w%)") plus an "Einzugsgebiet" text that
+# often names the partner communes.  The URL recorded by the older pipeline stops after the
+# area id and returns 404, which is why these rows were left as `no source found`.
+# Pages were read through the text reader r.jina.ai: trinkwasser.ch does not answer this
+# machine (TCP connect timeout on 185.117.168.181:443, 2026-12-14).
+TW = "https://trinkwasser.ch"
+READ_VIA = ("trinkwasser.ch does not answer this machine (TCP connect timeout); the page was "
+            "read through the text reader r.jina.ai on 2026-12-14.")
+TW_PASS = {
+    "CH4566": dict(  # Frauenfeld
+        cat="Groundwater", conf="high", year="2025", area="1460/thurplus/3203/frauenfeld",
+        share="Grundwasser (100%)",
+        quote=("Die Stadt Frauenfeld inklusive Partnergemeinden werden mit Grundwasser aus dem Thurthal "
+               "(zu 96.4%) und dem Thunbachthal (zu 3.6%) versorgt. … Der Grundwasseranteil am gesamten "
+               "Wasserverbrauch beträgt 100 %."),
+        name="trinkwasser.ch (SVGW) — Thurplus, Versorgungsgebiet Frauenfeld",
+        notes=("own municipal utility (Thurplus, the city's works), whole city; the same page names the "
+               "places it supplies directly — \"Direktversorgte Gemeinden: Frauenfeld, Rüti (Thundorf), "
+               "Dingenhart (Mazingen)\" — and \"Wasserlieferung: Hüttwilen, Gachnang, Aadorf, "
+               "Felben-Wellhausen\". " + READ_VIA)),
+    "CH4401": dict(  # Arbon
+        cat="Surface water", conf="high", year="2025", area="1134/arbon-energie-ag/3863/arbon",
+        share="Seewasser (100%)",
+        quote=("Einzugsgebiet: \"Arbon + Steinach = vollversorgt / BHW (Berg, Häggenschwil, Wittenbach), "
+               "Waldkirch, Neukirch-Egnach, Roggwil = teilversorgt\"; Herkunft: \"Seewasser (100%)\"."),
+        name="trinkwasser.ch (SVGW) — Arbon Energie AG, Versorgungsgebiet Arbon",
+        notes=("own utility (Arbon Energie AG), whole town. The same page names Roggwil (TG) as a partly "
+               "supplied commune, which is why Roggwil is no longer typed from its lake-water-free "
+               "original alone (see CH4431). " + READ_VIA)),
+    "CH4461": dict(  # Amriswil
+        cat="Surface water", conf="high", year="2025",
+        area="1101/regio-energie-amriswil-rea/3235/amriswil-hefenhofen",
+        share="Quellwasser (15%), Seewasser (85%)",
+        quote=("Herkunft: \"Quellwasser (15%), Seewasser (85%)\"; the supply area is named "
+               "\"Amriswil/Hefenhofen\"."),
+        name="trinkwasser.ch (SVGW) — Regio Energie Amriswil (REA), Versorgungsgebiet Amriswil/Hefenhofen",
+        notes=("own utility (Regio Energie Amriswil, REA). The area covers Amriswil and Hefenhofen, so "
+               "the reading is the one both communes drink; Hefenhofen is typed from it utility-level. "
+               + READ_VIA)),
+    "CH4946": dict(  # Weinfelden
+        cat="Groundwater", conf="high", year="2024",
+        area="776/technische-betriebe-weinfelden-ag/2829/gemeinde-weinfelden",
+        share="Quellwasser (7%), Grundwasser (93%)",
+        quote=("Herkunft: \"Quellwasser (7%), Grundwasser (93%)\"; Einzugsgebiet: \"Die Technische "
+               "Betriebe Weinfelden AG versorgt die Gemeinde Weinfelden mit Trinkwasser.\""),
+        name="trinkwasser.ch (SVGW) — Technische Betriebe Weinfelden AG, Gemeinde Weinfelden",
+        notes="own municipal utility, whole commune. " + READ_VIA),
+    "CH4436": dict(  # Romanshorn
+        cat="Surface water", conf="high", year="2021",
+        area="656/genossenschaft-ew-romanshorn/178/stadt-romanshorn-und-angrenzende-gebiete",
+        share="Seewasser (100%)",
+        quote=("Herkunft: \"Seewasser (100%)\"; Einzugsgebiet: \"Die EW Romanshorn versorgt die Stadt "
+               "Romanshorn, die Gemeinde Salmsach und den Dorfteil Egnach der Gemeinde Egnach direkt mit "
+               "Trinkwasser.\""),
+        name="trinkwasser.ch (SVGW) — Genossenschaft EW Romanshorn, Stadt Romanshorn",
+        notes=("own utility (EW Romanshorn), whole town. The old pipeline had recorded Mixed here because "
+               "it also counted the area \"Gemeinde Mellikon\" — a neighbouring Aargau commune whose "
+               "network point falls inside the Romanshorn polygon; that area is not a Romanshorn supply "
+               "area and is dropped here. " + READ_VIA)),
+    "CH4551": dict(  # Aadorf
+        cat="Groundwater", conf="high", year="2025",
+        area="871/ew-aadorf/3431/aadorf-und-weiern",
+        share="Aadorf und Weiern Quellwasser 15% / Grundwasser 85%",
+        quote=("EW Aadorf publishes six areas: \"Aadorf und Weiern: Quellwasser (15%), Grundwasser (85%)\", "
+               "\"Guntershausen: Quellwasser (100%)\", \"Ettenhausen: Quellwasser (35%), Grundwasser "
+               "(65%)\", \"Häuslenen: Quellwasser (70%), Zugekauft (30%)\", \"Aawangen: Quellwasser "
+               "(100%)\", \"Wittenwil: Quellwasser (80%), Grundwasser (20%)\"; Häuslenen's note: \"wird "
+               "Wasser von Frauenfeld dazu gemischt\"."),
+        name="trinkwasser.ch (SVGW) — EW Aadorf, Versorgungsgebiete Aadorf und Weiern (and 5 more)",
+        notes=("own utility (EW Aadorf), whole commune. Every area is spring and/or groundwater; the 30% "
+               "Häuslenen buys is Thur groundwater from Frauenfeld. " + READ_VIA)),
+    "CH4761": dict(  # Sirnach
+        cat="Groundwater", conf="high", year="2025",
+        area="994/ew-sirnach-ag-8370-sirnach/3197/sirnach-littenheid-busswil-wiezikon-horben",
+        share="Quellwasser (9%), Grundwasser (90%), Zugekauft (1%)",
+        quote=("Herkunft: \"Quellwasser (9%), Grundwasser (90%), Zugekauft (1%)\"; Einzugsgebiet: \"Die "
+               "Gemeinde Sirnach hat zwei Grundwasser-Pumpwerke, beide liegen an der Murg und eine "
+               "Quellfassung in Littenheid\"."),
+        name="trinkwasser.ch (SVGW) — EW Sirnach AG, Sirnach/Littenheid/Busswil/Wiezikon/Horben",
+        notes="own utility (EW Sirnach AG), whole commune. " + READ_VIA),
+    "CH4471": dict(  # Bischofszell
+        cat="Groundwater", conf="medium", year="2025",
+        area="1072/technische-gemeindebetriebe-bischofszell/3270/bischofszell",
+        share="Quellwasser (5%), Grundwasser (62%), Zugekauft (33%)",
+        quote=("Herkunft: \"Quellwasser (5%), Grundwasser (62%), Zugekauft (33%)\"; Einzugsgebiet: \"Stadt "
+               "Bischofszell, Gebiet Halden, Stocken, Schweizersholz, Gemeinde Niederbüren: (Gebiet "
+               "Gaisberg, Schorhus) Gemeinde Hauptwil-Gottshaus: (Eberswil) Gemeinde "
+               "Zihlschlacht-Sitterdorf: (Ortsteil Sitterdorf, Leutswil)\"."),
+        name="trinkwasser.ch (SVGW) — Technische Gemeindebetriebe Bischofszell, Bischofszell",
+        notes=("own municipal utility, whole town. A third of the volume is bought in and its origin is "
+               "not stated on this page, so the category rests on the 67% the town produces itself "
+               "(spring + groundwater) and the confidence is medium, not high. The canton's supply plan "
+               "lists a lake water works \"Romanshorn-Bischofszell\" (11,420 m³/d), which is probably "
+               "where the bought water comes from — unverified. " + READ_VIA)),
+    "CH4746": dict(  # Münchwilen (TG)
+        cat="Groundwater", conf="high", year="2023",
+        area="887/genossenschaft-ew-munchwilen/2066/9542-munchwilen-tg",
+        share="Grundwasser (100%)",
+        quote=("Herkunft: \"Grundwasser (100%)\"; Beurteilung: \"Das Münchwiler-Trinkwasser wird zu 100% "
+               "aus dem Murg-Grundwasser gefördert. Der Hauptanteil liefert das Pumpwerk Kirchenfeld.\""),
+        name="trinkwasser.ch (SVGW) — Genossenschaft EW Münchwilen, 9542 Münchwilen TG",
+        notes="own utility (Genossenschaft EW Münchwilen), whole commune. " + READ_VIA),
+    "CH4781": dict(  # Wängi
+        cat="Groundwater", conf="medium", year="2021",
+        area="654/technische-betriebe-wangi/760/politische-gemeinde-wangi",
+        share="Quellwasser (22%), Grundwasser (42%), Zugekauft (36%)",
+        quote=("Herkunft: \"Quellwasser (22%), Grundwasser (42%), Zugekauft (36%)\"; Einzugsgebiet: \"Die "
+               "Wasserversorgung Wängi versorgt das ganze Gebiet der Gemeinde Wängi mit Trinkwasser\"."),
+        name="trinkwasser.ch (SVGW) — Technische Betriebe Wängi, Politische Gemeinde Wängi",
+        notes=("own communal utility, whole commune; 36% is bought in with no origin stated, so the "
+               "category rests on the 64% the commune produces itself (spring + groundwater). "
+               + READ_VIA)),
+    "CH4724": dict(  # Eschlikon
+        cat="Groundwater", conf="high", year="2025",
+        area="826/technische-werke-eschlikon/3367/eschlikon-wallenwil-hurnen-holzmannshaus-rosenberg-sirnach",
+        share="Grundwasser (100%)",
+        quote=("Herkunft: \"Grundwasser (100%)\"; Einzugsgebiet: \"Die Technischen Betriebe Eschlikon "
+               "versorgen die Politische Gemeinde Eschlikon, Holzmannshaus und den Rosenberg in Sirnach "
+               "mit Trink-, Brauch- und Löschwasser.\""),
+        name="trinkwasser.ch (SVGW) — Technische Werke Eschlikon, Eschlikon/Wallenwil",
+        notes=("own utility, whole commune. The page's origin tabs are inconsistent — \"Grundwasser "
+               "(100%)\" next to \"Zugekauft (31%)\", i.e. they sum to more than 100%; the 100% "
+               "groundwater statement and the \"Grundwasser am Murgstrom und in Zisterwis\" in the "
+               "assessment are what the category rests on. " + READ_VIA)),
+    "CH4545": dict(  # Diessenhofen
+        cat="Groundwater", conf="high", year="2025",
+        area="1001/8253-diessenhofen/3839/diessenhofen",
+        share="Quellwasser (33%), Grundwasser (67%)",
+        quote="Herkunft: \"Quellwasser (33%), Grundwasser (67%)\".",
+        name="trinkwasser.ch (SVGW) — 8253 Diessenhofen",
+        notes="supplier named after the town's postcode (8253 Diessenhofen); whole town. " + READ_VIA),
+    "CH4501": dict(  # Kradolf-Schönenberg
+        cat="Groundwater", conf="high", year="2026",
+        area="1475/wasserversorgung-kradolf-schonenberg/3667/kradolf-schonenberg",
+        share="Kradolf Grundwasser (100%)",
+        quote=("Wasserversorgung Kradolf-Schönenberg, three areas: \"Kradolf: Grundwasser (100%)\", "
+               "\"Buhwil: Quellwasser (2%), Grundwasser (98%)\", \"Neukirch an der Thur: Quellwasser "
+               "(97%), Grundwasser (3%)\"."),
+        name="trinkwasser.ch (SVGW) — Wasserversorgung Kradolf-Schönenberg",
+        notes=("own communal utility. All three village areas are spring and/or groundwater, so the "
+               "commune is groundwater whichever village dominates. " + READ_VIA)),
+    "CH4431": dict(  # Roggwil (TG)
+        cat="Mixed", conf="low", year="2023",
+        area="1371/wasserkorporation-freidorf-watt/1959/freidorf-watt",
+        share="Quellwasser (65%), Seewasser (35%)",
+        quote=("Wasserkorporation Freidorf-Watt (a district of Roggwil): \"Quellwasser (65%), Seewasser "
+               "(35%)\"; Arbon Energie: \"Roggwil = teilversorgt\" with \"Seewasser (100%)\"; "
+               "Wasserversorgung Egnach: \"Teile der Gemeinde Roggwil (Betenwil, Erbel, Esserswil und "
+               "Ebnet)\" with \"Quellwasser (10%), Seewasser (90%)\"."),
+        name="trinkwasser.ch (SVGW) — Wasserkorporation Freidorf-Watt, Freidorf-Watt",
+        notes=("partial: three different supplies reach the commune and no page states a municipality-wide "
+               "share. The Freidorf-Watt corporation (spring + lake) serves one district, Arbon Energie "
+               "and the Egnach utility (both 90-100% lake water) serve the others, so spring/groundwater "
+               "and lake water are both used — Mixed, low confidence. The trinkwasser.ch original in "
+               "data/places_ch_communes.csv (Groundwater, 2023) is only the Freidorf-Watt reading. Other "
+               "pages: " + TW + "/de/versorger/1134/arbon-energie-ag/3863/arbon and " + TW +
+               "/de/versorger/1265/wasserversorgung-egnach/3259/neukirch-egnach-winden. " + READ_VIA)),
+    "CH4721": dict(  # Bichelsee-Balterswil
+        cat="Groundwater", conf="high", year="2021",
+        area="677/werk-bichelsee-balterswil/527/gemeindegebiet-bichelsee-balterswil",
+        share="Grundwasser (98%), Zugekauft (2%)",
+        quote=("Herkunft: \"Grundwasser (98%), Zugekauft (2%)\"; Einzugsgebiet lists the hamlets "
+               "\"Niederhofen - Höfli / Bichelsee / Steig - Grund - Sattellegi / Itaslen / Balterswil / "
+               "Loh - Kienberg - Haselberg / Ifwil\"."),
+        name="trinkwasser.ch (SVGW) — Werk Bichelsee-Balterswil, Gemeindegebiet Bichelsee-Balterswil",
+        notes="own communal utility, whole commune. " + READ_VIA),
+    "CH4726": dict(  # Fischingen
+        cat="Groundwater", conf="high", year="2022",
+        area="1380/genossenschaft-energie-fischingen/1107/gemeinde-fischingen",
+        share="Quellwasser (70%), Grundwasser (30%)",
+        quote="Herkunft: \"Quellwasser (70%), Grundwasser (30%)\".",
+        name="trinkwasser.ch (SVGW) — Genossenschaft Energie Fischingen, Gemeinde Fischingen",
+        notes=("own communal utility, whole commune; spring and groundwater both count as Groundwater. "
+               "The page's Einzugsgebiet field is empty. " + READ_VIA)),
+    "CH4806": dict(  # Eschenz
+        cat="Groundwater", conf="medium", year="2025",
+        area="1162/wasserversorgung-eschenz/3655/politische-gemeinde-eschenz",
+        share="Quellwasser (75%), Zugekauft (25%)",
+        quote="Herkunft: \"Quellwasser (75%), Zugekauft (25%)\".",
+        name="trinkwasser.ch (SVGW) — Wasserversorgung Eschenz, Politische Gemeinde Eschenz",
+        notes=("own communal utility, whole commune. A quarter is bought in with no origin stated; the "
+               "75% the commune catches is spring water. " + READ_VIA)),
+    "CH4536": dict(  # Basadingen-Schlattingen
+        cat="Groundwater", conf="high", year="2021",
+        area="867/wv-basadingen-schlattingen/543/basadingen-schlattingen",
+        share="Grundwasser (100%)",
+        quote=("Herkunft: \"Grundwasser (100%)\"; Einzugsgebiet: \"Ganzes Gebiet der Politischen Gemeinde "
+               "Basadingen-Schlattingen, ausser 8 landwirtschaftliche Betriebe die von Schlatt und 1 "
+               "Liegenschaft die von Unterstammheim das Trinkwasser beziehen.\""),
+        name="trinkwasser.ch (SVGW) — WV Basadingen-Schlattingen",
+        notes=("own communal utility, whole commune apart from eight farms and one property. " + READ_VIA)),
+    "CH4821": dict(  # Hüttwilen
+        cat="Groundwater", conf="medium", year="2022",
+        area="1198/wasserversorgung-der-politische-gemeinde-huttwilen/1097/ortsteil-huttwilen",
+        share="Hüttwilen Quellwasser 20% / Grundwasser 50% / Zugekauft 30%",
+        quote=("Two areas: \"Ortsteil Hüttwilen: Quellwasser (20%), Grundwasser (50%), Zugekauft (30%)\" "
+               "and \"Ortsteil Nussbaumen: Quellwasser (15%), Zugekauft (85%)\"; the assessment adds \"Als "
+               "Sofortmassnahme wird das Wasser mit Fremdwasser vermengt\"."),
+        name="trinkwasser.ch (SVGW) — Wasserversorgung der Politischen Gemeinde Hüttwilen",
+        notes=("own communal utility. Both village areas draw spring water and buy the rest (Nussbaumen "
+               "mostly); no lake water is stated anywhere, and Hüttwilen also receives Thur groundwater "
+               "from Frauenfeld (named as a Wasserlieferung on the Frauenfeld page). " + READ_VIA)),
+    "CH4683": dict(  # Lengwil
+        cat="Surface water", conf="high", year="2021",
+        area="905/wasserversorgung-lengwil/181/gebiet-der-politischen-gemeinde-lengwil",
+        share="Seewasser (100%)",
+        quote=("Herkunft: \"Seewasser (100%)\"; Einzugsgebiet: \"Ortsteile: Dettighofen, Illighausen, "
+               "Oberhofen und Lengwil\"."),
+        name="trinkwasser.ch (SVGW) — Wasserversorgung Lengwil, Gebiet der Politischen Gemeinde Lengwil",
+        notes=("own communal utility, whole commune; Lengwil buys lake water. " + READ_VIA)),
+    "CH4426": dict(  # Kesswil
+        cat="Surface water", conf="high", year="2023",
+        area="1195/politische-gemeinde-kesswil/1533/kesswil",
+        share="Seewasser (100%)",
+        quote="Herkunft: \"Seewasser (100%)\".",
+        name="trinkwasser.ch (SVGW) — Politische Gemeinde Kesswil, Kesswil",
+        notes=("own communal utility, whole commune. Kesswil is the canton's lake water works for the "
+               "Thurgauer Oberland group (concession 10,200 m³/d in the cantonal supply plan). "
+               + READ_VIA)),
+    "CH4411": dict(  # Egnach — was `needs check`, now typed by its own utility's two areas
+        cat="Surface water", conf="high", year="2025",
+        area="1265/wasserversorgung-egnach/3262/niederzone-west",
+        share="Niederzone West Seewasser (100%)",
+        quote=("Wasserversorgung Egnach, two areas: \"Niederzone West: Seewasser (100%), Zugekauft "
+               "(99%)\" with Einzugsgebiet \"Steinebrunn, Sonnental, Erdhausen, Herzogsbach, "
+               "Hagenbuchen, Wilen, Langgreut, Stickelholz, Praliswinden, untere Buhreute\", and "
+               "\"Neukirch- Egnach- Winden: Quellwasser (10%), Seewasser (90%), Zugekauft (90%)\"."),
+        name="trinkwasser.ch (SVGW) — Wasserversorgung Egnach, Niederzone West",
+        notes=("own communal utility (Wasserversorgung Egnach) now publishes both of its areas, which "
+               "resolves the earlier `needs check`: both are lake water (90% and 100%). Egnach's own "
+               "groundwater works Oberwiese/Olmishausen still exists for emergencies; the drinking water "
+               "measured in 2025 is lake water. The earlier note that Romanshorn and Arbon also supply "
+               "Egnach is consistent (both are 100% lake water). " + READ_VIA)),
+    "CH4441": dict(  # Salmsach — Romanshorn's page names it as directly supplied
+        cat="Surface water", conf="high", year="2021",
+        area="656/genossenschaft-ew-romanshorn/178/stadt-romanshorn-und-angrenzende-gebiete",
+        share="Seewasser (100%)",
+        quote=("EW Romanshorn: \"Die EW Romanshorn versorgt die Stadt Romanshorn, die Gemeinde Salmsach "
+               "und den Dorfteil Egnach der Gemeinde Egnach direkt mit Trinkwasser\"; Herkunft: "
+               "\"Seewasser (100%)\"."),
+        name="trinkwasser.ch (SVGW) — Genossenschaft EW Romanshorn, Stadt Romanshorn",
+        notes=("the whole commune is directly supplied by EW Romanshorn, whose single source is lake water; "
+               "the statement is on the supplier's page, not on a Salmsach page. " + READ_VIA)),
+    "CH4416": dict(  # Hefenhofen — REA area shared with Amriswil
+        cat="Surface water", conf="low", year="2025",
+        area="1101/regio-energie-amriswil-rea/3235/amriswil-hefenhofen",
+        share="Quellwasser (15%), Seewasser (85%)",
+        quote=("Regio Energie Amriswil publishes one area \"Amriswil/Hefenhofen\" with \"Quellwasser "
+               "(15%), Seewasser (85%)\"."),
+        name="trinkwasser.ch (SVGW) — Regio Energie Amriswil (REA), Versorgungsgebiet Amriswil/Hefenhofen",
+        notes=("utility-level: the reading is for the joint REA area that covers Amriswil and Hefenhofen; "
+               "the page gives no separate Hefenhofen figure and no Einzugsgebiet entry. " + READ_VIA)),
+}
+
+# ---- communal pages opened on 2026-12-14 (second part of the pass) -------------------
+FOUND.update({
+    "CH4921": dict(   # Bussnang
+        cat="Groundwater", conf="high", year="2025",
+        ev=("The commune's \"Hervorragende Qualität Bussnanger Trinkwasser 2025\": \"Rund 58% des "
+            "Trinkwassers stammt aus den Grundwasserfassungen Friltschen, Schlatt und Tannerwies. 10% aus "
+            "der Quelle Itobel. 20% aus dem Netz Weinfelden und 12% beziehen wir von der RVM-Süd.\""),
+        name="Politische Gemeinde Bussnang — Hervorragende Qualität Bussnanger Trinkwasser 2025 (PDF)",
+        url="https://bussnang.ch/images/pdf/aktuell/Hervorragende%20Qualitaet%20Bussnang.pdf",
+        notes=("own communal utility, whole commune. Every component is groundwater or spring water (the 20% "
+               "from Weinfelden is Thur groundwater, the 12% from RVM-Süd is Thur groundwater), and the "
+               "commune's own intake Friltschen has its own protection zones."),
+        body=""),
+    "CH4606": dict(   # Stettfurt
+        cat="Groundwater", conf="high", year="2025",
+        ev=("The commune's Wasserversorgung page: \"Die Wasserversorgung Stettfurt bezieht die gesamte "
+            "jährliche Wassermenge von ca. 180'000 m³ von der RVM Süd (der Regionalen Wasserversorgung "
+            "Mittelthurgau Süd), welche unbehandeltes Grundwasser aus dem Grundwasserstrom des Thurtals in "
+            "der Region Amlikon fasst und über Chöll nach Stettfurt liefert.\""),
+        name="Gemeinde Stettfurt — Technische Betriebe, Wasserversorgung",
+        url="https://www.stettfurt.ch/verwaltung/technische-betriebe/wasserversorgung.html/107",
+        notes=("own communal supply, whole commune, but all of it is bought: the source is the RVM-Süd "
+               "Thur groundwater. stettfurt.ch answers with a 403 to this machine; the page was read "
+               "through the text reader r.jina.ai on 2026-12-14."),
+        body=""),
+    "CH4601": dict(   # Neunforn
+        cat="Groundwater", conf="high", year="2025",
+        ev=("Neunforn's \"Informationen zur Trinkwasserqualität Jahr 2025\": \"Herkunft des Wassers: aus "
+            "den Quellen Rossbuck, Nussbaumen 45 %, aus dem Grundwasserreservoir Riet 36 %, aus dem "
+            "Grundwasserreservoir Inseli 19 %\", 1,116 supplied inhabitants."),
+        name="Gemeinde Neunforn — Informationen zur Trinkwasserqualität 2025 (PDF)",
+        url="https://www.neunforn.ch/wp-content/uploads/2026/04/Information-Trinkwasserqualitaet-2025.pdf",
+        notes=("own communal utility, whole commune apart from Wilen, which is connected to the "
+               "Schafferetsbuck supply; the commune's water page says the network \"keine Verbindung zu "
+               "anderen regionalen Wasserversorgungen\" has. Spring 45% + groundwater 55% = Groundwater."),
+        body=""),
+    "CH4546": dict(   # Schlatt (TG)
+        cat="Groundwater", conf="medium", year="2016",
+        ev=("The commune's water-quality sheet: \"In Schlatt wird die Wasserversorgung mit Grundwasser, "
+            "sowohl auch mit Quellwasser versorgt\"; the table gives \"Anteil Quellwasser % 54 (2015) / 64 "
+            "(2016)\" and \"Anteil Grundwasser % 46 (2015) / 36 (2016)\"."),
+        name="Gemeinde Schlatt — Trinkwasserqualität 2015/16 (PDF)",
+        url="https://www.schlatt.ch/public/upload/assets/435/Trinkwasserqualitaet_2015-2016.pdf",
+        notes=("own communal utility, whole commune. Both kinds are spring and groundwater (Groundwater "
+               "category); the published split is from 2015/16, hence medium. Since 2024 the commune is "
+               "also connected to the Schlatt–Hofstetten–Diessenhofen network, which carries Zell (ZH) "
+               "Töss groundwater and the Diessenhofen springs — still groundwater."),
+        body=""),
+    "CH4871": dict(   # Wagenhausen
+        cat="Groundwater", conf="high", year="2024",
+        ev=("The commune's \"Informationen zur Wasserversorgung\" (December 2024): \"Woher kommt unser "
+            "Wasser? 60% aus dem Grundwasserpumpwerk Rheinklingen, 35% aus den Quellen in Kaltenbach und 5% "
+            "aus dem Grundwasserpumpwerk Wiesental in Wagenhausen.\" The supply area is Etzwilen, "
+            "Kaltenbach, Rheinklingen and Wagenhausen, ≈1,800 inhabitants."),
+        name="Gemeinde Wagenhausen — Informationen zur Wasserversorgung 2024 (PDF)",
+        url="https://www.wagenhausen.ch/public/upload/assets/2675/Wasserqualit%C3%A4t-2024.pdf?fp=1",
+        notes=("own communal utility, whole commune; the wells and the Kaltenbach springs are all "
+               "groundwater/spring water, no surface water. The 2022 sheet gave 76 / 22 / 2 %."),
+        body=""),
+    "CH4881": dict(   # Amlikon-Bissegg
+        cat="Groundwater", conf="high", year="2024",
+        ev=("The commune's information on drinking water inside Rechnung 2024: \"Herkunft des Wassers: "
+            "Alle Bezüge resultieren aus der Produktion der Regionalwasserversorgung Mittelthurgau-Süd, "
+            "sowie bis Sommer 2024 der Politischen Gemeinde Bussnang (Weiler Hünikon). Diese liefern "
+            "unbehandeltes Grundwasser aus dem Grundwasserstrom des Thurtals.\""),
+        name="Politische Gemeinde Amlikon-Bissegg — Informationen zum Trinkwasser 2024 (in Rechnung 2024)",
+        url="https://www.amlikon-bissegg.ch/public/upload/assets/1622/Rechnung%202024.pdf?fp=2",
+        notes=("own communal utility, whole commune; all water is bought from the RVM-Süd (and until summer "
+               "2024 from Bussnang's Hünikon hamlet), both Thur groundwater. The same text appears in the "
+               "2021, 2022 and 2023 accounts."),
+        body=""),
+    "CH4451": dict(   # Uttwil
+        cat="Surface water", conf="medium", year="2025",
+        ev=("The commune publishes \"Trinkwasserinformation EW Romanshorn\" as its drinking-water "
+            "information: \"Trinkwasseranalyse Vom 6. März 2025, Probe: Seewasserwerk Romanshorn, Wasser "
+            "aufbereitet\" with 16.0 °fH and 3.99 mg/l nitrate."),
+        name="Gemeinde Uttwil — Trinkwasserinformation EW Romanshorn (PDF)",
+        url="https://www.uttwil.ch/public/upload/assets/2088/Trinkwasserinfo%20EW%20Romanshorn.pdf?fp=7",
+        notes=("the commune's Werke page lists this analysis as its drinking-water information, and the "
+               "sample is the finished water of the Romanshorn lake water works; EW Romanshorn's supply "
+               "area is called \"Stadt Romanshorn und angrenzende Gebiete\". The page does not spell the "
+               "supply contract out, hence medium confidence. uttwil.ch answers with a 403 to this machine; "
+               "the PDF was read through the text reader r.jina.ai on 2026-12-14."),
+        body="Bodensee (Seewasserwerk Romanshorn)"),
+})
+
 # rows searched but without a usable category statement
 NEEDS_CHECK = {
-    "CH4411": dict(
-        ev=("Egnach is served by several utilities: its own groundwater works (\"Ersatz des "
-            "Grundwasser- und Stufenpumpwerkes Oberwiese\", Budget 2025), EW Romanshorn for the Dorfteil "
-            "Egnach (100% lake water), Arbon Energie as a partner commune (lake water), and the page "
-            "also links Regio Energie Amriswil, the Wasserkorporation Muolen and the BHW group."),
-        name="Gemeinde Egnach — Wasserversorgung / Budget 2025",
-        url="https://www.egnach.ch/wasserversorgung",
-        year="2025",
-        notes=("needs check: at least five suppliers with different origins (own groundwater works, lake "
-               "water from Romanshorn and Arbon) and no published share. Egnach's hardness range "
-               "16-36 °fH in the cantonal sheet matches a mixed commune.")),
+    "CH4816": dict(   # Homburg — new evidence 2026-12-14, still no municipality-wide statement
+        ev=("The commune's own water page: \"Ein Teil der Gemeinde wird von der gemeindeeigenen "
+            "Wasserversorgung bedient. Nebst der Gemeindewasserversorgung bestehen noch sechs "
+            "Korporationen und über 60 Privatwasserversorgungen. … Das Wasser (Gemeinde) stammt zum einen "
+            "aus den Quellen Geisshus und Ibtobel. Mit dem Anschluss an die Wasserversorgung Seerücken "
+            "West konnte auch für das Gebiet Gündelhart die Trinkwasserversorgung … sichergestellt werden. "
+            "… Zusätzlich wird Wasser von der Wasserkorporation Hinterhomburg und der Gemeinde Pfyn "
+            "bezogen.\" The Seerücken West joint board's springs at Bannholz are its \"Hauptstandbein\", "
+            "with a 600 m³/day purchase right at the Steckborn lake water works for summer peaks."),
+        name="Gemeinde Homburg — Wasserversorgung",
+        url="https://www.homburg.ch/Amt/ID/18",
+        year="2026",
+        notes=("needs check: four suppliers reach the commune — the communal springs Geisshus/Ibtobel, six "
+               "water corporations, the Seerücken West board (springs plus a lake-water right at Steckborn) "
+               "and the commune of Pfyn — and no page gives a share for the commune as a whole, so neither "
+               "Groundwater nor Mixed can be stated.")),
     "CH4641": dict(
         ev=("The Gruppenwasserversorgung Thurgauer Oberland, \"von der die Gemeinden Altnau, Güttingen "
             "und Langrickenbach Wasser beziehen\", takes its water from the Seewasserwerk Kesswil; "
@@ -338,8 +686,9 @@ def main():
                             f"(recorded in current_category/current_value_type, reading {row['year']}); "
                             "not re-researched here. The deep supplier link stored there is given in that "
                             "file; this row cites the working map page.")
-            rows.append(row)
-            continue
+            if lid not in TW_PASS:      # a TW_PASS row replaces the placeholder below
+                rows.append(row)
+                continue
 
         if lid == "CH9329":
             row["notes"] = ("lake area: a GISCO LAU unit (Lake Constance surface) without inhabitants "
@@ -347,11 +696,26 @@ def main():
             rows.append(row)
             continue
 
-        if lid in FOUND:
+        if lid in FOUND:            # researched before the trinkwasser.ch deep links worked
             f = FOUND[lid]
             row.update(found_category=f["cat"], confidence=f["conf"], evidence=f["ev"],
                        source_name=f["name"], source_url=f["url"], year=f["year"], status="found",
                        notes=f["notes"], water_body=f.get("body", ""))
+        elif lid in TW_PASS:        # trinkwasser.ch supplier reading, new URL scheme (2026-12-14)
+            f = TW_PASS[lid]
+            url = f"{TW}/de/versorger/{f['area']}"
+            ev = f"trinkwasser.ch supplier reading, area \"{f['share']}\": {f['quote']}"
+            note = f["notes"]
+            if lid in places.index:
+                p = places.loc[lid]
+                ev += (f" The older pipeline had recorded the same area as {p['category']} "
+                       f"({p['year']}); its URL stops after the area id and now returns 404.")
+                note += (" The original trinkwasser.ch value in data/places_ch_communes.csv is kept in "
+                         "current_category/current_value_type; this row is refilled from the supplier's "
+                         "current page.")
+            row.update(found_category=f["cat"], confidence=f["conf"], evidence=ev,
+                       source_name=f["name"], source_url=url, year=f["year"], status="found",
+                       notes=note)
         elif lid in NEEDS_CHECK:
             f = NEEDS_CHECK[lid]
             row.update(evidence=f["ev"], source_name=f["name"], source_url=f["url"],
@@ -369,9 +733,10 @@ def main():
     found = out[out["status"] == "found"]
     print(f"found population {found['population'].sum():,.0f} of {out['population'].sum():,.0f} "
           f"({100 * found['population'].sum() / out['population'].sum():.1f}%)")
-    cur = out[out["current_category"].notna() & (out["current_category"] != "")]
+    cur = out[(out["status"] != "found")
+              & out["current_category"].notna() & (out["current_category"] != "")]
     total = found["population"].sum() + cur["population"].sum()
-    print(f"found + existing originals: {total:,.0f} "
+    print(f"found + still-unrefilled existing originals: {total:,.0f} "
           f"({100 * total / out['population'].sum():.1f}%)")
 
 
