@@ -58,8 +58,9 @@ Annex **A1.2.2 "Tabelle impianti - Fonti di approvvigionamento"** of the ATO 2 P
   different kinds: **Biella** (29.82 l/s from 30 springs against 6.50 l/s from the Furia, but
   the 65 l/s Oropa intake has no mean flow), **Donato**, **Sordevolo**, **Ailoche**.
 - Only intakes standing in the comune are counted, so a comune fed by another comune's field
-  would not appear: that is why 47 ATO 2 comuni (Idrablu 16, SII 5, AM+ 9, Cordar Biella 9,
-  Comuni Riuniti Belforte 12, …) are still `needs check`.
+  would not appear: that is why 32 ATO 2 comuni (AM+ 9, Cordar Biella 9 and Biella with it,
+  SII 5, Cordar Valsesia 3, ASM Vercelli 2, 4 rows with a garbled operator cell) are still
+  `needs check`.
 - The 8 `Surface water` rows carry the water body in the new `water_body` columns: Sagliano
   Micca (Presa Cervo), Vocca (ten rii), Caprile (Tassere), Valduggia (Stronella), Coggiola
   (Rio Ardeccia), Tollegno (Rio Stono), Andorno Micca (Rio Sobbia), Muzzano (Presa Janca).
@@ -106,9 +107,12 @@ published share exists:
   another comune (Egea/Tecnoedil draws for Alba and Bra from plants in Monteu Roero, S. Stefano
   Roero and Sommariva Perno, which the register lists under the plant name and not under a
   comune, so they were left out rather than attributed by inference).
-- **Idrablu** (16), **Comuni Riuniti Belforte** (12), **AM+** (9), **Cordar Biella** (9),
-  **SII** (5), **Cordar Valsesia** (3), **ASM Vercelli** (2): ATO 2 comuni with no intake of
-  their own in the ATO 2 register.
+- **Idrablu** (16, ATO 1, Val d'Ossola) and **Comuni Riuniti Belforte** (12, ATO 6): their
+  operators publish no source statement and neither ATO's register covers them.
+- **AM+** (9), **Cordar Biella** (9, incl. Biella), **SII** (5), **Cordar Valsesia** (3),
+  **ASM Vercelli** (2): ATO 2 comuni with no intake of their own in the ATO 2 register.
+- 3 Co.Ge.S.I. comuni of the same register that carry a surface `Presa` in their "Comune
+  servito" and are not settled by a flow (Alba plus the two below).
 - 11 comuni whose operator cell is garbled in the OrSII PDF (`148, D.lgs. 152/2006)`,
   `depurazione`, `omuni Riuniti …`, `Consiglio Comunale n. 37 del`, `Consorzio CAP acquedotto`,
   `CUARAP acquedotto`, `unknown`) or that run their own acquedotto through a tiny cooperative
@@ -192,8 +196,8 @@ Torinese, Varisella, Burolo, Palazzo Canavese, Strambinello, Castello d'Annone a
   ("Impianto Intercomunale di Monteu Roero loc. S. Bernardo", 7 wells; "… di S. Stefano Roero
   loc. Vareglio", 6; "… di Sommariva Perno loc. Sappelletto", 4) — attributing them to a comune
   needs the operator's own list of served comuni, which was not found.
-- **ATO 2 comuni without an intake of their own** (47): Idrablu, Comuni Riuniti Belforte, AM+,
-  Cordar Biella and SII comuni that ATO 2 feeds by adduction; the annex has no row for them.
+- **32 ATO 2 comuni without an intake of their own**: AM+, Cordar Biella and SII comuni that
+  ATO 2 feeds by adduction; the annex has no row for them.
 - Per-comune water-safety plans and per-comune quality reports were not harvested.
 - No comune website was opened individually in this session.
 
