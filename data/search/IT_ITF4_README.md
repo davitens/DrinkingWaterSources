@@ -37,7 +37,7 @@ By province:
 | 075 Lecce | 96 | 96 (Groundwater) | 0 |
 | 110 Barletta-Andria-Trani | 10 | 0 | 10 |
 
-**Only the 11 new rows and none of the old ones are per-comune.** The 171 rows
+**Only the 11 `found` rows and none of the others are per-comune.** The 171 rows
 of the first pass are province-level: three provinces have a published
 *provincial* share (Lecce, Foggia, Taranto). The 11 rows added on 2026-12-14 are
 the first per-comune rows in the file: ten Daunian comuni that the ATO plan puts
@@ -45,6 +45,15 @@ on the **Schema Molisano Destro** (fed by the Biferno springs) and Celenza
 Valfortore, whose municipal aqueduct is served by a well. The other three
 provinces only have statements naming the kinds of water without a share, which
 is why they stay `needs check`.
+
+The second per-comune pass of 2026-12-14 (see below) did **not** change any
+status: it replaced the place-holder text of **12 Bari/BAT `needs check` rows**
+with the feeding works that a per-comune document names for each of them
+(Bari, Andria, Barletta, Trani, Bisceglie, Molfetta, Giovinazzo, Trinitapoli,
+San Ferdinando di Puglia, Margherita di Savoia, Gioia del Colle, Cassano delle
+Murge — 793,000 people). Every one of them turned out to receive water of two
+kinds with no published share, which is exactly the case the rules say must stay
+`needs check`.
 
 ## The region in one paragraph
 
@@ -181,6 +190,46 @@ Read for background, not used for a row:
   Destro only through the 2019 handover minutes, and no source type is published
   for them.
 
+## Second per-comune pass (2026-12-14): the feeding works of 12 Bari/BAT comuni
+
+Nothing new could be *typed*, but the 12 largest `needs check` rows of Bari and
+BAT now say which works feed them and why that still is not enough. The source
+is the environmental impact study of the second lot of the **Acquedotto del
+Locone** (AQP, deposited on the national VIA portal,
+<https://va.mite.gov.it/File/Documento/395278>, read 2026-12-14), which is the
+only document found that names the feeding vector of each abitato of the
+Bari–BAT coast.
+
+| Comune | Feeding works named by the source | Why `needs check` |
+|---|---|---|
+| 110002 Barletta | «alimentate dal solo vettore denominato "Andria – Bari"», which «ha origine dall'opera di presa sul "Canale Principale" denominata "Opera 1"» — plus Locone reservoir water: «è stato erogato all'abitato di Barletta … un volume idrico complessivo di circa 43,4 Mmc» (2009–2015) | springs **and** reservoir water, no share |
+| 110009 Trani | branch «"Opera 5"» of the same vector | same |
+| 110003 Bisceglie | offtake on the same vector | same |
+| 072029 Molfetta | offtake on the same vector; the vector's «Torrino di disconnessione» stands in Molfetta | same |
+| 072022 Giovinazzo | offtake on the same vector | same |
+| 072006 Bari | the vector «è a servizio anche del capoluogo di regione»; Pertusillo water is «addotta, in parte, verso il capoluogo attraverso la Gioia–Bari» (PdA Relazione, §2.2) | springs **and** Pertusillo, no share |
+| 110001 Andria | fed from «"Opera 2"», where «sfociano le acque» of the Ofanto-Locone, Sinni-Pertusillo and Sele-Calore schemes | three schemes, two kinds, no share |
+| 110010 Trinitapoli, 110007 San Ferdinando di Puglia, 110005 Margherita di Savoia | fed «anche attraverso la condotta denominata Casamassima - Canosa», which carries «le acque dello schema Sinni - Pertusillo e /o Ofanto e Sele-Calore» | same |
+| 072021 Gioia del Colle | per-comune shares exist: «alimentato per l'80% dalla "Presa per Gioia" … e dal 20% dalla "Presa per Gioia-Laterza-Ginosa"» (PdA Appendice S2A) | a split between two **intakes**, not between source kinds; the Pertusillo joins the Canale Principale at Gioia |
+| 072016 Cassano delle Murge | per-comune shares: 40% Serbatoio di Fradiavolo / 60% Cassano Zippo Zippo, both «vettore Canale Principale» (same appendix) | same |
+
+**Why the other 63 `needs check` rows did not move** (36 Bari, 3 BAT, 20
+Brindisi, 4 Foggia). No document was found that gives a comune a single source
+kind. AQP publishes a regional mix (58% invasi / 28% sorgenti / 14% pozzi), two
+*provincial* sentences (Foggia, Taranto) and nothing for Bari, BAT or Brindisi;
+the per-comune quality lookup returns analytical parameters only; the ATO plan's
+per-comune tables give demand, not origin. The per-comune register of potable
+groundwater works (Regione Puglia, DGR 1192/2024, Allegato A1) names wells with
+their owner and flow for a number of these comuni (Poggiorsini 7.5 l/s owned by
+the comune, Cellamare 18.5 l/s, Monopoli 4.5 and 8.7 l/s, Bitonto 19 l/s,
+Alberobello 8 l/s) but gives no share of the volume supplied, so it cannot carry
+a category either. The one artefact that would settle the file — the **Aquator
+assignment table**, in which AIP recorded, from AQP telemetry, the percentage
+with which each intake feeds each comune — is described in the plan («partendo
+dai dati forniti da AQP indicando la percentuale con cui ciascuna presa alimenta
+un singolo comune») but only two rows of it are printed. Asking AIP (or AQP's
+DIRAP) for that table is the single highest-value action left for this region.
+
 ## What was not searched
 
 - **No comune was searched one by one.** The dataset-first pass took the whole
@@ -230,7 +279,16 @@ Read for background, not used for a row:
   may want to re-examine them.
 - **Bari province (41 comuni, 1.22 M people) and BAT (10 comuni, 0.38 M) have no
   category.** They will fall back to the ISTAT regional average. That is the
-  largest remaining gap in the file, together with Brindisi (20 comuni).
+  largest remaining gap in the file, together with Brindisi (20 comuni). Twelve
+  of them (the second pass of 2026-12-14) now name the works that feed them in
+  the `evidence` column, so the remaining work is a share, not a search.
+- **AIP holds a per-comune intake table that is not published.** The PdA
+  Appendix S2A says the assignment was made «partendo dai dati forniti da AQP
+  indicando la percentuale con cui ciascuna presa alimenta un singolo comune».
+  Only the Gioia del Colle and Cassano delle Murge rows are printed. A public
+  request to AIP (or AQP's Approvvigionamento Idrico unit) for the Aquator
+  assignment table would type most of Bari and BAT in one go — worth doing
+  before any further PDF hunting.
 - **No `high` confidence anywhere.** The 11 new rows are `low` and their notes
   start with "utility-level".
 - **No `high` confidence anywhere.**
@@ -247,6 +305,17 @@ Read for background, not used for a row:
   live FAQ carries the same three sentences, so the snapshot and the live page
   agree. The other first-pass sources were opened live. Every URL in the CSV was
   opened and its wording checked against the `evidence` text.
+
+## Five rows rechecked (2026-12-14, second pass)
+
+| lau_id | Comune | Category | URL opened | Quote found |
+|---|---|---|---|---|
+| 071002 | Alberona | Groundwater, low | district report PDF (re-downloaded, 10.1 MB) | "SCHEMA MOLISANO DESTRO- Gestore Molise Acque" / "Sorgenti del Biferno (Molise)" ✔ |
+| 071001 | Accadia | Groundwater, low | PdA ZIP, `Relazione_PDA_agg_23112021.pdf` §3.1 | "a servizio dei Comuni di Anzano di Puglia, Monteleone di Puglia, Panni, Accadia, Sant'Agata di Puglia, Deliceto e Bovino" ✔ |
+| 071018 | Celenza Valfortore | Groundwater, low | ASMECOMM gara #55743 | "Attivazione pozzo a servizio dell'acquedotto comunale" / "Beneficiario CELENZA VALFORTORE" ✔ |
+| 071024 | Foggia | Surface water, low | AQP crisis FAQ (Wayback 2026-03-11, live page 403 here) | "La provincia di Foggia, oggi alimentata per il 75% dall'invaso di Occhito" ✔ |
+| 075035 | Lecce | Groundwater, medium | ASL Lecce/ARPA report PDF (re-downloaded, 32 MB), p. 61 | "ancor oggi l'80% dell'acqua potabile fornita ai cittadini della provincia di Lecce proviene dalla nostra falda" ✔ |
+| 073027 | Taranto | Surface water, low | same AQP FAQ snapshot | "attualmente è alimentata prevalentemente dallo schema idrico extraregionale Sinni-Pertusillo" ✔ |
 
 ## Five rows rechecked (2026-12-14)
 
