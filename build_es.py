@@ -1293,6 +1293,36 @@ for _unit, _ids in ACA_UNITS.items():
          ". Utility-level: a unit-wide statement, not a measurement for the municipality",
          ACA_PES))
 
+# Twenty-fourth pass (2026-12-14): the same ACA plan for the Catalan municipalities whose SINAC page carries no network at
+# all, so there is no intake row to attach the unit to. Annex 1 assigns them to a unit, and §3.3 says exactly what that
+# means for a municipal supply: "Les persones usuàries connectades a xarxes municipals d'abastament s'adscriuen a la unitat
+# que engloba el municipi, ja que les unitats s'han delimitat de manera que agrupin a totes les xarxes d'abastament que
+# comparteixen els mateixos recursos. Aquesta adscripció per municipis es pot consultar en l'Annex 1." The unit type then
+# gives the majority kind. Utility-level from the plan, and the municipality's page has no intake row, so it is evidence of
+# the system that serves it rather than of a local intake.
+ACA_NO_SINAC = {
+    "08044": "Aqüífer Carme Capellades",       # Capellades
+    "08103": "Aqüífer Carme Capellades",       # Jorba
+    "08257": "Aqüífer Carme Capellades",       # Santa Maria de Miralles
+    "08108": "Embassaments Ter-Llobregat",     # Lliçà de Vall
+    "08135": "Embassaments Ter-Llobregat",     # Montmeló
+    "08175": "Embassaments del Llobregat",     # Puig-reig
+}
+for _lau, _unit in ACA_NO_SINAC.items():
+    _surface = not _unit.startswith("Aqüífer")
+    SYSTEM_NO_INTAKES[_lau] = (
+        "Surface water" if _surface else "Groundwater", 2024,
+        "ACA (Agència Catalana de l'Aigua), Pla especial d'actuació en situació d'alerta i eventual sequera (consolidated "
+        "April 2024), Annex 1 assigns this municipality to the unit '" + _unit + "'; §3.3: 'Cada usuari queda adscrit a "
+        "aquella unitat d'explotació de la que procedeixen principalment els seus recursos hídrics' and, for municipal "
+        "supplies, 'Les persones usuàries connectades a xarxes municipals d'abastament s'adscriuen a la unitat que engloba "
+        "el municipi … Aquesta adscripció per municipis es pot consultar en l'Annex 1'. " +
+        ("The unit depends 'primordialment, de les reserves embassades' (surface water)"
+         if _surface else
+         "The unit's supplies 'depenen principalment d'aigües subterrànies provinents d'aqüífers importants' (groundwater)") +
+        "; its SINAC page carries no intake row, so the unit's own rule is the evidence. Utility-level",
+        ACA_PES)
+
 # Ninth pass (2026-12-11): Badajoz, the province whose SINAC pages were missing from the cache (147 municipalities absent
 # from places_es_communes.csv). The networks are typed from their intake rows as everywhere else; these are the systems
 # whose own documents state the origin of the water they deliver to the municipality.
@@ -2650,13 +2680,14 @@ CHG_SYSTEMS = {
          "atendida' of 253.683",
          CHG_PES)),
     "Plan Écija": (
-        """41078 41074""".split(),
+        """41078 41074 14036""".split(),
         ("Surface water", 2025,
          "'El origen de los recursos procede de los embalses de Bembézar y Retortillo … En circunstancias normales la "
          "explotación recae sobre Bembezar durante la campaña de riego y de Retortillo el resto del año'; its origin table "
          "has a single row, 'Superficiales regulados … Embalses' (the volume cell is not filled), for a 'Población "
          "atendida' of 222.064. The only other intake is 'una toma de emergencia en el río Genil … que no forma parte de "
-         "la alternativa razonable'",
+         "la alternativa razonable'. Hornachuelos is one of the 'Municipio / Núcleos atendidos' and holds the Bembézar dam "
+         "itself",
          CHG_PES)),
     "Área Metropolitana Granada. Diefontes (Consorcio de la Vega)": (
         """18048 18115 18111 18079 18059 18158 18911 18153 18175 18022 18003 18127""".split(),
@@ -2797,6 +2828,7 @@ def parse():
             top, w = max(typed.items(), key=lambda kv: kv[1])
             cat = top if w > 0.5 * total else None
         basis = "SINAC networks: intake types, weighted by population served"
+        src_url = None
         if f"{int(muni):05d}" in MUNICIPAL_STATEMENT:
             rule = MUNICIPAL_STATEMENT[f"{int(muni):05d}"]
             key = ("CH Miño-Sil PES 2026" if "chminosil" in rule[3] else
@@ -2822,6 +2854,21 @@ def parse():
                      f"plan gives this municipality's whole urban demand ({vol} hm³/yr, demand unit '{udu}') the origin "
                      f"'{origin}'{note}, which overrides the SINAC intake counts (which mix the reservoir with the "
                      f"villages' own wells) ({GDN_PES}, 2026)")
+        elif total == 0 and f"{int(muni):05d}" in ACA_NO_SINAC:
+            _unit = ACA_NO_SINAC[f"{int(muni):05d}"]
+            rule = SYSTEM_NO_INTAKES[f"{int(muni):05d}"]
+            cat, rules["ACA PES 2024"] = rule[0], rule
+            src_url = ACA_PES
+            basis = ("no SINAC intake rows for the municipality; ACA (Agència Catalana de l'Aigua), Pla especial "
+                     "d'actuació en situació d'alerta i eventual sequera (consolidated April 2024), Annex 1 assigns it to "
+                     "the operating unit '" + _unit + "', §3.3: 'Cada usuari queda adscrit a aquella unitat d'explotació "
+                     "de la que procedeixen principalment els seus recursos hídrics' and 'Les persones usuàries "
+                     "connectades a xarxes municipals d'abastament s'adscriuen a la unitat que engloba el municipi … "
+                     "Aquesta adscripció per municipis es pot consultar en l'Annex 1'; " +
+                     ("the unit depends 'primordialment, de les reserves embassades' (surface water), so the water of the "
+                      "municipality's network is reservoir water" if rule[0] == "Surface water" else
+                      "the unit's supplies 'depenen principalment d'aigües subterrànies provinents d'aqüífers "
+                      "importants' (groundwater)") + f" ({ACA_PES}, 2024)")
         elif total == 0 and f"{int(muni):05d}" in SYSTEM_NO_INTAKES:
             rule = SYSTEM_NO_INTAKES[f"{int(muni):05d}"]
             source = ("CH Cantábrico PES 2026" if "chcantabrico" in rule[3] else
@@ -2830,6 +2877,7 @@ def parse():
                       "CH Júcar 2026" if "chj.es" in rule[3] else
                       "CH Segura 2026" if "chsegura" in rule[3] else
                       "Plan Director de Abastecimiento de Asturias" if "asturias.es" in rule[3] else
+                      "ACA PES 2024" if "aca.gencat.cat" in rule[3] else
                       "Ayuntamiento de Santander" if "santander.es" in rule[3] else
                       "CARR 2026" if "larioja" in rule[3] else "supply system ficha")
             cat, rules[source] = rule[0], rule
@@ -2852,7 +2900,7 @@ def parse():
                      "population_by_category": "; ".join(f"{k}: {v}" for k, v in sorted(weights.items())),
                      "intakes": "; ".join(labels[:30]), "operator": "; ".join(sorted(g for g in gestores if g))[:300],
                      "year": 2026, "basis": basis,
-                     "source_url": f"{BASE}/informacionAbastecimientoActionEntrada.do (municipality {muni})",
+                     "source_url": src_url or f"{BASE}/informacionAbastecimientoActionEntrada.do (municipality {muni})",
                      "operator_rule": "; ".join(rules)})
     out = pd.DataFrame(rows)
     out.to_csv(ROOT / "data" / "places_es_communes.csv", index=False)
