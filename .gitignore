@@ -20,3 +20,6 @@ manuscript/*.bbl
 manuscript/*.blg
 manuscript/*.log
 manuscript/*.out
+
+# agent worktrees (see CONTRIBUTING.md)
+.worktrees/

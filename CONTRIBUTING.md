@@ -437,16 +437,20 @@ The maintainer's agents follow the same steps: claim with a branch and a draft p
 country or region, nothing outside `data/search/`, merge when the check is green, and the map rebuilds itself on `main`.
 
 One checkout can be on only one branch at a time, so **each agent works in its own git worktree**, never in the main
-checkout:
+checkout. Worktrees go **inside** the main checkout, in the git-ignored `.worktrees/` folder, never as sibling folders
+next to it (`../source_dataset-*`):
 
 ```bash
 git fetch origin
-git worktree add ../source_dataset-it-itc4 -b search/it-itc4 origin/main
-cd ../source_dataset-it-itc4      # the agent works only here
+git worktree add .worktrees/it-itc4 -b search/it-itc4 origin/main
+cd .worktrees/it-itc4      # the agent works only here
 ```
 
-After the pull request is merged: `git worktree remove ../source_dataset-it-itc4`. `data/raw/` does not exist in a
-worktree; search agents do not need it (the municipality list is `data/search/lau_2021_list.csv`).
+Reuse one worktree for your next pull request instead of making another (`git switch -c search/it-itc5 origin/main`
+once the previous branch is pushed). As soon as the pull request is merged or closed, remove the worktree:
+`git worktree remove .worktrees/it-itc4`. Before stopping, `git worktree list` must show none of yours left.
+`data/raw/` does not exist in a worktree; search agents do not need it (the municipality list is
+`data/search/lau_2021_list.csv`).
 
 ## Stop when
 
