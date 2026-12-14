@@ -2913,6 +2913,26 @@ for _r in _NOE_ROWS:
             _NOE_YEAR, _r["note"], lau_id=_r["lau_id"])
 
 
+# ---------------------------------------------------------------------------
+# 15. Sixteenth pass (2026-12-14): the Salzburg and Tirol Wasserbuch.
+#     Salzburg, Tirol and Steiermark serve the same public plant extract as
+#     Niederösterreich, and the Tirol open-data layer "Wasserinformationen"
+#     (data.tiris) lists every water-right plant with its ANL_ID and GEMNR.
+#     AT/wis_crawl.py walks the Salzburg register from the Wasserverband
+#     Salzburger Becken seed; AT/tirol_harvest.py fetches, for every open
+#     Tyrolean municipality, the extracts of its candidate supply plants;
+#     AT/wis_rows.py keeps the plants whose water right names a "WVA" and
+#     whose inline intake plants (Quelle, Brunnen, Grundwasseranlage) all
+#     resolve to one kind. Rows are never written over an existing value.
+# ---------------------------------------------------------------------------
+from wis_evidence import ROWS as _WIS_ROWS  # noqa: E402
+
+for _r in _WIS_ROWS:
+    if _r["muni"] not in ENAME:
+        add(_r["muni"], _r["cat"], _r["conf"], _r["ev"], _r["src"], _r["url"],
+            "2026", _r["note"], lau_id=_r["lau_id"])
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):

@@ -9,23 +9,30 @@ The municipality list is `data/search/IT_ITH3/municipalities.csv`; the builder i
 
 ## Result
 
+After the follow-up pass of 2026-12-14 (next section), which filled all 97 blanks but the 15 Polesine
+comuni that receive two kinds of water:
+
 | Status | Comuni | Population |
 |---|---|---|
-| found | 466 | 4,281,042 |
-| needs check | 53 | 240,727 |
-| no source found | 44 | 330,684 |
+| found | 548 | 4,765,212 |
+| needs check | 15 | 87,241 |
+| no source found | 0 | 0 |
 
 | Category | Comuni |
 |---|---|
-| Groundwater | 412 |
-| Surface water | 54 |
+| Groundwater | 455 |
+| Surface water | 93 |
 | Mixed | 0 |
-| (blank) | 97 |
+| (blank) | 15 |
 
 | Confidence | Comuni |
 |---|---|
-| low | 519 |
-| (blank) | 44 |
+| low | 563 |
+| (blank) | 0 |
+
+The first pass (PR #7) had 466 found, 53 needs check and 44 no source found; its own result table was
+`found 466 / 4,281,042`, `needs check 53 / 240,727`, `no source found 44 / 330,684`, categories
+`Groundwater 412 / Surface water 54 / blank 97`.
 
 **Every `found` row is `confidence = low` and `notes` starts with "utility-level"**: the evidence is a
 statement by the water utility (or by the ATO that regulates it) about the water *it* supplies, not a
@@ -101,7 +108,10 @@ Municipality lists came from the same pages, except:
 
 ## What was not searched (time box)
 
-44 comuni are `no source found`, `notes = not searched (time box)`, 330,684 people. Mostly Treviso and
+*(All of these were searched in the follow-up pass of 2026-12-14 — see the section at the end; only
+15 Polesine comuni remain `needs check`.)*
+
+44 comuni were `no source found`, `notes = not searched (time box)`, 330,684 people. Mostly Treviso and
 Venezia Orientale municipalities for which I could not obtain the list of the utility's municipalities or
 its source statement in the time box:
 
@@ -157,3 +167,93 @@ per-comune ARPAV potabilisation pages, and the municipalities' own sites.
 | 028082 | Sant'Angelo di Piove di Sacco | Groundwater | ATO Bacchiglione page: "deriva principalmente da pozzi artesiani", with an "esiguo apporto" of Adige water; the comune is in the list of 12 |
 | 025006 | Belluno | Groundwater | SIB page: "Proviene per il 95% da sorgente"; Belluno is one of the comuni serviti |
 | 027042 | Venezia | Groundwater | Gruppo Veritas page: "L'acqua potabile erogata da Veritas è per la maggior parte di falda … Solo una piccola parte è prelevata dai fiumi Adige, Sile e Livenza" |
+
+# Follow-up pass, 2026-12-14: the 97 blanks
+
+The first pass left 97 comuni blank (44 `no source found`, 53 `needs check`). They were four blocks,
+and each block was settled from one utility- or ATO-level statement, never from a per-comune
+measurement:
+
+| Block | Comuni | Evidence | Result |
+|---|---|---|---|
+| Piave Servizi (Treviso east + Marcon, Meolo, Quarto d'Altino) | 28 | Bilancio di sostenibilità 2024: 67.99% wells, 31.96% springs and shallow aquifers, 0.05% bought in; 16 springs, 66 wells, no river intake | `Groundwater` |
+| Livenza Tagliamento Acque (Venezia orientale) | 11 | "80% da falde artesiane … 13% da sorgenti, limitando al 7% le acque di origine superficiale … o acquistate all'ingrosso" | `Groundwater` |
+| Medio Chiampo (Vicentino) | 3 | "L'acqua è prelevata dal sottosuolo", "Fonti di approvvigionamento da pozzi" | `Groundwater` |
+| Alto Trevigiano Servizi — **Mussolente** | 1 | Mussolente is the 52nd comune socio in the Carta del SII 2025; the category comes from ATS's 69/29/2 split | `Groundwater` |
+| acquevenete, ex-CVS — **Carceri, Vighizzolo d'Este** | 2 | both merged into Santa Caterina d'Este (22/01/2024), the name in the ATO's list; ex-CVS area "prevalentemente dall'Adige" | `Surface water` |
+| ATO Polesine — 50 comuni of Rovigo + **Castagnaro** | 37 | "il fiume Adige, principale fonte di approvvigionamento idropotabile del territorio polesano"; 2015 plants: 86% river, 14% wells | `Surface water` |
+| ATO Polesine — the 14 delta comuni + **Cavarzere** reached by the SAVEC | 15 | the same comuni receive Camazzole groundwater *and* river water, "la progressiva dismissione delle centrali di Corbola e Ponte Molo", no share | `needs check` |
+
+The three questions the first pass had left open are answered:
+
+- **Mussolente**: ATS, not ETRA (ETRA's accounts exclude it explicitly). ATS's "Chi siamo" page says 51
+  comuni but its Carta del SII 2025 prints **52** names, and Mussolente's own site states that the acquedotto meter readings are
+  done "come comunicato da ATS (Alto Trevigiano Servizi)".
+- **Carceri and Vighizzolo d'Este**: they are the two halves of Santa Caterina d'Este, the "Santa
+  Caterina d'Este" that the ATO Bacchiglione page prints and that matched no LAU 2021 unit.
+- **Castagnaro (VR)**: it is not in the ATO Veronese — it belongs to the ATO Polesine (with Cavarzere,
+  the only two comuni outside the province of Rovigo), so it is typed with the Polesine statement.
+
+## Why 15 Polesine comuni stay `needs check`
+
+The Polesine is the one part of Veneto where two kinds of water reach the same comune and no share is
+published. Since 2021 acquevenete feeds the delta comuni with pedemontana **groundwater** from the
+Camazzole well field through the SAVEC — "sin da subito i Comuni di Cavarzere, Adria, Rosolina, Porto
+Viro, Loreo e Pettorazza … A seguire … Corbola, Taglio di Po, Ariano, Porto Tolle, Papozze, Crespino,
+Gavello, Villanova Marchesana, Guarda Veneta" — while the same area was, and partly still is, served by
+the Adige and Po **surface** plants (Boara Polesine, Badia Polesine, Occhiobello, Polesella, Corbola,
+Ponte Molo). The ATO calls the Adige the *main* source of the territory and the 2015 plant data give
+86% river / 14% wells, which is why the other 37 Polesine comuni can be typed `Surface water`; for
+these 15 the same pages say both kinds arrive, so the category is left blank rather than guessed.
+
+## What the follow-up searched and rejected
+
+- **acquevenete's per-comune quality tool** (`qualitacqua.mys.it`, embedded in `acquevenete.it`): the
+  utility site times out from this machine (curl, the fetch tool, r.jina.ai) and the quality subdomain
+  does not resolve; the Wayback copies stop at 2022 and hold no per-comune source field.
+- **acquevenete, Dichiarazione non finanziaria 2023**: company volumes and a "Water Supply Zone 2023"
+  map of the production points — the map is an image, with no comuni named.
+- **ATO Polesine (atopolesine.it)**: a JavaScript portal; the Piano d'Ambito 2014-2038 documents are
+  behind `myportal/CBP/api/content/download?id=…` and could not be listed or opened.
+- **Veritas's comune selector** on its SII page lists Portogruaro, Gruaro, Meolo, Cavarzere, Cona…
+  i.e. comuni run by other utilities, so it is an index of pages, not a service-area statement, and it
+  was not used to move any row.
+- The municipalities' own sites were opened for Mussolente and Carceri (they carry the manager and the
+  merger notice). For the Polesine comuni the municipal sites repeat the ATO statement and add no
+  per-comune share.
+
+## Reuse terms (summary)
+
+548 `found` rows: **335 `not stated`**, **213 `not allowed`**. The `not allowed` rows rest on four
+publishers whose terms forbid reproduction: Veritas ("Copyright © Veritas spa. All Rights Reserved."),
+Acque del Chiampo ("Tutti i diritti riservati"), Azienda Gardesana Servizi (contents "coperti da
+copyright … vietato copiare, pubblicare, diffondere") and the Consiglio di Bacino Bacchiglione
+("i contenuti informativi non possono essere scaricati od utilizzati salvo diversa e specifica
+indicazione"), plus Livenza Tagliamento Acque ("riproduzione … esclusivamente dietro autorizzazione
+scritta"). Recorded only; no row was dropped for its terms. The 15 `needs check` rows rest on a news
+article that states no licence.
+
+## Five rows rechecked against the live pages (2026-12-14)
+
+| lau_id | Comune | Category | What was confirmed |
+|---|---|---|---|
+| 029041 | Rovigo | Surface water | Rovigo.News (07/07/2026): "il fiume Adige, principale fonte di approvvigionamento idropotabile del territorio polesano", with the 80 m3/s minimum flow at Boara Pisani; the 2015 Polesine Acque figures (86% river) are in Il Mattino di Padova |
+| 026051 | Oderzo | Groundwater | Piave Servizi Bilancio di sostenibilità 2024, "Servizio di acquedotto": "il 67,99% proveniente da falde tramite pozzi, il 31,96% da sorgenti e falde superficiali … 0,05% … da terzi"; Oderzo is in the 39 comuni of "I nostri Comuni" |
+| 027029 | Portogruaro | Groundwater | LTA, "Da dove arriva la nostra acqua": "80% da falde artesiane … 13% da sorgenti … 7% … superficiali o acquistate"; Portogruaro is in the comuni soci list |
+| 024070 | Mussolente | Groundwater | ATS Carta del SII 2025, §1.2: 52 comuni soci, Mussolente among them; ATS 2021 report: "69% … da falda o da fonti sotterranee interne, 29% da sorgenti di montagna" |
+| 027042 | Venezia | Groundwater | Gruppo Veritas, Servizio idrico integrato: "L'acqua potabile erogata da Veritas è per la maggior parte di falda, attinta da pozzi a una profondità che arriva a 300 metri. Solo una piccola parte è prelevata dai fiumi Adige, Sile e Livenza" |
+
+## One correction to a first-pass row (not a category change)
+
+Rebuilding the file from `build_ith3.py` showed that the English gloss of the SIB (Belluno) evidence read
+"5% of the water of the province of Belluno comes from springs" while the Italian quote says
+"Proviene per il 95% da sorgente". Only Belluno's own row had been corrected by hand in the first pass;
+the other 58 Belluno rows carried the wrong gloss. The builder now reads 95% and all 58 rows are
+regenerated with it. No category, status, source, URL, year or note changed: the diff on those 58 rows is
+the single word "5%" → "95%" inside the English translation.
+
+`build_ith3.py` now reproduces `IT_ITH3.csv` byte for byte (`python data/search/IT_ITH3/build_ith3.py`),
+with the follow-up sources (`piave2024`, `lta_water`, `polesine_ato`, `savec`, `carceri`,
+`ats_mussolente`, `mediochiampo`) and the `POLESINE_SAVEC` list added to it. Its only warning is
+"acquevenete_bacchiglione | Santa Caterina d'Este", the post-2024 comune that is not a LAU 2021 unit —
+the row is carried by Carceri and Vighizzolo d'Este, which it replaced.
