@@ -185,8 +185,11 @@ Shared inputs, also not in the repository:
   and the URL.
 - A national or regional average goes in the list in `build_national_average.py`, with its figure and URL.
 
-## Licence of the data
+## Licence and citation
+
+The data (`data/`, `output/`) are licensed under [CC BY 4.0](data/LICENSE) and the code under the [MIT licence](LICENSE).
+Cite the dataset as given in [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button).
 
 Each source keeps its own licence (Licence Ouverte 2.0 for France, CC BY 4.0 for the Danish supply areas, the
-statistical offices' terms for Germany, Poland and Norway, and so on). Cite the original source given in `source_url`
-when you use a value.
+statistical offices' terms for Germany, Poland and Norway, and so on); the terms found for each source are in
+`data/search/<CC>/reuse.csv`. Cite the original source given in `source_url` when you use a value.
