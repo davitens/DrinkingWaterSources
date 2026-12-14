@@ -13,10 +13,25 @@ Rules applied (CONTRIBUTING.md / BRIEF.md):
     "utility-level" in notes;
   - a kind above 50 % wins; "hauptsächlich"/"grösstenteils"/"praktisch rein"
     count as a majority;
-  - the 82 municipalities that already have a trinkwasser.ch value are not
-    re-researched: current_category/current_value_type record that value and
-    the row is left out of the merge (status `no source found`, explained in
-    notes).
+  - the 82 municipalities that already carry a trinkwasser.ch value keep it in
+    current_category/current_value_type, and the row is now filled as `found`
+    from the supplier's current trinkwasser.ch page (the URL recorded by the old
+    pipeline returns 404 since the site redesign). Values therefore stay
+    comparable: the recomputed category agrees with the recorded one for 77 of
+    the 80 where both exist, and the three differences are explained in notes.
+
+The second block of evidence is `trinkwasser_zh.csv`, one row per municipality,
+produced from the supplier readings embedded in the trinkwasser.ch map page
+(`var regions = [...]`, saved raw at data/raw/ch_trinkwasser/karte.html) and from
+the pages of each supplier (https://trinkwasser.ch/de/versorger/<id>/<slug>).
+Column meanings: spring + ground + lake are the shares of the origin stated by
+the supplier, `bought` the share of the volume bought from another utility. A
+zone whose stated origin covers less than half of its volume, or whose shares
+are inconsistent (they sum to far more than 100 %), is not counted. Spring and
+ground water count as Groundwater, lake water as Surface water; the zones of a
+municipality that disagree make it Mixed. One dominant supplier per municipality
+(most zones, then newest year, then name match) is used; a neighbouring utility
+whose network point falls inside the municipality by accident is excluded.
 """
 from pathlib import Path
 
@@ -137,7 +152,21 @@ F["CH0141"] = dict(status="needs check",
                             "for the whole municipality is given.",
                    source_name="Wasserversorgung Thalwil",
                    source_url="https://www.thalwil.ch/versorgung/3042", year="undated",
-                   notes="Two zones with opposite majorities; no municipality-wide share, so no category.")
+                   notes="Two zones with opposite majorities; no municipality-wide share, so no category. The "
+                         "trinkwasser.ch page of the Gemeinde Thalwil publishes spring 59 % / lake 41 % for both "
+                         "zones, which contradicts its own zone description, so it is not used.")
+
+F["CH0153"] = dict(found_category="Surface water", confidence="high",
+                   evidence="Wasserversorgung Hombrechtikon / Feldbach, “Herkunft des Trinkwassers”: “20% des "
+                            "Trinkwassers stammen aus Quellen des Goldingertals, 15% aus Grundwasservorkommen bei "
+                            "Ottikon, 65% aus dem Zürichsee.”",
+                   source_name="trinkwasser.ch (SVGW)",
+                   source_url="https://trinkwasser.ch/de/versorger/662/wasserversorgung-hombrechtikon-feldbach",
+                   year=2025,
+                   notes="Region-wide trinkwasser.ch reading published by the Wasserversorgung Hombrechtikon / "
+                         "Feldbach. Explicit shares: 65 % lake water, so Surface water; both zones publish the same "
+                         "split. Resolves the earlier `needs check` row (GWVZO lake-water option only). water body: "
+                         "Zürichsee.")
 
 # Municipalities checked but with no usable source statement (top of the file + time box).
 NEEDS = {
@@ -155,9 +184,6 @@ NEEDS = {
     "CH0120": ("Wald is a shareholder of GWVZO with a lake-water option of 2,500 m3/day (5.13 % of the options), "
                "but the rest of its supply and any shares are not stated.",
                "https://gwvzo.ch/gwvzo/verteilgebiet/", "GWVZO"),
-    "CH0153": ("Hombrechtikon is a GWVZO shareholder with a lake-water option of 3,900 m3/day (8.01 %); the "
-               "Goldinger springs also served the lake municipalities historically, but no current share is given.",
-               "https://gwvzo.ch/gwvzo/verteilgebiet/", "GWVZO"),
     "CH0193": ("Fällanden is named in GVG's “Gruppe Oberes Glattal”, but GVG states no source kind and the "
                "municipal page had no source statement.",
                "https://www.gruppenwasser-gvg.ch/", "GVG"),
@@ -174,34 +200,50 @@ NOT_REACHED = {  # top-20 checks that did not load / found nothing
 }
 
 COLS = ["country", "lau_id", "municipality", "population", "current_category", "current_value_type",
-        "found_category", "confidence", "evidence", "source_name", "source_url", "year", "status", "notes"]
+        "found_category", "confidence", "evidence", "source_name", "source_url", "year", "status", "notes",
+        "water_body", "water_body_lat", "water_body_lon"]
+
+
+def trinkwasser_rows():
+    """One row per municipality from data/search/CH_ZH/trinkwasser_zh.csv (see the module docstring)."""
+    t = pd.read_csv(BASE / "trinkwasser_zh.csv", dtype=str).fillna("")
+    return t.set_index("lau_id")
 
 
 def main():
     m = pd.read_csv(BASE / "municipalities.csv", dtype={"lau_id": str})
     old = pd.read_csv(ROOT / "data/places_ch_communes.csv", dtype=str).fillna("")
     old = old.set_index("lau_id")
+    tw = trinkwasser_rows()
     rows = []
     for _, r in m.iterrows():
         lid, name, pop = r["lau_id"], r["name"], int(r["population"])
         row = dict(country="CH", lau_id=lid, municipality=name, population=pop,
                    current_category="", current_value_type="", found_category="", confidence="",
-                   evidence="", source_name="", source_url="", year="", status="", notes="")
+                   evidence="", source_name="", source_url="", year="", status="", notes="",
+                   water_body="", water_body_lat="", water_body_lon="")
+        if lid in old.index:   # the value the existing pipeline already carries
+            row.update(current_category=old.loc[lid, "category"],
+                       current_value_type=old.loc[lid, "value_type"])
         if r["is_lake_area"]:
             row.update(status="no source found",
                        notes="LAU lake area (not a political municipality); no drinking-water supply of its own.")
-        elif lid in old.index:
-            o = old.loc[lid]
-            row.update(current_category=o["category"], current_value_type=o["value_type"],
-                       status="no source found",
-                       notes=("Not re-researched: already has an original trinkwasser.ch value in "
-                              "data/places_ch_communes.csv (see current_category/current_value_type). The supplier "
-                              "URL recorded there now returns 404, so no URL is repeated here."))
         elif lid in F:
             f = F[lid]
             row.update(found_category=f.get("found_category", ""), confidence=f.get("confidence", ""),
                        evidence=f["evidence"], source_name=f["source_name"], source_url=f["source_url"],
                        year=f["year"], status=f.get("status", "found"), notes=f.get("notes", ""))
+        elif lid in tw.index:   # the trinkwasser.ch pass (data/search/CH_ZH/trinkwasser_zh.csv)
+            t = tw.loc[lid]
+            row.update(found_category=t["found_category"], confidence=t["confidence"],
+                       evidence=t["evidence"], source_name=t["source_name"], source_url=t["source_url"],
+                       year=t["year"], status="found", notes=t["notes"],
+                       water_body=t.get("water_body", ""))
+        elif lid in old.index:
+            row.update(status="no source found",
+                       notes=("Not re-researched: already has an original trinkwasser.ch value in "
+                              "data/places_ch_communes.csv (see current_category/current_value_type). The supplier "
+                              "URL recorded there now returns 404, so no URL is repeated here."))
         else:
             row.update(status="no source found",
                        notes=NOT_REACHED.get(lid, "not searched (time box)"))
