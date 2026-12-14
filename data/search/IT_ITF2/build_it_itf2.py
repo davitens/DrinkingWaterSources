@@ -38,6 +38,11 @@ ISNEWS = ("https://www.isnews.it/2026/12/04/lavori-sullacquedotto-molisano-sinis
           "acqua-a-singhiozzo-in-dodici-comuni")
 EGAM = ("https://www.egam.it/wp-content/uploads/2023/10/"
         "0_PIANO-D-AMBITO-RELAZIONE-AGGIORNAMENTO-2021_compressed.pdf")
+PRIMONUMERO = ("https://www.primonumero.it/2019/10/lacqua-delle-sorgenti-di-rio-freddo-arriva-a-"
+               "termoli-giornata-storica-il-molisano-centrale-e-in-funzione/1530580752")
+GRIM = "https://grimolise.it/qualita-dellacqua/"
+EGAM_ALL4 = ("https://www.egam.it/wp-content/uploads/2023/10/"
+             "Allegato_4_-Il-Segmento-Idrico-e-Fognario-Depurativo_.pdf")
 
 UTIL = "utility-level: "
 
@@ -190,24 +195,72 @@ for n in ["Lucito", "Roccavivara", "Civitacampomarano", "Castelmauro", "Acquaviv
         "the category comes from the scheme's springs and well fields.",
     )
 
-# 9. Basso Molise: the seven comuni of the 2010 brochure - conflicting later statement
-for n in ["Campomarino", "Guglionesi", "Larino", "Portocannone", "San Martino in Pensilis",
-          "Termoli", "Ururi"]:
+# 9. Basso Molise: the Molisano Centrale replaced the Liscione supply, comune by comune
+#    The 2010 brochure gives the scheme the Liscione reservoir; the 2021 Piano d'Ambito calls
+#    that supply "in via di dismissione"; in October 2019 the spring water reached the coast and
+#    the district bulletin of October 2026 states that the Basso Molise is now fed almost
+#    completely by the Matese springs.
+CENTRALE_100 = (
+    "Primonumero, reporting Molise Acque's notice of 19 October 2019", PRIMONUMERO, "2019",
+)
+CENTRALE_100_TEXT = (
+    "The press account of the commissioning of the Acquedotto Molisano Centrale, quoting the "
+    "president of Molise Acque, says this comune is now fed by the Biferno springs of Rio Freddo: "
+    "\"Da ieri i due comuni costieri sono riforniti al 100% dalle sorgenti di Rio Freddo\", and "
+    "that the scheme \"rifornisce il 100% del totale di approvvigionamento idrico. Come dire: "
+    "l'acqua della diga non entra nemmeno per una piccola percentuale nelle condotte\" (the dam's "
+    "water no longer enters the pipes, not even for a small percentage). The district water "
+    "observatory's bulletin of 6 October 2026 lists the same comune among the \"COMUNI IMPATTATI\" "
+    "by \"SORGENTE BIFERNO (acquedotto molisano destro ed acquedotto molisano centrale)\"."
+)
+for n in ["Termoli", "Campomarino"]:
     ROWS[n] = (
-        "", "low",
-        "Molise Acque's brochure names this comune among the seven served by the Acquedotto "
-        "Basso Molise, which \"si avvale delle acque potabilizzate dall'impianto collocato appena "
-        "a valle della diga di ponte Liscione\" (surface water treated below the Liscione dam). "
-        "The scheme is being replaced by the Acquedotto Molisano Centrale, fed by the Biferno "
-        "springs, and the district bulletin of October 2026 states that \"anche il Basso Molise e "
-        "alimentato quasi completamente dalle sorgenti del Matese\".",
-        "ASR Molise Acque, H2O vol. 2 (2010); Autorita di Bacino, Osservatorio (6 October 2026)",
-        BROCHURE, "2010", "needs check",
-        "needs check: two official statements point to different kinds - reservoir water in the "
-        "2010 brochure (surface) and Matese spring water in the October 2026 bulletin "
-        "(groundwater); no share is published. " + UTIL + "the comune is named in the 2010 list "
-        "\"I comuni serviti sono\" of the Basso Molise aqueduct.",
+        "Groundwater", "medium", CENTRALE_100_TEXT,
+        CENTRALE_100[0], CENTRALE_100[1], CENTRALE_100[2], "found",
+        UTIL + "the comune is named by Molise Acque's own president as one of the two coastal "
+        "comuni supplied 100% from the Rio Freddo springs; corroborated by the October 2026 "
+        "bulletin of the district authority (dataset 6 in this README), which lists the same "
+        "comune under the Biferno spring scheme.",
     )
+
+CENTRALE_TEXT = (
+    "The press account of the commissioning of the Acquedotto Molisano Centrale, quoting the "
+    "president of Molise Acque, names this comune among those already reached by the Biferno "
+    "spring water: \"Dopo i comuni di Larino, Guardialfiera, Ururi, San Martino in Pensilis e "
+    "Portocannone, l'acqua di sorgente arriva anche a Campomarino e Termoli.\" The scheme takes "
+    "\"le acque di Santa Maria dei Rivoli - Maiella, sorgenti del fiume Biferno\" through drainage "
+    "galleries and wells at the springs. The district water observatory's bulletin of 6 October "
+    "2026 lists the same comune among the \"COMUNI IMPATTATI\" by \"SORGENTE BIFERNO (acquedotto "
+    "molisano destro ed acquedotto molisano centrale)\"."
+)
+for n in ["Larino", "Portocannone", "San Martino in Pensilis", "Ururi"]:
+    ROWS[n] = (
+        "Groundwater", "medium", CENTRALE_TEXT,
+        "Primonumero, reporting Molise Acque's notice of 19 October 2019", PRIMONUMERO, "2019",
+        "found",
+        UTIL + "the comune is named by Molise Acque's president among those already supplied by "
+        "the spring-fed Acquedotto Molisano Centrale; the 2010 brochure had placed it on the "
+        "Liscione reservoir supply, which the 2021 Piano d'Ambito describes as \"in via di "
+        "dismissione a seguito dell'entrata in servizio dell'Acquedotto Molisano Centrale\".",
+    )
+
+ROWS["Guglionesi"] = (
+    "Groundwater", "low",
+    "Guglionesi was the next comune to be switched to the Biferno springs when the Acquedotto "
+    "Molisano Centrale reached the coast: \"Dopo Termoli i prossimi Comuni che saranno riforniti "
+    "dal Matese dovrebbero essere Guglionesi e San Giacomo degli Schiavoni.\" The district water "
+    "observatory's bulletin of 6 October 2026 then states that \"Grazie alla portata attualmente "
+    "disponibile alla sorgente, oltre all'Acquedotto Molisano Destro, anche il Basso Molise e "
+    "alimentato quasi completamente dalle sorgenti del Matese\", and lists Guglionesi among the "
+    "\"COMUNI IMPATTATI\" by the Biferno spring. The 2010 brochure had it on the Liscione scheme "
+    "with an integration from the Molisano Sinistro.",
+    "Primonumero, reporting Molise Acque's notice of 19 October 2019", PRIMONUMERO, "2019",
+    "found",
+    "utility-level: no statement names Guglionesi as already switched when the Molisano Centrale "
+    "was commissioned in 2019 (it is named as the next comune), so the category rests on the "
+    "October 2026 statement that the Basso Molise is now fed \"quasi completamente\" by the Matese "
+    "springs; the residual share is not published.",
+)
 
 # 10. Local aqueduct fed by a named spring (spring/well field named for the comune's own scheme)
 LOCAL_SPRING = {
@@ -248,21 +301,100 @@ for n in ["Capracotta", "Castel del Giudice", "Castelpizzuto", "Forlì del Sanni
         "its schemes are fed by springs and wells.",
     )
 
-# 12. Conca Casale - served by a Lazio operator
+# 12. Conca Casale - served by a Lazio operator whose own bilancio idrico has no surface water
 ROWS["Conca Casale"] = (
-    "", "low",
+    "Groundwater", "low",
     "The Molise Piano d'Ambito states that outside ASR Molise Acque \"Acea ATO 5, che opera "
     "prevalentemente nella provincia di Frosinone e fornisce l'acqua al Comune di Conca Casale\" "
-    "- the comune buys its water from the Lazio operator. The plan does not say what kind of "
-    "water Acea ATO 5 delivers there.",
-    "EGAM, Piano d'Ambito del Servizio Idrico Integrato, Relazione (aggiornamento 2021)", EGAM,
-    "2021", "needs check",
-    "needs check: the supplier is named, the type of the water is not documented.",
+    "- the comune buys its water from the Lazio operator. Acea Ato 5's own bilancio idrico for "
+    "2025 gives its abstraction as \"Da pozzi 61.851,44 ML ... Da sorgenti 28.752,88 ML ... "
+    "Acqua prelevata da altri sistemi di acquedotto 12.152,53 ML\" with \"Superficiale -\" (no "
+    "surface water at all), and describes its works as \"80 fonti di approvvigionamento, di cui "
+    "75 attive, distinte tra pozzi, campi pozzi e sorgenti\".",
+    "EGAM, Piano d'Ambito del Servizio Idrico Integrato, Relazione (aggiornamento 2021); "
+    "Acea Ato 5, Relazione di Sostenibilita 2025", EGAM,
+    "2021", "found",
+    "utility-level: the supplier is named for the comune, and the supplier's own balance shows "
+    "wells and springs only (surface water reported as \"-\"), but no per-comune statement exists "
+    "and 12% of its water is bought from other acqueducts. The balance is on "
+    "https://www.aceaato5.it/content/dam/acea-ato5/pdf/chi-siamo/2025/"
+    "relazione-sostenibilita-acea-ato-5-2025.pdf.",
 )
 
-# 13. Comuni with no statement found inside the time box
-UNTAGGED = ["Montecilfone", "Mafalda", "Tavenna", "Montemitro", "Castelbottaccio",
-            "Civitanova del Sannio", "Pescolanciano"]
+# 13. Comuni supplied by GRIM, whose own statement is springs and wells only
+#     GRIM (the in-house operator of the single Molise ambit since 1 July 2022) states on its
+#     quality page that it draws the drinking water "direttamente dalle sorgenti naturali e da
+#     pozzi"; ARPA Molise's PTA adds that the region's only surface source is the Liscione
+#     reservoir, now replaced on the coast by the Molisano Centrale. Each comune below is named
+#     in a GRIM notice addressed to its users.
+GRIM_TEXT = (
+    "GRIM S.c.a.r.l., the in-house operator of the single Molise water ambit since 2022, states "
+    "on its water-quality page that \"La Grim scarl preleva la risorsa idropotabile direttamente "
+    "dalle sorgenti naturali e da pozzi, appartenenti all'Ambito Territoriale\" (it draws the "
+    "drinking water directly from natural springs and from wells of the ambit). ARPA Molise's "
+    "water plan adds that \"le acque superficiali attualmente utilizzate a tale scopo sono solo "
+    "quelle dell'invaso del Liscione, mentre le altre acque impiegate a scopo potabile vengono "
+    "derivate tramite pozzi e sorgenti\" - the Liscione reservoir is the region's only surface "
+    "drinking-water source, and it fed the coastal Basso Molise scheme. This comune is named "
+    "among the users GRIM serves: \"Si informano i gentili utenti dei Comuni di: ... "
+    "CASTELBOTTACCIO ... MONTEMITRO ... PESCOLANCIANO ... TAVENNA ... che a partire da giovedì 8 "
+    "ottobre 2026 la GRIM ... procederà con le letture dei contatori\"."
+)
+GRIM_COMUNI = ["Castelbottaccio", "Montemitro", "Pescolanciano", "Tavenna"]
+for n in GRIM_COMUNI:
+    ROWS[n] = (
+        "Groundwater", "low", GRIM_TEXT,
+        "GRIM S.c.a.r.l., Qualita dell'acqua (operator statement); GRIM, notice of 6 October 2026",
+        GRIM, "2026", "found",
+        "utility-level: the operator states that the water it distributes is drawn only from "
+        "springs and wells, and this comune is named among its users in the notice of 6 October "
+        "2026 (https://grimolise.it/grim-scarl-660/); no per-comune statement and no share. The "
+        "regional PTA sentence quoted in the evidence is from ARPA Molise, PTA R6 (2016), "
+        "https://www.arpamolise2.it/pianiacquemolise/pta/pdf/relazioni/R6.pdf.",
+    )
+
+GRIM_TEXT_2 = (
+    "GRIM S.c.a.r.l., the in-house operator of the single Molise water ambit since 2022, states "
+    "on its water-quality page that \"La Grim scarl preleva la risorsa idropotabile direttamente "
+    "dalle sorgenti naturali e da pozzi, appartenenti all'Ambito Territoriale\" (it draws the "
+    "drinking water directly from natural springs and from wells of the ambit). ARPA Molise's "
+    "water plan adds that \"le acque superficiali attualmente utilizzate a tale scopo sono solo "
+    "quelle dell'invaso del Liscione, mentre le altre acque impiegate a scopo potabile vengono "
+    "derivate tramite pozzi e sorgenti\" - the Liscione reservoir is the region's only surface "
+    "drinking-water source, and it fed the coastal Basso Molise scheme. This comune is named in "
+    "the billing notice GRIM addressed to its users: \"Avviso fatturazione utenze Comuni di ... "
+    "Lucito, Lupara, Macchia di Isernia ... Mafalda ... Montecilfone ...\"."
+)
+for n in ["Lupara", "Mafalda", "Montecilfone"]:
+    ROWS[n] = (
+        "Groundwater", "low", GRIM_TEXT_2,
+        "GRIM S.c.a.r.l., Qualita dell'acqua (operator statement); GRIM, billing notice of 3 November 2026",
+        GRIM, "2026", "found",
+        "utility-level: the operator states that the water it distributes is drawn only from "
+        "springs and wells, and this comune is named among its users in the billing notice of "
+        "3 November 2026 (https://grimolise.it/grim-scarl-712/); no per-comune statement and no "
+        "share. The regional PTA sentence quoted in the evidence is from ARPA Molise, PTA R6 "
+        "(2016), https://www.arpamolise2.it/pianiacquemolise/pta/pdf/relazioni/R6.pdf.",
+    )
+
+# Civitanova del Sannio: the comune's own derivation is a spring derivation only
+ROWS["Civitanova del Sannio"] = (
+    "Groundwater", "low",
+    "The Molise Piano d'Ambito's census of the drinking-water derivations gives this comune, as "
+    "operator of its own works, a \"Volume derivabile da sorgenti\" of 597,144 m3/year and a "
+    "\"Volume derivabile Totale\" of the same 597,144 m3/year, i.e. its derivations are all "
+    "springs and it declares no well field. The same plan's spring census records no ASR Molise "
+    "Acque spring here, while its well-field list places the \"Pozzi del Pincio\" of the "
+    "Acquedotto Molisano Sinistro in this comune.",
+    "EGAM, Piano d'Ambito del Servizio Idrico Integrato, Allegato 4 (Tabella 2) e Allegato 6",
+    EGAM_ALL4, "2021", "found",
+    "derivation-level: the table describes the type of the works the comune itself holds "
+    "(springs only, 597,144 m3/year), not a measured share at the tap; the Pincio well field that "
+    "feeds the Molisano Sinistro also stands in the comune.",
+)
+
+# 14. Comuni with no statement found inside the time box
+UNTAGGED = []
 for n in UNTAGGED:
     ROWS[n] = ("", "", "", "", "", "", "no source found", "not searched (time box)")
 
@@ -336,7 +468,8 @@ def main():
         w = csv.writer(fh)
         w.writerow(["country", "lau_id", "municipality", "population", "current_category",
                     "current_value_type", "found_category", "confidence", "evidence",
-                    "source_name", "source_url", "year", "status", "notes"])
+                    "source_name", "source_url", "year", "status", "notes",
+                    "water_body", "water_body_lat", "water_body_lon"])
         for r in muns:
             name = r["LAU_NAME"]
             if name not in ROWS:
@@ -346,7 +479,7 @@ def main():
             cat, conf, ev, sname, url, year, status, notes = ROWS[name]
             written.add(name)
             w.writerow(["IT", r["LAU_ID"], name, int(float(r["POP_2021"])), "", "", cat, conf,
-                        ev, sname, url, year, status, notes])
+                        ev, sname, url, year, status, notes, "", "", ""])
     print("rows", len(written), "of", len(muns))
     extra = set(ROWS) - {r["LAU_NAME"] for r in muns}
     if extra:
