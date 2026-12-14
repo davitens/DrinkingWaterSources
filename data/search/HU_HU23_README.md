@@ -54,7 +54,7 @@ The per-county split above is the same join against `HU231`, `HU232`, `HU233`.
 
 | Dataset | URL | What it gave |
 |---|---|---|
-| **VGT3 (3rd river basin management plan), Annex 2-1/b "Felszín alatti ivóvízbázisok"**, OVF | <https://vizeink.hu/wp-content/uploads/2022/10/VGT3/mellekletek/2_1_melleklet_ivovizbazisok.xlsx> | The register of groundwater drinking-water bases: settlement, base name, status (`üzemelő`, `üzemen kívül`, `tartalék`, `távlati`), water-type code (`P`/`Psz` parti szűrés = bank filtration, `R` rétegvíz, `T` talajvíz, `K` karszt, `E` egyéb hasadékos), protected production. **457 rows at 395 HU23 settlements, of which 349 rows (`üzemelő` / `üzemelő, kisebb termeléssel`) at 322 settlements are operating.** **324 rows** are typed from it, 2 of them Bank filtration: Mohács (`Psz` 33,000 m³/day) and
+| **VGT3 (3rd river basin management plan), Annex 2-1/b "Felszín alatti ivóvízbázisok"**, OVF | <https://vizeink.hu/wp-content/uploads/2022/10/VGT3/mellekletek/2_1_melleklet_ivovizbazisok.xlsx> | The register of groundwater drinking-water bases: settlement, base name, status (`üzemelő`, `üzemen kívül`, `tartalék`, `távlati`), water-type code (`P`/`Psz` parti szűrés = bank filtration, `R` rétegvíz, `T` talajvíz, `K` karszt, `E` egyéb hasadékos), protected production. **457 rows at 395 HU23 settlements, of which 355 rows (`üzemelő` / `üzemelő, kisebb termeléssel`) at 324 settlements are operating.** **324 rows** are typed from it, 2 of them Bank filtration: Mohács (`Psz` 33,000 m³/day) and
 Szekszárd, whose base is registered **under the village Fadd** as "Fadd partiszűrésű vízbázis
 (Szekszárd vízmű)", operating, type `P`, 6,208 m³/day. |
 | **VGT3 2-1-a "Felszíni ivóvízbázisok"** | same workbook | Four HU23 rows, all on **Balaton**: Siófok "Balaton, Balatonszéplak" (23,000 m³/day, treatment class A1, operating) and a Siófok reserve row, Fonyód (15,000), Balatonőszöd (8,600). **3 Surface water rows** (Siófok is `low` because the town also has an operating hospital well; Fonyód and Balatonőszöd are `medium`). |
@@ -91,7 +91,7 @@ unfound places are **Balatonlelle (5,491)**, **Balatonboglár (5,471)**, **Hark�
 **Bóly (3,828)**, **Hosszúhetény (3,453)**, **Balatonszabadi (3,000)**, **Lánycsók (2,350)**,
 **Balatonföldvár (2,286)**, **Kéthely (2,227)**, **Villány (2,183)**, **Nagymányok (2,134)**,
 **Ádánd (2,094)**, **Balatonszárszó (2,077)**, **Bogyiszló (2,014)**, **Balatonfenyves (1,949)**,
-**Balatonszemes (1,826)**, **Lábod (1,780)**, **Dunaszekcső (1,771)**. **70 of them have a VGT3 base
+**Balatonszemes (1,826)**, **Lábod (1,780)**, **Dunaszekcső (1,771)**. **68 of them have a VGT3 base
 of their own that is not operating** (`üzemen kívül`, `tartalék` or `távlati`) — they were moved onto
 a regional system and their own well field is closed; that is why the register cannot type them.
 
