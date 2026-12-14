@@ -292,7 +292,8 @@ well is reported in the comune.
   comune's own wording: **Collio** ("l'acquedotto è alimentato sia da alcune sorgenti che da un punto di presa di
   acqua superficiale"), **Manerba del Garda** ("due punti di approvvigionamento: presa a lago 'Pisenze' e la
   sorgente 'Pieve'"), **Moniga del Garda** ("pozzi profondi; lago di Garda", with the lake derivation that
-  "integra in questo modo la portata del pozzo"), **Ponte di Legno** ("9 zone di sorgente … 2 pozzi … e 1 presa da
+  "integra in questo modo la portata del pozzo" — though the same comune's Piano dei Servizi says the supply "avviene
+  completamente tramite un pozzo in località Canestrelli", so the two documents disagree), **Ponte di Legno** ("9 zone di sorgente … 2 pozzi … e 1 presa da
   corso d'acqua superficiale in loc. Cà de Poi") and **Tremosine sul Garda** (springs plus "derivazione di acque
   superficiali" in Valle di Bondo).
 
