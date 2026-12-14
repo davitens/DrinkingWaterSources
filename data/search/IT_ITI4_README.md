@@ -12,7 +12,7 @@ Helper scripts and the per-source extracts are in `data/search/IT_ITI4/`.
 |---|---|---|
 | `found` | 335 | 5,638,128 |
 | `needs check` | 1 (Ponza) | 3,311 |
-| `no source found` | 42 | 80,051 |
+| `no source found` | 42 | 79,357 |
 | **total** | **378** | **5,720,796** |
 
 | `found_category` | Count |
