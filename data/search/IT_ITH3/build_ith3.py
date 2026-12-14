@@ -156,7 +156,7 @@ SOURCES = {
         cat="Groundwater",
         evidence=(
             "\"L'acqua della provincia di Belluno ... Proviene per il 95% da sorgente e il 37% delle sorgenti è in "
-            "aree protette\" (5% of the water of the province of Belluno comes from springs, 37% of the springs "
+            "aree protette\" (95% of the water of the province of Belluno comes from springs, 37% of the springs "
             "lie in protected areas). Springs count as groundwater; the remaining 5% is spring-fed valley water "
             "and wells, also groundwater."
         ),
@@ -217,17 +217,88 @@ SOURCES = {
               "network, and the 48/35/17 split is for the whole company, not for the Polesine; left as needs check."),
     ),
     "mediochiampo": dict(
-        name="Viveracqua, soci: Medio Chiampo",
-        url="https://www.viveracqua.it/soci/",
+        name="Medio Chiampo S.p.A., Report integrato 2021",
+        url="https://mediochiampo.it/sites/default/files/documents/2024-04/Report-integrato-2021.pdf",
+        year="2021",
+        cat="Groundwater",
+        evidence=(
+            "\"Ogni anno sono circa 2 milioni i metri cubi di acqua prelevata ed erogata. L'acqua è prelevata dal sottosuolo e sottoposta a cloro-copertura lungo tutta la rete di distribuzione\" (about 2 million m3 a year, taken from the subsoil); the report's drought risk table names \"Fonti di approvvigionamento da pozzi\" for the aqueduct, and the 2025 works are capture wells (a second well beside pozzo Mason at Gambellara, 100 m deep). No spring or surface intake is mentioned anywhere in the report."
+        ),
+        note=(
+            "utility-level: Medio Chiampo runs the water service in the three comuni it names (Montebello Vicentino, Zermeghedo, Gambellara, 11,412 inhabitants); 5 intake sources, all described as wells."
+        ),
+    ),
+    "piave2024": dict(
+        name="Piave Servizi S.p.A., Bilancio di sostenibilità 2024",
+        url="https://www.piaveservizi.eu/dam/jcr:07139c1e-3293-4b66-8c00-53ee80abb2fa/Bilancio%20di%20sostenibilit%C3%A0%202024.pdf",
+        year="2024",
+        cat="Groundwater",
+        evidence=(
+            "Piave Servizi supplies its 39 comuni soci from wells and springs only. Its 2024 sustainability report states that of the 40.54 million m3 abstracted \"il 67,99% proveniente da falde tramite pozzi, il 31,96% da sorgenti e falde superficiali presenti sul territorio, e solo lo 0,05% (pari a 20,3 mila m3) da risorse idriche fornite da terzi\", and counts among its 277 plants \"16 sorgenti, 66 pozzi\" and no river or lake intake; the water needed no potabilisation plant at all (only a carbon filter on one well, for residual PFAS). Wells, springs and the shallow aquifers are all groundwater."
+        ),
+        note=(
+            "utility-level: the 39 comuni soci are listed on the utility's own 'I nostri Comuni' page (https://www.piaveservizi.eu/home/Societa/Mission.html); the shares are company-wide for 2024, not per comune. The source areas named in the report are the Fadalto springs and wells at Vittorio Veneto, the Rai di San Polo and Tempio di Ormelle well fields and the Lanzago plant at Silea."
+        ),
+    ),
+    "lta_water": dict(
+        name="Livenza Tagliamento Acque S.p.A., Da dove arriva la nostra acqua",
+        url="https://www.lta.it/da-dove-arriva-la-nostra-acqua",
         year="undated",
+        cat="Groundwater",
+        evidence=(
+            "LTA states the origin of the water it distributes: \"L'acqua distribuita da LTA proviene per l'80% da falde artesiane ... Un altro 13% delle acque distribuite proviene da sorgenti, limitando al 7% le acque di origine superficiale (fiumi, torrenti) o acquistate all'ingrosso\" (80% artesian aquifers, 13% springs, 7% surface water or bought in). 80% + 13% is groundwater; the artesian water comes from the well field of the Fonti di Torrate di Chions (21 wells), which the utility protects as a safeguard area."
+        ),
+        note=(
+            "utility-level: LTA is one of the three gestori of the ATO Veneto Orientale and shares a single interconnected network (\"3.348 km di tubature interconnesse fra loro\"); the 12 Venetian comuni soci are listed on https://www.lta.it/comuni-soci-1, but the 80/13/7 split is company-wide (41 comuni soci in Veneto and Friuli), not per comune. Caorle is in the same shareholder list yet is typed with Veritas, whose row stands."
+        ),
+    ),
+    "polesine_ato": dict(
+        name="Consiglio di Bacino Polesine, dichiarazione sull'emergenza siccità 2026 (via Rovigo.News)",
+        url="https://www.rovigo.news/siccita-in-veneto-il-consiglio-di-bacino-polesine-rilancia-limpegno-per-garantire-la-sicurezza-idrica/",
+        year="2026",
+        cat="Surface water",
+        evidence=(
+            "\"Particolare attenzione è rivolta al fiume Adige, principale fonte di approvvigionamento idropotabile del territorio polesano\": the Consiglio di Bacino Polesine names the Adige as the main drinking-water source of the Polesine, and the regional drought ordinance sets a minimum flow of 80 m3/s at Boara Pisani on the Adige to protect that supply, while the Po intakes at Ponte Molo are used at reduced rate. The operator's own figures agree: in 2015 the ten Polesine potabilisation plants delivered 27,667,000 m3 \"(l'86% da fiume e il 14% da pozzi)\" plus 4.1 million m3 bought from other utilities (Il Mattino di Padova, 13/04/2017)."
+        ),
+        note=(
+            "utility-level: acquevenete is the sole gestore of the ATO Polesine; the Adige plants at Boara Polesine, Badia Polesine, Piacenza d'Adige, Anguillara Veneta and Vescovana treat river water. The 86/14 split is for the Polesine plants (2015) and the 'main source' statement for the whole Polesine territory (2026), not for the single comune; the 14 delta comuni that also receive pedemontana well water are left 'needs check'."
+        ),
+    ),
+    "savec": dict(
+        name="La Voce di Rovigo (Polesine24), 'Acqua dalla Pedemontana per 14 comuni polesani e 600mila veneti'",
+        url="https://www.polesine24.it/evidenza/2021/01/15/gallery/acqua-dalla-pedemontana-per-14-comuni-polesani-e-600mila-veneti-106768/",
+        year="2021",
         cat="",
         evidence=(
-            "\"Medio Chiampo è il gestore del servizio idrico integrato dei comuni di Montebello Vicentino, "
-            "Zermeghedo e Gambellara ... L'acqua viene prelevata da 5 fonti di approvvigionamento\" (Medio Chiampo "
-            "runs the water service in Montebello Vicentino, Zermeghedo and Gambellara and draws on 5 sources). "
-            "The page does not say whether the sources are wells, springs or surface water."
+            "acquevenete now feeds these comuni with groundwater as well as with river water: \"A ricevere l'acqua pedemontana saranno sin da subito i Comuni di Cavarzere, Adria, Rosolina, Porto Viro, Loreo e Pettorazza ... A seguire, saranno raggiunti dall'acqua del Savec anche Corbola, Taglio di Po, Ariano, Porto Tolle, Papozze, Crespino, Gavello, Villanova Marchesana, Guarda Veneta\", the pedemontana water being the Camazzole well field at Carmignano di Brenta. The same page recalls that the area \"attualmente utilizzano per usi idropotabili l'acqua del Po e dell'Adige\" (currently uses Po and Adige water). The transition is progressive (\"la progressiva dismissione delle centrali di Corbola e Ponte Molo\", Polesine24 26/10/2024), so both a surface and a groundwater source reach the same comune, with no share published."
         ),
-        note="utility-level: the three municipalities are named, but the kind of source is not stated.",
+        note=(
+            "utility-level: the two kinds of source both serve these comuni and no share is given, so the category stays undecided. Cavarzere is in the ATO Polesine together with the 50 comuni of Rovigo and Castagnaro (VR)."
+        ),
+    ),
+    "carceri": dict(
+        name="Consiglio di Bacino Bacchiglione, gestore Acquevenete S.p.A.",
+        url="https://atobacchiglione.it/servizio-idrico-integrato/gestori/acquevenete-s-p-a/",
+        year="undated",
+        cat="Surface water",
+        evidence=(
+            "For the 55 municipalities of the former Centro Veneto Servizi area the ATO writes that supply comes mainly from three sources: \"dalle tre centrali situate sul fiume Adige, ubicate nei Comuni di Anguillara Veneta, Piacenza d'Adige e Vescovana\", the spring-fed Brenta gravel wells at Camazzole and the Almisano wellfield at Lonigo, and concludes: \"Trattandosi di acqua proveniente prevalentemente dall'Adige, necessita di importanti processi di potabilizzazione\" (as the water comes mainly from the Adige, it needs substantial treatment)."
+        ),
+        note=(
+            "utility-level: Carceri and Vighizzolo d'Este merged into the comune of Santa Caterina d'Este on 22/01/2024 (https://www.comune.carceri.pd.it/), and Santa Caterina d'Este is the name in the ATO Bacchiglione's list of acquevenete's 55 comuni; the former CVS list of comuni (including Carceri and Vighizzolo d'Este) is the same area. The statement is for the ex-CVS area, not for the single comune."
+        ),
+    ),
+    "ats_mussolente": dict(
+        name="Alto Trevigiano Servizi S.p.A., Bilancio di sostenibilità 2021",
+        url="https://settimanadellasostenibilita.it/wp-content/uploads/2024/02/Bilancio-Sostenibilita-2021_ATS_Impaginato_rev05-HR.pdf",
+        year="2021",
+        cat="Groundwater",
+        evidence=(
+            "\"La Società attinge alla risorsa idrica da 184 fonti di prelievo: 65 sorgenti nell'area prealpina e 119 pozzi che attingono da falde sotterranee in pianura. Della risorsa prelevata, il 69% proviene da falda o da fonti sotterranee interne, il 29% da sorgenti di montagna, mentre il 2% è acquistato all'ingrosso da altri gestori idrici\" (69% from aquifers, 29% from mountain springs, 2% bought in). Wells and springs are both groundwater."
+        ),
+        note=(
+            "utility-level: Mussolente is the 52nd comune socio listed in ATS's Carta del Servizio Idrico Integrato 2025 (Rev. 9), https://altotrevigianoservizi.it/wp-content/uploads/2025/02/55_Carta-del-SII-2025.pdf, while ATS's own 'Chi siamo' page speaks of 51 comuni; the comune's site confirms the manager (\"come comunicato da ATS (Alto Trevigiano Servizi) ... rilevazione delle letture dei contatori acquedotto nel territorio comunale\", https://www.comune.mussolente.vi.it/it/news/avviso-letture-contatori-acquedotto). The 69/29/2 split is ATS-wide, not per comune."
+        ),
     ),
 }
 
@@ -320,6 +391,14 @@ Branco, Chioggia"""
 PIAVE = """Vittorio Veneto, Conegliano, Cordignano, San Pietro di Feletto, Susegana, Santa Lucia di Piave,
 Cimadolmo, Ormelle, San Polo di Piave, Silea, Carbonera, Fregona"""
 
+PIAVE_2024 = """Cappella Maggiore, Casale sul Sile, Casier, Chiarano, Codogne, Colle Umberto, Fontanelle,
+Gaiarine, Godega di Sant'Urbano, Gorgo al Monticano, Mansue, Marcon, Mareno di Piave, Meolo, Monastier di
+Treviso, Motta di Livenza, Oderzo, Orsago, Ponte di Piave, Portobuffole, Quarto d'Altino, Roncade, Salgareda,
+San Biagio di Callalta, San Fior, San Vendemiano, Sarmede, Vazzola"""
+
+POLESINE_SAVEC = """Adria, Rosolina, Porto Viro, Loreo, Pettorazza Grimani, Corbola, Taglio di Po, Ariano nel
+Polesine, Porto Tolle, Papozze, Crespino, Gavello, Villanova Marchesana, Guarda Veneta, Cavarzere"""
+
 LTA = """San Michele al Tagliamento, Portogruaro, San Stino di Livenza, Concordia Sagittaria, Fossalta di
 Portogruaro, Annone Veneto, Pramaggiore, Cinto Caomaggiore, Gruaro, Teglio Veneto, Meduna di Livenza, Caorle"""
 
@@ -372,15 +451,23 @@ def main():
     put("chiampo", split(CHIAMPO))
     put("mediochiampo", split(MEDIOCHIAMPO))
     put("etra", split(ETRA))
+    put("ats_mussolente", ["Mussolente"])
     put("ats", split(ATS))
     put("veritas", split(VERITAS))
     put("sib", split(SIB))
     put("piave", split(PIAVE))
-    put("lta", split(LTA))
+    put("piave2024", split(PIAVE_2024))
+    put("lta_water", split(LTA))
+    put("carceri", ["Carceri", "Vighizzolo d'Este"])
 
-    # Polesine: acquevenete runs the area; no per-municipality statement was found.
+    # Polesine: acquevenete runs the whole ATO (the 50 comuni of Rovigo plus Castagnaro and Cavarzere);
+    # the Adige is the main source of the territory, but the 15 comuni reached by the SAVEC receive
+    # pedemontana groundwater as well, with no share, so they stay 'needs check'.
+    put("polesine_ato", ["Castagnaro"])
+    put("savec", ["Cavarzere"])
+    savec = {norm(n) for n in split(POLESINE_SAVEC)}
     for _, r in muns[muns.LAU_ID.str[:3] == "029"].iterrows():
-        assign.setdefault(r.LAU_ID, "acquevenete_polesine")
+        assign.setdefault(r.LAU_ID, "savec" if norm(r.LAU_NAME) in savec else "polesine_ato")
 
     if problems:
         print("UNMATCHED NAMES:")
@@ -397,13 +484,7 @@ def main():
         if key is None:
             row["status"] = "no source found"
             row["notes"] = "not searched (time box)"
-        elif key == "lta":
-            row["status"] = "no source found"
-            row["source_name"] = "Livenza Tagliamento Acque (comuni soci)"
-            row["source_url"] = "https://www.lta.it/comuni-soci-1"
-            row["notes"] = ("Served by LTA (listed among its 41 municipal shareholders), but the utility's page on "
-                            "the origin of its water could not be read, so no category is recorded.")
-        elif key in ("mediochiampo", "acquevenete_polesine"):
+        elif key == "savec":
             s = SOURCES[key]
             row.update(found_category="", confidence="low", evidence=s["evidence"], source_name=s["name"],
                        source_url=s["url"], year=s["year"], status="needs check", notes=s["note"])
