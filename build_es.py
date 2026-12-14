@@ -1696,6 +1696,117 @@ for _lid in "31049 31126 31194 31040 31140".split():
         CHE_PES)
 
 
+# Thirteenth pass (2026-12-14): mancomunidades whose own documents state the source of the water they deliver, for
+# municipalities SINAC leaves with networks of several kinds.
+#
+# Mancomunidad de Valdizarbe (Navarra): the mancomunidad and its operating company Servicios Arga Valdizarbe supply 12
+# municipalities from the Riezu spring (the nacedero of the Ubagua on the Urbasa-Andía aquifer), treated at the Cirauqui
+# plant. The Navarra water plan puts the spring at 93% of the zone's resources. Groundwater; utility-level.
+VALDIZARBE = "https://www.mancomunidadvaldizarbe.com/aguas/"
+VALDIZARBE_MEMBERS = ("https://www.mancomunidadvaldizarbe.com/mancomunidad/")
+PLAN_NAVARRA = ("https://www.nilsa.com/fls/dwn/01_08052019_PLAN-DIRECT-CICLO-URB-AGUA-NAVARRA-MEMORIA.pdf")
+OPERATOR_MEMBERS["Mancomunidad de Valdizarbe"] = (
+    set("""31038 31039 31053 31074 31142 31161 31167 31171 31183 31206 31214 31121""".split()),
+    ("Groundwater", 2022,
+     "Mancomunidad de Valdizarbe / Izarbeibarko Mankomunitatea: 'Para proporcionar el volumen de agua necesario, se cuenta "
+     "con el denominado \"Manantial de Riezu\" Este acuífero pertenece a la Unidad Hidrogeológica de las sierras de Urbasa "
+     "y Andía y constituye nuestra principal fuente de suministro' (" + VALDIZARBE + "), and the 13 localities it supplies "
+     "are 'Salinas de Oro, Cirauqui, Mañeru, Puente la Reina, Obanos, Artazu, Mendigorría, Larraga, Berbinzana, Miranda de "
+     "Arga y Artajona' plus the Guesálaz villages and Guirguillano (" + VALDIZARBE_MEMBERS + "; the same list in its "
+     "Memoria 2022). The Navarra water plan quantifies it: '1,3 hm3/año procederán del manantial de Riezu y constituirían "
+     "el 93 % de los recursos' of the Valdizarbe comarca (" + PLAN_NAVARRA + "). 'Principal fuente de suministro' is a "
+     "majority wording. Utility-level: the municipalities' own SINAC networks also list a 'Lago - Laguna' intake, which "
+     "the mancomunidad does not describe as a supply source separate from the spring",
+     VALDIZARBE))
+# Cáseda is not in the Mancomunidad de Sangüesa but taps the same Yesa-Bardenas infrastructure on its own; its SINAC
+# networks carry no intake row, so the plan's statement is the evidence.
+SYSTEM_NO_INTAKES["31069"] = (
+    "Surface water", 2019,
+    "Plan Director del Ciclo Integral del Agua de Uso Urbano de Navarra 2019-2030, diagnóstico (zona 11, Alto Aragón): "
+    "'La Mancomunidad de Sangüesa abastece a 11 municipios con una solución conjunta desde el embalse de Yesa a través de la "
+    "acequia de Bardenas. Cáseda no se encuentra integrada en esta mancomunidad y capta de esta misma infraestructura pero "
+    "en un punto independiente' (" + PLAN_NAVARRA + "). The municipality's SINAC networks carry no intake row, so the "
+    "regional plan is the evidence. Utility-level",
+    PLAN_NAVARRA)
+
+# Mancomunidades of the province of Cáceres whose registry entry states the source they distribute. The registry is the
+# Secretaría de Estado de Administraciones Públicas' 'Mancomunidades' list for Cáceres (updated 14/11/2018), published
+# by the Diputación de Cáceres.
+MANCOMUNIDADES_CACERES = ("https://www.riveradefresnedosa.es/documents/2132405/2132435/Mancomunidades+de+la+Provincia+"
+                          "de+C%C3%A1ceres.pdf/d7d6cc32-a6a4-45bc-e591-510219ddf4b1?t=1593504575807")
+OPERATOR_MEMBERS["Mancomunidad de Aguas del Río Tamuja"] = (
+    set("10027 10031 10149 10161 10163 10165 10188 10217".split()),
+    ("Surface water", 2018,
+     "Registro de mancomunidades de la provincia de Cáceres, entry 05100080 'Mancomunidad de Aguas del Río Tamuja': "
+     "'Establecimiento, financiación, mejora, conservación y, en su caso, explotación del servicio de abastecimiento de "
+     "agua potable a los municipios con caudales procedentes del río Tamuja o de otras fuentes', with the associated "
+     "municipalities 'Benquerencia, Botija, Plasenzuela, Ruanes, Salvatierra de Santiago, Santa Ana, Torre de Santa María, "
+     "Zarza de Montánchez' (" + MANCOMUNIDADES_CACERES + "). The system's plant is fed from the Tamuja and from the Canal "
+     "de Orellana, both surface (MITECO, 'Abastecimiento a las Mancomunidades del río Ayuela y Las Tres Torres', "
+     "'4.372 m de longitud hasta la E.T.A.P. de la Mancomunidad de Tamuja'). Utility-level: the wells and springs SINAC "
+     "also lists for them are the villages' own sources, which no source quantifies",
+     MANCOMUNIDADES_CACERES))
+OPERATOR_MEMBERS["Mancomunidad Depuradora de Baños"] = (
+    set("10001 10015 10024 10086 10216".split()),
+    ("Surface water", 2018,
+     "Registro de mancomunidades de la provincia de Cáceres, entry 05100340 'Mancomunidad de Municipios \"Depuradora de "
+     "Baños\"': 'Establecimiento, financiación, mejora, conservación y explotación del servicio de abastecimiento de agua "
+     "potable, procedente de la depuradora de la presa de Baños de Montemayor, a las poblaciones de los municipios "
+     "mancomunados', associated municipalities 'Abadía, Aldeanueva del Camino, Baños de Montemayor, Cerro, El, Granja, La, "
+     "Zarza de Granadilla' (" + MANCOMUNIDADES_CACERES + "). The intake is the reservoir on the río Baños, i.e. surface "
+     "water. Utility-level; El Cerro is not a LAU 2021 unit of the province and is not in the file",
+     MANCOMUNIDADES_CACERES))
+# Its five municipalities have no intake row at all in SINAC (the mancomunidad delivers in bulk), so the registry entry
+# above is attached through the no-intake path.
+for _lid in "10001 10015 10024 10086 10216".split():
+    SYSTEM_NO_INTAKES[_lid] = OPERATOR_MEMBERS["Mancomunidad Depuradora de Baños"][1]
+
+
+# Thirteenth pass (2026-12-14): Canary Island operators that state the share of desalinated seawater in the water they put
+# into the municipal network. Both are volume statements by the operator itself, so they override the SINAC intake counts.
+OPERATOR_MEMBERS["Aguas de Telde"] = (
+    set(["35026"]),
+    ("Desalinated seawater", 2024,
+     "Aguas de Telde (the municipality's mixed company): 'En Aguas de Telde la captación de agua puede proceder de "
+     "diferentes fuentes de suministro, aunque actualmente el 80% del agua suministrada en el municipio de Telde procede de "
+     "la desalación de agua de mar' (https://www.aguasdetelde.com/captacion), repeated on its corporate page: 'El 80% del "
+     "agua suministrada en el municipio de Telde procede de la desalación de agua de mar. La Desaladora Telde 2 cuenta con "
+     "una capacidad de 17.000 m3/día' (https://www.aguasdetelde.com/informacion-corporativa); the rest is 'galerías y pozos' "
+     "of the medianías. The 'Costera/Mar/Puerto' intakes SINAC lists are that plant",
+     "https://www.aguasdetelde.com/captacion"))
+OPERATOR_MEMBERS["Entemanser (Adeje)"] = (
+    set(["38001"]),
+    ("Desalinated seawater", 2026,
+     "Entemanser (Aqualia, the municipality's operator), 'Ciclo integral - Adeje', lists the catchment works of the supply "
+     "with their annual yield: 'ENT/Adeje/Captación EDAM/La Caleta 9,85 Hm3/año', 'Captación Presa Vallito 1,2752', "
+     "'Captación Presa Agrícola 2,6507', 'Captación Presa Tijoco 1,298' and 'Captación Presa Los Pepes 0,43' — 9,85 of "
+     "15,50 hm³ a year from the La Caleta desalination plant, i.e. 64% desalinated seawater against the four small "
+     "reservoirs (https://www.entemanser.es/informacion-al-ciudadano/ciclo-integral/adeje). The Ayuntamiento's own note "
+     "gives 'El 83% del agua suministrada a Adeje proviene de la desalación' "
+     "(https://www.juancenteno.es/noticia/2019-11-08/-de-donde-procede-el-agua-que-llega-a-mi-casa). The 'Costera/Mar/Puerto' "
+     "intakes of SINAC are that plant",
+     "https://www.entemanser.es/informacion-al-ciudadano/ciclo-integral/adeje"))
+# San Bartolomé de Tirajana: the coastal tourist zone (where most of the demand is) is supplied from the Maspalomas
+# desalination plants; the highlands keep their wells and springs. The operator's manager puts the desalinated share at
+# 85-90% of the drinking water supplied, and the island's water plan describes the same split.
+PHGC = ("https://www.aguasgrancanaria.com/pdfs/Inundaciones/01-ES120_PH_PPP-Memoria.pdf")
+ELMASA_TIRAJANA = ("https://www.laprovincia.es/gran-canaria/2021/03/01/jaime-planells-hoteles-cerrados-consumo-"
+                    "36392105.html")
+
+OPERATOR_MEMBERS["ELMASA (San Bartolomé de Tirajana)"] = (
+    set(["35019"]),
+    ("Desalinated seawater", 2024,
+     "Plan Hidrológico de Gran Canaria 2021-2027, UDU 7 'San Bartolomé de Tirajana': 'la parte elevada (medianías y parte "
+     "alta) del municipio es abastecida por recursos naturales … mientras que en la zona costera el suministro de agua "
+     "imperante proviene del agua de mar desalada, principalmente de la de las EDAM Maspalomas I (Morro Besudo) y EDAM "
+     "Maspalomas II (Las Burras)' (" + PHGC + "). The operator's manager gives the share: 'El 85% del agua que se suministra "
+     "a los hoteles de San Bartolomé viene de las dos desaladoras del Maspalomas. Hay un poco de agua de pozos, pero es muy "
+     "poca' and 'En el caso de San Bartolomé y de Santa Lucía, se abastecen con agua desalada en un 85%' "
+     "(" + ELMASA_TIRAJANA + "). The wells and springs the SINAC networks also list are the medianías' own sources. Utility-level: the share is "
+     "the operator's, not a measurement per network",
+     PHGC))
+
+
 class Fetcher:
     def __init__(self):
         self.s = requests.Session()
