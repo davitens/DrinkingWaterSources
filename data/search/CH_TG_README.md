@@ -28,9 +28,11 @@ inside the canton: **80 political municipalities + 1 lake unit** (`Bodensee (TG)
 | low | 14 (11 utility-level or partial, 3 corporation/village-level — see warning 2) |
 
 **Population coverage: 89.3 %** (249,521 of 279,547 people), up from 91,053 (32.6 %) in the first pass. The jump
-comes from the **new trinkwasser.ch supplier pages**: 21 of the 25 municipalities that only carried an old
-trinkwasser.ch original are now typed from the supplier's live page, and the 21 values agree with the old
-originals except Romanshorn and Roggwil (warning 3).
+comes from the **new trinkwasser.ch supplier pages**: the 21 municipalities that only carried an old
+trinkwasser.ch original are now typed from the supplier's live page, and those values agree with the old originals
+except Romanshorn and Roggwil (warning 3). Three more rows come from supplier pages that name a second commune
+(Salmsach via EW Romanshorn, Hefenhofen via the joint REA area, Egnach from its own two areas), and seven from the
+communes' own water pages.
 
 
 ## Municipality list
