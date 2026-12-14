@@ -11,22 +11,25 @@ see `CH_AG/municipalities.csv`).
 
 | Status | Rows | Population |
 |---|---|---|
-| `found` | 121 | 493,423 (72% of 685,845) |
-| `needs check` | 17 | 51,967 (8%) |
-| `no source found` | 72 | 140,455 (20%) |
+| `found` | 140 | 568,779 (83% of 685,845) |
+| `needs check` | 9 | 20,656 (3%) |
+| `no source found` | 61 | 96,410 (14%) |
 | **total** | **210** | **685,845** |
 
 | Category (`found` rows) | Rows |
 |---|---|
-| Groundwater | 121 |
+| Groundwater | 140 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | Confidence (`found` rows) | Rows |
 |---|---|
-| high | 110 |
-| medium | 2 |
-| low | 9 |
+| high | 116 |
+| medium | 10 |
+| low | 14 |
+
+The second pass (2026-12-14) took the file from 121 to **140 `found` rows** (+47,356 people, 72% → 83%), see
+"Aargau follow-up pass" below.
 
 No `found` row is `Surface water` or `Mixed`: every Aargau supply area that publishes a split takes more than half of
 its water from springs or wells. Lake water appears only in the bought-in share of a few Limmattal and Seetal supplies
@@ -50,6 +53,16 @@ its water from springs or wells. Lake water appears only in the bought-in share 
 | Hausen AG | https://trinkwasser.ch/de/versorger/1190/hausen-ag/3940/hausen-ag | whole volume bought from REWA, "Quell- und Grundwasserfassungen" | Hausen (medium, utility-level) |
 | Gemeinde Dottikon, Wasserversorgung | https://www.dottikon.ch/wasserversorgung/ | own groundwater works at Schützenhaus, springs at Tieffurt and Rotenbühl, a small bought-in part | Dottikon (medium) |
 | Kanton Aargau, AfU, Leitbild Wasserversorgungen Aargau 2007 | https://www.ag.ch/media/kanton-aargau/bvu/umwelt-natur/grundwasser/trinkwasser/afu-leitbild-wasserversorgungen-ag.pdf | Cantonal context only (below); no per-municipality origin | 0 |
+
+### Aargau follow-up pass (2026-12-14)
+
+| Dataset | URL | What it gave | Rows |
+|---|---|---|---|
+| trinkwasser.ch **supplier Info** pages (the prose tab, not the area reading) | e.g. https://trinkwasser.ch/de/versorger/629/wasserversorgung-oftringen, https://trinkwasser.ch/de/versorger/892/tba-energie-ag, https://trinkwasser.ch/de/versorger/1520/wasserversorgung-baden | The Info tab often names the source of the water the *area* shows as "Zugekauft": Oftringen "bezieht das Grundwasser vom Grundwasserpumpwerk Rägelerhof in Rothrist"; Jonen buys 50% from the WV-Genossenschaft Affoltern am Albis; Hendschiken has an agreement with Othmarsingen; Waltenschwil's backbone is the joint groundwater works "Hintere Mulde" with Bremgarten; Remetschwil is supplied mostly by Bellikon and Niederrohrdorf; Aarburg "besteht zu 100% aus Grundwasser aus dem Wiggertaler Grundwasserstrom Hägeler" | Oftringen, Jonen, Hendschiken, Waltenschwil, Remetschwil, Birmenstorf, Aarburg |
+| trinkwasser.ch area pages under the new URL scheme, incl. `Einzugsgebiet` | https://trinkwasser.ch/de/versorger/892/tba-energie-ag/3038/aarburg, https://trinkwasser.ch/de/versorger/1641/wasserversorgung-gebenstorf/3947/gebenstorf, https://trinkwasser.ch/de/versorger/1321/villnachern/923/wasserversorgung-villnachern, https://trinkwasser.ch/de/versorger/946/wasserversorgung-mellikon/3700/gemeinde-mellikon, https://trinkwasser.ch/de/versorger/1247/ew-rothrist-ag/3767/vordemwald-quelle | The `Einzugsgebiet` field names the served municipality, so an area can be attributed even when its map point falls in a neighbour's generalised LAU polygon (Aarburg, Gebenstorf) or is misplaced (Vordemwald) | Aarburg, Gebenstorf, Villnachern, Mellikon, Vordemwald |
+| EWS Energie AG — Informatives Trinkwasser | https://www.ews-energie.ch/de/wasser/trinkwasser/informatives.php | "Die EWS Energie AG stellt die Trinkwasserversorgung im Auftrag der einzelnen Gemeinden Beinwil am See, Menziken, Ortsteil Burg und Reinach sicher" and "Das Verhältnis über das gesamte Versorgungsgebiet ist wie folgt: Quellwasser: 67.4% Grundwasser: 19.6% Fremdwasser: 13.0%" | Reinach (AG), Menziken, Beinwil am See, Burg (AG) — utility-level |
+| Technische Betriebe Seon AG — Geschäftsbericht 2024 | https://tbseon.ch/wp-content/uploads/2025/08/Geschftsbericht_2024.pdf | "Die Wassergewinnung erfolgte über die beiden Pumpwerke Bleien und Tiefenpumpwerk Hallenbad. Zusätzlich leisteten verschiedene Quellgruppen einen wertvollen Beitrag"; Grundwasserbeschaffung 413’838 m³ vs Quellwasserertrag 51’292 m³; "Direkte Wasserabgabe an Partnergemeinde Seengen 91’480 m³", "… Teufenthal 81’947 m³" | Seon, Teufenthal (AG), Seengen |
+| Gemeinde Egliswil — Wasserversorgung, "Herkunft des Wassers" | https://www.egliswil.ch/verwaltung/versorgung/wasserversorgung.html/153 | "In der Regel liefert die Wasserversorgung Egliswil reines Quellwasser. Zu den Seoner Anlagen besteht allerdings eine Verbindungsleitung, sodass ab und zu auch Grundwasser ab der Fassung beim Hallenbad ins Netz gelangt. Dieser Anteil ist aber gering." | Egliswil |
 
 ### Cantonal context (not used in rows)
 
@@ -79,22 +92,22 @@ bought-in water. That figure belongs in the README, not in a row.
 4. **Gap pass**: the suppliers' own descriptions on trinkwasser.ch and, where reachable, the municipality's water page,
    largest population first.
 
-## What was not found, and why
+## What was not found, and why (as of the 2026-12-14 pass)
 
-- **72% of the population, not the 80% target.** The missing places are concentrated in municipalities that are not on
-  trinkwasser.ch at all: Reinach (8,781), Aarburg (8,376), Menziken (6,519), Gebenstorf (5,461), Seon (5,223), Berikon
-  (4,756), Rudolfstetten-Friedlisberg (4,508), Sins (4,278), Widen (3,779), Ennetbaden (3,501), Beinwil am See (3,361),
-  Unterkulm (3,134), Murgenthal (3,013), Turgi (3,004), Sarmenstorf (2,929), Boswil (2,873), Endingen (2,565),
-  Hägglingen (2,445), Eiken (2,301). Their sites refused the search machine on 2026-12-10 (HTTP 403 from the shared
-  municipal CMS, or no answer), and the Internet Archive had no snapshot of their water pages. 17 of the 72
-  `no source found` rows carry that documented negative; the other 53 are `not searched (time box)`, plus 2 whose
-  only trinkwasser.ch area has a misplaced point (warning 6).
-- **`needs check` (17 rows, 51,967 people).** The reading gives the origin of the supplier's own water but 50% or more
-  of the volume is bought from another supplier whose water is not described: Oftringen (14,101; 90% bought in), Zufikon
-  (lake 75% of own production, 80% bought in), Seengen, Lupfig, Birmenstorf, Waltenschwil, Dintikon, Jonen, Mägenwil,
-  Oberlunkhofen, Remetschwil, Bözberg, Hendschiken, Habsburg, plus Mönthal and Villnachern (part of the VWV Bözberg
-  supply, 75% bought in). Döttingen is the seventeenth: its own page only says it is in a water association with
-  Klingnau, and Klingnau's page shows the Unterwald well field is Döttingen's, but Döttingen publishes no split.
+- **83% of the population.** The 61 `no source found` rows (96,410 people) are concentrated in municipalities that
+  are not on trinkwasser.ch at all: Berikon (4,756), Rudolfstetten-Friedlisberg (4,508), Sins (4,278), Widen (3,779),
+  Ennetbaden (3,501), Unterkulm (3,134), Murgenthal (3,013), Turgi (3,004), Sarmenstorf (2,929), Boswil (2,873),
+  Endingen (2,565), Hägglingen (2,445), Eiken (2,301), Villigen (2,148), Auw (2,144). The first pass could not open
+  their sites (HTTP 403 on the shared municipal CMS / GUIDLE search, no Wayback snapshot). The Mutschellen group
+  (Berikon, Widen, Rudolfstetten-Friedlisberg, Zufikon) is served by the Regionaler Wasserverband Mutschellen, which
+  per a newspaper relies on Bremgarten groundwater **and** treated Zürichsee water from GALM (no shares, secondary
+  source — left open). 25 of the 61 are `not searched (time box)`; the others carry the documented negative.
+- **`needs check` (9 rows, 20,656 people).** Each has a reading in which 50% or more of the volume is bought in and
+  the supplying utility's origin is still unknown: Zufikon (4,503; 80% from the RW Mutschellen), Döttingen (4,139;
+  no split of its own), Lupfig (3,141; 60% bought, IKA Birrfeld manages Birr/Lupfig/Birrhard), Dintikon (2,254; 60%
+  from IKA Wasser 2035), Mägenwil (2,123; 54% from three neighbours), Oberlunkhofen (2,035; 95% bought; the VWV
+  Oberlunkhofen-Arni-Islisberg serves Oberlunkhofen, Arni and Islisberg), Bözberg (1,645; 75% bought), Habsburg (422;
+  100% bought), Mönthal (394; part of VWV Bözberg).
 - **No Aargau register of supply zones exists** (checked: AfU Trinkwasserversorgung pages, the Leitbild, the AGIS
   public WMS, the Amt für Verbraucherschutz, SVGW, BFS, BAFU — see `data/search/CH/leads.md`).
 
@@ -109,10 +122,21 @@ bought-in water. That figure belongs in the README, not in a row.
    ("ground 1%" and "spring 3%") that `classify()` turns into `Mixed`. Their last complete readings (2025, and 2024/2025)
    are 100% groundwater and 100% spring water. Ignoring readings whose split does not sum to about 100 would fix both.
    `current_category` in this file still carries the existing value, so nothing is overwritten.
-3. **Utility-level rows.** Nine `found` rows rest on a supplier saying it serves the place (Küttigen, Erlinsbach,
-   Kaiseraugst, Effingen, Elfingen, Hornussen, Oberhof, Fischbach-Göslikon, Birrhard) and one on a bulk purchase
-   (Hausen); all are `confidence=low` or `medium` and say so in `notes`.
-4. **LAU 2021 is not today's municipality list.** 210 Einwohnergemeinden in LAU 2021, about 197 today: Turgi merged
+3. **Utility-level rows.** Sixteen `found` rows say "utility-level" in `notes` because they rest on a statement or
+   ratio for a whole utility rather than for the municipality: Reinach (AG), Menziken, Beinwil am See and Burg (AG)
+   (one EWS Energie AG ratio of 67.4/19.6/13.0 for the whole supply area), Vordemwald (EW Rothrist AG), Teufenthal
+   (AG) (Seon's own production), plus the first-pass rows Küttigen, Erlinsbach, Kaiseraugst, Effingen, Elfingen,
+   Hornussen, Oberhof, Fischbach-Göslikon, Birrhard and Hausen. All are `confidence=low` or `medium`.
+4. **Aargau follow-up pass (2026-12-14): 19 rows changed, no row removed.** 19 `needs check`/`no source found` rows
+   became `found` (Oftringen, Aarburg, Gebenstorf, Reinach (AG), Menziken, Beinwil am See, Burg (AG), Seon,
+   Teufenthal (AG), Seengen, Villnachern, Jonen, Waltenschwil, Hendschiken, Remetschwil, Birmenstorf (AG), Egliswil,
+   Mellikon, Vordemwald); every other row is byte-identical. The trinkwasser.ch supplier page for **Aarburg** (tba
+   energie ag) now exists, and the map points of the **Gebenstorf** and **Aarburg** areas fall in a neighbour's
+   generalised LAU polygon, so both were attributed from the area's own `Einzugsgebiet`. **Reinach (AG) is not Reinach
+   (BL)**: the trinkwasser.ch area "Birstal und Leimental" belongs to the Wasserwerk Reinach und Umgebung in
+   Baselland and was not used. The trinkwasser.ch pages were read through the r.jina.ai text proxy on 2026-12-14
+   because the site closed this machine's direct HTTPS connections after a burst of requests.
+5. **LAU 2021 is not today's municipality list.** 210 Einwohnergemeinden in LAU 2021, about 197 today: Turgi merged
    into Baden in 2024 and several Zurzach-district municipalities merged in 2022–2023, so some rows are places that no
    longer exist as municipalities. They keep their LAU 2021 code, which is what the map joins on.
 5. **`population`** is GISCO LAU 2021 `POP_2021`, not a current figure.
@@ -137,3 +161,17 @@ python data/search/validate_countries.py --require-leads CH_AG
 
 `CH_AG/municipal_water.py`, `CH_AG/muni2.py` and `CH_AG/getpage.py` are the helpers used to open municipal pages from
 this machine (DNS-over-HTTPS fallback, Internet Archive fallback). No downloaded page, PDF or spreadsheet is committed.
+
+## Five rechecked `found` rows (2026-12-14)
+
+All five pages were opened again through the r.jina.ai HTML proxy on 2026-12-14.
+
+| lau_id | municipality | category | URL checked | Quote checked |
+|---|---|---|---|---|
+| CH4001 | Aarau | Groundwater | https://trinkwasser.ch/de/versorger/713/eniwa-wasser-ag/3309/aarau-kuttigen-eppenberg-woschnau-erlinsbach-ag | "Grundwasser (100%)", Messwerte 2025 — on the page; Einzugsgebiet names Küttigen, Eppenberg-Wöschnau and Erlinsbach AG |
+| CH4045 | Wettingen | Groundwater | https://trinkwasser.ch/de/versorger/842/energie-wettingen-ag/3113/zone-zindelen | "Quellwasser (100%)", Messwerte 2025 for the Zone Zindelen listed in the row's evidence — on the page |
+| CH4021 | Baden | Groundwater | https://trinkwasser.ch/de/versorger/1520/wasserversorgung-baden/3956/wasserversorgung-baden | "Quellwasser (30%) Grundwasser (70%)", Messwerte 2026, Einzugsgebiet "Baden" — on the page |
+| CH4258 | Rheinfelden | Groundwater | https://trinkwasser.ch/de/versorger/979/wasserversorgung-rheinfelden/3837/gesamtes-stadtnetz-industrie-ost-nachbargemeinden | "Quellwasser (10%) Grundwasser (90%)", Messwerte 2026 — on the page |
+| CH4095 | Brugg | Groundwater | https://trinkwasser.ch/de/versorger/907/wasserversorgung-brugg/2551/wasserversorgung-brugg | "Quellwasser (4%) Grundwasser (96%)" — on the page; the page now heads it "Messwerte 2024" while the row records year 2025 (the row is kept, the split is identical) |
+
+Earlier recheck (2026-12-10): the first-pass rows were checked when the file was built.
