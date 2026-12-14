@@ -13,10 +13,25 @@ Rules applied (CONTRIBUTING.md / BRIEF.md):
     "utility-level" in notes;
   - a kind above 50 % wins; "hauptsächlich"/"grösstenteils"/"praktisch rein"
     count as a majority;
-  - the 82 municipalities that already have a trinkwasser.ch value are not
-    re-researched: current_category/current_value_type record that value and
-    the row is left out of the merge (status `no source found`, explained in
-    notes).
+  - the 82 municipalities that already carry a trinkwasser.ch value keep it in
+    current_category/current_value_type, and the row is now filled as `found`
+    from the supplier's current trinkwasser.ch page (the URL recorded by the old
+    pipeline returns 404 since the site redesign). Values therefore stay
+    comparable: the recomputed category agrees with the recorded one for 77 of
+    the 80 where both exist, and the three differences are explained in notes.
+
+The second block of evidence is `trinkwasser_zh.csv`, one row per municipality,
+produced from the supplier readings embedded in the trinkwasser.ch map page
+(`var regions = [...]`, saved raw at data/raw/ch_trinkwasser/karte.html) and from
+the pages of each supplier (https://trinkwasser.ch/de/versorger/<id>/<slug>).
+Column meanings: spring + ground + lake are the shares of the origin stated by
+the supplier, `bought` the share of the volume bought from another utility. A
+zone whose stated origin covers less than half of its volume, or whose shares
+are inconsistent (they sum to far more than 100 %), is not counted. Spring and
+ground water count as Groundwater, lake water as Surface water; the zones of a
+municipality that disagree make it Mixed. One dominant supplier per municipality
+(most zones, then newest year, then name match) is used; a neighbouring utility
+whose network point falls inside the municipality by accident is excluded.
 """
 from pathlib import Path
 
@@ -137,30 +152,128 @@ F["CH0141"] = dict(status="needs check",
                             "for the whole municipality is given.",
                    source_name="Wasserversorgung Thalwil",
                    source_url="https://www.thalwil.ch/versorgung/3042", year="undated",
-                   notes="Two zones with opposite majorities; no municipality-wide share, so no category.")
+                   notes="Two zones with opposite majorities; no municipality-wide share, so no category. The "
+                         "trinkwasser.ch page of the Gemeinde Thalwil publishes spring 59 % / lake 41 % for both "
+                         "zones, which contradicts its own zone description, so it is not used.")
+
+F["CH0153"] = dict(found_category="Surface water", confidence="high",
+                   evidence="Wasserversorgung Hombrechtikon / Feldbach, “Herkunft des Trinkwassers”: “20% des "
+                            "Trinkwassers stammen aus Quellen des Goldingertals, 15% aus Grundwasservorkommen bei "
+                            "Ottikon, 65% aus dem Zürichsee.”",
+                   source_name="trinkwasser.ch (SVGW)",
+                   source_url="https://trinkwasser.ch/de/versorger/662/wasserversorgung-hombrechtikon-feldbach",
+                   year=2025,
+                   notes="Region-wide trinkwasser.ch reading published by the Wasserversorgung Hombrechtikon / "
+                         "Feldbach. Explicit shares: 65 % lake water, so Surface water; both zones publish the same "
+                         "split. Resolves the earlier `needs check` row (GWVZO lake-water option only).",
+                   water_body="Zürichsee")
+
+# --- gap pass after the trinkwasser.ch pass (2026-12-14) -------------------------------
+# The largest municipalities and the lake-shore towns whose supplier publishes no zone
+# reading on trinkwasser.ch; every URL below was opened and the quote is the operator's own
+# wording.
+F["CH0121"] = dict(found_category="Groundwater", confidence="high",
+                   evidence="Stadtwerke Wetzikon, Geschäftsbericht 2023, “Wassermix gesamt”: “Seewasser 35,4% "
+                            "772 886 m3 / Quellwasser 33,7% 737 229 m3 / Grundwasser 29,0% 632 488 m3 / Bezug Grüt / "
+                            "Uster 1,9% 41 882 m3 / Total 2 184 485 m3”.",
+                   source_name="Stadtwerke Wetzikon",
+                   source_url="https://www.wetzikon.ch/stadtwerke/ueber-uns/werte/Geschaeftbericht/Geschaeftsbericht_2023_Stadtwerke_Wetzikon.pdf",
+                   year="2023",
+                   notes="Spring and groundwater are both groundwater (62.7 % together), lake water 35.4 %. The "
+                         "utility supplies Wetzikon and Seegräben; the pump works are Feld and Bussental, the "
+                         "springs Hinterburg, Neuegg, Kellerloch and Chämptnerwald, the lake water comes from the "
+                         "GWVZO. water body: Zürichsee (35.4 %).")
+F["CH0119"] = dict(found_category="Groundwater", confidence="low",
+                   evidence="Stadtwerke Wetzikon, Geschäftsbericht 2023: “Die Quellen stellen nicht nur einen Drittel "
+                            "des gesamten Wasserbedarfs der Stadt Wetzikon und der Gemeinde Seegräben sicher”, and "
+                            "the “Wassermix gesamt” of the joint network is “Seewasser 35,4% … Quellwasser 33,7% … "
+                            "Grundwasser 29,0% … Bezug Grüt / Uster 1,9%”.",
+                   source_name="Stadtwerke Wetzikon",
+                   source_url="https://www.wetzikon.ch/stadtwerke/ueber-uns/werte/Geschaeftbericht/Geschaeftsbericht_2023_Stadtwerke_Wetzikon.pdf",
+                   year="2023",
+                   notes="utility-level: the Stadtwerke Wetzikon supply Wetzikon and Seegräben from the same network "
+                         "and publish one mix for both; groundwater (spring + ground) is 62.7 %, lake water 35.4 %. "
+                         "water body: Zürichsee.")
+F["CH0062"] = dict(found_category="Surface water", confidence="medium",
+                   evidence="Industrielle Betriebe Kloten (ibk), “Woher stammt das Klotener Trinkwasser?”: “Ungefähr "
+                            "35 % stammen aus lokalem Grundwasser und 65 % werden von der Gruppenwasserversorgung "
+                            "Glattal geliefert.” Their 2024/25 Kurzbericht gives the measured mix: “Zürichseewasser "
+                            "61,57 % … Klotener Grundwasser 38,43 %”.",
+                   source_name="Industrielle Betriebe Kloten AG (ibk)",
+                   source_url="https://ibkloten.ch/private/wasser", year="2025",
+                   notes="Shares are the operator's own; they vary by year (2022/23: Zürichseewasser 48.53 %, "
+                         "Klotener Grundwasser 51.47 %). The bought water comes from the GVG, which is itself about "
+                         "two thirds lake water and one third Winterthur groundwater. water body: Zürichsee.")
+F["CH0250"] = dict(found_category="Groundwater", confidence="high",
+                   evidence="Gemeinde Urdorf, “Woher kommt unser Wasser”: “Die Gemeinde Urdorf wird hauptsächlich mit "
+                            "kostengünstigem Grundwasser versorgt. 1. Eigenwasser Dieses wird aus der gemeindeeigenen "
+                            "Quelle Taubenmoos und dem Grundwasserpumpwerk Badwies bezogen. 2. Gruppenwasserversorgung "
+                            "Limmat … liefert den grössten Anteil über das Grundwasserpumpwerk Schönenwerd 1.”",
+                   source_name="Gemeinde Urdorf",
+                   source_url="https://www.urdorf.ch/dienstleistungen/42349", year="undated",
+                   notes="Wells and one spring; the GALM lake-water connection is only for emergencies (“Bei einem "
+                         "Versorgungsengpass”). The page's own 2008 balance is 901,267 m3 groundwater, 99,947 m3 "
+                         "spring water and 6,203 m3 lake water.")
+F["CH0138"] = dict(found_category="Groundwater", confidence="high",
+                   evidence="Gemeinde Richterswil, “Wasserversorgung”: “Das Wasser stammt zum einen aus den Quellen "
+                            "vom Rossberg und dem Grundwasser von der Mülenen. … Etwa ein 1/3 des Wassers wird von den "
+                            "Seewasserwerken Hisacker Horgen und Appital Wädenswil bezogen.”",
+                   source_name="Gemeinde Richterswil",
+                   source_url="https://www.richterswil.ch/dienstleistungen/6455", year="undated",
+                   notes="About two thirds spring and groundwater, one third lake water. The trinkwasser.ch reading "
+                         "for Richterswil is unusable (spring 80 %, ground 97 %, lake 86 % — they do not add up), "
+                         "which is why the commune's own page is used.")
+F["CH0057"] = dict(found_category="Groundwater", confidence="high",
+                   evidence="Wasserversorgung Freienstein-Teufen on trinkwasser.ch: “Die Gemeinde Freienstein-Teufen "
+                            "hat für ihre beiden Dorfteile eine eigene Wasserversorgung. Sie versorgt 2400 Einwohner "
+                            "mit einwandfreiem Wasser, welches 100% aus Quellen stammt.”",
+                   source_name="trinkwasser.ch (SVGW)",
+                   source_url="https://trinkwasser.ch/de/versorger/764/freienstein-teufen", year="undated",
+                   notes="Own springs only, no wells and no lake water. The Freienstein-Teufen area point on the map "
+                         "falls inside Rorbas, so the municipality is filled from the supplier page.")
+GWK_EV = ("GWK Gruppenwasserversorgung Kohlfirst, the Zweckverband of Benken, Dachsen, Kleinandelfingen, "
+          "Laufen-Uhwiesen, Marthalen and Trüllikon (“Die Gruppenwasserversorgung Kohlfirst ist ein Zweckverband der "
+          "Gemeinden Benken, Dachsen, Kleinandelfingen, Laufen-Uhwiesen, Marthalen und Trüllikon”), publishes two "
+          "areas: “Dachsen, Laufen-Uhwiesen (2025): Quellwasser (23%), Grundwasser (77%)” and “Benken ZH, Oerlingen, "
+          "Marthalen, Trüllikon (2025): Quellwasser (6%), Grundwasser (94%)”.")
+for lid, note in [("CH0025", "The area is shared with Laufen-Uhwiesen."),
+                  ("CH0035", "The area is shared with Benken, Oerlingen and Trüllikon."),
+                  ("CH0040", "The area is shared with Benken, Oerlingen and Marthalen.")]:
+    F[lid] = dict(found_category="Groundwater", confidence="low", evidence=GWK_EV,
+                  source_name="trinkwasser.ch (SVGW)",
+                  source_url="https://trinkwasser.ch/de/versorger/1601/gwk-gruppenwasserversorgung-kohlfirst",
+                  year="2025",
+                  notes="utility-level: the GWK supplies six municipalities from one network and publishes the mix "
+                        "per shared area, not per municipality. " + note)
+F["CH0136"] = dict(found_category="Surface water", confidence="high",
+                   evidence="Gemeinde Langnau am Albis, “Trinkwasser”: “Der überwiegende Teil des Wassers wird vom "
+                            "Seewasserwerk TRKL bezogen. Der Rest besteht aus Quellwasser vom Albishang.” Its "
+                            "magazine Wirlangnauer 2019 adds: “Langnau bezieht im Schnitt zwei drittel seines "
+                            "benötigten Trinkwassers aus dem Zürichsee.”",
+                   source_name="Gemeinde Langnau am Albis",
+                   source_url="https://www.langnauamalbis.ch/dienstleistungen/4778", year="2019",
+                   notes="Two thirds lake water from the Zweckverband Seewasserwerk TRKL (Thalwil, Rüschlikon, "
+                         "Kilchberg, Langnau), one third spring water from the Albis slope. The magazine PDF is "
+                         "https://www.langnauamalbis.ch/_docn/3139583/wl_h_2019-2.pdf. water body: Zürichsee.")
 
 # Municipalities checked but with no usable source statement (top of the file + time box).
 NEEDS = {
-    "CH0062": ("GVG (Gruppenwasserversorgung Vororte und Glattal) names Kloten in its “Gruppe Kloten”, but the "
-               "GVG page states no source kind; the city/utility pages could not be loaded during the search.",
-               "https://www.gruppenwasser-gvg.ch/", "GVG"),
     "CH0155": ("Männedorf operates both the Goldinger spring water and a lake-water works (“Seewasserwerk … "
                "Aufbereitung vom Zürichseewasser bis zum Trinkwasser”), so both kinds are used, but the page with "
                "the composition (“Versorgungsplan”) could not be loaded.",
                "https://www.maennedorf.ch/wasserversorgung", "Gemeinde Männedorf"),
-    "CH0250": ("Urdorf's works department names “Grundwasserpumpwerke und Reservoire” that it operates and "
-               "supervises, but the page does not say that groundwater is the delivered source (abstraction is "
-               "not supply).",
-               "https://www.urdorf.ch/abteilungen/17744", "Gemeinde Urdorf"),
     "CH0120": ("Wald is a shareholder of GWVZO with a lake-water option of 2,500 m3/day (5.13 % of the options), "
                "but the rest of its supply and any shares are not stated.",
-               "https://gwvzo.ch/gwvzo/verteilgebiet/", "GWVZO"),
-    "CH0153": ("Hombrechtikon is a GWVZO shareholder with a lake-water option of 3,900 m3/day (8.01 %); the "
-               "Goldinger springs also served the lake municipalities historically, but no current share is given.",
                "https://gwvzo.ch/gwvzo/verteilgebiet/", "GWVZO"),
     "CH0193": ("Fällanden is named in GVG's “Gruppe Oberes Glattal”, but GVG states no source kind and the "
                "municipal page had no source statement.",
                "https://www.gruppenwasser-gvg.ch/", "GVG"),
+    "CH0009": ("Wasserversorgungs-Genossenschaft Mettmenstetten (2020): “Unser Trinkwasser wird aus Quellen, eigenem "
+               "Grundwasser und dem übergeordneten Wassernetz der Gruppenwasserversorgung Amt zusammengesetzt”, and "
+               "as a chlorothalonil measure “haben wir veranlasst, dass wir mit Wasser aus dem Zürichsee versorgt "
+               "werden”. Three groundwater kinds plus a lake-water share, no percentages.",
+               "https://wvg-mettmenstetten.ch/information-zur-trinkwasserqualitaet/",
+               "Wasserversorgungs-Genossenschaft Mettmenstetten"),
 }
 for lid, (ev, url, src) in NEEDS.items():
     F[lid] = dict(status="needs check", evidence=ev, source_name=src, source_url=url, year="undated",
@@ -174,34 +287,51 @@ NOT_REACHED = {  # top-20 checks that did not load / found nothing
 }
 
 COLS = ["country", "lau_id", "municipality", "population", "current_category", "current_value_type",
-        "found_category", "confidence", "evidence", "source_name", "source_url", "year", "status", "notes"]
+        "found_category", "confidence", "evidence", "source_name", "source_url", "year", "status", "notes",
+        "water_body", "water_body_lat", "water_body_lon"]
+
+
+def trinkwasser_rows():
+    """One row per municipality from data/search/CH_ZH/trinkwasser_zh.csv (see the module docstring)."""
+    t = pd.read_csv(BASE / "trinkwasser_zh.csv", dtype=str).fillna("")
+    return t.set_index("lau_id")
 
 
 def main():
     m = pd.read_csv(BASE / "municipalities.csv", dtype={"lau_id": str})
     old = pd.read_csv(ROOT / "data/places_ch_communes.csv", dtype=str).fillna("")
     old = old.set_index("lau_id")
+    tw = trinkwasser_rows()
     rows = []
     for _, r in m.iterrows():
         lid, name, pop = r["lau_id"], r["name"], int(r["population"])
         row = dict(country="CH", lau_id=lid, municipality=name, population=pop,
                    current_category="", current_value_type="", found_category="", confidence="",
-                   evidence="", source_name="", source_url="", year="", status="", notes="")
+                   evidence="", source_name="", source_url="", year="", status="", notes="",
+                   water_body="", water_body_lat="", water_body_lon="")
+        if lid in old.index:   # the value the existing pipeline already carries
+            row.update(current_category=old.loc[lid, "category"],
+                       current_value_type=old.loc[lid, "value_type"])
         if r["is_lake_area"]:
             row.update(status="no source found",
                        notes="LAU lake area (not a political municipality); no drinking-water supply of its own.")
-        elif lid in old.index:
-            o = old.loc[lid]
-            row.update(current_category=o["category"], current_value_type=o["value_type"],
-                       status="no source found",
-                       notes=("Not re-researched: already has an original trinkwasser.ch value in "
-                              "data/places_ch_communes.csv (see current_category/current_value_type). The supplier "
-                              "URL recorded there now returns 404, so no URL is repeated here."))
         elif lid in F:
             f = F[lid]
             row.update(found_category=f.get("found_category", ""), confidence=f.get("confidence", ""),
                        evidence=f["evidence"], source_name=f["source_name"], source_url=f["source_url"],
-                       year=f["year"], status=f.get("status", "found"), notes=f.get("notes", ""))
+                       year=f["year"], status=f.get("status", "found"), notes=f.get("notes", ""),
+                       water_body=f.get("water_body", ""))
+        elif lid in tw.index:   # the trinkwasser.ch pass (data/search/CH_ZH/trinkwasser_zh.csv)
+            t = tw.loc[lid]
+            row.update(found_category=t["found_category"], confidence=t["confidence"],
+                       evidence=t["evidence"], source_name=t["source_name"], source_url=t["source_url"],
+                       year=t["year"], status="found", notes=t["notes"],
+                       water_body=t.get("water_body", ""))
+        elif lid in old.index:
+            row.update(status="no source found",
+                       notes=("Not re-researched: already has an original trinkwasser.ch value in "
+                              "data/places_ch_communes.csv (see current_category/current_value_type). The supplier "
+                              "URL recorded there now returns 404, so no URL is repeated here."))
         else:
             row.update(status="no source found",
                        notes=NOT_REACHED.get(lid, "not searched (time box)"))
