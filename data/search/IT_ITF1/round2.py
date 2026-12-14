@@ -64,11 +64,15 @@ COASTAL_EVIDENCE = (
 )
 COASTAL_NOTES = (
     "Mixed with no published share: the per-comune table names this comune among those receiving "
-    "the Colle di Croce potabilisation plant (Vomano river water) in March-April 2026, while the "
-    "base of the Ruzzo scheme is spring water; the report calls the plant an integrative source "
-    "and gives no proportion. Zone-level evidence for the share, per-comune for the fact that "
-    "both kinds are delivered."
+    "the Colle di Croce potabilisation plant in March-April 2026, while the base of the Ruzzo "
+    "scheme is spring water; the report calls the plant an integrative source and gives no "
+    "proportion. Zone-level evidence for the share, per-comune for the fact that both kinds are "
+    "delivered. water_body: the utility describes the plant as \"alimentato con acque provenienti "
+    "dallo schema idraulico dell'asta idroelettrica Enel del Vomano\" "
+    "(https://www.ruzzo.it/servizi/fonti-di-approvvigionamento/26-26.html); no intake coordinates "
+    "are given, so those columns stay blank."
 )
+VOMANO = "fiume Vomano"
 
 # --- SASI comuni: the internal-control report names the spring and the reservoir outlet -------
 SASI = {
@@ -206,6 +210,13 @@ ACA_NOTES = (
 def main():
     rows = list(csv.DictReader(CSV.open()))
     fields = list(rows[0].keys())
+    # CONTRIBUTING.md, "Surface water: name the water body": add the three columns when the file
+    # is edited. The six Mixed rows name the water body; every other row leaves them blank.
+    for col in ("water_body", "water_body_lat", "water_body_lon"):
+        if col not in fields:
+            fields.append(col)
+            for r in rows:
+                r[col] = ""
     by_id = {r["lau_id"]: r for r in rows}
     before = Counter(r["status"] for r in rows)
     pop_before = sum(int(r["population"]) for r in rows if r["status"] == "found")
@@ -221,7 +232,7 @@ def main():
         patch(lau, found_category="Mixed", confidence="low",
               evidence=COASTAL_EVIDENCE.format(users=users),
               source_name=AUBAC_NAME, source_url=AUBAC26, year="2026",
-              notes=COASTAL_NOTES)
+              notes=COASTAL_NOTES, water_body=VOMANO)
 
     for lau, d in SASI.items():
         patch(lau, found_category="Groundwater", confidence="medium",

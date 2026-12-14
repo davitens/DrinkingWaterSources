@@ -11,7 +11,7 @@ former ATOs.
   `data/search/lau_2021_list.csv` on the prefixes 066–069)
 - Utility per comune: `data/search/IT_ITF1/gestori.json` (transcribed from ERSI, Tabella 2)
 - Build: `python data/search/IT_ITF1/build_it_itf1.py`
-- Second pass (the 22 rows below): `python data/search/IT_ITF1/round2.py`
+- Second pass (the 22 comuni filled in December 2026): `python data/search/IT_ITF1/round2.py`
 - Validate: `python data/search/validate_countries.py IT_ITF1`
 
 ## Counts
@@ -200,6 +200,11 @@ field. Used to type the six coastal comuni `Mixed`.
   `confidence=low` and the notes say so.
 - **Springs are Groundwater** (project rule). Every spring and well field in the region is typed
   Groundwater.
+- **`water_body`** was added in the second pass (the file predated the column) and is filled for
+  the six `Mixed` rows with `fiume Vomano`, the water body the Ruzzo page names ("alimentato con
+  acque provenienti dallo schema idraulico dell'asta idroelettrica Enel del Vomano"); no intake
+  coordinates are published, so `water_body_lat`/`lon` stay blank. Every other row leaves the three
+  columns blank.
 
 ## What was not searched / remains open
 
