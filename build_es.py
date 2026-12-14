@@ -2593,6 +2593,83 @@ BALEARIC_SUPPLY = {
     "07054": ("Groundwater", "subterránea 4,236 hm³ (74,5%), desalinizada 1,450 hm³, superficial 0 (Santa Eulària des Riu)"),
 }
 
+# CH Guadalquivir, Plan Especial de Sequía 2025 (October 2025), anexo 1 "Sistemas de Abastecimiento de más de 20.000
+# habitantes": one ficha per supply system with the "Municipio / Núcleos atendidos", the population attended and an
+# "Origen y tipo de recursos (hm3)" table that gives the volume assigned to each kind of resource. Where the table (or the
+# ficha's own description) leaves one kind only, the system's water is of that kind, and it is the water of every
+# municipality the ficha lists: the volume per inhabitant (80-91 m3/yr in all the systems used here) is the whole urban
+# demand of the population attended, so the springs, wells and river intakes SINAC also lists for those municipalities are
+# the villages' old sources. Applied only where the SINAC networks left the municipality unresolved and carry an intake of
+# that kind; the 2025 plan reads like the CH Guadiana's anexo IV, so the note starts with "region-wide".
+CHG_PES = "https://www.chguadalquivir.es/documents/10182/1623748/PES_Guadalquivir_Apendice1.pdf"
+CHG_SYSTEMS = {
+    "La Loma": (
+        """23057 23048 23020 23085 23080 23046 23014 23074 23075 23088 23097 23095 23009 23092""".split(),
+        ("Surface water", 2025,
+         "'El origen del recurso es el embalse de Aguascebas y el bombeo desde el río Guadalquivir'; its origin table gives "
+         "'Superficiales regulados 10 hm³' (Ordinario, Embalse) and no other kind (the two sondeos in the tail of the "
+         "reservoir are emergency intakes), for a 'Población atendida' of 115.697 — the 15 municipalities it lists, Úbeda "
+         "and Baeza among them",
+         CHG_PES)),
+    "Dañador": (
+        """23029 23084 23062 23008 23025 23079 23063""".split(),
+        ("Surface water", 2025,
+         "'El origen del recurso es el embalse del Dañador y los bombeos desde el embalse de Guadalmena en situación de "
+         "escasez'; its origin table gives 'Superficiales regulados 1,67 hm³' from that reservoir and no other kind, for a "
+         "'Población atendida' of 20.984",
+         CHG_PES)),
+    "La Carolina-Vilches": (
+        """23094 23024""".split(),
+        ("Surface water", 2025,
+         "'El origen del recurso procede de los embalses de La Fernandina, Guadalén y Giribaile'; its origin table gives "
+         "'Superficiales regulados 1,92 hm³' from those reservoirs and no other kind, for a 'Población atendida' of 21.037",
+         CHG_PES)),
+    "Consorcio del Rumblar": (
+        """23032 23021 23027 23049 23011 23039 23096 23903 23059 23061 23010 23005""".split(),
+        ("Surface water", 2025,
+         "'El origen del recurso es el embalse de Rumblar' and 'Todas las tomas del sistema dependen del mismo embalse "
+         "principal, el de Rumblar' (the intakes at the Zocuenca azud and the dam feed the ETAP de Rumblar); its origin "
+         "table gives 'Superficiales regulados 8,44 hm³' and no other kind, for a 'Población atendida' of 94.737 — "
+         "Andújar and Bailén among the 12 municipalities",
+         CHG_PES)),
+    "Córdoba Sur": (
+        """14038 14042 14040 14053 14057 14027 14017 14007 14019""".split(),
+        ("Surface water", 2025,
+         "the system's 'Subsistema Iznajar: un total de tres tomas del embalse de Iznajar … Es el principal y atiende al "
+         "resto de la población del sistema', and its origin table gives 'Superficiales regulados 26,18 hm³' (procedencia "
+         "'Embalse y manantiales') and no other kind, for a 'Población atendida' of 290.477. Baena and Castro del Río are "
+         "in the Fuente Alhama subsystem — the plan's own table counts that water as superficial regulada too, and the "
+         "operator (Emproacsa) calls the Sur system's water surface water, the reading that already types the other "
+         "Fuente Alhama members",
+         CHG_PES)),
+    "Consorcio Huesna": (
+        """41073""".split(),
+        ("Surface water", 2025,
+         "'El origen del recurso es el embalse del Huesna … El embalse es de uso exclusivo para abastecimiento humano'; its "
+         "origin table gives 'Superficiales regulados 21,86 hm³' from that reservoir and no other kind, for a 'Población "
+         "atendida' of 253.683",
+         CHG_PES)),
+    "Plan Écija": (
+        """41078 41074""".split(),
+        ("Surface water", 2025,
+         "'El origen de los recursos procede de los embalses de Bembézar y Retortillo … En circunstancias normales la "
+         "explotación recae sobre Bembezar durante la campaña de riego y de Retortillo el resto del año'; its origin table "
+         "has a single row, 'Superficiales regulados … Embalses' (the volume cell is not filled), for a 'Población "
+         "atendida' of 222.064. The only other intake is 'una toma de emergencia en el río Genil … que no forma parte de "
+         "la alternativa razonable'",
+         CHG_PES)),
+    "Área Metropolitana Granada. Diefontes (Consorcio de la Vega)": (
+        """18048 18115 18111 18079 18059 18158 18911 18153 18175 18022 18003 18127""".split(),
+        ("Groundwater", 2025,
+         "'La fuente principal de suministro para esta UDU es el Manantial de Deifontes (aprox. el 80%), junto con los RRPP "
+         "de los que disponen algunos municipios para abastecer a aquellos núcleos de población que no están conectados al "
+         "Sistema General'; the complementary sources are also groundwater ('Como fuente complementaria se usan los pozos "
+         "de la Ronda Sur de Granada'), and the embalse de Colomera only 'puede recibir agua'. 'Población atendida' 129.611, "
+         "the twelve municipalities it lists",
+         CHG_PES)),
+}
+CHG_SYSTEM_MEMBERS = {lau: (name, rule) for name, (members, rule) in CHG_SYSTEMS.items() for lau in members}
+
 
 
 
@@ -2694,11 +2771,13 @@ def parse():
     for redes in sorted(CACHE.glob("redes_*.html")):
         muni = redes.stem.split("_")[1]
         weights, labels, gestores, rules, total = {}, [], set(), {}, 0
+        supplied_kinds = set()
         for red_file in sorted(files.get(muni, [])):
             intakes, pop, gestor = parse_red(red_file.read_text(encoding="utf-8"))
             if not intakes:
                 continue
             kinds = {kind(lab) for lab, _ in intakes}
+            supplied_kinds |= kinds
             unknown |= {lab for lab, _ in intakes if kind(lab) is None}
             total += max(pop, 1)
             labels += [f"{lab} ({n})" for lab, n in intakes]
@@ -2759,6 +2838,13 @@ def parse():
             rule = NO_SINAC_NETWORK[f"{int(muni):05d}"]
             cat, rules["operator"] = rule[0], rule
             basis = "no SINAC network for the municipality: the operator's own statement of origin"
+        elif cat is None and f"{int(muni):05d}" in CHG_SYSTEM_MEMBERS and \
+                CHG_SYSTEM_MEMBERS[f"{int(muni):05d}"][1][0] in supplied_kinds:
+            system, rule = CHG_SYSTEM_MEMBERS[f"{int(muni):05d}"]
+            cat, rules["CH Guadalquivir PES 2025 - anexo 1"] = rule[0], rule
+            basis = ("region-wide: CH Guadalquivir, Plan Especial de Sequía 2025, anexo 1 — the ficha of the supply system '"
+                     + system + "' lists this municipality among its 'Municipio / Núcleos atendidos' and gives the "
+                     "system's origin by volume: " + rule[2] + " (" + CHG_PES + ", 2025)")
         elif rules:
             basis += "; networks with several kinds resolved by the operator's statement: " + " | ".join(
                 f"{r[2]} ({r[3]}, {r[1]})" for r in rules.values())
