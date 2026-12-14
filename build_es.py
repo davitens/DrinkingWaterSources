@@ -1954,6 +1954,40 @@ OPERATOR_MEMBERS["Aqualia - MCT 2025 mix (Hondón de los Frailes)"] = (
      AQUALIA_PAGE + "hondon-de-los-frailes"))
 
 
+# Asturias, same anexo IV (fifteenth pass): the fichas of the two municipalities that have their own system and were left
+# blank. Oviedo's ficha assigns 16,14 hm³ of spring water (the Aramo canal springs) and 0,06 hm³ of galerías and wells
+# against a demand of 23,01 hm³, the reservoir of Los Alfilorios and CADASA's water covering the rest (70% groundwater).
+# Castrillón's assigns 2,15 hm³ of springs plus the Sondeo Ferrota's 0,47 hm³ against a demand of 2,37 hm³, and states that
+# "estas captaciones garantizan su suministro", with CADASA, Avilés and Corvera as additional unquantified sources. Both
+# fichas label springs "Superficial" in their own "Origen" column, but springs count as groundwater (CONTRIBUTING.md).
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Oviedo"] = (
+    set(["33044"]),
+    ("Groundwater", 2026,
+     "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'Oviedo': 'La captación de agua para el abastecimiento "
+     "de agua se realiza en varios puntos: Manantiales del canal del Aramo (Manantial Cortes, Fuentes Calientes, río Lindes, "
+     "manantial Llamo, Code y Arrojinas), Embalse de Los Alfilorios (Arroyos Barreda y Mortera), Bombeos de Palomar, "
+     "complementados con recursos de la red del sistema de CADASA, así como diferentes manantiales que abastecen una gran "
+     "parte de los depósitos de la zona rural'. Its 'Origen y tipo de recursos asignados' table gives the springs 9,46 + "
+     "3,15 + 1,58 + 1,58 + 0,03 + 0,01 + 0,08 + 0,02 + 0,02 + 0,08 + 0,07 + 0,06 = 16,14 hm³ and the galerías and wells "
+     "0,01 + 0,02 + 0,03 hm³ (the Palomar wells carry no volume) against a 'Demanda bruta' of 23,01 hm³, so ~70% of the "
+     "water is spring water and the Los Alfilorios reservoir and the CADASA supply cover the rest. The ficha's 'Origen' "
+     "column calls springs 'Superficial', but springs count as groundwater. Utility-level, from allotted volumes",
+     CHC_OCCIDENTAL))
+OPERATOR_MEMBERS["CH Cantábrico PES 2026 - Castrillón"] = (
+    set(["33016"]),
+    ("Groundwater", 2026,
+     "CH Cantábrico, Plan Especial de Sequía 2026, anexo IV, ficha 'Castrillón': 'La red de abastecimiento de agua al "
+     "concejo de Castrillon dispone de cuatro orígenes para su suministro, como son los recursos propios (unas 16 "
+     "captaciones propias de agua entre manantiales y sondeos), los volúmenes suministrados desde la red de CADASA, el "
+     "suministro a algunos núcleos desde la red de Aguas de Aviles y a otros desde la red del Ayuntamiento de Corvera' and "
+     "'De acuerdo a su PEM estas captaciones garantizan su suministro'. Its resource table gives the springs Manantial "
+     "Fuente-bendita 0,65 + Manantial Foxaco 0,63 + Pulide/Llantero/Las Xanas 0,02 + Manantial Fervencia 0,85 = 2,15 hm³ "
+     "plus the Sondeo Ferrota 0,47 hm³, 2,62 hm³ in all against a demand of 2,37 hm³, so its own underground sources cover "
+     "the whole demand and the CADASA, Avilés and Corvera supplies are additional, unquantified volumes. The ficha labels "
+     "springs 'Superficial', but springs count as groundwater. Utility-level, from allotted volumes",
+     CHC_OCCIDENTAL))
+
+
 class Fetcher:
     def __init__(self):
         self.s = requests.Session()
