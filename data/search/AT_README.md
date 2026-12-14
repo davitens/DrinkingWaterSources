@@ -7,52 +7,57 @@ List: `data/raw/gisco_lau/LAU_RG_01M_2021_4326.shp`, `CNTR_CODE == 'AT'`, `LAU_I
 Built with `AT/build_at.py` (curated evidence table + the LAU list, plus
 `AT/noe_evidence.py`, the rows generated from the Niederösterreich Wasserbuch crawl by
 `AT/noe_rows.py`, `AT/wis_evidence.py` and `AT/sb_evidence.py` from the Tirol, Salzburg and
-Steiermark registers, and `AT/ktn_evidence.py` from the Kärnten KAGIS Wasserbuch by
-`AT/ktn_rows.py`). Re-run with `python3 AT/build_at.py` from `data/search`.
+Steiermark registers, `AT/ktn_evidence.py` from the Kärnten KAGIS Wasserbuch by
+`AT/ktn_rows.py`, and `AT/ooe_evidence.py`, `AT/ooe_wg_evidence.py` and `AT/bgld_evidence.py`
+from the Oberösterreich and Burgenland registers and the Oberösterreich cooperatives by
+`AT/ooe_rows.py`, `AT/ooe_wg_rows.py` and `AT/bgld_rows.py`). Re-run with
+`python3 AT/build_at.py` from `data/search`; the three new scripts read the frozen open list
+`AT/open_before_pass19.txt`, so they can be re-run after the CSV has been rebuilt.
 
 ## Result in one line
 
 Austria's public drinking water is groundwater or spring water everywhere. 65 rows are
-`high` (a statement for the municipality itself, often with a share), 514 `medium` (a utility
+`high` (a statement for the municipality itself, often with a share), 648 `medium` (a utility
 or association statement without a municipality-specific share, an older source, the
 municipality's own supply plant in a provincial Wasserbuch, or a plant record read from an
-open layer) and 602 `low` (a supplier's or association's list of the municipalities it serves,
-or a cooperative's plant). 913 municipalities have **no municipality-specific source**; there
+open layer) and 684 `low` (a supplier's or association's list of the municipalities it serves,
+or a cooperative's plant). 692 municipalities have **no municipality-specific source**; there
 is no open Austrian register that types the supply of every municipality, and the ones that
-come closest — the Wasserbuch registers of Niederösterreich, Tirol, Salzburg and (since the
-eighteenth pass) Kärnten — are plant registers that have to be walked per municipality. Two
-rows are `needs check` (St. Johann in Tirol, twelfth pass; Hermagor-Pressegger See, eighteenth
-pass).
+come closest — the Wasserbuch registers of Niederösterreich, Tirol, Salzburg, Kärnten,
+Oberösterreich and Burgenland — are plant registers that have to be walked per municipality.
+Six rows are `needs check` (St. Johann in Tirol, twelfth pass; Hermagor-Pressegger See,
+eighteenth pass; Unterweißenbach, Altmünster, Ulrichsberg and Bad Leonfelden, nineteenth pass).
 
 | status | rows |
 |---|---|
-| found | 1,180 |
-| needs check | 2 |
-| no source found | 913 |
+| found | 1,397 |
+| needs check | 6 |
+| no source found | 692 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 1,180 |
+| Groundwater | 1,397 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
 | high | 65 |
-| medium | 514 |
-| low | 602 |
+| medium | 648 |
+| low | 684 |
 
-Population: 7.09 M of 8.93 M (79.4 %) sit in a municipality with a sourced value.
-Median population of a `found` municipality: ~2,164.
+Population: 7.55 M of 8.93 M (84.5 %) sit in a municipality with a sourced value.
+Median population of a `found` municipality: ~1,991.
 
-By province (found rows): Niederösterreich 329, Tirol 240, Burgenland 146, Steiermark 137,
-Kärnten 112, Salzburg 106, Oberösterreich 92, Vorarlberg 17, Wien 1. The second
+By province (found rows): Niederösterreich 329, Oberösterreich 295, Tirol 240, Burgenland 160,
+Steiermark 137, Kärnten 112, Salzburg 106, Vorarlberg 17, Wien 1. The second
 pass of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
 Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52, the
 fourth 62, the fifth 44, the sixth 45, the seventh 24, the eighth 28, the ninth 45, the
 tenth 77, the eleventh 17, the twelfth 6, the thirteenth 14, the fourteenth 111, the
-sixteenth 165 and the seventeenth 146 more (plus one `needs check`), and the eighteenth
-98 more (plus one `needs check`) — see below.
+sixteenth 165, the seventeenth 146 and the eighteenth 98 more (plus one `needs check`), and
+the nineteenth 217 more (203 Oberösterreich, 14 Burgenland; plus four `needs check`) — see
+below.
 
 ## Dataset-first pass — what exists and what does not
 
@@ -1064,9 +1069,9 @@ OÖ Landesrechnungshof's 2025 report.
 
 ## Remaining municipalities
 
-`AT/remaining_municipalities.txt` lists all 913 `no source found` rows
-(`lau_id<TAB>name`). The two `needs check` rows (St. Johann in Tirol, Hermagor-Pressegger
-See) are not in it. They are
+`AT/remaining_municipalities.txt` lists all 692 `no source found` rows
+(`lau_id<TAB>name`). The six `needs check` rows (St. Johann in Tirol, Hermagor-Pressegger
+See, Unterweißenbach, Altmünster, Ulrichsberg, Bad Leonfelden) are not in it. They are
 not "no water" — they are
 municipalities for which no public statement names the intake, and the tenth and twelfth
 passes searched almost none of them one by one (time box): their `notes` keep the file's
@@ -1274,14 +1279,17 @@ checked`, 249 `not stated`, 165 `allowed with conditions` and 193 `not allowed`.
 
 * **Do not read `no source found` as "no supply".** The column means no
   municipality-specific statement was found.
-* **All 1,180 found values are Groundwater.** No Austrian municipality was found whose
+* **All 1,397 found values are Groundwater.** No Austrian municipality was found whose
   public supply is majority surface water. Rivers and lakes are used for industry,
   hydropower and irrigation, not for drinking water; the Vienna and Innsbruck systems
-  are karst springs, not surface water. **Two rows are `needs check`:** St. Johann in Tirol,
+  are karst springs, not surface water. **Six rows are `needs check`:** St. Johann in Tirol,
   where the only source found names a single spring of the municipal supply without a share,
   and Hermagor-Pressegger See, whose Kärnten water-right record lists a surface-water intake
   ("Entnahme Förolacher Stollen", "Typ: Fließgewässeranlage - Entnahme") beside 58 spring and
-  well intakes and publishes no share (eighteenth pass). Sankt Stefan ob
+  well intakes and publishes no share (eighteenth pass), and Unterweißenbach, Altmünster,
+  Ulrichsberg and Bad Leonfelden, whose Oberösterreich plant trees name a
+  "Fließgewässeranlage - Entnahme" beside 5 to 50 springs and wells (nineteenth pass).
+  Sankt Stefan ob
   Stainz is typed groundwater because four of its six suppliers publish spring
   intakes and no well, river or lake intake is documented for any of them (tenth pass).
 * **The 95 Kärnten rows are plant records, not a supply census.** Each rests on the public
@@ -1492,3 +1500,100 @@ rows. The Engerwitzdorf source (`Gemeinde Engerwitzdorf / MeinBezirk Urfahr-Umge
 on the already-recorded NÖ Wasserbuch row (`not stated`). The validator's split after this
 pass: 328 `not checked`, 311 `allowed with conditions`, 252 `not stated`, 193 `not allowed`;
 no `found` row's source name is missing from `AT/reuse.csv`.
+
+## Nineteenth pass, 2026-12-14 (217 more rows, four `needs check`)
+
+The brief named Oberösterreich (346 open), Niederösterreich (244), Steiermark (149) and
+Vorarlberg (79). The pass found a new door into two of those registers and one into the
+Oberösterreich cooperatives; Niederösterreich and Vorarlberg stayed closed.
+
+**The way in: the provincial map portals' own APIs.** Burgenland's "Geodaten Burgenland" and
+Oberösterreich's DORIS are both webgis-cloud viewers. Their map pages hand the signing key
+(HMAC) to every browser, so the layer queries the browser makes can be made from a script:
+each returns the register's plants as points with their id and their public extract link. The
+public extracts are the same ASP.NET page as the Niederösterreich, Salzburg, Tirol and
+Kärnten ones, and they print the holder, the "Lage: Gde" (the 5-digit Gemeindekennzahl) and
+the plant tree with the type of every intake. This is the Kärnten route of the eighteenth
+pass, applied twice more.
+
+**Oberösterreich, 166 rows (`AT/ooe_rows.py`).** DORIS serves the water book as
+"Anlage\Anlagen Wasserbuch" (every plant) and "Anlage\Trinkwasseranlagen (Wasserbuch)" (the
+drinking-water plants). One query answers at most 20 000 sub-plants, so the two layers gave
+two slices of the register; from them the plants whose name carries an open municipality's
+name were read (532 extracts for 312 municipalities).
+`https://e-gov.ooe.gv.at/wiswb2/wbo_wb_auszug.aspx?ANL_ID=…` answers without the
+"Wasserbuch-Postzahl" that the eighteenth pass recorded as a gate. Reading rules: the plant
+must be a "Versorgungsanlage - Trinkwasser", stand in the municipality (`Lage: Gde` = LAU id)
+and be held by a public supply (Gemeinde, Stadtgemeinde, Marktgemeinde, Wassergenossenschaft,
+Wasserverband, Stadtwerke); springs (`Quelle`, `Quellschacht`, `Quellsammelschacht`) and wells
+(`Bohrbrunnen`, `Schachtbrunnen`, `Schlagbrunnen`) are groundwater. 126 rows are `medium`
+(the municipality's own plant), 36 `low` (a cooperative's or association's plant, utility-level)
+and 4 `needs check`. **A subtype matters: "Fließgewässeranlage - Einleitung" is a discharge
+into the river, not an abstraction** — reading every "Fließgewässeranlage" as surface water
+first produced six false `needs check` rows, which the corrected classifier removed.
+
+**Oberösterreich, 73 rows from the water cooperatives (`AT/ooe_wg_rows.py`).** The eighteenth
+pass recorded that `ooewasser.at` publishes no index of its cooperative pages; its SEO sitemap
+does (`/api/seositemap/sitemap.xml?sitelang=de`, 307 pages). Each page gives the cooperative's
+`Gemeinde` and an "Anlagenbeschreibung" that many fill with their intake ("4 Quellen in 2
+Quellgruppen", "Bohrbrunnen 70 m"). 73 rows, all `low` and utility-level: a cooperative is one
+supplier among the municipality's suppliers and the portal publishes no share. A page whose
+slug the sitemap no longer lists is dropped rather than cited (one page had been renamed).
+
+**Burgenland, 25 rows (`AT/bgld_rows.py`).** The map's `wis@geodaten:versorgungsanlagen`
+query returns 781 plants (521 "Trinkwasser", 754 in operation). The extract's operator
+category is worded "Trinkwasserversorgung **einer** Gemeinde / für eine Genossenschaft / für
+einen Verband", so the public-supply test is a category that starts with
+"Trinkwasserversorgung" and names a Gemeinde, Genossenschaft, Verband or Gemeinschaften
+(the operational, single-user, fire-fighting and irrigation categories are dropped). 25 rows,
+13 `medium` (the municipality's own plant) and 12 `low`; 11 of them were already typed from
+another source, so Burgenland gains 14. The pass read the plants whose name carries the open
+municipality, not the whole register.
+
+**What still did not open** (recorded with URLs in `AT/leads.md`):
+
+* **Niederösterreich (244 open):** unchanged. The fourteenth pass exhausted the reachable
+  component of the plant graph and the clean data sits behind a registration at
+  `geoshop.noel.gv.at`. New seed ids are still the way on.
+* **Steiermark (149 open):** the ArcGIS service tree of the province
+  (`gis.stmk.gv.at/arcgis/rest/services`, folders `OGD`, `wsa`, `Services`, `INSPIRE`,
+  `Utilities`) holds terrain, climate, geology, broadband, orthophoto and traffic services —
+  no water-supply plant layer with a plant id — so a seed `ANL_ID` per municipality is still
+  missing.
+* **Vorarlberg (79 open):** the VOGIS WFS (467 feature types) was re-read: the water layers
+  are groundwater bodies, protection zones and `hs_versorgungsgebiet`, which is the
+  **electricity** supply area. VOWIS stays behind its web application firewall.
+* **Oberösterreich, 139 municipalities stay open.** DORIS serves at most 20 000 sub-plants per
+  query and the register is larger, so some municipalities' plants are in the slices that
+  were not read; others (e.g. Stadl-Paura, Sattledt, Pichl bei Wels) have no public plant
+  carrying their name in the slice, and a few have plants whose tree lists no intake.
+
+**Merge warnings for this pass.** The 166 OÖ and 25 Burgenland rows are plant records, not a
+supply census: the register shows the permitted intakes and gives no share, so none is
+`high`. The 73 cooperative rows rest on the cooperative's own account of its plant and on the
+`Gemeinde` field of its portal page — a cooperative can serve a village of a neighbouring
+municipality, so those rows are the weakest in the file and are marked utility-level. The
+four new `needs check` rows (Unterweißenbach, Altmünster, Ulrichsberg, Bad Leonfelden) each
+have a genuine surface-water abstraction beside their springs and wells. The DORIS map
+declares CC BY 4.0 with the attribution "Datenquelle: Land Oberösterreich - DORIS"; the
+Burgenland Wasserportal and `ooewasser.at` forbid reuse without written permission
+(`AT/reuse.csv`).
+
+## Nineteenth pass: reuse
+
+Three sources were added to `AT/reuse.csv` (it now covers every `found` row's source name):
+
+* **Oberösterreich Wasserbuch (DORIS)** — `allowed with conditions`, CC BY 4.0: the DORIS map
+  page states "Nutzung mit Namensangabe (CC BY 4.0): Zitat: „Datenquelle: Land Oberösterreich
+  - DORIS“" and asks for DORIS as a clickable link. The single WIS extract pages carry no
+  licence of their own, so the map's CC BY 4.0 is what is recorded; attribute
+  "Land Oberösterreich - DORIS" when published. 166 rows.
+* **Burgenland Wasserbuch (Geodaten Burgenland)** — `not allowed`: the Wasserportal's imprint
+  says "Jede Nutzung bzw. Weiterverwendung von Inhalten … außerhalb der Internetseiten des
+  Landes Burgenland … bedarf ausnahmslos der schriftlichen Genehmigung des Medieninhabers."
+  25 rows.
+* **OÖ Wasser, Wassergenossenschaften online (ooewasser.at)** — `not allowed`: the OÖ WASSER
+  imprint forbids every reuse outside its pages without written permission. 73 rows.
+
+The validator's split after this pass: 473 `allowed with conditions`, 348 `not stated`,
+328 `not checked`, 248 `not allowed`; no `found` row's source name is missing from the file.
