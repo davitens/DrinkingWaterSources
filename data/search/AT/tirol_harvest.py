@@ -35,8 +35,8 @@ import wis_crawl  # noqa: E402
 
 LAYER = ("https://services3.arcgis.com/hG7UfxX49PQ8XkXh/arcgis/rest/services/"
          "Wasserinformationen/FeatureServer/0/query")
-OUT = "/tmp/opencode/tirol_harvest.json"
-CACHE = "/tmp/opencode/wis_cache/tirol"
+OUT = os.path.join(os.environ.get("AT_WORK", "/tmp/opencode"), "tirol_harvest.json")
+CACHE = os.path.join(os.environ.get("AT_WORK", "/tmp/opencode"), "wis_cache", "tirol")
 BASE = wis_crawl.PROV["tirol"]["base"]
 REM = os.path.join(HERE, "open_before_wis_pass.txt")
 
