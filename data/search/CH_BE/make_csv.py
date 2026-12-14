@@ -7,7 +7,11 @@
   2. trinkwasser_areas_be.csv     — trinkwasser.ch supply-area pages whose point falls in Kanton Bern and that
      build_ch.py did not use (read by read_trinkwasser.py).
   3. findings.csv                 — the municipality and utility statements opened by hand (findings.py).
-  4. everything else              — status "no source found", notes "not searched (time box)".
+  4. findings2.csv                — the second pass (2026-12-14): the same trinkwasser.ch pages attributed through
+     their catchment area ("Einzugsgebiet") plus the WGB member sheets and 22 further pages read by hand
+     (build_findings2.py, read_wgb.py).  Only municipalities that are still empty get a value from here, so
+     every row of the first pass is preserved unchanged.
+  5. everything else              — status "no source found", notes "not searched (time box)".
 
 Run: python3 make_csv.py
 """
@@ -26,6 +30,8 @@ ch = pd.read_csv(ROOT / "data" / "places_ch_communes.csv", dtype={"lau_id": str}
 carried = pd.read_csv(HERE / "carried_bern.csv", dtype=str).fillna("").set_index("lau_id")
 tw = pd.read_csv(HERE / "trinkwasser_areas_be.csv")
 fi = pd.read_csv(HERE / "findings.csv").set_index("municipality")
+fi2_path = HERE / "findings2.csv"
+fi2 = pd.read_csv(fi2_path).set_index("municipality") if fi2_path.exists() else None
 
 rows = []
 for r in m.itertuples():
@@ -76,6 +82,11 @@ for r in m.itertuples():
                          + ("; utility-level: the area is a reservoir of the regional supplier and is placed in the "
                             "municipality that contains the reservoir, not in every municipality it serves."
                             if reservoir else "") + ".")
+    elif fi2 is not None and r.LAU_NAME in fi2.index:
+        f = fi2.loc[r.LAU_NAME]
+        row.update(found_category=f["found_category"], confidence=f["confidence"], evidence=f["evidence"],
+                   source_name=f["source_name"], source_url=f["source_url"], year=str(f["year"]),
+                   status="found", notes=f["notes"] if isinstance(f["notes"], str) else "")
     else:
         row.update(status="no source found", notes="not searched (time box)")
     rows.append(row)
