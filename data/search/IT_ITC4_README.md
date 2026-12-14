@@ -448,11 +448,10 @@ row was modified or deleted.
   "con l'individuazione dei pozzi e dei serbatoi": wells and reservoirs, no spring or surface intake anywhere in
   the relation (the comune does not face Lake Garda).
 
-**Six comuni were re-read and left `needs check`**: Lavena Ponte Tresa (the PGT's wells and springs against the
-ATO's existing lake intake, no share — unchanged from round 7); Besana in Brianza (CAP wells against the
-Brianteo's lake water for part of the comune); and the lakeside comuni whose PGTs give the composition but no
-share — Gargnano (2 wells + 10 springs + 2 surface intakes, already documented), Moniga del Garda, Desenzano del
-Garda and Sirmione.
+**Six comuni stay `needs check`**: Lavena Ponte Tresa (the PGT's wells and springs against the ATO's existing lake
+intake, no share — unchanged from round 7); Besana in Brianza (CAP wells against the Brianteo's lake water for
+part of the comune); and the lakeside comuni whose rows already carry the composition but no share — Gargnano
+(2 wells + 10 springs + 2 surface intakes), Moniga del Garda, Desenzano del Garda and Sirmione.
 
 **Still open after round 8 (87 rows, 361,276 people)**: Brescia 85, Varese 1 (Lavena Ponte Tresa), Monza e
 Brianza 1 (Besana in Brianza). The
