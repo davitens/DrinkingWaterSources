@@ -9,9 +9,10 @@ municipality it serves and its intakes by type with a count, e.g. "Río/Embalse/
 Counts are intakes, not volumes, so they are not used as weights: a network takes one category when all its intakes
 are of that kind. A network with intakes of several kinds (or of an unknown kind) is not "Mixed": having both kinds
 says nothing about which is above 50% (CONTRIBUTING.md, "How to read the source's words"). Such a network is resolved
-only by its operator's own published majority statement (OPERATOR_MAJORITY), and only when the network has an intake
-of that kind (OPERATOR_MEMBERS when SINAC does not name the operator: by its published member list); otherwise it
-stays unresolved. A municipality takes the category that serves more than half of its
+only by its operator's own published statement (OPERATOR_MAJORITY) — a majority of one kind, or that the two kinds are
+about equal, which types the network "Mixed" — and only when the network has an intake of that kind (OPERATOR_MEMBERS when
+SINAC does not name the operator: by its published member list); otherwise it stays unresolved. A municipality takes the
+category that serves more than half of its
 supplied population (unresolved networks count in the total), and no value otherwise.
 A few municipalities have no network at all in SINAC (Sevilla, Jerez de la Frontera); for those the operator's own
 statement of where its water comes from is used (NO_SINAC_NETWORK), as it is for the networks with several kinds.
@@ -2168,6 +2169,67 @@ SYSTEM_NO_INTAKES["33057"] = (
     PLAN_ASTURIAS)
 
 
+# Seventeenth pass (2026-12-14): the two MCT towns whose CH Júcar ficha the sixteenth pass had not read, and the three
+# systems whose own ficha says that surface and groundwater are about equal. CONTRIBUTING.md: "Use Mixed only when the
+# source gives shares with no kind above 50%, or says both are about equal", so a 53-56% edge in the plan's volume table
+# against a ficha that describes the same split as "similar" is not a clear majority.
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Aspe y Santa Pola (MCT)"] = (
+    set("03019 03121".split()),
+    ("Surface water", 2025,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, fichas 'Aspe' and 'Santa Pola' (the same sentence with each "
+     "municipality as the subject): 'El municipio se abastece exclusivamente de recursos procedentes de la Mancomunidad de "
+     "Canales del Taibilla', and neither ficha's intake table holds a source of the municipality's own; " + MCT_2025_SPLIT +
+     ", so about 62,5% of the water that reaches them is continental surface water. Aspe had been left out of the fifteenth "
+     "pass because the MCT's own 'Zona Geográfica' page describes its incorporation as 'parcialmente'; the basin plan's "
+     "ficha reads the whole municipality and says it is exclusive. Utility-level: no per-municipality share is published, "
+     "so low confidence",
+     CHJ_PES))
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Consorcio de Aguas de la Marina Baja"] = (
+    set("03018 03094 03139".split()),
+    ("Mixed", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Consorcio de Aguas de la Marina Baja': 'Se trata de un "
+     "sistema complejo que presenta una alta integración de recursos de variado origen, superficial y subterráneo … En "
+     "periodo de normalidad se estima que su demanda se satisface de forma similar entre recursos de aguas superficiales y "
+     "recursos subterráneos', and 'un complejo sistema donde interrelacionan los recursos superficiales y los recursos "
+     "subterráneos en proporciones casi similares'. The plan's own table 'Demanda urbana por UDU y por origen' (Tabla 2) "
+     "gives its urban demand unit U8010 'Abastecimientos del Consorcio de Aguas de la Marina Baja' 10,56 hm³ of surface "
+     "water against 9,38 hm³ of groundwater, 53% / 47% of 19,94 hm³: the two kinds are about equal and neither is clearly "
+     "above half. Its 'Municipio / Núcleos atendidos' list names Altea, la Nucia and Villajoyosa among the eight members. "
+     "Utility-level: the towns' own wells and springs are not quantified, so low confidence",
+     CHJ_PES))
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Teruel"] = (
+    set(["44216"]),
+    ("Mixed", 2026,
+     "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Teruel': 'El sistema se abastece en proporciones similares a "
+     "partir de recursos superficiales procedentes del embalse del Arquillo de San Blas y de recursos subterráneos de las "
+     "masas de agua Hoya de Alfambra, Arquillo y Hoya de Teruel'; the plan's table 'Demanda urbana por UDU y por origen' "
+     "(Tabla 2) gives its urban demand unit U4015 'Abastecimiento de Teruel' 2,18 hm³ of surface water against 1,72 hm³ of "
+     "groundwater of 3,90 hm³ (56% / 44%), so no kind is clearly above half. Utility-level: the SINAC networks carry one "
+     "river intake and seven boreholes, which the ficha does not quantify separately",
+     CHJ_PES))
+
+
+# The Ribera del Júcar system: its ficha states the system is supplied "principalmente" from the Júcar system and "en menor
+# medida" from three aquifers, and points out which members have wells of their own — "Además, los municipios de Algemesí,
+# Alzira y Carcaixent disponen de pozos propios". Those three are left out (that is what pulls the plan's own table U5080 to
+# 10,09 hm³ of groundwater against 6,51 hm³ of surface water); for the rest, the system's water is the majority surface
+# water, and one member (Polinyà de Xúquer) has no SINAC intake row, so the ficha is its evidence.
+RIBERA_JUCA = (
+    "CH Júcar, Plan Especial de Sequía 2026, anejo 11, ficha 'Comunidad de Usuarios de la Ribera del Júcar': 'El sistema se "
+    "abastece, principalmente, de aguas superficiales provenientes del sistema Júcar y, en menor medida, de las masas de "
+    "agua subterránea de Plana de Valencia Sur y Sierra de las Agujas. A través del Canal Júcar-Turia se suministra a la "
+    "planta potabilizadora de la ETAP de la Ribera. Además, los municipios de Algemesí, Alzira y Carcaixent disponen de "
+    "pozos propios.' 'Principalmente' is a majority (CONTRIBUTING.md, 'How to read the source's words'). Algemesí, Alzira "
+    "and Carcaixent are left out because the ficha gives them wells of their own, which is also why the plan's table "
+    "U5080 'Abastecimientos de la Comunidad de Usuarios de la Ribera del Júcar' shows 6,51 hm³ of surface water against "
+    "10,09 hm³ of groundwater. Its 'Municipio / Núcleos atendidos' list names this municipality. Utility-level: the "
+    "system's minor groundwater is not quantified, so low confidence")
+OPERATOR_MEMBERS["CH Júcar PES 2026 - Comunidad de Usuarios de la Ribera del Júcar"] = (
+    set("46008 46098 46105 46123 46125 46155 46215 46235 46197".split()),
+    ("Surface water", 2026, RIBERA_JUCA, CHJ_PES))
+SYSTEM_NO_INTAKES["46197"] = ("Surface water", 2026, RIBERA_JUCA, CHJ_PES)
+
+
 class Fetcher:
     def __init__(self):
         self.s = requests.Session()
@@ -2239,16 +2301,20 @@ def parse_red(html):
 
 
 def operator_rule(gestor, kinds, lau_id):
+    """A statement applies only to a network that carries an intake of the kind it names (CONTRIBUTING.md); a statement
+    that both kinds are about equal ("Mixed") applies to a network that carries both, since that is what it describes."""
+    def fits(rule):
+        return rule[0] in kinds or (rule[0] == "Mixed" and len(kinds - {None}) >= 2)
     for key, systems in OPERATOR_SYSTEMS.items():
         if key in gestor.upper():
             for members, rule in systems:
-                if lau_id in members and rule[0] in kinds:
+                if lau_id in members and fits(rule):
                     return key, rule
     for key, rule in OPERATOR_MAJORITY.items():
-        if key in gestor.upper() and rule[0] in kinds:
+        if key in gestor.upper() and fits(rule):
             return key, rule
     for key, (members, rule) in OPERATOR_MEMBERS.items():
-        if lau_id in members and rule[0] in kinds:
+        if lau_id in members and fits(rule):
             return key, rule
     return None, None
 
