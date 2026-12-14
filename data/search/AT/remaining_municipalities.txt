@@ -732,10 +732,8 @@
 41822	Steinhaus
 41823	Thalheim bei Wels
 50201	Abtenau
-50202	Adnet
 50203	Annaberg-Lungötz
 50204	Golling an der Salzach
-50206	Krispl
 50207	Kuchl
 50210	Rußbach am Paß Gschütt
 50212	Scheffau am Tennengebirge
@@ -761,7 +759,6 @@
 50325	Nußdorf am Haunsberg
 50326	Oberndorf bei Salzburg
 50328	Plainfeld
-50329	Sankt Georgen bei Salzburg
 50330	Sankt Gilgen
 50331	Schleedorf
 50335	Straßwalchen
@@ -979,268 +976,106 @@
 62314	Eichkögl
 62330	Jagerberg
 62332	Kapfenstein
-70201	Arzl im Pitztal
-70202	Haiming
-70204	Imsterberg
 70205	Jerzens
-70206	Karres
-70207	Karrösten
 70208	Längenfeld
 70209	Mieming
 70210	Mils bei Imst
-70211	Mötz
 70212	Nassereith
 70213	Obsteig
-70214	Oetz
 70215	Rietz
 70216	Roppen
 70217	St. Leonhard im Pitztal
-70218	Sautens
-70219	Silz
 70220	Sölden
-70221	Stams
 70222	Tarrenz
-70223	Umhausen
-70224	Wenns
-70301	Absam
-70303	Ampass
 70304	Axams
-70305	Baumkirchen
-70306	Birgitz
-70307	Ellbögen
 70308	Flaurling
-70309	Fritzens
 70310	Fulpmes
 70311	Gnadenwald
-70312	Götzens
 70313	Gries am Brenner
-70314	Gries im Sellrain
-70315	Grinzens
-70317	Gschnitz
-70318	Hatting
 70319	Inzing
 70320	Kematen in Tirol
 70322	Kolsass
-70323	Kolsassberg
-70325	Lans
 70326	Leutasch
 70327	Matrei am Brenner
 70328	Mieders
 70329	Mils
 70330	Mühlbachl
-70331	Mutters
-70332	Natters
 70333	Navis
 70334	Neustift im Stubaital
-70335	Oberhofen im Inntal
-70336	Obernberg am Brenner
 70337	Oberperfuss
 70338	Patsch
-70339	Pettnau
-70340	Pfaffenhofen
 70341	Pfons
-70342	Polling in Tirol
-70343	Ranggen
 70344	Reith bei Seefeld
 70345	Rinn
-70347	St. Sigmund im Sellrain
-70348	Scharnitz
-70349	Schmirn
 70350	Schönberg im Stubaital
-70351	Seefeld in Tirol
 70352	Sellrain
-70353	Sistrans
 70355	Steinach am Brenner
 70356	Telfes im Stubai
 70358	Thaur
-70359	Trins
 70360	Tulfes
 70361	Unterperfuss
-70362	Vals
 70364	Völs
-70365	Volders
-70366	Wattenberg
-70367	Wattens
-70368	Wildermieming
-70401	Aurach bei Kitzbühel
-70402	Brixen im Thale
 70403	Fieberbrunn
-70404	Going am Wilden Kaiser
-70405	Hochfilzen
-70406	Hopfgarten im Brixental
-70407	Itter
 70408	Jochberg
-70409	Kirchberg in Tirol
 70410	Kirchdorf in Tirol
-70412	Kössen
 70413	Oberndorf in Tirol
-70414	Reith bei Kitzbühel
 70415	St. Jakob in Haus
-70417	St. Ulrich am Pillersee
-70418	Schwendt
-70419	Waidring
-70420	Westendorf
 70501	Alpbach
 70502	Angath
-70503	Bad Häring
 70504	Brandenberg
-70505	Breitenbach am Inn
-70506	Brixlegg
 70508	Ebbs
 70509	Ellmau
-70510	Erl
-70511	Kirchbichl
-70512	Kramsach
-70514	Kundl
-70515	Langkampfen
 70516	Mariastein
 70517	Münster
-70518	Niederndorf
 70519	Niederndorferberg
-70520	Radfeld
 70521	Rattenberg
-70522	Reith im Alpbachtal
-70523	Rettenschöss
 70524	Scheffau am Wilden Kaiser
-70525	Schwoich
 70526	Söll
 70527	Thiersee
 70528	Angerberg
-70529	Walchsee
-70530	Wildschönau
-70601	Faggen
-70602	Fendels
 70603	Fiss
-70604	Fließ
-70605	Flirsch
-70606	Galtür
-70607	Grins
 70608	Ischgl
 70609	Kappl
-70610	Kaunerberg
-70611	Kaunertal
 70612	Kauns
-70613	Ladis
 70615	Nauders
-70616	Pettneu am Arlberg
-70617	Pfunds
 70618	Pians
-70619	Prutz
 70620	Ried im Oberinntal
 70621	Sankt Anton am Arlberg
-70622	Schönwies
 70623	See
 70624	Serfaus
-70625	Spiss
-70626	Stanz bei Landeck
-70627	Strengen
-70628	Tobadill
-70629	Tösens
-70630	Zams
-70701	Abfaltersbach
-70702	Ainet
-70703	Amlach
-70704	Anras
-70705	Assling
-70706	Außervillgraten
 70707	Dölsach
-70708	Gaimberg
-70709	Hopfgarten in Defereggen
 70710	Innervillgraten
-70711	Iselsberg-Stronach
-70712	Kals am Großglockner
-70713	Kartitsch
-70714	Lavant
-70715	Leisach
 70717	Matrei in Osttirol
 70718	Nikolsdorf
 70719	Nußdorf-Debant
-70720	Oberlienz
-70721	Obertilliach
-70723	Prägraten am Großvenediger
-70724	St. Jakob in Defereggen
-70725	St. Johann im Walde
-70726	St. Veit in Defereggen
-70727	Schlaiten
 70728	Sillian
 70729	Strassen
-70731	Thurn
-70732	Tristach
-70733	Untertilliach
 70734	Virgen
-70735	Heinfels
 70801	Bach
-70802	Berwang
-70803	Biberwier
-70804	Bichlbach
-70805	Breitenwang
-70806	Ehenbichl
 70807	Ehrwald
 70808	Elbigenalp
-70809	Elmen
-70810	Forchach
-70811	Grän
-70812	Gramais
 70813	Häselgehr
-70814	Heiterwang
-70815	Hinterhornbach
-70816	Höfen
 70817	Holzgau
-70818	Jungholz
 70819	Kaisers
 70820	Lechaschau
 70821	Lermoos
-70822	Musau
-70823	Namlos
-70824	Nesselwängle
-70825	Pfafflar
-70826	Pflach
-70827	Pinswang
-70828	Reutte
-70829	Schattwald
 70830	Stanzach
 70831	Steeg
-70832	Tannheim
-70833	Vils
-70834	Vorderhornbach
-70835	Wängle
-70836	Weißenbach am Lech
-70837	Zöblen
-70901	Achenkirch
 70902	Aschau im Zillertal
-70903	Brandberg
-70904	Bruck am Ziller
-70905	Buch in Tirol
-70907	Eben am Achensee
 70908	Finkenberg
-70909	Fügen
-70910	Fügenberg
-70911	Gallzein
 70912	Gerlos
 70913	Gerlosberg
-70914	Hainzenberg
-70915	Hart im Zillertal
 70916	Hippach
-70918	Kaltenbach
 70920	Mayrhofen
 70921	Pill
-70922	Ramsau im Zillertal
 70923	Ried im Zillertal
-70924	Rohrberg
-70925	Schlitters
 70927	Schwendau
 70928	Stans
-70929	Steinberg am Rofan
-70930	Strass im Zillertal
 70931	Stumm
 70932	Stummerberg
 70933	Terfens
-70934	Tux
-70935	Uderns
-70936	Vomp
 70937	Weer
 70938	Weerberg
-70939	Wiesing
 70940	Zell am Ziller
 70941	Zellberg
 80101	Bartholomäberg
