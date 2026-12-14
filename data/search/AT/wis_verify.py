@@ -30,14 +30,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import wis_crawl  # noqa: E402
 
-OUT = "/tmp/opencode/wis_supply.json"
-CACHE = "/tmp/opencode/wis_cache/tirol"
+OUT = os.path.join(os.environ.get("AT_WORK", "/tmp/opencode"), "wis_supply.json")
+CACHE = os.path.join(os.environ.get("AT_WORK", "/tmp/opencode"), "wis_cache", "tirol")
 BASE = wis_crawl.PROV["tirol"]["base"]
-HARVEST = "/tmp/opencode/tirol_harvest.json"
+HARVEST = os.path.join(os.environ.get("AT_WORK", "/tmp/opencode"), "tirol_harvest.json")
+HARVEST2 = os.path.join(os.environ.get("AT_WORK", "/tmp/opencode"), "tirol_harvest2.json")
 
+# A public drinking-water supply is a municipality, a cooperative or an
+# association; "für Private" / "für Einzelne" / "für einen Betrieb" are farm,
+# estate or business rights and never type a municipality.
 PUBLIC = re.compile(r"für eine Gemeinde|für Gemeinden|für eine Stadt|für die Stadt|"
-                    r"für einen Verband|für eine Genossenschaft|für einen "
-                    r"Gemeindeverband|für eine Marktgemeinde", re.I)
+                    r"für einen Verband|für eine Genossenschaft|für eine "
+                    r"Wassergenossenschaft|für einen Gemeindeverband|für eine "
+                    r"Marktgemeinde", re.I)
 PRIVAT = re.compile(r"für Private|für Einzelne|betriebliche|für ein Unternehmen|"
                     r"für einen Betrieb|für industrielle", re.I)
 
@@ -54,15 +59,17 @@ def wva_node(plant):
 
 def main():
     st = json.load(open(HARVEST))
+    st2 = json.load(open(HARVEST2)) if os.path.exists(HARVEST2) else {"plants": {}}
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
     todo = {}
-    for anl, f in st["plants"].items():
-        if not f.get("gde"):
-            continue
-        nid, nname = wva_node(f)
-        if not nid or nid in out:
-            continue
-        todo[nid] = nname
+    for s in (st, st2):
+        for anl, f in s["plants"].items():
+            if not f.get("gde"):
+                continue
+            nid, nname = wva_node(f)
+            if not nid or nid in out:
+                continue
+            todo[nid] = nname
 
     def work(item):
         nid, nname = item

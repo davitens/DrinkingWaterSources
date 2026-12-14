@@ -37,9 +37,10 @@ OUT = os.path.join(HERE, "wis_evidence.py")
 # the municipalities still open at the start of the pass, frozen so that the
 # script is re-runnable after AT.csv has been rebuilt
 REM = os.path.join(HERE, "open_before_wis_pass.txt")
-SB = "/tmp/opencode/wis_salzburg.json"
-TI = "/tmp/opencode/tirol_harvest.json"
-SUP = "/tmp/opencode/wis_supply.json"
+SB = os.path.join(os.environ.get("AT_WORK", "/tmp/opencode"), "wis_salzburg.json")
+TI = os.path.join(os.environ.get("AT_WORK", "/tmp/opencode"), "tirol_harvest.json")
+TI2 = os.path.join(os.environ.get("AT_WORK", "/tmp/opencode"), "tirol_harvest2.json")
+SUP = os.path.join(os.environ.get("AT_WORK", "/tmp/opencode"), "wis_supply.json")
 
 SB_URL = "https://service.salzburg.gv.at/wisonline/wbo_wb_auszug.aspx?ANL_ID="
 TI_URL = "https://wis.tirol.gv.at/wisSrvPublic/wis/wbo_wb_auszug.aspx?ANL_ID=%s&TYPE=S"
@@ -153,6 +154,52 @@ def kinds_text(pl):
     return ", ".join(heads[:-1]) + " and " + heads[-1]
 
 
+def own_intake(plant):
+    """Kind of a plant that is itself an intake (well, spring, river intake).
+
+    The second Tirol harvest reads the deep wells and spring catchments of the
+    open municipalities directly: their extract names the water right they
+    belong to ("Teil von: VZ Dorf (3/469 WVA Kolsass)") and their own type is
+    the intake ("Grundwasseranlage - Grundwasserentnahme mit Schutzgebiet",
+    "Quelle - Quellart nicht näher bestimmt").  Reservoirs, chambers and other
+    works give no kind here; they are read through their inline intakes.
+    """
+    typ = plant.get("typ") or ""
+    name = plant.get("name") or ""
+    if not typ or ABANDONED.search(name) or ABANDONED.search(typ):
+        return None
+    head, _, tail = typ.partition(" - ")
+    head, tail = head.strip(), tail.strip()
+    if head in ("Quelle", "Brunnen"):
+        return "Groundwater"
+    if head == "Grundwasseranlage":
+        if tail.startswith("Grundwasserentnahme"):
+            return "Groundwater"
+        return None
+    if head == "Fließgewässeranlage":
+        return "Surface water" if tail.startswith("Entnahme") else None
+    return None
+
+
+def row_self(url, src, reg, plant, muni_name, op, conf):
+    """Row for a plant that is itself an intake of a public supply right."""
+    cat = own_intake(plant)
+    typ = plant["typ"]
+    head = typ.split(" - ")[0].strip()
+    word = {"Quelle": "a spring", "Brunnen": "a well",
+            "Grundwasseranlage": "a groundwater abstraction plant",
+            "Fließgewässeranlage": "a surface-water intake"}.get(
+                head, "an intake")
+    ev = ('%s Wasserbuch extract "%s" ("Typ: %s"' % (reg, plant["name"], typ))
+    if plant.get("teil_von"):
+        ev += '; "Teil von: %s"' % plant["teil_von"]
+    ev += ('), whose water right "%s" is "%s" of "%s". The plant itself is %s, '
+           'i.e. %s.' % (op.get("wva_name") or "", op.get("wva_typ") or "",
+                         op.get("berechtigter") or "", word, cat.lower()))
+    return dict(muni=muni_name, cat=cat, conf=conf, ev=ev, src=src, url=url,
+                note="", n=1, kinds=word.lstrip("a ").lstrip("an "))
+
+
 def row(url, src, reg, plant, muni_name, conf):
     ks = {k for _, k in intakes(plant)}
     cat = ks.pop()
@@ -208,44 +255,56 @@ def main():
             rows.setdefault(f["gde"], []).append(r)
 
     # ---- Tirol: the harvested candidate plants ---------------------------
-    if os.path.exists(TI):
-        st = json.load(open(TI))
+    if os.path.exists(TI) or os.path.exists(TI2):
+        st = {"plants": {}}
+        for path in (TI, TI2):
+            if os.path.exists(path):
+                d = json.load(open(path))
+                st["plants"].update(d.get("plants", {}))
         sup = json.load(open(SUP)) if os.path.exists(SUP) else {}
         for anl, f in st["plants"].items():
             if not f.get("gde") or f["gde"] not in rem:
-                continue
-            if not usable(f):
                 continue
             nid, nname = wva_node(f)
             op = sup.get(nid) or {}
             if not op.get("public"):
                 continue      # a farm or estate water right, not the supply
-            ks = {k for _, k in intakes(f)}
-            if len(ks) != 1:
-                continue
             name = rem[f["gde"]]
             who = op.get("berechtigter") or ""
             communal = bool(re.search(r"gemeinde|stadt|marktgemeinde|stadtwerke",
                                       who, re.I))
-            conf = "medium" if communal else "low"
-            r = row(TI_URL % anl, TI_SRC, "Tirol", f, name, conf)
-            r["ev"] = r["ev"].replace(
-                "); the intake plants it lists are",
-                '), whose water right "%s" is "%s" of "%s"; the intake plants '
-                'it lists are' % (op.get("wva_name") or nname,
-                                  op.get("wva_typ") or "", who))
+            if usable(f):
+                ks = {k for _, k in intakes(f)}
+                if len(ks) != 1:
+                    continue
+                conf = "medium" if communal else "low"
+                r = row(TI_URL % anl, TI_SRC, "Tirol", f, name, conf)
+                r["ev"] = r["ev"].replace(
+                    "); the intake plants it lists are",
+                    '), whose water right "%s" is "%s" of "%s"; the intake plants '
+                    'it lists are' % (op.get("wva_name") or nname,
+                                      op.get("wva_typ") or "", who))
+            elif (own_intake(f)
+                  and municipality_in((op.get("wva_name") or "") + " "
+                                      + (f.get("teil_von") or ""), name)):
+                # the plant is itself the intake (a deep well, a spring) of a
+                # public water right that names this municipality
+                conf = "medium" if communal else "low"
+                r = row_self(TI_URL % anl, TI_SRC, "Tirol", f, name, op, conf)
+            else:
+                continue
             if conf == "medium":
                 r["note"] = ('The water right of the supply plant is held by %s '
-                             '("%s") and every intake plant it lists is %s; the '
-                             'register gives no share, and a cooperative or a '
-                             'second plant may add.'
+                             '("%s") and every intake plant the extract lists is '
+                             'of one kind (%s); the register gives no share, and a '
+                             'cooperative or a second plant may add.'
                              % (who, op.get("wva_typ") or "", r["kinds"]))
             else:
                 r["note"] = ('utility-level: the water right of the supply plant '
                              'is held by %s ("%s"), i.e. not by the municipality '
-                             'itself, and every intake plant it lists is %s; the '
-                             'register gives no share of the municipality\'s '
-                             'supply.'
+                             'itself, and every intake plant the extract lists is '
+                             'of one kind (%s); the register gives no share of the '
+                             'municipality\'s supply.'
                              % (who, op.get("wva_typ") or "", r["kinds"]))
             rows.setdefault(f["gde"], []).append(r)
 

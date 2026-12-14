@@ -1469,6 +1469,121 @@ OPERATOR_MEMBERS["MANCOMUNIDAD INTEGRAL DE SERVICIOS DE VEGAS BAJAS"] = (
      "(https://www.acuaes.com/actuacion/conexion-lacara-sur-mancomunidad-de-montijo-y-otras-conexiones-al-anillo-exterior)",
      VEGAS_BAJAS))
 
+# CH Guadiana, Plan Especial de Sequía 2026, anexo IV "Relación de demandas de agua de la demarcación": one row per
+# municipality with the origin of its whole urban demand and the volume of that demand. The origin names a reservoir
+# ("E. …"), a river, a canal or the Tajo-Segura transfer ("ATS") for surface water, or a groundwater body or a "Sondeo
+# (fuera de masa)" for groundwater. A row that mixes the two kinds, or a name that is neither (a town the plan reaches from
+# a unit whose resource it does not name), is not used. The rows were read from the table; the SINAC intake counts of these
+# municipalities mix a reservoir with the villages' own wells and cannot decide, and the plan's demand table is the
+# per-municipality statement of origin.
+GDN_PES = "https://www.chguadiana.es/sites/default/files/2026-06/PES_2026_MemoriayAnexos.pdf"
+GDN_GROUND = {"Aluvial del Jabalón", "Aroche - Jabugo", "Bullaque", "Campo de Calatrava", "Campo de Montiel",
+              "La Obispalía", "Los Pedroches", "Mancha Occidental I", "Mancha Occidental II", "Rus-Valdelobos",
+              "Sierra de Altomira", "Vegas Altas", "Vegas Bajas", "Zafra - Olivenza",
+              "Sondeo (Fuera de masa)", "Sondeo (fuera de masa)"}
+# Key -> (hm³/yr of urban demand, demand unit as printed, municipality as printed, origin as printed).
+GDN_ANEXO4 = {
+    "02019": (0.304, "El Bonillo y municipios de su entorno", "Bonillo (El)", "Campo de Montiel"),
+    "02081": (2.758, "Agrupación de Villarrobledo y Minaya", "Villarrobledo", "ATS"),
+    "06002": (0.597, "Mancomunidad de Aguas Embalse de Jaime Ozores y Feria", "Aceuchal", "E. Jaime Ozores/E. Nogales"),
+    "06030": (0.020, "Mancomunidad de Servicios Siberia I", "Capilla", "E. La Serena"),
+    "06031": (0.059, "Mancomunidad del Lácara Norte", "Carmonita", "E. Horno Tejero"),
+    "06033": (0.158, "Casas de Don Pedro", "Casas de Don Pedro", "E. Gargáligas"),
+    "06038": (0.100, "Mancomunidad del Lácara Norte", "Cordobilla de Lácara", "E. Horno Tejero"),
+    "06039": (0.237, "Conducción de Abastecimiento de Margen Izquierda (CAMI)", "Coronada (La)", "E. Zújar"),
+    "06045": (0.060, "Mancomunidad de Nogales", "Entrín Bajo", "E. Nogales"),
+    "06048": (0.101, "Mancomunidad de Servicios Siberia I", "Esparragosa de Lares", "E. La Serena"),
+    "06049": (0.125, "Mancomunidad de Aguas Embalse de Jaime Ozores y Feria", "Feria", "E. Jaime Ozores"),
+    "06066": (0.214, "Mancomunidad de Aguas del Alcarrache", "Higuera de Vargas", "E. El Aguijón"),
+    "06089": (0.078, "Mancomunidad de Nogales", "Morera (La)", "E. Nogales"),
+    "06090": (0.102, "Mancomunidad del Lácara Norte", "Nava de Santiago (La)", "E. Horno Tejero"),
+    "06092": (0.071, "Mancomunidad de Nogales", "Nogales", "E. Nogales"),
+    "06093": (0.563, "Mancomunidad de Aguas del Alcarrache", "Oliva de la Frontera", "E. El Aguijón"),
+    "06096": (0.025, "Orellana de La Sierra", "Orellana de la Sierra", "Vegas Altas"),
+    "06099": (0.147, "Mancomunidad de Nogales", "Parra (La)", "E. Nogales"),
+    "06107": (0.201, "Mancomunidad del Lácara Norte", "Puebla de Obando", "E. Horno Tejero"),
+    "06114": (0.015, "Mancomunidad de Servicios Siberia I", "Risco", "E. La Serena"),
+    "06115": (0.160, "Mancomunidad del Lácara Norte", "Roca de la Sierra (La)", "E. Horno Tejero"),
+    "06117": (0.180, "Mancomunidad de Nogales", "Salvatierra de los Barros", "E. Nogales"),
+    "06118": (0.018, "Mancomunidad de Servicios Siberia I", "Sancti-Spíritus", "E. La Serena"),
+    "06121": (0.451, "Mancomunidad de Nogales", "Santa Marta", "E. Nogales"),
+    "06125": (0.208, "Mancomunidad de Servicios Siberia I", "Siruela", "E. La Serena"),
+    "06127": (0.374, "Mancomunidad de Servicios Siberia I", "Talarrubias", "E. La Serena"),
+    "06129": (0.073, "Mancomunidad de Aguas del Alcarrache", "Táliga", "E. El Aguijón"),
+    "06133": (0.246, "Mancomunidad de aguas del pantano de Alange", "Torremejía", "E. Alange"),
+    "06140": (0.081, "Mancomunidad de Aguas del Alcarrache", "Valencia del Mombuey", "E. El Aguijón"),
+    "06154": (0.372, "Mancomunidad de Aguas del Alcarrache", "Villanueva del Fresno", "E. El Aguijón"),
+    "06159": (0.307, "Mancomunidad de Aguas del Alcarrache", "Zahínos", "E. El Aguijón"),
+    "06161": (0.034, "Mancomunidad de Servicios Siberia I", "Zarza-Capilla", "E. La Serena"),
+    "10002": (0.045, "Conducción de Abastecimiento de Margen Izquierda (CAMI)", "Abertura", "E. Zújar"),
+    "10009": (0.032, "Conducción de Abastecimiento de Margen Izquierda (CAMI)", "Alcollarín", "E. Zújar"),
+    "10017": (0.091, "Alía", "Alía", "E. Alía/E. Cijara/Río Guadarranque"),
+    "10020": (0.198, "Conducción de Abastecimiento de Margen Izquierda (CAMI)", "Almoharín", "E. Zújar"),
+    "10043": (0.091, "Conducción de Abastecimiento de Margen Izquierda (CAMI)", "Campo Lugar", "E. Zújar"),
+    "10073": (0.096, "Conducción de Abastecimiento de Margen Izquierda (CAMI)", "Escurial", "E. Zújar"),
+    "10087": (0.204, "Guadalupe", "Guadalupe", "Río Guadalupejo/E. Guadalupe"),
+    "10109": (0.218, "Cañamero, Logrosán y Zorita", "Logrosán", "E. Cancho del Fresno"),
+    "10112": (0.192, "Conducción de Abastecimiento de Margen Izquierda (CAMI)", "Madrigalejo", "E. Zújar"),
+    "10153": (0.035, "Conducción de Abastecimiento de Margen Izquierda (CAMI)", "Puerto de Santa Cruz", "E. Zújar"),
+    "10158": (0.040, "Mancomunidad de aguas del Tamuja + Valdemorales", "Robledillo de Trujillo", "E. Orellana (canal)"),
+    "10201": (0.022, "Mancomunidad de aguas del Tamuja + Valdemorales", "Valdemorales", "E. Orellana (canal)"),
+    "10209": (0.029, "Conducción de Abastecimiento de Margen Izquierda (CAMI)", "Villamesías", "E. Zújar"),
+    "10219": (0.150, "Cañamero, Logrosán y Zorita", "Zorita", "E. Cancho del Fresno"),
+    "13003": (0.053, "Alamillo", "Alamillo", "Río Alcudia"),
+    "13013": (0.974, "Consorcio Campo de Calatrava", "Almagro", "E. Vega del Jabalón"),
+    "13014": (0.066, "Sistema de abastecimiento de La Cabezuela", "Almedina", "E. La Cabezuela"),
+    "13021": (0.049, "Mancomunidad de Valdehornos", "Arroba de los Montes", "E. Torre de Abrahám"),
+    "13025": (0.035, "Cabezarados", "Cabezarados", "Campo de Calatrava"),
+    "13030": (0.015, "Consorcio Campo de Calatrava", "Caracuel de Calatrava", "E. Vega del Jabalón"),
+    "13033": (0.208, "Sistema de abastecimiento de La Cabezuela", "Castellar de Santiago", "E. La Cabezuela"),
+    "13035": (0.123, "Consorcio Campo de Calatrava", "Corral de Calatrava", "E. Vega del Jabalón"),
+    "13038": (0.199, "Almadén y Comarca", "Chillón", "Sondeo (fuera de masa)"),
+    "13040": (0.110, "Malagón y municipios de su entorno", "Fernán Caballero", "E. Gasset/E. Torre de Abrahám"),
+    "13041": (0.030, "Mancomunidad de Valdehornos", "Fontanarejo", "Río Valdehornos/E. Torre de Abraham"),
+    "13046": (0.079, "Guadalmez", "Guadalmez", "Río Guadalmez"),
+    "13058": (0.577, "Consorcio Campo de Calatrava", "Moral de Calatrava", "E. Vega del Jabalón"),
+    "13059": (0.025, "Mancomunidad de Valdehornos", "Navalpino", "E. Torre de Abrahám/Río Valdehornos"),
+    "13065": (0.387, "Piedrabuena y municipios de su entorno", "Porzuna", "E. Torre de Abrahám"),
+    "13069": (0.089, "Sistema de abastecimiento de La Cabezuela", "Puebla del Príncipe", "E. La Cabezuela"),
+    "13076": (0.067, "Sistema de abastecimiento de La Cabezuela", "Santa Cruz de los Cáñamos", "E. La Cabezuela"),
+    "13078": (1.329, "Socuellamos y El Provencio", "Socuéllamos", "ATS"),
+    "13085": (0.296, "Sistema de abastecimiento de La Cabezuela", "Torrenueva", "E. La Cabezuela"),
+    "14011": (0.072, "Blázquez (Los)", "Blázquez (Los)", "Los Pedroches"),
+    "14054": (1.884, "Cordoba Norte", "Pozoblanco", "E. La Colada/E. Sierra Boyera"),
+    "16026": (0.012, "San Clemente y municipios de su entorno", "Atalaya del Cañavate", "ATS"),
+    "16033": (0.208, "Las Pedroñeras y municipios de su entorno", "Belmonte", "ATS"),
+    "16047": (0.026, "San Clemente y municipios de su entorno", "Cañada Juncosa", "ATS"),
+    "16049": (0.016, "San Clemente y municipios de su entorno", "Cañavate (El)", "ATS"),
+    "16072": (0.015, "San Clemente y municipios de su entorno", "Castillo de Garcimuñoz", "ATS"),
+    "16100": (0.084, "Las Pedroñeras y municipios de su entorno", "Hinojosos (Los)", "ATS"),
+    "16101": (0.015, "Las Pedroñeras y municipios de su entorno", "Hito (El)", "ATS"),
+    "16124": (0.256, "Las Pedroñeras y municipios de su entorno", "Mesas (Las)", "ATS"),
+    "16130": (0.070, "Montalbo y Palomares del Campo", "Montalbo", "ATS"),
+    "16133": (0.656, "Pedro Muñoz y municipios de su entorno", "Mota del Cuervo", "ATS"),
+    "16148": (0.066, "Montalbo y Palomares del Campo", "Palomares del Campo", "ATS"),
+    "16153": (0.123, "Las Pedroñeras y municipios de su entorno", "Pedernoso (El)", "ATS"),
+    "16154": (0.727, "Las Pedroñeras y municipios de su entorno", "Pedroñeras (Las)", "ATS"),
+    "16171": (0.267, "Socuellamos y El Provencio", "Provencio (El)", "ATS"),
+    "16190": (0.765, "San Clemente y municipios de su entorno", "San Clemente", "ATS"),
+    "16211": (0.037, "Campos de Paraíso y municipios de su entorno", "Torrejoncillo del Rey", "ATS"),
+    "16213": (0.004, "San Clemente y municipios de su entorno", "Torrubia del Castillo", "ATS"),
+    "16269": (0.049, "Las Pedroñeras y municipios de su entorno", "Villares del Saz", "ATS"),
+    "16277": (0.013, "Las Pedroñeras y municipios de su entorno", "Zafra de Záncara", "ATS"),
+    "21902": (0.139, "Mancomunidad de Aguas Costa de Huelva - ETAP Andévalo", "Zarza-Perrunal, La", "E. Andévalo"),
+    "45075": (0.015, "Hontanar", "Hontanar", "Sondeo (Fuera de masa)"),
+}
+
+
+def gdn_kind(origin):
+    """Kind of the resource an anexo IV row names, or None when the row mixes both kinds or names neither."""
+    wells = "sondeo" in origin.lower() or "pozo" in origin.lower() or origin in GDN_GROUND
+    surface = (origin.startswith("E.") or origin.startswith("Río ") or origin == "ATS"
+               or "canal" in origin.lower())
+    if wells and surface:
+        return None
+    return "Groundwater" if wells else "Surface water" if surface else None
+
+
 # Municipalities where the supply system's own ficha gives the share of the resources by volume (Miño-Sil PES 2026,
 # anexo VIII), which is stronger than the SINAC intake counts: the ficha's volumes decide even where most SINAC networks list
 # only springs (the rural networks), because the statement is for the system that supplies the municipality.
@@ -2306,6 +2421,62 @@ SYSTEM_NO_INTAKES["39075"] = (
     SANTANDER_PEM)
 
 
+# Nineteenth pass (2026-12-14). Alicante: Aguas Municipalizadas de Alicante E.M. (AMAEM) publishes, on its open-data portal,
+# the volumes it receives each month by origin — "Agua suministrada origen MCT" (the Taibilla bulk supplier), "Agua
+# suministrada origen subterráneo" (its Villena and Vinalopó wells) and "Agua desalinizadora origen IDAM Mutxamel". 2024:
+# 25.164.423 + 9.072.397 + 7.434.860 m³ = 41.671.680 m³, i.e. 60,4% MCT, 21,8% groundwater and 17,8% desalinated; 2025
+# (January–October): 22.318.122 + 8.222.271 + 5.080.650 m³ = 35.621.043 m³, i.e. 62,7% / 23,1% / 14,3%. The MCT's own 2025
+# mix is 62,5% continental surface water and 37,5% desalinated (MCT_2025), so AMAEM's supply is about 39% surface, 38%
+# desalinated and 23% groundwater — no kind above half, which CONTRIBUTING.md types "Mixed" ("the source gives shares with
+# no kind above 50%"). The four towns keep the same SINAC intake set (6 río/embalse/canal, 1 lago, 5–6 costera/mar/puerto,
+# 18 pozos entubados, 1 manantial), so they draw on the one system the series describe. Petrer and Monforte del Cid, the
+# other two towns AMAEM runs, are wholly groundwater (their networks carry only Pozos Entubados) and stay Groundwater.
+AMAEM_OPEN_DATA = "https://datosabiertos.aguasdealicante.es/dataset/agua-suministrada-origen-mct"
+OPERATOR_MEMBERS["AMAEM (Aguas de Alicante) - volumes by origin 2024/2025"] = (
+    set("03014 03050 03119 03122".split()),
+    ("Mixed", 2025,
+     "Aguas Municipalizadas de Alicante E.M. (AMAEM), open-data portal, the monthly series of the water it receives by "
+     "origin — 'Agua suministrada origen MCT' (m³), 'Agua suministrada origen subterráneo' (m³, 'Agua producida origen "
+     "subterráneo por la empresa') and 'Agua desalinizadora origen IDAM Mutxamel' (m³): 2024 adds up to 25.164.423 m³ from "
+     "the MCT, 9.072.397 m³ of groundwater and 7.434.860 m³ from the Mutxamel plant, 60,4% / 21,8% / 17,8% of 41.671.680 "
+     "m³; 2025 (January–October) to 22.318.122 / 8.222.271 / 5.080.650 m³, 62,7% / 23,1% / 14,3% of 35.621.043 m³. "
+     + MCT_2025_SPLIT.replace("the MCT's Memoria de Gestión del Servicio 2025", "The MCT's Memoria de Gestión del Servicio 2025")
+     + ". With that mix AMAEM's supply is about 39% surface water, 38% desalinated seawater and 23% groundwater: no kind "
+     "is above half, so the municipality is Mixed, not Groundwater (its 18 boreholes) nor Surface water (the MCT). Its "
+     "SINAC networks carry the same intake set in all four towns (6 Río/Embalse/Canal, 1 Lago, 5–6 Costera/Mar/Puerto, 18 "
+     "Pozo Entubado, 1 Manantial), so they draw on the one system the series describe. Utility-level, low confidence: the "
+     "series are company-wide (the portal's spatial coverage is 'Alacant/Alicante') and no per-municipality volume is "
+     "published; the aggregate also carries the wholly-groundwater systems of Petrer and Monforte del Cid, and re-basing "
+     "for those two leaves about 42% surface, 40% desalinated and 18% groundwater — still no majority",
+     AMAEM_OPEN_DATA))
+
+# El Ejido: the 2012 PGOU balance ("esta demanda se ve satisfecha en un 100% por recursos procedentes del Acuífero Inferior
+# del Campo de Dalías") is superseded — the Campo de Dalías desalination plant now feeds the town through the Balerma and
+# San Rafael intakes — but the town's own Plan de Emergencia por Sequía (March 2024, approved by the plenary in October 2024)
+# quantifies both sources as they stand: desalinated water is capped at "2,2-2.4 Hm3 año" by the existing connections (85 l/s at the Balerma and San
+# Rafael intakes, against the 7,5 hm³/year assigned to the municipality) while the western lower aquifer wells deliver
+# "unos 6 Hm3 al año (190 l/s)", i.e. about 71% groundwater. The Junta de Andalucía's "Garantía de Abastecimiento en Alta
+# de Agua Desalada" works (12 núcleos, 85% executed in September 2026, completion in the first quarter of 2027) will move
+# that balance; the plan is the latest statement of the current one.
+EJIDO_PEM = ("https://transparencia.elejido.es/wp-content/uploads/files/TablonEdictos/opublicas/"
+             "Anexo_1%20_idanuncio_4257.pdf")
+MUNICIPAL_STATEMENT["04902"] = (
+    "Groundwater", 2024,
+    "Ayuntamiento de El Ejido, Plan de Emergencia por Sequía (exp. 2576_2022, March 2024, approved by the plenary in "
+    "October 2024), §4 'Captaciones': the municipality has 'captaciones de agua para abastecimiento urbano de dos orígenes "
+    "diferentes; aguas subterráneas y aguas desaladas'; §6 'Análisis de los recursos disponibles': of the desalinated water, "
+    "'el ayuntamiento de El Ejido está tramitando una concesión de 7,5 Hm3 de agua desalada … aunque con las "
+    "infraestructuras disponibles no se pueden aducir más de 2,2-2.4 Hm3 año, con un caudal máximo en continuo de 85 "
+    "litros/segundo (50 Toma de Balerma y 35 Toma de San Rafael)', while the municipal wells of the acuífero inferior "
+    "occidental 'representan en la actualidad … unos 6 Hm3 al año (190 l/s)'. Six of 8,2–8,4 hm³ is 71–73% groundwater, a "
+    "clear majority, and the plan adds that the nuclei supplied exclusively with groundwater are 'El Ejido, Santa María "
+    "del Águila, Las Norias, San Agustín y San Silvestre … y en menor medida la zona oriental del Almerimar' (only Balerma, "
+    "Guardias Viejas and Matagorda are '100% desalada'). The 2012 PGOU's '100% acuífero' balance is superseded and the "
+    "desalination works of 2026 are not finished, so this is the current split. The municipality's own plan, so not "
+    "utility-level; medium confidence because it reads capacities rather than metered abstraction",
+    EJIDO_PEM)
+
+
 class Fetcher:
     def __init__(self):
         self.s = requests.Session()
@@ -2436,6 +2607,15 @@ def parse():
             basis = ("the supply system's own statement of origin (volumes), which overrides the SINAC intake counts"
                      if "chminosil" in rule[3] else
                      "the supply system's own statement of origin, which overrides the SINAC intake counts")
+        elif f"{int(muni):05d}" in GDN_ANEXO4 and gdn_kind(GDN_ANEXO4[f"{int(muni):05d}"][3]):
+            vol, udu, name, origin = GDN_ANEXO4[f"{int(muni):05d}"]
+            cat = gdn_kind(origin)
+            rules = {"CH Guadiana PES 2026 - anexo IV": (cat, 2026, "", GDN_PES)}
+            note = " (the Acueducto Tajo-Segura, i.e. surface water transferred from the Tajo)" if origin == "ATS" else ""
+            basis = ("region-wide: CH Guadiana PES 2026, anexo IV 'Relación de demandas de agua de la demarcación' — the "
+                     f"plan gives this municipality's whole urban demand ({vol} hm³/yr, demand unit '{udu}') the origin "
+                     f"'{origin}'{note}, which overrides the SINAC intake counts (which mix the reservoir with the "
+                     f"villages' own wells) ({GDN_PES}, 2026)")
         elif total == 0 and f"{int(muni):05d}" in SYSTEM_NO_INTAKES:
             rule = SYSTEM_NO_INTAKES[f"{int(muni):05d}"]
             source = ("CH Cantábrico PES 2026" if "chcantabrico" in rule[3] else

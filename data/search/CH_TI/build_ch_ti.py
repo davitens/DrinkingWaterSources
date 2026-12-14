@@ -706,6 +706,170 @@ F["Grancia"] = ("Groundwater", "low",
     "utility-level: Grancia is served by the Collina d'Oro aqueduct in the same supply zone; the 100% "
     "groundwater statement is the supplier's for the whole zone, hence low.")
 
+# Sixth pass (search/ch-ti6, 2026-12-14): the OPPD art. 5 labels of the single comuni, the AIL water that
+# Origlio buys, and the cantonal message for Campo.
+
+F["Sorengo"] = ("Groundwater", "high",
+    "The comune's OPPD art. 5 consumer information for the Sorengo zone gives «Provenienza 100% acquisto "
+    "AIL» and then the composition of that purchased water: «Origine acqua; da sorgenti 17%, da falda 49%, "
+    "da lago 30%, acquistata 4%». Springs and groundwater together are 66 % of the delivered water against "
+    "30 % lake water (the last 4 % is the residual 'acquistata' line), so groundwater is the majority kind.",
+    "Comune di Sorengo — Informazioni sulla qualità dell'acqua potabile (OPPD art. 5)",
+    "https://www.sorengo.ch/Informazioni-sulla-qualita-dell-acqua-novembre-2017-08840b00", "2024", "found",
+    "utility-level: Sorengo has no production of its own and buys all its water from AIL SA; the split is "
+    "the composition of that purchase, the same 17/49/30/4 figure AIL publishes for the Lugano network. "
+    "The URL slug dates from 2017 but the served sheet is the 2024 edition ('Anno 2024'). The label is a "
+    "text PDF, read directly.")
+
+F["Gambarogno"] = ("Groundwater", "high",
+    "The comune's «Informazione all'utenza sulla qualità dell'acqua erogata nel 2025» gives the origin of "
+    "all six distribution zones: Contone, Magadino and Quartino «Acqua sorgiva e acqua di falda», Piazzogna "
+    "«Acqua di falda», San Nazzaro «Acqua sorgiva e acqua di falda» and Gerra «Acqua sorgiva». Every zone is "
+    "fed by springs, by wells or by both; no lake or river intake is named for any of them.",
+    "Comune di Gambarogno — Informazione all'utenza sulla qualità dell'acqua erogata nel 2025 (OPPD art. 5)",
+    "https://www.gambarogno.ch/Qualit-acqua-2025-88044e00", "2025", "found",
+    "One label per zona for the whole comune; spring and groundwater only, hence high even without a share.")
+
+F["Mezzovico-Vira"] = ("Groundwater", "high",
+    "The comune's OPPD art. 5 information for 2025 gives one distribution zone, Mezzovico-Vira, with "
+    "«Provenienza: Acqua sorgiva», UV disinfection and 31 samples of which 30 conforming (the one "
+    "non-conformity was a sampling error, afterwards all samples conformed).",
+    "Comune di Mezzovico-Vira — Informazioni sulla qualità dell'acqua potabile 2025 (OPPD art. 5)",
+    "https://www.mezzovico-vira.ch/Informazioni-sulla-qualit-dell-acqua-potabile-Anno-20252026-c3038200",
+    "2025", "found",
+    "One zone for the whole comune, spring water only. The page serves the PDF directly; read with "
+    "pdftotext.")
+
+F["Croglio"] = ("Groundwater", "high",
+    "The Comune di Tresa (successor of Croglio, Monteggio, Ponte Tresa and Sessa) publishes its 2026 OPPD "
+    "art. 5 label zone by zone. For the former comune of Croglio the sheet reads «Zona di distribuzione "
+    "Croglio — Provenienza: Falda 50% Sorgente 50%»: half groundwater (wells) and half spring water, i.e. "
+    "groundwater in both halves. The same document gives Monteggio «Falda 100%», Ponte Tresa «Falda 90% "
+    "Sorgente 10%», Sessa «Falda 45% Sorgente 55%», Bonzaglio «Sorgente 100%» and Suvino «Sorgente 80% e "
+    "falda 20%».",
+    "Comune di Tresa — Qualità dell'acqua potabile 2026 (OPPD art. 5, etichette per quartiere)",
+    "https://www.tresa.ch/qualita-dellacqua-potabile-2026/", "2026", "found",
+    "Per-quartiere label of the merged comune (the LAU unit Croglio predates the 2022 merger into Tresa). "
+    "The page links a scanned PDF (Scan_20260414_114112.pdf, 12 pages), read by rendering and OCR. It "
+    "confirms the comprensorio-level rows of Monteggio and Ponte Tresa written in the fifth pass.")
+
+F["Onsernone"] = ("Groundwater", "medium",
+    "The comune's water utility page states that «Ogni frazione del Comune dispone di un proprio "
+    "acquedotto», that «In località Fornaci, in cima alla Valle di Vergeletto, vi è una delle migliori "
+    "sorgenti dell'intero Cantone (portata media 900l/min)» which «attualmente serve unicamente la frazione "
+    "di Vergeletto e quella di Russo», and that «Per le frazioni di Comologno e Crana, anche in futuro, si "
+    "farà capo alle attuali sorgenti». The PGA in progress distributes «l'acqua di sorgente della parte "
+    "alta del Comune» down the valley.",
+    "Comune di Onsernone — Azienda Acqua potabile",
+    "https://www.onsernone.swiss/Azienda-Acqua-potabile-dd578400", "undated", "found",
+    "Only springs are named anywhere; no well, lake or river intake. medium because the page gives no "
+    "share and describes the sources of the upper frazioni only: the lower ones are covered by the PGA's "
+    "«acqua di sorgente della parte alta».")
+
+F["Ronco sopra Ascona"] = ("Groundwater", "high",
+    "The Azienda Acqua Potabile Ronco sopra Ascona publishes, under art. 5 OPPD, one sheet for the three "
+    "distribution zones (Paese–Porto Ronco, Gruppaldo, Zona Monti) with a single origin line: «Provenienza: "
+    "acqua sorgiva», 54 samples, all conforming, UV disinfection outside the mountain zone.",
+    "Azienda Acqua Potabile Ronco sopra Ascona — Informazioni sulla qualità dell'acqua potabile 2025 "
+    "(OPPD art. 5)",
+    "https://ronco-s-ascona.ch/wp-content/uploads/2026/08/Allegato-etichetta-acqua-potabile-2025-ACAP.pdf",
+    "2025", "found",
+    "One label for all three zones of the comune; spring water only, hence high.")
+
+F["Brusino Arsizio"] = ("Groundwater", "high",
+    "The comune's «Qualità dell'acqua potabile anno 2024» gives one distribution zone, Brusino Arsizio, "
+    "with «Provenienza: Acqua sorgiva», 'classe OMS' excellent and no potability warning.",
+    "Comune di Brusino Arsizio — Qualità dell'acqua potabile anno 2024 (OPPD art. 5)",
+    "https://brusinoarsizio.ch/wp-content/uploads/2024/08/Qualit%C3%A0-AP-2024.pdf", "2024", "found",
+    "One zone, spring water only. The PDF is a page scan, read by OCR. The spring is the Val Finate one "
+    "(the comune's albo carries «Prove di tracciamento sorgente Val Finate», 2023).")
+
+F["Minusio"] = ("Groundwater", "high",
+    "Minusio's OPPD art. 5 label for 2025 gives «Provenienza: sorgenti e falda» and explains both: spring "
+    "water without UV in the «zona monti» (Chiodo, Monte Cordonico, Monte Baffi, Giorledo, Costa, Sira, "
+    "Schivasco, Fontai, Resa di Dentro, Resa di Mezzo, Resa di Fuori), spring water with UV in Ronco di "
+    "Bosco, Via Moranda, Brione s/Minusio zona alta fino a Via del Sole, Via Val Resa, Tendrasca and Viona, "
+    "and «Acqua di falda estratta dai pozzi presso la stazione intercomunale a Tenero ... distribuita ... nei "
+    "periodi di forte consumo, in caso di insufficiente apporto di acqua di sorgente». Both kinds are "
+    "groundwater; no lake or river water is named.",
+    "Azienda Acqua Potabile di Minusio — Etichetta d'informazione sulla qualità dell'acqua potabile 2025 "
+    "(OPPD art. 5)",
+    "https://www.minusio.ch/Etichetta-qualit-dell-acqua-2024-573fe300", "2025", "found",
+    "The file name says 2024 but the served sheet is the 2025 edition (same document on casarea.ch). The "
+    "groundwater share is the drought reserve, not a fixed share, but no other kind exists in the network, "
+    "hence high.")
+
+F["Brione sopra Minusio"] = ("Groundwater", "medium",
+    "Brione sopra Minusio is served by Minusio's Azienda Acqua Potabile: the comune's quality page is "
+    "headed «Qualità dell'acqua potabile a Minusio e Brione s/Minusio» and the 2025 label lists «Brione "
+    "s/Minusio zona alta fino a Via del Sole» among the areas supplied with spring water, the rest of the "
+    "shared network being «sorgenti e falda» (springs and the Tenero wells).",
+    "Azienda Acqua Potabile di Minusio — Etichetta d'informazione sulla qualità dell'acqua potabile 2025 "
+    "(OPPD art. 5) e pagina «Qualità acqua distribuita»",
+    "https://www.minusio.ch/Qualit-acqua-distribuita-6e23ea00", "2025", "found",
+    "utility-level: the comune has no utility of its own and is supplied by Minusio's AAP on a shared "
+    "network, so the statement is the operator's for both comuni; no surface water named. medium for that "
+    "reason.")
+
+F["Personico"] = ("Groundwater", "medium",
+    "The comune's monthly aqueduct bulletin for November 2026 balances the supply: «Portata sorgente 75'426» "
+    "m³ against «Consumo Personico paese 8'982» m³ and «Consumo Zona industriale 345» m³, with the "
+    "micro-centre using the same water. The spring is the only input line in the balance.",
+    "Comune di Personico — Dati generali acquedotto di Personico, novembre 2026",
+    "https://www.personico.ch/wp-content/uploads/2026/12/2026-11_Dati_pubblicati.pdf", "2026", "found",
+    "A water balance, not an OPPD label: it names the spring ('Portata sorgente') as the only source and "
+    "gives no well, lake or river input. Read by OCR (one-page scan). medium because the origin is implied "
+    "by the balance rather than stated in a «Provenienza» line.")
+
+F["Avegno Gordevio"] = ("Groundwater", "medium",
+    "The comune's OPPD art. 5 sheet publishes «Zona di distribuzione Avegno ... Provenienza: Acqua "
+    "sorgiva», and the comune's periodical describes both villages: the Avegno reservoir «è alimentato in "
+    "via principale dalle sorgenti al Pörsch zona Cardada ed in via secondaria dalla presa sul Rial "
+    "Grande», while Gordevio's Patriziato has drawn «acqua di sorgente montana» since 1958 and built an "
+    "emergency pumping «con acqua di falda del fondovalle» from an existing well at Saleggi.",
+    "Comune di Avegno Gordevio — Qualità acqua comunale, paese Avegno (OPPD art. 5) e periodico «L'ente "
+    "alla lente» no. 5",
+    "https://www.avegnogordevio.ch/files/doc210726-21072026100318.pdf", "2026", "found",
+    "Comune-level: the label covers the Avegno zone, Gordevio is supplied by its Patriziato from mountain "
+    "springs with a groundwater well as drought backup (periodical, 12.2023: "
+    "https://www.avegnogordevio.ch/files/enteallalente_12-2023_archivio.pdf). A secondary surface intake "
+    "(Rial Grande) exists at Avegno with no share, hence medium and not high. Label read by OCR (page scan).")
+
+F["Origlio"] = ("Groundwater", "high",
+    "Origlio buys all its drinking water from AIL and its AAP consuntivo 2025 records the two sources with "
+    "their shares: «Totale acquisto acqua 2025 ... 151'041 m³ di cui 21'349 m³ [San Rocco] 14.1% [e] 129'692 "
+    "m³ [Cusello] 85.9%», explaining that «L'acqua fornita dal serbatoio San Rocco ... proviene dalla falda "
+    "freatica del Piano del Vedeggio» while «L'acqua fornita dalla sorgente del Cusello» is spring water. "
+    "Both are groundwater.",
+    "Comune di Origlio — MM 2026-5, consuntivo dell'Azienda Acqua Potabile 2025",
+    "https://www.origlio.ch/files/133/Consuntivi/792/MM-2026-5-Consuntivo-AAP-2025pdf?preview=1", "2025",
+    "found",
+    "utility-level: the comune buys 100 % of its water from AIL's wholesale supply; the shares are the "
+    "comune's own purchase record (m³ actually bought in 2025), not a canton-wide split. The PDF is 7 MB "
+    "and mixed text/image; the quoted table is text.")
+
+F["Dalpe"] = ("Groundwater", "high",
+    "The comune's «Rapporto qualità dell'acqua Dalpe 2025» names the works of the supply sector (Sorgenti "
+    "Ram to Alpe Géira, Sorgenti Ram to Piumogna, upper and lower reservoirs at Dalpe) and gives the origin "
+    "line «origine: 100% acqua sorgiva».",
+    "Comune di Dalpe — Rapporto qualità dell'acqua Dalpe 2025",
+    "https://dalpe.ch/albo/Diversi/Rapporto%20qualit%C3%A0%20dell%27acqua%20Dalpe%202025.pdf", "2025",
+    "found",
+    "«100% acqua sorgiva» for the whole sector, springs only. The report adds that the analyses are also "
+    "available at the Cooperativa Elettrica di Faido, which runs the aqueduct.")
+
+F["Campo (Vallemaggia)"] = ("Groundwater", "medium",
+    "The cantonal message 8274 (19.04.2023) on the subsidy for the comune's water works describes the "
+    "source of every section: the «Sorgente Farboi superiore» at Cimalmotto, the «Sorgente Cort Ponton» at "
+    "Campo and the «sorgente di Niva» with its S1 protection zone; the only other element is the pumping "
+    "from the Campo reservoir, which is itself fed by the Cort Ponton spring. No lake or river intake is "
+    "named for any of the four frazioni.",
+    "Repubblica e Cantone Ticino — Messaggio 8274 (opere di approvvigionamento idrico del Comune di Campo "
+    "Vallemaggia)",
+    "https://www4.ti.ch/user_librerie/php/GC/allegato.php?allid=160276", "2023", "found",
+    "Per-section springs of Campo, Cimalmotto and Niva (the fourth frazione, Piano di Campo, is on the "
+    "Campo network). A subsidy message, not an OPPD label, and no share, hence medium.")
+
 # Water bodies for the rows whose category is not Groundwater (CONTRIBUTING.md, "Surface water").
 WB = {"Paradiso": "Lago di Lugano (San Martino intake)"}
 
@@ -831,6 +995,64 @@ CURRENT = {
                  "distribuita è esclusivamente di origine sorgiva» (exclusively spring water), consistent."),
 }
 
+# Sixth pass (search/ch-ti6): rows with a published origin that names more than one kind without a share.
+N["Arbedo-Castione"] = ("needs check",
+    "The comune's «Informazione sulla qualità dell'acqua potabile per l'anno 2026» answers «Da dove "
+    "proviene la nostra acqua?» with «La rete idrica comunale è alimentata da acqua proveniente dalle "
+    "Sorgenti e dalla captazione diga Traversagna (1951). Le aree di rifornimento sono suddivise in due "
+    "zone: Arbedo 'Alta' fornita prevalentemente dalle sorgenti e Arbedo 'Bassa' Castione fornita dalla diga "
+    "1951»; the zone table gives «Acqua sorgiva» for the upper zone and «Acqua sorgiva e di prelievo "
+    "(diga)» for the lower one, and warns that «Il rapporto tra le diverse fonti varia sensibilmente a "
+    "dipendenza della produzione e dell'utilizzo».",
+    "Comune di Arbedo-Castione — Informazione sulla qualità dell'acqua potabile per l'anno 2026",
+    "https://www.arbedocastione.ch/Qualit-dell-acqua-2026-7a2ba700?i=1", "2026",
+    "Springs plus a dam intake on the Traversagna (surface water) with no share; the lower zone, where most "
+    "inhabitants live, is fed by the dam. The share is what decides between Mixed and Groundwater.")
+
+LEMA_NOTE = ("Lema is a member of CAIM (16.23 % of the running costs, preventivo 2027) and one of the twelve "
+             "comuni of the PCAI Malcantone, whose report states that «Il Consorzio dovrà fornire ai Comuni "
+             "interessati, i quantitativi d'acqua che essi non sono in grado di coprire con le proprie "
+             "sorgenti»; CAIM's own 2025 accounts describe its works as «tutte le diverse prese di sorgenti "
+             "sul Gradiccioli» and, for the whole consortium, an «acquisto acqua dalle AIL SA» that «fornisce "
+             "il Comune di Agno e di Bioggio e, quando necessario, viene pompata fino al Monte Cervello per "
+             "poi ridiscendere su Cademario e gli altri successivi Comuni». Own springs plus CAIM springs and "
+             "Gerre wells are groundwater, but the AIL purchase adds lake water (AIL's Lugano network is 39 % "
+             "lake and rivers) with no share, so no category can be set.")
+
+N["Novaggio"] = ("needs check",
+    "Novaggio's own springs are topped up by the Consorzio Approvvigionamento Idrico del Malcantone: the "
+    "PCAI Malcantone report allocates it «130'438» m³ a year from the consortium, out of the «989'526» m³ "
+    "the consortium must supply because the comuni cannot cover their need «con le proprie sorgenti». "
+    + LEMA_NOTE,
+    "Piano cantonale d'approvvigionamento idrico del Malcantone — Rapporto conclusivo (17.05.2011) e CAIM, "
+    "Messaggio consortile 34/2026 (consuntivo 2025)",
+    "https://www.vernate.ch/files/2018/07/201231_mm-01-2012-pcai-mal-rapporto-conclusivo.pdf", "2011",
+    "comprensorio-level: the volume is the consortium's, not the comune's own supply, and the Lema water "
+    "page (lema.ch/Acqua-potabile) publishes no OPPD art. 5 label. CAIM accounts: "
+    "https://www.malcantoneh2o.ch/allegati_news_caim/Messaggio%2034.2026%20Consuntivo%202025.pdf")
+
+N["Bedigliora"] = ("needs check",
+    "Bedigliora's own springs (the «gruppo di sorgenti 'Mondini'», rehabilitated for the comune) are topped "
+    "up by the Consorzio Approvvigionamento Idrico del Malcantone, which the PCAI Malcantone report "
+    "allocates «9'770» m³ a year. " + LEMA_NOTE,
+    "Piano cantonale d'approvvigionamento idrico del Malcantone — Rapporto conclusivo (17.05.2011) e CAIM, "
+    "Messaggio consortile 34/2026 (consuntivo 2025)",
+    "https://www.vernate.ch/files/2018/07/201231_mm-01-2012-pcai-mal-rapporto-conclusivo.pdf", "2011",
+    "comprensorio-level; the Mondini springs are named on the engineering firm's reference page "
+    "(lucchini-canepa.ch/referenze/acquedotti/), the CAIM volume in the PCAI table. No per-comune OPPD "
+    "label found on lema.ch.")
+
+N["Curio"] = ("needs check",
+    "Curio draws on its own springs and on the Consorzio Approvvigionamento Idrico del Malcantone, which "
+    "the PCAI Malcantone report allocates «29'057» m³ a year and whose works reach the comune through the "
+    "Gheggio reservoir (the comune's 2027 budget carries the «Rinnovamento serbatoio Gheggio» and the "
+    "«Sost. condotte Gheggio-nucleo e v. Ronchetto Curio PGA fase 1»). " + LEMA_NOTE,
+    "Piano cantonale d'approvvigionamento idrico del Malcantone — Rapporto conclusivo (17.05.2011) e CAIM, "
+    "Messaggio consortile 34/2026 (consuntivo 2025)",
+    "https://www.vernate.ch/files/2018/07/201231_mm-01-2012-pcai-mal-rapporto-conclusivo.pdf", "2011",
+    "comprensorio-level; the Gheggio works are in Lema's preventivo 2027 "
+    "(https://www.lema.ch/MM08-2026-Preventivo-2027-09507800). No per-comune OPPD label found.")
+
 # Comuni whose water page was opened and states no origin (documented negative).
 NOSRC = {
     "Serravalle": "Searched without a usable origin statement: the comune's water service page "
@@ -839,15 +1061,8 @@ NOSRC = {
                   "never the provenance; the cantonal messages only describe the Ludiano section (its "
                   "Cascinella spring, messaggio 6863, and the Ludiano aqueduct rehabilitation, messaggio "
                   "7420), so the other two sections cannot be typed.",
-    "Minusio": "The Azienda Acqua Potabile page (https://www.minusio.ch/acap) describes the service, "
-               "which runs the water infrastructure of Minusio and Brione sopra Minusio, but states no "
-               "origin of the water.",
     "Biasca": "The comune's water page (biasca.ch, Ufficio tecnico / Azienda Acqua comunale) describes the "
               "service and its regulations but states no origin of the water.",
-    "Gambarogno": "The comune's water page (gambarogno.ch, Servizio acqua potabile) was opened; it gives no "
-                 "origin of the water in the served HTML.",
-    "Arbedo-Castione": "The comune's 'Acqua Potabile' page (arbedocastione.ch) lists the service, "
-                       "regulations, fees and the AMB emergency number, but no origin of the water.",
     "Bissone": "The comune's 'Acqua potabile' page (bissone.ch/acqua) is the text of the water-supply "
                "regulation — definitions, connection and disconnection rules, fees — and states no origin "
                "of the water. No etichetta OPPD art. 5 and no water page with a «Provenienza» line was "
@@ -870,6 +1085,20 @@ NOSRC = {
                    "which points to spring water, but the message describes the work and not the comune's "
                    "whole supply, and the comune's own site publishes no origin. A category cannot be "
                    "established from it.",
+    "Verzasca": "Searched in this pass: verzasca.swiss publishes the «Servizio acqua potabile» as an office "
+                "and contact block, its albo and the 2025 «Regolamento distribuzione acqua potabile» "
+                "(adopted 16.06.2025), but no OPPD art. 5 label, no «Provenienza» line and no analysis with "
+                "an origin; the cantonal PCAI status sheet names the Valle Verzasca comprensorio without "
+                "its sources.",
+    "Bedretto": "Searched in this pass: bedretto.ch publishes the «Etichettatura dell'energia elettrica» "
+                "(electricity, not water) and its albo; neither the site nor the regulations carry a water "
+                "quality sheet or an origin of the drinking water.",
+    "Linescio": "Searched in this pass: the comune's site (shindesign CMS) has no water page and no water "
+                "document — the menu is Home, Comune, Dati generali, Istituzioni, Albo, Sportello — and the "
+                "albo lists no OPPD art. 5 sheet.",
+    "Cerentino": "Searched in this pass: the comune's site (shindesign CMS) has no water page and no water "
+                 "document — the menu is Home, Comune, Dati generali, Istituzioni, Albo, Sportello — and the "
+                 "albo lists no OPPD art. 5 sheet.",
 }
 
 NOT_SEARCHED = ("not searched (time box)")

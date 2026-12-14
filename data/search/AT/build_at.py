@@ -2933,6 +2933,42 @@ for _r in _WIS_ROWS:
             "2026", _r["note"], lau_id=_r["lau_id"])
 
 
+# ---------------------------------------------------------------------------
+# 17. Seventeenth pass (2026-12-14): Salzburg's open supply-area layer.
+#     The Land Salzburg publishes every drinking-water supply area as open
+#     data ("Wasserversorgungsgebiete Land Salzburg", CC BY 4.0, OGD portal).
+#     Each polygon carries the WIS plant id (ANL_ID) and the plant's annual
+#     output to the network, so a polygon can be read with the public WIS
+#     extract of that plant (type, operator category "Sparte", intake plants)
+#     and weighted by its share of the municipality's published volume.
+#     AT/sb_rows.py applies the reading rules (public supply plants only,
+#     one kind per plant, more than 50 % of the volume) and writes
+#     AT/sb_evidence.py. Rows are never written over an existing value.
+# ---------------------------------------------------------------------------
+from sb_evidence import ROWS as _SB_ROWS  # noqa: E402
+
+for _r in _SB_ROWS:
+    if _r["muni"] not in ENAME:
+        add(_r["muni"], _r["cat"], _r["conf"], _r["ev"], _r["src"], _r["url"],
+            "2026", _r["note"], lau_id=_r["lau_id"])
+
+
+# ---------------------------------------------------------------------------
+# 18. Direct pages of the largest remaining towns (2026-12-14).
+# ---------------------------------------------------------------------------
+add("Fohnsdorf", "Groundwater", "medium",
+    "Gemeindezeitung Fohnsdorf 06/2026, foreword of the mayor: \"Ein weiterer "
+    "Schwerpunkt ist derzeit die nachhaltige Sicherung der Fohnsdorfer "
+    "Wasserversorgung mit wertvollem Quellwasser. Hier laufen aktuell die "
+    "Vorarbeiten zum geplanten Wiederanschluss der Flaisenquelle in Sillweg an das "
+    "örtliche Wasserversorgungsnetz.\" Spring water is groundwater.",
+    "Marktgemeinde Fohnsdorf, Gemeindezeitung 06/2026",
+    "https://fohnsdorf.at/de/gemeindezeitung/index.asp?file_id=2407&id=7270", "2026",
+    "The foreword calls the supply spring water and names the Flaisenquelle; no share "
+    "is given, so `medium`. The supply is run by the municipality's KWM Fohnsdorf "
+    "Versorgungsbetriebe GmbH.")
+
+
 def norm(s):
     s = s.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
