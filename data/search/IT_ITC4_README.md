@@ -9,29 +9,29 @@ The list is `data/search/IT_ITC4/municipalities.csv`; the generator is `data/sea
 
 | Status | Rows |
 |---|---|
-| found | 1,344 |
-| needs check | 162 |
+| found | 1,373 |
+| needs check | 133 |
 | no source found | 0 |
 | **total** | **1,506** |
 
 | found_category | Rows |
 |---|---|
-| Groundwater | 1,306 |
-| Surface water | 38 (37 Lecco comuni on the Brianteo lake water, San Felice del Benaco on Lake Garda) |
+| Groundwater | 1,332 |
+| Surface water | 41 (37 Lecco comuni on the Brianteo lake water, San Felice del Benaco on Lake Garda, Como and Brunate on Lake Como, Leggiuno on Lake Maggiore) |
 | Mixed | 0 |
-| blank (needs check) | 196 |
+| blank (needs check) | 133 |
 
 | Confidence | Rows |
 |---|---|
 | high | 1 (Milano) |
-| medium | 270 (scheme- and comune-level inventories: ATO Varese Tabella 49, Acque Bresciane PSA, Lario Reti prevalent-source map, Brescia and Varese PGT geological reports) |
+| medium | 299 (scheme- and comune-level inventories: ATO Varese Tabella 49, Acque Bresciane PSA, Lario Reti prevalent-source map, Brescia, Varese and Monza PGT elaborati, Lereti's plant pages for Como and Brunate) |
 | low | 1,073 (utility- or ATO-level statements) |
-| blank (needs check) | 162 |
+| blank (needs check) | 133 |
 
-Found population 9,156,180 of 9,966,992 (**92%**). By province: Bergamo 243 found · Pavia 186 found ·
-Como 146 found + 2 needs check · Varese 126 found + 12 needs check · Cremona 113 found ·
-Milano 133 found (CAP) + 1 found (Milano, MM) · Brescia 60 found + 145 needs check · Sondrio 77 found ·
-Lecco 84 found · Mantova 64 found · Lodi 60 found · Monza e Brianza 52 found + 3 needs check.
+Found population 9,420,595 of 9,966,992 (**95%**). By province: Bergamo 243 found · Pavia 186 found ·
+Como 148 found (Como and Brunate closed in round 5) · Varese 131 found + 7 needs check · Cremona 113 found ·
+Milano 133 found (CAP) + 1 found (Milano, MM) · Brescia 81 found + 124 needs check · Sondrio 77 found ·
+Lecco 84 found · Mantova 64 found · Lodi 60 found · Monza e Brianza 53 found + 2 needs check.
 
 ## Round 2 (2026-12-14): the ATO Piani d'Ambito and the Acque Bresciane PSA
 
@@ -168,12 +168,99 @@ flipped to `Surface water`** in this round.
 
 After round 4: **1,344 found / 162 needs check**, found population 9,156,180 (92%).
 
+## Round 5 (2026-12-14): the whole PGT read from PGTWEB, not only the geological component
+
+Round 4 called only the componente geologica of the PGTWEB API, which is why many comuni came back with a
+microzonation or a "CLE" (clean-up) report where the supply chapter was expected. The portal exposes the other
+componenti with the same JSON API, and the chapter that names the wells, the springs and the lake intakes sits
+in whichever elaborato the comune wrote it in:
+
+| Componente | Endpoint | What it carries |
+|---|---|---|
+| componente geologica (`cg`) | `/public/schedadoc/getComponenteGeoList` | the geological relation, often with a chapter "Fonti di approvvigionamento idrico pubblico" |
+| documento di piano (`dp`) | `/public/schedadoc/getDocumentoPianoList` | the Documento di Piano relazione, where several Brescia comuni put "L'approvvigionamento idrico comunale è fornito da …" |
+| piano dei servizi (`ps`) | `/public/schedadoc/getPianoServiziList` | the Piano dei Servizi relazione, which has the "Analisi conoscitiva delle infrastrutture — Rete acquedotto" paragraph (Padenghe sul Garda, Salò, Coccaglio) |
+| piano delle regole (`pr`) | `/public/schedadoc/getPianoRegoleList` | the Piano delle Regole relazione (Sarezzo) |
+
+Every PGT record of a comune is searched (`POST /public/pgt/getPgtBySearchFiltered`), newest first, the elaborati
+are downloaded (`POST /public/file/downloadFileAtto`) and their text searched for "approvvigionamento" and
+"acquedotto". Two data-format traps cost time and are worth recording: the portal answers **500** when the JSON
+endpoints are called with `Accept: application/json` and when paging parameters are omitted, and the download
+endpoint answers **500** if the session sends `Accept: application/json`.
+
+**29 comuni moved from `needs check` to `found` (263,093 people)**: 21 in Brescia, 5 in Varese, 2 in Como and 1
+in Monza e Brianza. Twenty-eight are `medium` per-comune statements and one (Como) is a `medium` city-level
+operator statement. Three of them are typed **Surface water** — Como, Brunate and Leggiuno — the first Surface-water rows
+added since the Lecco map.
+
+- **Brescia (21, `medium`)**: Bassano Bresciano ("L'approvvigionamento idrico del Comune di Bassano Bresciano è
+  garantito da 2 pozzi comunali che alimentano la rete dell'acquedotto civico"), Berzo Inferiore (two springs plus
+  the Tassara compensation well, VAS rapporto ambientale), Bedizzole ("Le fonti di approvvigionamento idropotabile del comune di Bedizzole sono
+  attualmente costituite da 3 pozzi pubblici", 2026), Capriano del Colle (the chapter lists the municipal wells,
+  Pozzo Bargnanina n.1 and the others), Castenedolo ("L'approvvigionamento idrico comunale è fornito da 3 pozzi:
+  Alpino 1, Alpino 2 e Boscone … gestiti dall'A.S.M. Brescia S.p.A."), Coccaglio ("La rete acquedottistica comunale
+  è alimentata dal pozzo in via Buscarino e dal pozzo presso Loc. Ingussano", AOB2), Dello (2 wells), Mazzano
+  (3 wells, ASM Brescia), Padenghe sul Garda ("La rete dell'acquedotto di Padenghe sul Garda è costituita da 6
+  pozzi … serve la quasi totalità della popolazione", GardaUno), Salò (4 wells, GardaUno), Sarezzo (3 wells +
+  Sorgente Bassinale, ASVT), Toscolano Maderno (3 wells + 2 springs — no lake intake despite facing Lake Garda),
+  Villa Carcina (4 wells, ASVT), Roè Volciano (wells only under "7.4 Opere di captazione per l'approvvigionamento
+  idropotabile"), Vestone (three captured springs outside the comune, A2A Ciclo Idrico), Bassano Bresciano (2 wells),
+  Berzo Inferiore (two springs + compensation well), Calvagese della Riviera (three wells), Cividate Camuno (the
+  aqueduct fed "dalle sorgenti"), Mairano (one well shared with Brandico and Longhena), Pian Camuno (a well and
+  springs) and Villanuova sul Clisi (six springs: Fegatone, Polotti, Ziliani, Galleria, Trivella, Mezzane).
+- **Varese (5, `medium`)**: **Leggiuno** is `Surface water` — "Nel territorio comunale non sono presenti captazioni
+  (pozzi o sorgenti) ad uso idropotabile. L'acquedotto di Leggiuno è alimentato direttamente tramite una derivazione
+  di acqua superficiale costituita dal Lago Maggiore" (PGT, 2016): the lake intake of the Besozzo-Gavirate-Leggiuno
+  scheme belongs to this comune alone, so the comune is settled even though the scheme is mixed. **Cardano al Campo**
+  ("La rete acquedottistica di Cardano al Campo attinge da 6 pozzi … dei quali solo 5 funzionanti", the PGT's
+  "Verifica disponibilità idrica" with AMSC data) closes one of the four comuni of the AMSC di Gallarate group.
+  **Comerio** ("L'acquedotto di Comerio è alimentato principalmente dalla sorgente Fontanone e dalle sorgenti Molina
+  site in Barasso e in misura minore dalle sorgenti Ranco", plus one well at Biciccera) closes the Fontanone group
+  with Barasso. **Bodio Lomnago** and **Ranco** are settled by the combination of their own PGT (both state the
+  comune is fed by the "acquedotto provinciale del Barza") and the ATO Varese Tabella 49, which records
+  "ACQUEDOTTO PROVINCIALE BARZA" as **6 wells, no spring, no surface intake**.
+- **Como (2)**: **Como** is `Surface water`, `medium`: Lereti's own plant page says the Baradello plant "trattando
+  quasi la totalità dell'acqua destinata agli usi civili (circa 12 milioni di metri cubi all'anno)" and that
+  "Dopo aver reso potabile l'acqua del lago di Como … Lereti la distribuisce alla città attraverso le tre reti
+  principali dell'acquedotto di Como". **Brunate** is `Surface water`, `medium`: its PGT states
+  "L'approvvigionamento idropotabile del Comune di Brunate è garantito da una presa a lago, localizzata in località
+  Crotto del Nino (Comune di Blevio)" and that "a tutt'oggi, l'acquedotto comunale attinge esclusivamente dalla presa
+  a lago". This closes the Como/Brunate question left open in rounds 2–4; the LeReti operator page also confirms the
+  two Varese plants (Bevera: five springs + six wells; Luvinate: the Campo dei Fiori springs) but those comuni were
+  already found.
+- **Monza e Brianza (1)**: **Cornate d'Adda** ("L'approvvigionamento di acqua potabile per il comune di Cornate
+  d'Adda è garantito da n. 2 pozzi pubblici gestiti da Brianzacque", geological report 2024). The ATS Brianza
+  statement that BrianzAcque uses surface water "at the Alzaia di Cornate d'Adda" refers to works that stand in the
+  comune, not to a published share of its supply; the conflict is recorded in the row's notes.
+
+**Still open after round 5 (133 rows, 546,397 people)**: Brescia 124, Varese 7 (Besozzo, Gavirate, Lavena Ponte
+Tresa and Galliate Lombardo, plus Cairate, Inarzo and Cazzago Brabbia), Monza e Brianza 2 (Giussano, Besana in
+Brianza). Como is closed.
+
+- **Giussano stays `needs check`**: its PGT geological relation describes 10 active public wells feeding the
+  municipal aqueduct, but ATS Brianza states the comune is "partly served by the Brianteo aqueduct" (Lake Como
+  water), so both kinds are documented and no share is published.
+- **Lumezzane stays `needs check`**: the same PGT now read again gives 5 wells, 12 springs **and** the Serpendolo
+  surface body, and says only that the Nona spring "fornisce la maggior parte del fabbisogno idrico
+  dell'acquedotto Comunale" — a majority, not a share.
+- **Desenzano del Garda stays `needs check`** (three documents disagree, see round 4).
+- **Besozzo, Gavirate, Lavena Ponte Tresa stay `needs check`**: their PGTs name wells and springs but the
+  Besozzo-Gavirate-Leggiuno scheme also carries the Leggiuno lake intake (Tabella 49: 8 wells, 2 springs, 1 surface
+  intake) and Lavena Ponte Tresa's own scheme has 2 wells, 6 springs and 1 surface intake, with no share.
+- **Cairate, Inarzo, Cazzago Brabbia, Galliate Lombardo stay `needs check`**: their PGTs were read but do not state
+  what feeds the municipal network; the ATO Tabella 49 lines are unnamed or carry no counts.
+- **Brescia's remaining 124** are comuni whose PGT elaborati are image-only scans, whose PGT is not deposited in
+  PGTWEB, or whose text names only "pozzi dell'acquedotto comunale" in the respect-zone articles without saying
+  whether anything else feeds the network. They are not unsearchable, only slower: one comune, several elaborati.
+
+After round 5: **1,373 found / 133 needs check**, found population 9,420,595 (95%).
+
 
 
 ## Reuse terms
 
-`data/search/IT/reuse.csv`. Of the 1,344 `found` rows: **not stated** 1,263 (including the 34 PGTWEB rows, whose
-portal states no licence) (the ATO Piani d'Ambito of Varese,
+`data/search/IT/reuse.csv`. Of the 1,373 `found` rows: **not stated** 1,292 (including the 62 PGTWEB rows, whose
+portal states no licence, and the Lereti plant pages used for Como) (the ATO Piani d'Ambito of Varese,
 Mantova and Brescia, Lario Reti, Sebino Servizi and the utility sites of the first pass, whose pages carry a privacy
 notice but no licence or reuse clause), **not allowed** 75 (23 Acque Bresciane PSA rows and 52 ATS Brianza rows:
 both publishers state all rights reserved / reproduction forbidden without authorisation — the facts are recorded,
@@ -291,23 +378,25 @@ published:
   water a comune receives, and **Lario Reti's prevalent-source map was preferred to it**.
 - **The national AnTeA platform (D.Lgs. 18/2023, art. 19) is not usable yet**: its per-comune risk assessments
   and control data become public from 12/07/2027 and 12/01/2029 respectively.
-- **The 174 Brescia comuni left are not unsearchable**: each comune's PGT geological relation states what feeds
-  its aqueduct (seven were read in round 3). They were not all read because it is one document per comune and
-  many are only on Halley/Municipium portals with no full-text search.
+- **The 124 Brescia comuni left are not unsearchable**: each comune's PGT elaborati (geological relation, Documento
+  di Piano, Piano dei Servizi) normally state what feeds its aqueduct, and PGTWEB serves them in bulk — but it is
+  one comune at a time and a third of the elaborati are image-only scans that need OCR.
 - Municipal and local-news pages were not searched comune by comune (1,506 comuni).
 
 ## Merge warnings
 
 - **1,073 `found` rows are utility- or ATO-level** (`confidence=low`, "utility-level"/"ATO-level" in
-  `notes`); 236 are scheme- or comune-level (`medium`: the ATO Varese Tabella 49 schemes that name the comune,
-  the Acque Bresciane PSA of the comune's own system, the Lario Reti prevalent-source map and the Brescia PGT
-  geological relations) and 1 is city-level (`high`, Milano). None is a measurement in the comune.
+  `notes`); 299 are scheme- or comune-level (`medium`: the ATO Varese Tabella 49 schemes that name the comune,
+  the Acque Bresciane PSA of the comune's own system, the Lario Reti prevalent-source map, the PGT elaborati read
+  in rounds 4 and 5 and Lereti's plant pages for Como) and 1 is city-level (`high`, Milano). None is a measurement
+  in the comune.
 - **The 37 `Surface water` Lecco rows depend on the word "prevalente".** The operator's map colours each
   comune by its prevalent source; a comune in the *Brianteo* area may still receive some local well or spring
   water, and vice versa. The rows say so in `notes`; the maintainer may prefer to keep those 37 rows as
   `needs check` if a prevalent source is not enough for the map. This is the only place where the file departs
-  from the Groundwater majority: no Brescia, Varese or Como row was flipped on the strength of a prevalent
-  source.
+  from the Groundwater majority on the strength of a prevalent source; the three rows added in round 5 that are
+  `Surface water` (Como, Brunate, Leggiuno) each rest on a per-comune statement that the supply comes from the lake,
+  not on a prevalent-source map.
 - **The ATO is not a perfect proxy for the operator.** Further gestioni per ATO at 30/05/2022 (Regione
   Lombardia Tab. 6): Bergamo 18, Brescia 51, Como 9, Pavia 11, Varese 2, Mantova 2, Cremona 1, Lecco 1,
   Lodi 0, Monza 0, Città metropolitana di Milano 0, Sondrio 0. The Bergamo, Como and Pavia rows are given
