@@ -14,33 +14,37 @@ Population 3,926,931 (GISCO LAU 2021, `POP_2021`).
 
 | Status | Rows | Population |
 |---|---|---|
-| `found` | 171 | 1,922,447 |
-| `needs check` | 86 | 2,004,484 |
+| `found` | 182 | 1,935,488 |
+| `needs check` | 75 | 1,991,443 |
 | `no source found` | 0 | 0 |
 | **Total** | **257** | **3,926,931** |
 
 | `found_category` | Rows | Population | Confidence |
 |---|---|---|---|
-| Groundwater | 96 | 777,507 | `medium` 96 |
+| Groundwater | 107 | 790,548 | `medium` 96, `low` 11 |
 | Surface water | 75 | 1,144,940 | `low` 75 |
 | Mixed / Bank filtration / Desalinated | 0 | 0 | — |
-| (none, `needs check`) | 86 | 2,004,484 | — |
+| (none, `needs check`) | 75 | 1,991,443 | — |
 
 By province:
 
 | Province | Comuni | `found` | `needs check` |
 |---|---|---|---|
-| 071 Foggia | 61 | 46 (Surface water) | 15 |
+| 071 Foggia | 61 | 57 (Surface water 46, Groundwater 11) | 4 |
 | 072 Bari | 41 | 0 | 41 |
 | 073 Taranto | 29 | 29 (Surface water) | 0 |
 | 074 Brindisi | 20 | 0 | 20 |
 | 075 Lecce | 96 | 96 (Groundwater) | 0 |
 | 110 Barletta-Andria-Trani | 10 | 0 | 10 |
 
-**No row is a measurement for a single comune.** Three provinces have a
-published *provincial* share (Lecce, Foggia, Taranto); the other three only have
-statements naming the kinds of water without a share, which is why they are
-`needs check`.
+**Only the 11 new rows and none of the old ones are per-comune.** The 171 rows
+of the first pass are province-level: three provinces have a published
+*provincial* share (Lecce, Foggia, Taranto). The 11 rows added on 2026-12-14 are
+the first per-comune rows in the file: ten Daunian comuni that the ATO plan puts
+on the **Schema Molisano Destro** (fed by the Biferno springs) and Celenza
+Valfortore, whose municipal aqueduct is served by a well. The other three
+provinces only have statements naming the kinds of water without a share, which
+is why they stay `needs check`.
 
 ## The region in one paragraph
 
@@ -105,6 +109,29 @@ statements are *provincial*.
      Alberona, Celle di San Vito, Faeto, Castelluccio Valmaggiore, Roseto
      Valfortore, Motta Montecorvino, Anzano di Puglia, Monteleone di Puglia on
      the "Schema Molisano Destro").
+    - Sezione 3, §3.1 (pp. 187-188), used for the 10 new rows: the two branches
+      of the Schema Molisano Destro with their comuni, "a servizio dei Comuni di
+      Anzano di Puglia, Monteleone di Puglia, Panni, Accadia, Sant'Agata di
+      Puglia, Deliceto e Bovino" (ramo meridionale) and "a servizio dei Comuni di
+      Alberona, Biccari, Castelluccio Valmaggiore, Celle San Vito, Faeto, Roseto
+      Valfortore" (ramo settentrionale).
+
+5. **Autorità di Bacino Distrettuale dell'Appennino Meridionale, "Rapporto Crisi
+   Idrica anni 2024-2025 — Allegato 2: dati e grafici disponibilità e deficit,
+   schemi idrici serviti da sorgenti"**
+   <https://distrettoappenninomeridionale.it/wp-content/uploads/2026/03/OP/Rapporto%20Crisi%20idrica%202024-25_Allegato%202%20Sorgenti.pdf>
+   The district authority's observatory files each scheme under the kind of
+   source that feeds it. Used for the 10 Schema Molisano Destro comuni: the
+   section is headed "SCHEMA MOLISANO DESTRO- Gestore Molise Acque" and names
+   its source as "Sorgenti del Biferno (Molise)". The same document files the
+   Sele-Calore scheme under "Sorgente Sanità (Campania)" (springs).
+
+6. **Comune di Celenza Valfortore / ASMECOMM, esito di gara n. 55743**
+   <https://piattaforma.asmecomm.it/gare/id55782-dettaglio> (published 04/02/2025)
+   "Attivazione pozzo a servizio dell'acquedotto comunale – Affidamento incarico
+   al laboratorio di analisi per verifica conformità della potabilità ai sensi
+   del D.Lgs. 18/23", beneficiary "CELENZA VALFORTORE" → the comune's aqueduct
+   is served by a well.
 
 Read for background, not used for a row:
 
@@ -143,9 +170,16 @@ Read for background, not used for a row:
   Sele-Calore branch + Pertusillo; Brindisi: Sele + Pertusillo/Sinni; BAT:
   Canale Principale + Locone/Ofanto) and give no share. Under the majority rule
   no kind can be claimed.
-- **15 Foggia comuni: `needs check`.** The plan puts them outside the ordinary
-  AQP mix (autonomous management, municipal networks, or the separate "Schema
-  Molisano Destro") and names no source type for them.
+- **10 Foggia comuni on the Schema Molisano Destro (11 rows including Celenza
+  Valfortore), `low`, added 2026-12-14.** The ATO plan names the comuni of the
+  scheme's two branches; the district authority files the scheme under the
+  "Sorgenti del Biferno (Molise)", i.e. springs, so the category is Groundwater.
+  For Celenza Valfortore the evidence is a 2025 procurement record for the
+  analytical checks of the well serving the municipal aqueduct.
+- **4 Foggia comuni: `needs check`.** Volturino, Motta Montecorvino, Carlantino
+  and Volturara Appula are still outside the ordinary AQP mix or on the Molisano
+  Destro only through the 2019 handover minutes, and no source type is published
+  for them.
 
 ## What was not searched
 
@@ -163,6 +197,16 @@ Read for background, not used for a row:
   tariff files on autoritaidrica.puglia.it (unreachable for the plan's district
   ZIPs here), and the DGR 1192/2024 / DGR 85/2021 well lists (per-comune wells,
   but capacity, not delivered share).
+- **The per-comune pass of 2026-12-14 could not assign Bari, Brindisi or BAT.**
+  The AQP quality lookup now answers per comune (a POST to
+  `aqp.it/scopri-acquedotto/qualita-acqua`; the autocomplete is
+  `/xls/autocomplete/list?q=`), but the page returns only the analytical
+  parameters, never the origin of the water, and the site has no per-comune
+  "fonti" page. The per-comune monographs of the 2002 Piano d'Ambito (Volume II,
+  inside the CC-BY 4.0 ZIP `allegato_335_392.zip`) give volumes, networks and
+  leaks for every comune but no source type. AQP's "Informazioni al pubblico"
+  says only that the supply is "alimentato da fonti multiple" and that AQP runs
+  the acquedotto in 246 Puglia comuni.
 - **The 2011 Brindisi statement is the oldest source in the file**; a newer
   provincial statement would be worth replacing it.
 - Not used: ISTAT Censimento delle acque 2020 (regional only; it is the current
@@ -172,15 +216,23 @@ Read for background, not used for a row:
 
 ## Warnings for the merge
 
-- **All 171 `found` rows are province-level, not per-comune.** Lecce is
+- **171 of the 182 `found` rows are province-level, not per-comune.** Lecce is
   `medium` (a published 80% share), Foggia and Taranto are `low` (a published
   75% share and a qualitative "prevalently"). If the maintainer prefers to keep
   the labelled ISTAT regional average over an area figure, these rows can be
-  treated as `average`-like; nothing in the file is a measurement for a single
-  comune.
+  treated as `average`-like. Only the 11 rows added on 2026-12-14 are
+  comune-specific.
+- **The three Foggia comuni already found as Surface water are on the Molisano
+  Destro too.** The ATO plan lists Sant'Agata di Puglia, Deliceto and Bovino
+  among the comuni of the southern branch of the Schema Molisano Destro
+  (Biferno springs), which contradicts their inherited provincial "75% Occhito"
+  label. They were left as they are (found rows are preserved); the maintainer
+  may want to re-examine them.
 - **Bari province (41 comuni, 1.22 M people) and BAT (10 comuni, 0.38 M) have no
   category.** They will fall back to the ISTAT regional average. That is the
-  largest remaining gap in the file.
+  largest remaining gap in the file, together with Brindisi (20 comuni).
+- **No `high` confidence anywhere.** The 11 new rows are `low` and their notes
+  start with "utility-level".
 - **No `high` confidence anywhere.**
 - **Mixed is not used.** Where two kinds are documented without a share the row
   is `needs check` rather than `Mixed`, because "Mixed" would itself be a claim
@@ -190,9 +242,21 @@ Read for background, not used for a row:
 - **Population** is GISCO `POP_2021` for every row; no blanks.
 - **IDs** are GISCO LAU 2021 with leading zeros (`071001`…`110001`); 257 unique,
   all present in `lau_2021_list.csv`, all matching `IT_ITF4/municipalities.csv`.
-- **Source URLs.** The AQP rows cite a Wayback snapshot because the live site was
-  unreachable; the other three sources were opened live. Every URL in the CSV was
+- **Source URLs.** The first-pass AQP rows cite a Wayback snapshot because the
+  live site did not answer on 2026-12-10; on 2026-12-14 `aqp.it` answered and the
+  live FAQ carries the same three sentences, so the snapshot and the live page
+  agree. The other first-pass sources were opened live. Every URL in the CSV was
   opened and its wording checked against the `evidence` text.
+
+## Five rows rechecked (2026-12-14)
+
+| lau_id | Comune | Category | URL opened | Quote found |
+|---|---|---|---|---|
+| 071002 | Alberona | Groundwater, low | district report PDF, p. 3 | "SCHEMA MOLISANO DESTRO- Gestore Molise Acque" / "Sorgenti del Biferno (Molise)" ✔ |
+| 071037 | Panni | Groundwater, low | same | same headings ✔ |
+| 071018 | Celenza Valfortore | Groundwater, low | ASMECOMM tender page | "Attivazione pozzo a servizio dell'acquedotto comunale" / "CELENZA VALFORTORE" ✔ |
+| 071024 | Foggia | Surface water, low | AQP crisis FAQ (live) | "La provincia di Foggia, oggi alimentata per il 75% dall'invaso di Occhito" ✔ |
+| 075035 | Lecce | Groundwater, medium | ASL Lecce/ARPA report PDF | "l'80% dell'acqua potabile fornita ai cittadini della provincia di Lecce proviene dalla nostra falda" ✔ |
 
 ## Five rows rechecked (2026-12-10)
 
