@@ -10,48 +10,49 @@ Helper scripts and the per-source extracts are in `data/search/IT_ITI4/`.
 
 | Status | Municipalities | Population |
 |---|---|---|
-| `found` | 259 | 5,356,685 |
+| `found` | 287 | 5,537,127 |
 | `needs check` | 1 (Ponza) | 3,311 |
-| `no source found` | 118 | 360,800 |
+| `no source found` | 90 | 180,358 |
 | **total** | **378** | **5,720,796** |
 
 | `found_category` | Count |
 |---|---|
-| Groundwater | 254 |
+| Groundwater | 282 |
 | Surface water | 2 (Caprarola, Montefiascone) |
 | Mixed | 2 (Civitavecchia, Ronciglione) |
 | Desalinated seawater | 1 (Ventotene) |
-| blank (`needs check` / `no source found`) | 119 |
+| blank (`needs check` / `no source found`) | 91 |
 
 | `confidence` | Count |
 |---|---|
 | high | 38 |
-| medium | 221 |
-| low | 0 |
-| blank | 119 |
+| medium | 248 |
+| low | 1 (Acquapendente) |
+| blank | 91 |
 
 By province:
 
 | Province | found | needs check | no source found |
 |---|---|---|---|
-| 056 Viterbo | 6 | 0 | 54 |
-| 057 Rieti | 21 | 0 | 52 |
-| 058 Roma | 113 | 0 | 8 |
+| 056 Viterbo | 30 | 0 | 30 |
+| 057 Rieti | 23 | 0 | 50 |
+| 058 Roma | 115 | 0 | 6 |
 | 059 Latina | 32 | 1 | 0 |
 | 060 Frosinone | 87 | 0 | 4 |
 
 ## What the file rests on
 
 Every `found` row quotes the operator's or the authority's own sentence for that municipality or
-supply zone, with the Italian original next to the English gloss. Seven sources:
+supply zone, with the Italian original next to the English gloss. Eight sources:
 
 | Source | Unit | Rows | URL |
 |---|---|---|---|
 | Acea Ato 2 S.p.A. (ATO2 Roma), "Qualità dell'acqua" sheet per supply zone | Supply zone inside a municipality | 105 | zone map <https://www.aceaato2.a-acqua.it/qualita-acqua>; zone list `content/dam/acea-ato2/json/mappa-qualita-ato-2.json`; one PDF per zone (see `acea_ato2_zones.csv`) |
 | Acea Ato 5 S.p.A. (ATO5 Frosinone), "Carta d'identità dell'acqua" per supply basin | Supply basin inside a municipality | 83 | <https://www.aceaato5.a-acqua.it/qualita-acqua>; basins `content/dam/acea-ato5/json/old/mappa-qualita-ato-5.json`; one PDF per basin (see `acea_ato5_basins.csv`) |
 | Acqualatina S.p.A. (ATO4 Lazio Meridionale), "Qualità dell'acqua per Comune" | Municipality (some split into 2–3 zones) | 37 | <https://www.acqualatina.it/qualita-dellacqua-per-comune/> |
-| Autorità di Bacino Distrettuale dell'Appennino Centrale (AUBAC), Osservatorio permanente sugli utilizzi idrici, report of May 2025 | Municipality (statements of the operator / the district authority) | 28 | <https://cms.aubac.it/sites/default/files/2025-06/Presentazione%20Osservatorio%20AUBAC%20Maggio%202025.pdf> |
+| Autorità di Bacino Distrettuale dell'Appennino Centrale (AUBAC), Osservatorio permanente sugli utilizzi idrici, report of May 2025 | Municipality (statements of the operator / the district authority) | 30 | <https://cms.aubac.it/sites/default/files/2025-06/Presentazione%20Osservatorio%20AUBAC%20Maggio%202025.pdf> |
 | ATO 2 Lazio Centrale Roma, per-comune handover report ("Valore Residuo della gestione" of the operator that preceded Acea Ato 2) | Municipality | 1 (Ardea) | <https://ato2roma.it/sites/default/files/2025-07/16-12-2024_09-24_VR%20Idrica%20SpA%20al%2031.12.2023.pdf> |
+| Talete S.p.A. (ATO1 Lazio Nord), "Elenco impianti" — register of the production sites per municipality | Municipality (the works that stand in it) | 26 | the file linked from <https://taletespa.eu/i-nostri-impianti/>, served at <https://taletespa.svelto.tech/wp-content/uploads/2024/06/elenco-impianti.pdf> |
 | ARPA Lazio (Sezione di Viterbo), "Attività di contrasto al degrado della qualità delle acque del lago di Vico" (2012) | Lake intake inside a municipality | 2 (Caprarola, Montefiascone) | <https://www.arpalazio.it/documents/20124/69790/Vico2012.pdf> |
 | Municipal documents naming the intake: Comune di Mandela (notices on the water service), Comune di Ronciglione (ordinanza 13/2026), Comune di Onano (piano di protezione civile) | Municipality | 3 | see `source_url` of each row |
 
@@ -68,13 +69,27 @@ Numbers behind the rows:
   Nerola, Montelibretti, Palombara Sabina, Moricone, Monteflavio, Leonessa, Rivodutri, Colli sul Velino,
   Ascrea, Paganico Sabino, Collegiove, Fiamignano, Petrella Salto, Cantalice, Poggio Bustone, Vallinfreda,
   Contigliano, Greccio, Forano, Magliano Sabina, Castel Sant'Angelo, Cantalupo in Sabina, Stimigliano,
-  Tarano, Toffia, Borgorose.
+  Tarano, Toffia, Borgorose, plus Morro Reatino and Labro from the sentence on the Acqua Grossa spring
+  ("comuni serviti Rivodutri, Morro Reatino, Labbro e Colli sul Velino").
+- **Talete (ATO1)** — the register has 37 pages and 41 sections "Comune di X"; 26 of them have capture
+  works (`- C.n` codes) and are typed here. 3 comuni (`Marta`, `Tuscania`, `Ischia di Castro` … ) have no
+  capture work in the register, only tanks, and stay `no source found`. `Acquapendente` is the only `low`
+  row because the same section also records an "Acquedotto Hortus (SIIT)" interconnection whose origin
+  the register does not give.
 
 A note on the ATO5 category: Acea Ato 5's 2025 sustainability report describes its sources as
 "75 active, divided between wells, wellfields and springs" and its water as "about 51% from wells,
 39% from springs and 12% from other aqueduct systems"
 (<https://aceaato5.a-acqua.it/content/dam/acea-ato5/pdf/chi-siamo/2025/relazione-sostenibilita-acea-ato-5-2025.pdf>).
 Groundwater is therefore about 90% of the volume, well above the 50% threshold.
+
+A note on the Talete rows: the register is ordered by the **municipality in which each production site
+stands**, and has no "comune served" column. A row therefore rests on the fact that the drinking-water
+capture works located in that municipality are wells and/or springs — the ordinary reading of a municipal
+aqueduct — not on a sentence that names the municipalities the works supply. Talete is the sole operator of
+ATO1, the comuni are small, and where two comuni share a scheme the register records the works in both.
+The four new rows of 2026-12-14 (`Mazzano Romano`, `Magliano Romano`) are in Roma province (058) but are
+Talete customers, not Acea Ato 2 ones.
 
 ## Rows that are not plain groundwater
 
@@ -109,26 +124,56 @@ sheets call the river contribution occasional: Allumiere ("eventualmente miscela
 fiume Mignone") and Tolfa ("saltuariamente aggiunte le acque del fiume Mignone"). The evidence text
 says so.
 
+## What the second pass (2026-12-14, evening) changed
+
+- **Talete (ATO1) was solved by changing host, not by changing document.** `taletespa.eu` and `ato1vt.it`
+  still time out (also through `r.jina.ai`, the Google Translate proxy and two CORS proxies), and the
+  Wayback Machine has no copy of `wp-content/uploads/2024/06/elenco-impianti.pdf`; but the same WordPress
+  tree answers on the operator's technical host `taletespa.svelto.tech`, where the PDF is live. The
+  register was parsed with `pdfplumber` (words grouped by `top`, column split at x=100) into per-comune
+  sections and `- C.n` capture works; the parse script is not committed, the 37-page PDF and the extracts
+  are cached under `/tmp/opencode/`.
+- **Acqua Pubblica Sabina's per-comune portal was finally opened** (`protocollo.acquapubblicasabina.it`):
+  a `DropDownList1` of 77 comuni, a JSON map endpoint and 918 "F.P." sampling points with one certificate
+  PDF each. It confirms the utility serves the comuni but never names a capture, so it adds no rows and is
+  recorded in `IT/leads.md` as "no source type".
+- **ATO3 (Rieti) site** (`ato3rieti.it`) — its document archive holds project files for seven comuni only;
+  no per-comune register.
+- **Regione Lazio open data, "Concessioni grandi derivazioni d'acqua"** — 105 concessions, free-text
+  `RIFERIMENTO` naming works and comuni; only four potable VT/RI entries, useful as a cross-check
+  (e.g. "Sorgente Pacce e pozzi (Comune di Morro Reatino)").
+- **Consorzio Acquedotto Medio Tirreno** — the bulk supplier of Civitavecchia and Tarquinia names its works
+  ("Sorgente di San Savino", "Le Sorgenti a Grotte di Castro") but not the kind of each supply.
+- **AUBAC's Lazio slides of Sept 2025 and 2026** repeat the May 2025 statements and add the Acqua Grossa
+  sentence used for Morro Reatino and Labro; the ATO1 section names only comuni in difficulty.
+- **Regione Lazio, "Piano di azione per arsenico e fluoruri" (2025)** — one section per comune
+  (Bagnoregio, Caprarola, Civitella d'Agliano, Fabrica di Roma, Farnese, Ronciglione, Tuscania) describing
+  the plants and the new wells, but the text layer of the PDF is partly redacted, so no quotable
+  per-comune sentence could be taken from it.
+
 ## Not searched, and why
 
-**118 municipalities have `no source found` / "not searched (time box)".** In practice:
+**90 municipalities have `no source found` / "not searched (time box)".** In practice:
 
-- **Viterbo province, 54 of 60.** The operator, Talete S.p.A. (ATO1 Lazio Nord), publishes neither a
-  per-comune sheet nor a plant list on a reachable host: `taletespa.eu` resolves (81.126.74.77) but
-  every connection times out, `ato1vt.it` times out too, and `taletespa.portaletrasparenza.net` now
-  redirects to google.com. Six comuni were typed from municipal and ARPA documents (Onano,
-  Ronciglione, Caprarola, Montefiascone, plus the two VT comuni served by Acea Ato 2 listed below).
-  For the other 54 the operator's per-comune pages are the only systematic source and they are out
-  of reach from here.
-- **Rieti province, 52 of 73.** Acqua Pubblica Sabina's "Qualità dell'acqua per comune" page
-  (<https://acquapubblicasabina.it/qualita-2/shop/qualita-dell-acqua-per-comune>) returns 200 but
-  renders empty — the body is an iframe to a protocol portal and the per-comune data sit behind the
-  customer login. Its Piano d'Ambito (2010) gives the *number* of supply works per comune but never
-  their kind. So only the municipalities named in the AUBAC report could be typed.
-- **Roma province, 8**: Camerata Nuova, Cineto Romano, Magliano Romano, Mazzano Romano, Riofreddo,
-  Roccagiovine, Vallepietra, Vivaro Romano. Six of them are on Acea Ato 2's own "AUTOGESTIONE" list
-  (not served by the utility), and Magliano Romano and Mazzano Romano are served by Talete (ATO1):
-  for all eight the answer is in a municipal or Talete document, not in the utility's sheets.
+- **Viterbo province, 30 of 60.** The operator, Talete S.p.A. (ATO1 Lazio Nord), still has no reachable
+  per-comune quality sheet, but its **"Elenco impianti" plant register** was found on the operator's
+  technical host and types 26 comuni (see above). The 30 still open are the comuni whose register section
+  holds only tanks and interconnections (`Arlena di Castro`, `Bassano Romano`, `Bassano in Teverina`,
+  `Bagnoregio`, `Castell'Azzara`, `Castiglione in Teverina`, `Cellere`, `Civitella d'Agliano`,
+  `Fabrica di Roma`, `Farnese`, `Gallese`, `Gradoli`, `Graffignano`, `Grotte di Castro`,
+  `Ischia di Castro`, `Latera`, `Lubriano`, `Marta`, `Montalto di Castro`, `Monte Romano`, `Onano`,
+  `Orte`, `Piansano`, `Proceno`, `Soriano nel Cimino`, `Sutri`, `Tessennano`, `Tuscania`, `Valentano`,
+  `Villa San Giovanni in Tuscia`, `Vitorchiano`): their water arrives through works registered elsewhere
+  or through interconnections the register does not type.
+- **Rieti province, 50 of 73.** Acqua Pubblica Sabina's "Qualità dell'acqua per comune" page
+  (<https://acquapubblicasabina.it/qualita-2/shop/qualita-dell-acqua-per-comune>) returns 200 but the body
+  is an iframe to `protocollo.acquapubblicasabina.it`, which was read in full on 2026-12-14: it is a
+  fountain-by-fountain quality lookup (918 sampling points, all "F.P. …"), with one certificate PDF per
+  point that names no capture. Its Piano d'Ambito (2010) gives the *number* of supply works per comune but
+  never their kind. So only the municipalities named in the AUBAC reports could be typed.
+- **Roma province, 6**: Camerata Nuova, Cineto Romano, Riofreddo, Roccagiovine, Vallepietra,
+  Vivaro Romano — all on Acea Ato 2's own "AUTOGESTIONE" list (the utility does not serve them), so the
+  answer is in a municipal document. Magliano Romano and Mazzano Romano are now typed from Talete.
 - **Frosinone, 4**: Filettino, Paliano, Rocca d'Arce, San Biagio Saracinisco. Acea Ato 5 does not serve
   Paliano (its Carta dei servizi still lists the acquisition as outstanding) nor San Biagio Saracinisco
   (back to direct municipal management since October 2009); none of the four is in its basin map.
@@ -138,13 +183,13 @@ rows where the operator itself states that it does not serve the comune now say 
 
 ## What was tried on 2026-12-14 and did not give a per-municipality source
 
-- **Talete S.p.A. (ATO1)** — `taletespa.eu`, `ato1vt.it` and `taletespa.portaletrasparenza.net` are all
-  unusable from here (timeouts, or a 301 to google.com). The Wayback copies of the quality section hold
-  only scanned images, and `wp-content/uploads/2024/06/elenco-impianti.pdf` — the plant list that gives
-  a source name per comune — was never archived.
-- **Acqua Pubblica Sabina (ATO3)** — per-comune quality page empty (iframe to
-  `protocollo.acquapubblicasabina.it`); Carta dei servizi 2024 and Piano d'Ambito 2010 give no
-  per-comune source type.
+- **Talete S.p.A. (ATO1), the public domain** — `taletespa.eu`, `ato1vt.it` and
+  `taletespa.portaletrasparenza.net` are all unusable from here (timeouts, or a 301 to google.com), and
+  the Wayback copies of the quality section hold only scanned images. The register PDF was never archived
+  either; it was reached on the operator's technical host instead (see the second-pass section above).
+- **Acqua Pubblica Sabina (ATO3), the per-comune quality portal** — opened and read on 2026-12-14; it
+  gives sampling points and certificates, never a capture. Carta dei servizi 2024 and Piano d'Ambito 2010
+  give no per-comune source type.
 - **ARPA Lazio, "Attività di contrasto al degrado della qualità delle acque del lago di Vico" (2012)**
   — this one *did* work: it lists the drinking-water abstraction points by comune, which is where the
   Caprarola and Montefiascone rows come from.
@@ -203,18 +248,31 @@ rows where the operator itself states that it does not serve the comune now say 
 8. The helper CSVs in `data/search/IT_ITI4/` (`acea_ato2_zones.csv`, `acea_ato5_basins.csv`,
    `acqualatina_sources.csv`) hold the full per-zone extracts, including zones of municipalities whose
    row quotes a different zone. They are text, not the downloaded PDFs.
+9. **The 26 Talete rows rest on a plant register ordered by the comune of the works, not by the comune
+   served** — see the note above. They are `medium` (one `low`: Acquapendente, whose section also holds an
+   untold interconnection). If a later pass finds Talete's per-comune quality sheets, these rows should be
+   replaced by them, not merely supplemented.
+10. **Host.** The Talete `source_url` points at `taletespa.svelto.tech`, the operator's own WordPress tree,
+    because `taletespa.eu` times out from this machine. The path is identical
+    (`/wp-content/uploads/2024/06/elenco-impianti.pdf`) and the file is the one linked from
+    `/i-nostri-impianti/`. `ato1vt.it` was still unreachable on 2026-12-14.
+11. **Spelling in the register.** The section headings read `Civitacastellana` (LAU `Civita Castellana`),
+    `CASTEL'S.ELIA` (LAU `Castel Sant'Elia`) and `BARBARANO ROMANO`; the rows quote the heading as printed.
+    `Piancastagnaio` has its own section but is a frazione of Acquapendente, not a LAU unit, and is left out.
 
 ## Re-checked before committing
 
-Five `found` rows were reopened on 2026-12-14 and the URL, quote and category confirmed:
+Five `found` rows were reopened on 2026-12-14 (evening pass) and the URL, quote and category confirmed:
 
 | Municipality | Category | Sheet | What it says |
 |---|---|---|---|
+| Viterbo (056059) | Groundwater | [Talete, Elenco impianti](https://taletespa.svelto.tech/wp-content/uploads/2024/06/elenco-impianti.pdf), p. 29 | the section "Comune di VITERBO" lists 17 wells ("POZZO BALLETTI", "POZZO PRATOLEVA 1", "POZZO RIOTRAE", …) and 8 springs ("SORGENTE MENSA ALTA", "SORGENTE CAPELAQUA", …) among the capture works |
+| Celleno (056019) | Groundwater | same register + [Talete notice, 25/05/2016](http://web.archive.org/web/20160315162441/http://www.taletespa.eu/comune-celleno-guasto-pozzo-pasquina-interruzione-flusso-idrico/) | register: wells "POZZO PASQUINA"; the notice: "una grave avaria dell'impianto elettrico del pozzo Pasquina nel Comune di Celleno … nell'intero abitato del Comune di Celleno" |
+| Acquapendente (056001) | Groundwater (`low`) | same register, p. 1 | "POZZO CUPELLARA", "POZZO PIANTATA", "POZZO TERMINI", plus the untyped "ACQUEDOTTO HORTUS (SIIT)" — the reason the row is `low` |
+| Morro Reatino (057045) | Groundwater | [AUBAC May 2025](https://cms.aubac.it/sites/default/files/2025-06/Presentazione%20Osservatorio%20AUBAC%20Maggio%202025.pdf) | "Sorgente Acqua Grossa - Comune di Rivodutri - comuni serviti Rivodutri, Morro Reatino, Labbro e Colli sul Velino" |
 | Affile (058001) | Groundwater | [affile_zona_1.pdf](https://www.aceaato2.a-acqua.it/content/dam/acea-ato2/pdf/it/mappe-qualita/affile_zona_1.pdf) (July 2026) | "L'intero Comune di Affile è servito dall'acquedotto del Simbrivio NASC, costituito da una collezione di fonti sotterranee riferibili ad acquiferi di natura calcarea." |
-| Segni (058102) | Groundwater | [segni_zona_1_piglione.pdf](https://www.aceaato2.a-acqua.it/content/dam/acea-ato2/pdf/it/mappe-qualita/segni_zona_1_piglione.pdf) | "La Zona 1 di Segni è servita da pozzo locale riferibile ad un acquifero di natura mista (calcareo-vulcanica)" |
-| Ceccano (060024) | Groundwater | [CEC04.pdf](https://www.aceaato5.a-acqua.it/content/dam/acea-ato5/pdf/mappe-qualita/CEC04.pdf) | the sheet's "Fonte" field reads "Mola dei Frati" |
-| Nerola (058067) | Groundwater | [AUBAC May 2025](https://cms.aubac.it/sites/default/files/2025-06/Presentazione%20Osservatorio%20AUBAC%20Maggio%202025.pdf) | "La Sorgente Le Capore nel Comune di Montorio Romano che alimenta la zona di Montorio Romano (ab. 1.800), Nerola (ab. 2.000), Montelibretti (ab. 5.400), Palombara Sabina (ab. 6.000) e Moricone (ab. 2.500)." |
-| Ardea (058117) | Groundwater | [ATO2 / Idrica VR report](https://ato2roma.it/sites/default/files/2025-07/16-12-2024_09-24_VR%20Idrica%20SpA%20al%2031.12.2023.pdf) | "La rete idrica del territorio comunale di Ardea è alimentata dalla Centrale Laurentina (gestita dalla Acea ATO2) che accumula l'acqua del campo pozzi presente lungo la SS Laurentina miscelandola con quella proveniente dall'adduttore di S. Palomba." |
+
+All five URLs answered 200 on 2026-12-14 (`application/pdf`, except the archived Talete page, `text/html`).
 
 Warnings from the 2026-12-14 pass:
 
@@ -223,13 +281,16 @@ Warnings from the 2026-12-14 pass:
    "Formia (Centro Storico)"), and the sheet itself is delivered by the site's file manager. The rows
    were built from the PDFs the `fetch_acqualatina.py` pass downloaded, but a reader following the URL
    gets the landing page, not the text. No quote was changed in this pass; the caveat is recorded here.
-2. The six rows added on 2026-12-14 rest on municipal and ARPA Lazio statements rather than on the
-   utility's per-comune sheets, because Talete (ATO1) and Acqua Pubblica Sabina (ATO3) have no reachable
-   per-comune document. Each `notes` says so.
+2. The 26 Talete rows added on 2026-12-14 rest on the operator's register of the works located in each
+   comune, not on a per-comune quality sheet; the two AUBAC rows rest on the Acqua Grossa sentence. Each
+   `notes` field says so.
+3. Ten `found` rows in Viterbo province still come from municipal or ARPA documents rather than from
+   Talete (Onano, Ronciglione, Caprarola, Montefiascone, Oriolo Romano, Vejano).
 
-All 228 distinct `source_url` values in the CSV were requested on 2026-12-10 and returned HTTP 200
-(the one 404, `MSGC01.pdf` for Monte San Giovanni Campano, is replaced by the zone-map page for that
-basin, while the municipality's row cites a working basin PDF).
+All 228 distinct `source_url` values present in the CSV on 2026-12-10 were requested then and returned
+HTTP 200 (the one 404, `MSGC01.pdf` for Monte San Giovanni Campano, is replaced by the zone-map page for
+that basin, while the municipality's row cites a working basin PDF). The two URLs added on 2026-12-14
+(the Talete register and the AUBAC May 2025 PDF, already used) answered 200 the same day.
 
 ## Reproducing
 
@@ -242,3 +303,9 @@ python data/search/validate_countries.py IT_ITI4
 ```
 
 The three `fetch_*.py` scripts cache their PDFs under `/tmp/opencode/`; nothing downloaded is committed.
+
+The Talete register is read with a throw-away script: `pdfplumber`, words grouped by `top` (tolerance 3)
+and split into columns at x=100 (code), x=100-218 (plant name), x>218 (address); a section starts at a
+line matching `^Comune di` (case-insensitive, name on the following line) and capture works are the rows
+whose code ends `- C.n`. The 26 rows were written from that parse, then the evidence text was regenerated
+from the same parse so that the quoted plant names are the register's own.
