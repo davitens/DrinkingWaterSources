@@ -55,7 +55,7 @@ Per country, `data/coverage.csv` gives the municipalities and population with an
 | Country | Source | Unit | Kind of evidence | Areas typed |
 |---|---|---|---|---|
 | France | [SISE-Eaux, Ministère de la Santé](https://www.data.gouv.fr/datasets/5cf8d9ed8b4c4110294c841d) (Licence Ouverte 2.0) | Commune | Supply: nature of the water in each distribution unit (UDI), linked to communes | 34,818 communes |
-| Spain | [SINAC, Ministerio de Sanidad](https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano) | Municipality | Supply: intakes of each distribution network (a network with several kinds only through its operator's published majority) | 6,174 municipalities |
+| Spain | [SINAC, Ministerio de Sanidad](https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano) | Municipality | Supply: intakes of each distribution network (a network with several kinds only through its operator's published majority) | 6,189 municipalities |
 | Germany | [Regionaldatenbank, table 32211-01-02-4](https://www.regionalstatistik.de/datenbank/online/table/32211-01-02-4) | District (Kreis) | Abstraction by kind of water in the district, 2022 (average-like, ranks below supply) | 373 districts (10,945 municipalities) |
 | Germany, 80 large cities | Utility pages, via the [Wikipedia list of German cities' supply](https://de.wikipedia.org/w/index.php?title=Liste_der_Trinkwasserversorgung_deutscher_Gro%C3%9Fst%C3%A4dte&oldid=266819220) | Municipality | Supply: utility statement | 80 cities |
 | Poland | [GUS Bank Danych Lokalnych, subject P3928](https://bdl.stat.gov.pl/bdl/dane/podgrup/temat/9/220/3928) | Gmina | Abstraction for the public network by intakes in the gmina, 2023 | 2,348 gminas |
