@@ -184,10 +184,10 @@ because of its terms.
 
 | `reuse` | `found` rows resting on it |
 |---|---|
-| `not allowed` | 35 — the 10 WRK rows, **22 trinkwasser.ch area pages** (SVGW Impressum: "All further rights are reserved"), Langrickenbach, Felben-Wellhausen, Tobel-Tägerschen |
+| `not allowed` | 37 — the 10 WRK rows, **24 trinkwasser.ch area pages** (SVGW Impressum: "All further rights are reserved"), Langrickenbach, Felben-Wellhausen, Tobel-Tägerschen |
 | `allowed with conditions` | 0 (Berlingen's `needs check` row rests on the KWVP report: private use free, commercial use needs the publisher's consent) |
 | `not stated` | 1 (Kreuzlingen — Energie Kreuzlingen's Impressum has a liability disclaimer only) |
-| `not checked` | 22 — the 13 communal sources of the first pass plus 7 from this one (Bussnang, Stettfurt, Neunforn, Wagenhausen, Schlatt, Amlikon-Bissegg, Uttwil), whose hosts have no Impressum at `/impressum`; also Homburg (`needs check`) |
+| `not checked` | 20 — the 13 communal sources of the first pass plus 7 from this one (Bussnang, Stettfurt, Neunforn, Wagenhausen, Schlatt, Amlikon-Bissegg, Uttwil), whose hosts have no Impressum at `/impressum`; Homburg (`needs check`) is recorded the same way |
 
 `not allowed` sources: **trinkwasser.ch (SVGW)** (site Impressum: "Where not otherwise noted in the legend, the
 copyright in the published images lies with the SVGW … All further rights are reserved"), **Wasserversorgung Region
