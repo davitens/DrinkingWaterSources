@@ -193,6 +193,288 @@ ROWS = [
 ]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Second pass (2026-12-14): the intercommunal distributors and the communes that publish their own 2025/2026
+# "information sur la qualité de l'eau" sheet. Every quote below was read on the page/PDF named in `url`.
+# ---------------------------------------------------------------------------------------------------------------
+SITSE_PDF = "https://sitse.ch/images/documents/circulaire_qualite_de_l_eau.pdf"
+ACRG_EAU = "https://www.acrg.ch/2017/03/le-but-optionnel-eau.html"
+VDM_PDF = ("https://cossonay.ch/documents/1-administration/9-eau-potable-et-epuration?download=3384:"
+           "devoir-dinformation-a-la-population-vy-de-mauraz-2025")
+VDJ_PDF = ("https://www.communeduchenit.ch/wp-content/uploads/2025/05/"
+           "Tableau-dinformation-sur-les-eaux-potables-VDJ-2025.pdf")
+AIAE_PDF = "https://www.bavois.ch/files/1770911987-bavois_formulaire-autocontrole-2025-4551.pdf"
+
+GROUPS += [
+    dict(
+        communes=["Bogis-Bossey", "Chavannes-de-Bogis", "Chavannes-des-Bois", "Commugny", "Coppet", "Crassier",
+                  "Founex", "Mies", "Tannay"],
+        category="Surface water", confidence="low",
+        evidence=("\"Les SITSE distribuent globalement par année 30 % d'eau en provenance des sources et 70 % d'eau "
+                  "en provenance du lac. L'eau de source suffit pour alimenter le réseau durant l'hiver et l'eau du "
+                  "lac est distribuée à 90 % pendant l'été\" — the annual split of the Terre Sainte network is 70 % "
+                  "Lake Léman water and 30 % spring water."),
+        source_name="Services industriels de Terre Sainte et Environs (SITSE) — Qualité de l'eau",
+        url=SITSE_PDF, year="undated",
+        notes="utility-level: the SITSE distribute drinking water to these nine communes (its own site lists them) "
+              "and publish this annual 30 %/70 % split; the share swings with the season (spring water in winter, "
+              "up to 90 % lake water in summer), so the lake is the annual majority. The document is undated; the "
+              "same 30/70 split appears in the SITSE quality page https://sitse.ch/eau."),
+    dict(
+        communes=["Bonvillars", "Bullet", "Champagne", "Fiez", "Giez", "Grandevent", "Mauborget",
+                  "Mutrux", "Novalles", "Onnens (VD)", "Provence", "Sainte-Croix", "Tévenon"],
+        category="Groundwater", confidence="low",
+        evidence=("\"L'eau potable est fournie par des sources locales et les réserves souterraines. Le pompage dans "
+                  "le lac n'est autorisé que lorsque les autres ressources sont insuffisantes\" — the ACRG network is "
+                  "fed by local springs and groundwater, with Lake Neuchâtel water only as a fallback; the "
+                  "groundwater table of Onnens (14,000 l/min) is its main pumping resource."),
+        source_name="ACRG — Association des communes de la région de Grandson, « Le but optionnel Eau »",
+        url=ACRG_EAU, year="undated",
+        notes="utility-level: the ACRG page names its member communes (Bonvillars, Bullet, Champagne, Concise, "
+              "Corcelles-Concise, Fiez, Fontaines, Giez, Grandevent, Grandson, Mauborget, Mutrux, Novalles, Onnens, "
+              "Provence, Sainte-Croix, Tévenon); Concise, Corcelles-près-Concise and Fontaines are left out here "
+              "because the OFCO table gives them another distributor as well. Grandson is typed from its own 2025 "
+              "sheet instead. Lake Neuchâtel water is a documented but minor complement."),
+    dict(
+        communes=["Chavannes-le-Veyron", "Cossonay", "Cuarnens", "Dizy", "Gollion", "La Chaux (Cossonay)",
+                  "Lussery-Villars", "Senarclens"],
+        category="Groundwater", confidence="low",
+        evidence=("\"Qualité de l'eau potable en 2025 pour les Communes de Chavannes-le-Veyron, Cossonay, Cuarnens, "
+                  "Dizy, Gollion, La Chaux, Lussery-Villars et Senarclens … Provenance: L'eau alimentant le réseau "
+                  "communal provient des sources des Mousses … les sources de Vuichime … fournissent les appoints "
+                  "nécessaires … nos puits de captage « En Fayet » peuvent en tout temps alimenter le réseau\" — "
+                  "springs plus a water-table well, i.e. groundwater only."),
+        source_name="Groupement Vy de Mauraz / Commune de Cossonay — Devoir d'information à la population 2025",
+        url=VDM_PDF, year=2025,
+        notes="utility-level: one 2025 notice issued for the eight communes of the Vy de Mauraz network; it names "
+              "all of them in its title. No surface water at all on the network."),
+    dict(
+        communes=["Le Chenit", "L'Abbaye", "Le Lieu"],
+        category="Groundwater", confidence="low",
+        evidence=("\"Communes de L'Abbaye, du Chenit et du Lieu … Provenance: L'eau alimentant le réseau de "
+                  "ValRégiEaux provient de sources et de puits\" — the Vallée de Joux network takes spring water "
+                  "(Brassus, Bioux, Charbonnières) and water-table wells (Golisse, Lieu, Pont)."),
+        source_name="ValRégiEaux — Information sur la qualité de l'eau en 2024 (Vallée de Joux)",
+        url=VDJ_PDF, year=2024,
+        notes="utility-level: ValRégiEaux is the joint utility of the three Vallée de Joux communes; the notice "
+              "gives the provenance per village (eleven villages) and every one of them is a spring or a well."),
+    dict(
+        communes=["Echallens", "Bavois", "Bottens", "Fey", "Montilliez", "Oppens", "Oulens-sous-Echallens", "Pailly",
+                  "Penthéréaz", "Saint-Barthélemy (VD)", "Villars-le-Terroir", "Vuarrens"],
+        category="Groundwater", confidence="low",
+        evidence=("\"Association Intercommunale d'Amenée d'eau Echallens et environs — Qualité de l'eau potable en "
+                  "2025 – Commune de Bavois via Goumoens-le-Jux … Provenance: L'eau alimentant le réseau communal "
+                  "provient de sources. En cas d'interruption ou besoin, la redondance est assurée via le réseau SEL "
+                  "(Lausanne)\" — the network's own springs are the supply; Lausanne lake water is only the backup."),
+        source_name="AIAE — Association intercommunale d'amenée d'eau Echallens et environs, information 2025",
+        url=AIAE_PDF, year=2025,
+        notes="utility-level: the AIAE issues one such 2025 notice per member commune (this one for Bavois, via "
+              "Goumoens-le-Jux); the same template states the provenance as sources with the Lausanne network only "
+              "as redundancy. The AIAE also buys Lake Léman water from the Service de l'eau de Lausanne and the "
+              "share varies from year to year (its own 2025 sheet says so; the 2025 Bavois sheet calls the Lausanne "
+              "supply \"très faible\"), so this is a majority call with confidence low. Chavornay is left out: the "
+              "OFCO table gives it both the AIAE and the RIPO, and only its Corcelles network is AIAE."),
+]
+
+ROWS += [
+    dict(commune="Moudon", category="Groundwater", confidence="high",
+         evidence=("\"L'eau alimentant le réseau communal provient exclusivement du pompage à la Nappe de Plan-Dessous "
+                   "(A l'exception de l'alimentation de fermes foraines via les sources 0,01%)\" — a water-table well "
+                   "field supplies the commune."),
+         source_name="Commune de Moudon — Information qualité eau potable 2025",
+         url="https://www.moudon.ch/sites/default/files/documents/2025/08/Information%20qualit%C3%A9%20eau%20potable-JUI-2025.pdf",
+         year=2025, notes="Own notice; the wells are sampled on 3 June 2025. Springs feed 0.01 % of the volume (remote "
+                          "farms) and are the fallback in case of interruption."),
+    dict(commune="Noville", category="Groundwater", confidence="high",
+         evidence=("\"le réseau d'eau potable de notre commune est alimenté par trois sources: Source du Saxelles "
+                   "(commune de Chessel), Source de la Tinière (commune de Villeneuve), Source des Lizettes (commune "
+                   "de Roche)\" — three spring catchments, one of them karstic, feeding the Pissot reservoir."),
+         source_name="Commune de Noville — Qualité de l'eau potable",
+         url="https://www.noville.ch/qualite-de-l-eau-potable/", year=2025,
+         notes="Own page of the commune; it owns the local network while the Pissot reservoir (Villeneuve) and the "
+               "springs belong to the EPUDEHL network."),
+    dict(commune="Romainmôtier-Envy", category="Groundwater", confidence="high",
+         evidence=("\"L'eau alimentant le réseau communal provient des captages du Bois de Ban\" — spring catchments "
+                   "in the Bois de Ban."),
+         source_name="Commune de Romainmôtier-Envy — Réseau d'eau 2025",
+         url="https://romainmotier.ch/wp-content/uploads/2025/01/reseau-eau-2025.pdf", year=2025,
+         notes="Own 2025 notice; no surface water on the network."),
+    dict(commune="Grandson", category="Groundwater", confidence="high",
+         evidence=("\"Réseau haute-pression (inférieur): eau du réseau de l'Association des Communes de la Région de "
+                   "Grandson (nappe phréatique d'Onnens). Réseau basse-pression (supérieur): eau des sources de "
+                   "Novalles\" — a water-table well field and springs, i.e. groundwater on both networks."),
+         source_name="Ville de Grandson — Fiche eau 2025",
+         url="https://www.grandson.ch/wp-content/uploads/2026/01/Grandson_Fiche_eau_2025v2.pdf", year=2025,
+         notes="Own 2025 fiche with the two networks described separately; both are groundwater."),
+    dict(commune="Jorat-Mézières", category="Mixed", confidence="medium",
+         evidence=("\"L'eau provient des réservoirs d'Echerins et de Montagne-du-Château qui sont alimentés par de "
+                   "l'eau du lac Léman provenant de l'usine de Lutry, de l'eau du lac de Bret et de l'eau de "
+                   "[sources]\" — two surface water bodies (Lake Léman, Lac de Bret) and spring water are blended, "
+                   "and the notice publishes no share for either."),
+         source_name="Commune de Jorat-Mézières — Information qualité de l'eau 2025",
+         url="https://www.jorat-mezieres.ch/files/1771415731-info_qualite_eau_25_etat_02-26-23633.pdf", year=2025,
+         notes="Own 2025 notice. No percentage is given, so the row is Mixed rather than one kind above 50 %; the "
+               "commune's earlier drought experience (more Lausanne water) shows the blend moves."),
+    dict(commune="Blonay", category="Groundwater", confidence="high",
+         evidence=("\"La Commune de Blonay - Saint-Légier dispose de ses propres ressources en eau potable … Situé "
+                   "principalement sur le massif des Pléiades, notre «château d'eau» permet de capter, extraire et "
+                   "distribuer de l'eau de source traitée par des dispositifs de désinfection aux rayons ultraviolets"
+                   "(UV)\" — spring water from the Pléiades; the Lausanne (Pays d'En Haut, Pont de Pierre) and SIGE "
+                   "(Les Avants) springs are backup links."),
+         source_name="Commune de Blonay – Saint-Légier — L'eau potable",
+         url="https://www.blonay-saint-legier.ch/_rte/tour/14947", year="undated",
+         notes="The commune of Blonay and Saint-Légier-La Chiésaz merged on 1 January 2022; the LAU 2021 list keeps "
+               "the two former communes as separate rows, and both are supplied by this single network."),
+    dict(commune="Saint-Légier-La Chiésaz", category="Groundwater", confidence="high",
+         evidence=("\"La Commune de Blonay - Saint-Légier dispose de ses propres ressources en eau potable … notre "
+                   "«château d'eau» permet de capter, extraire et distribuer de l'eau de source\" — the merged "
+                   "commune's spring catchments on the Pléiades massif serve the former Saint-Légier network too."),
+         source_name="Commune de Blonay – Saint-Légier — L'eau potable",
+         url="https://www.blonay-saint-legier.ch/_rte/tour/14947", year="undated",
+         notes="Same network as the Blonay row: the two LAU 2021 rows are one commune since 1 January 2022."),
+    dict(commune="Vallorbe", category="Groundwater", confidence="high",
+         evidence=("\"Le service des eaux assure la chaîne qualité, de notre source «La Gerlette» jusqu'au robinet. En "
+                   "cas d'interruption ou de besoin, un approvisionnement en eau de secours sera assuré par "
+                   "l'interconnexion au réseau de Ballaigues\" — one spring is the commune's resource."),
+         source_name="Commune de Vallorbe — Service des eaux",
+         url="https://www.vallorbe.ch/_rtr/amt_7402", year="undated",
+         notes="Own page; the Ballaigues link is the emergency supply only."),
+    dict(commune="Servion", category="Groundwater", confidence="medium",
+         evidence=("\"L'eau alimentant le réseau de l'association provient des sources des Bois de Villars-Montet, de "
+                   "Boulanjux, Tavanesse et le Puit d'Orgevaux situés sur le village de Servion ainsi que les sources "
+                   "des Bois et des Prés du village des Cullayes\" — six spring/well resources; Lake Léman water from "
+                   "the Lutry plant is a redundant supply."),
+         source_name="AIESFE — Information qualité de l'eau 2025 (réseau Servion – Ferlens – Essertes)",
+         url="https://www.oron.ch/data/dataimages/Upload/Info_qualite_eau_2025_AIESFE.pdf", year=2025,
+         notes="utility-level: the AIESFE network is owned by Servion, Ferlens and Essertes; the six resources all "
+               "lie on Servion and Les Cullayes. Lake Léman water (Lutry plant) is available as redundancy but no "
+               "share is given."),
+    dict(commune="Villeneuve (VD)", category="Groundwater", confidence="medium",
+         evidence=("\"Herkunft und Aufbereitung des Wassers: Quellwasser (80%), Zugekauft (20%)\" — the commune's own "
+                   "trinkwasser.ch entry for 2024 gives 80 % spring water and 20 % bought in; the spring share is "
+                   "groundwater."),
+         source_name="trinkwasser.ch (SVGW) — Commune de Villeneuve (VD), supply area Villeneuve",
+         url="https://trinkwasser.ch/de/versorger/1082/commune-de-villeneuve-vd/1696/villeneuve", year=2024,
+         notes="Own supplier entry of the commune; the 20 % bought in comes from the EPUDEHL network, which is fed by "
+               "the Saxelles, Tinière and Lizettes springs (https://www.noville.ch/qualite-de-l-eau-potable/), so the "
+               "groundwater share is in fact higher than 80 %."),
+    dict(commune="Leysin", category="Groundwater", confidence="high",
+         evidence=("\"Herkunft und Aufbereitung des Wassers: Quellwasser (100%)\" — the commune publishes 100 % spring "
+                   "water for each of its three supply areas (source de Coussy-Loudze, source des Deux-Rochers, source "
+                   "de Bryon), 2025 readings."),
+         source_name="trinkwasser.ch (SVGW) — Commune de Leysin, supply area Source de Coussy-Loudze",
+         url="https://trinkwasser.ch/de/versorger/1214/commune-de-leysin/3264/commune-de-leysin-source-de-coussy-loudze",
+         year=2025, notes="Three areas, all 100 % Quellwasser in 2025: .../3265/commune-de-leysin-source-des-deux-rochers "
+                          "and .../3266/commune-de-leysin-source-de-bryon."),
+    dict(commune="Puidoux", category="Groundwater", confidence="high",
+         evidence=("\"Herkunft und Aufbereitung des Wassers: Quellwasser (78%), Zugekauft (22%)\" for the Puidoux "
+                   "sector, 2024; the Cremières sector is 99 % spring and the Buritaz sector 100 % bought in."),
+         source_name="trinkwasser.ch (SVGW) — Service des eaux, Commune de Puidoux, supply area Puidoux",
+         url="https://trinkwasser.ch/de/versorger/1125/service-des-eaux-commune-de-puidoux/2260/commune-de-puidoux-secteur-puidoux",
+         year=2024, notes="Two of the three sectors are spring-fed (78 % and 99 %); the small Buritaz sector buys all "
+                          "its water. Spring water is the majority of the commune's supply."),
+    dict(commune="Yvorne", category="Groundwater", confidence="high",
+         evidence=("\"Herkunft und Aufbereitung des Wassers: Quellwasser (100%)\" for the Village network, 2024; the "
+                   "Versvey network is 92 % spring / 8 % groundwater and the Vers la Ryt / Plan d'Essert network 100 % "
+                   "spring."),
+         source_name="trinkwasser.ch (SVGW) — Service de l'eau d'Yvorne, supply area Réseau Village",
+         url="https://trinkwasser.ch/de/versorger/1207/service-de-leau-dyvorne/2045/commune-dyvorne-reseau-village",
+         year=2024, notes="Three networks, all spring or spring+groundwater; no surface water."),
+    dict(commune="Chéserex", category="Groundwater", confidence="medium",
+         evidence=("\"Herkunft und Aufbereitung des Wassers: Quellwasser (68%), Seewasser (32%)\" — the SIECGE "
+                   "(Chéserex–Grens–Eysins) supply area that serves the commune is 68 % spring water."),
+         source_name="trinkwasser.ch (SVGW) — Services industriels de Nyon, supply area SIECGE",
+         url="https://trinkwasser.ch/de/versorger/971/services-industriels-de-nyon/2781/siecge", year=2024,
+         notes="utility-level: the reading is for the whole SIECGE network (Chéserex, Grens, Eysins); the spring "
+               "share is groundwater, the 32 % lake share is surface water."),
+    dict(commune="Etoy", category="Groundwater", confidence="high",
+         evidence=("\"L'eau alimentant le réseau communal provient de: Nappe phréatique de Chanivaz (située à l'ouest "
+                   "de Buchillon) … Nappe phréatique de la Vosettaz … Source Jotterand (située au nord-ouest de "
+                   "Lavigny)\" — two water-table well fields and a spring."),
+         source_name="Commune d'Etoy — 2025, information qualité de l'eau",
+         url="https://www.etoy.ch/N1716/2025-information-qualite-de-l-eau.html", year=2025,
+         notes="Own 2025 notice; the Chanivaz well field is shared with Buchillon through an intercommunal pumping "
+               "station."),
+    dict(commune="Froideville", category="Groundwater", confidence="high",
+         evidence=("\"L'eau alimentant le réseau communal provient d'une part des captages des sources «Sur "
+                   "Etagnières», des sources «Du Chalet», et d'autre part du pompage du Rossy (eau de nappe)\" — with "
+                   "the 2025 table splitting it into 46 % spring water and the rest from the Rossy water-table "
+                   "pump; the Lausanne network only tops up."),
+         source_name="Commune de Froideville — Information qualité de l'eau (devoir d'information)",
+         url="https://www.froideville.ch/_doc/6683984", year=2025,
+         notes="Own notice; both kinds are groundwater (springs and a water-table well)."),
+    dict(commune="Begnins", category="Groundwater", confidence="high",
+         evidence=("\"La Commune de Begnins est alimentée par plusieurs sources naturelles situées sur son [territoire] "
+                   "… Le réseau supérieur est principalement alimenté par les sources La Combe et Biscou … Le réseau "
+                   "inférieur est principalement alimenté par les sources La Tuffière, La Combe …\" — local springs on "
+                   "both pressure zones, no treatment because the water is a protected local resource."),
+         source_name="Commune de Begnins — Information sur la qualité de l'eau",
+         url="https://www.begnins.ch/_doc/7303732", year="undated",
+         notes="Own notice for the two networks; spring water only."),
+    dict(commune="Montanaire", category="Groundwater", confidence="high",
+         evidence=("\"Origine de l'eau\" table 2025, village by village: \"Sources communales des Biolettes, des Troncs "
+                   "et des Oulaires\", \"Source communale de la Cuette\", \"Source communale du Nochet\", \"Source "
+                   "communale de La Mine et des Nouvelles Esserts\", \"Source communale des Perallaz et de Vusery\" — "
+                   "every village is on its own springs (Chanéaz and Correvon on the AIAE La Menthue network)."),
+         source_name="Commune de Montanaire — Données sur l'eau 2025",
+         url="https://montanaire.ch/wp-content/uploads/2026/01/Donnees-sur-leau-Montanaire-2025.pdf", year=2025,
+         notes="Own 2025 table; the only non-local origin is the AIAE «La Menthue» adduction for Chanéaz and "
+               "Correvon, which is itself a spring adduction. Nothing on the commune is surface water."),
+    dict(commune="Savigny", category="Groundwater", confidence="medium",
+         evidence=("\"Sources communales: 23 captages répartis dans les bois du Grand Jorat … 90 %\" (2013 notice; "
+                   "55 % in 2011) — the commune's own spring catchments in the Grand Jorat woods cover most of the "
+                   "demand, the rest being bought."),
+         source_name="Commune de Savigny — Distribution de l'eau, information annuelle",
+         url="https://savigny.ch/wp-content/uploads/2026/06/1673359831-distributiondel-eauinformationannee2013-f1_fr-5735-731.pdf",
+         year=2013, notes="The newest yearly notice published on the site when checked was the 2013 one; the share "
+                          "moved between 55 % (2011) and 90 % (2013) depending on the year, always from the same 23 "
+                          "spring catchments."),
+    dict(commune="Genolier", category="Groundwater", confidence="high",
+         evidence=("\"En 2025, environ 76 % de l'eau fournie à Genolier provenait du Montant, 23 % des sources du "
+                   "Bas-des-Côtes et 1 % de la SAPAN\" — the Montant spring (treated at the eaudici station) and the "
+                   "Bas-des-Côtes springs cover 99 %; Lake Léman water from SAPAN is the complement."),
+         source_name="Commune de Genolier — Service des eaux",
+         url="https://www.genolier.ch/informations/service-des-eaux/", year=2025,
+         notes="Own page with the 2025 shares. The lake share rises in dry years: the page says the split \"peut "
+               "être très différente en période de sécheresse\" and describes the exceptional 2026 emergency supply "
+               "from the Cézille water table."),
+    dict(commune="Oron", status="needs check",
+         evidence=("\"L'eau alimentant le réseau communal provient à 46.60 % de nos propres ressources\" (puits du Very "
+                   "à Ecoteaux, captages de La Longive) \"Les 53.40 % restants proviennent de fournisseurs "
+                   "extérieurs\": AIEJ 43,983 m3, AVGG 61,761 m3, Maracon 79,236 m3, Puidoux 85,575 m3."),
+         source_name="Commune d'Oron — Information qualité de l'eau potable 2025",
+         url="https://www.oron.ch/data/dataimages/Upload/info-qualite-de-l-eau-2025.pdf", year=2025,
+         notes="The commune's own resources are a well and spring catchments, but 53.4 % of the volume is bought "
+               "from four other utilities whose origin this notice does not state, so no kind can be shown above "
+               "50 %."),
+    dict(commune="Penthalaz", status="needs check",
+         evidence=("\"Depuis le 26 mai 2020, l'alimentation de l'eau potable pour Penthalaz, vient de la station de "
+                   "pompage de l'Islettaz et d'Eau Service Lausanne … L'eau de Lausanne vient du lac Léman\" — the "
+                   "commune switched to Lausanne lake water after a chlorothalonil metabolite exceeded the limit in "
+                   "its own springs, but the split between the Islettaz plant and Lausanne is not published."),
+         source_name="Commune de Penthalaz — Eau",
+         url="https://www.penthalaz.ch/eau/", year="undated",
+         notes="Own page; it presents the Lausanne supply as temporary (\"le temps de trouver une solution pérenne\"). "
+               "Two sources with no published share, so no majority."),
+    dict(commune="Chexbres", status="needs check",
+         evidence=("\"La Commune de Chexbres exploite ses propres sources qu'elle complète avec de l'eau achetée à la "
+                   "Ville de Lausanne, dont la conduite provenant du Pays-d'en-Haut traverse notre territoire "
+                   "communal\" — own springs plus bought Lausanne water, no share given."),
+         source_name="Commune de Chexbres — Service technique, bâtiments, eaux",
+         url="https://chexbres.ch/officiel/services-communaux/service-technique-batiments-eaux-parcs-routes-voirie.html",
+         year="undated", notes="Own page; the 2024 quality report is a Lausanne-water document, so the two sources "
+                               "are mixed without a published proportion."),
+    dict(commune="Forel (Lavaux)", status="needs check",
+         evidence=("\"Provenance de l'eau : réseau de l'AIEJ et sources des Charbonnières\" — the commune takes the "
+                   "AIEJ (Association intercommunale des eaux du Jorat) network plus its own Charbonnières springs, "
+                   "with no share."),
+         source_name="Commune de Forel (Lavaux) — Information sur la qualité de l'eau distribuée, mars 2026",
+         url="https://www.forel.ch/fileadmin/documents/forel.ch/pdf/Eau/Information_qualit%C3%A9_eau_piliers_publics_mars_2026.pdf",
+         year=2026, notes="Own notice; the AIEJ network itself blends Lake Léman, Lac de Bret and spring water (see "
+                          "the Jorat-Mézières row), so the two origins cannot be ranked from this page."),
+]
+
+
 def main():
     m = pd.read_csv(HERE / "municipalities.csv", dtype={"lau_id": str})
     cur = pd.read_csv(ROOT / "data" / "places_ch_communes.csv", dtype={"lau_id": str}).set_index("lau_id")
@@ -227,9 +509,11 @@ def main():
             rec["current_category"] = rec["current_value_type"] = ""
         if lau in found:
             f = found[lau]
-            rec.update(found_category=f["category"], confidence=f["confidence"], evidence=f["evidence"],
-                       source_name=f["source_name"], source_url=f["url"], year=f["year"], status="found",
-                       notes=f["notes"])
+            st = f.get("status", "found")
+            rec.update(found_category=f.get("category", "") if st == "found" else "",
+                       confidence=f.get("confidence", "") if st == "found" else "",
+                       evidence=f["evidence"], source_name=f["source_name"], source_url=f["url"],
+                       year=f["year"], status=st, notes=f["notes"])
         elif lau in cur.index:
             rec.update(found_category="", confidence="",
                        evidence="", source_name="trinkwasser.ch (SVGW)",
