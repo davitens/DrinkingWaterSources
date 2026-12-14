@@ -2230,6 +2230,82 @@ OPERATOR_MEMBERS["CH Júcar PES 2026 - Comunidad de Usuarios de la Ribera del J�
 SYSTEM_NO_INTAKES["46197"] = ("Surface water", 2026, RIBERA_JUCA, CHJ_PES)
 
 
+# Eighteenth pass (2026-12-14). Two municipalities whose SINAC networks carry several kinds and no operator statement.
+#
+# Siero: the previous pass left it blank because three weightings disagreed. The municipality's own supply master plan
+# (Estudio técnico de diagnóstico y necesidades de inversión de los sistemas de abastecimiento, February 2024) resolves the
+# weighting: nine tenths of the municipality's water is bought from CADASA, whose Zona Central is fed "por dos orígenes de
+# recursos superficiales (embalses de Tanes y Rioseco)" (CH Cantábrico PES 2026). It also reproduces the Principality's
+# balance: 5,59 hm³ of a 5,95 hm³ demand from the central system and 0,36 hm³ of the municipality's own resources.
+SIERO_PLAN = ("https://www.ayto-siero.es/descarga/546/planes-de-obra-publica/20277/"
+              "41118i0k5-plan-director-de-abastecimiento-del-ayuntamiento-de-siero.pdf")
+MUNICIPAL_STATEMENT["33066"] = (
+    "Surface water", 2024,
+    "Estudio técnico de diagnóstico y necesidades de inversión de los Sistemas de Abastecimiento de Agua y Saneamiento del "
+    "Ayuntamiento de Siero, §11 'Balance hídrico en el municipio de Siero': 'El suministro desde la red de CADASA abastece "
+    "aproximadamente a un 90% del Municipio de Siero, siendo el 10% restante el debido a las Cooperativas existentes y "
+    "Zonas de Abastecimiento de menor entidad'; and, quoting the Principado's Plan Director de Abastecimiento 2020-2030, "
+    "'una demanda total de 5,95 Hm3/año cubierta por 0,36 Hm3 de recursos propios y 5,59 Hm3 procedentes del sistema "
+    "central'. CADASA's Zona Central is fed 'por dos orígenes de recursos superficiales (embalses de Tanes y Rioseco)' and "
+    "the río Narcea only in emergencies (" + CHC_OCCIDENTAL + "). The plan's own text warns that the exact share of the "
+    "remaining tenth is unknown ('se desconoce el porcentaje exacto debido a la falta de contadores'), which is why the "
+    "statement overrides the SINAC intake counts, where the small village networks with springs and the Bergueres borehole "
+    "weigh more than they do in the volumes. The municipality's plan, so not utility-level",
+    SIERO_PLAN)
+
+# Santander: the CH Cantábrico ficha names the three zones (San Martín de Toranzo-La Molina, río Pas, río Pisueña) but its
+# volume column is not additive, so no share can be computed from it. The Ayuntamiento's own emergency plan (PEMUSAN,
+# November 2024) describes the service's origin directly, and the ficha types every ordinary intake of the system as
+# "Superficial" (the four La Molina springs included; the only "Subterránea" intakes are the seven PP wells, which IGME
+# records as not pumped since November 2006).
+# Melilla: the Guadiana/Guadalquivir basin plan for its single-municipality demarcation states that desalinated water has
+# become the main source of the urban supply. Every previous pass left it blank because the MITECO follow-up report gives
+# 49% desalinated in 2021 and 53% in 2018; the plan approved for 2022-2027 reads the current situation, not that year.
+# Chiclana de la Frontera: the town's own drought-risk plan (Chiclana Natural, the municipal water company) says where the
+# water comes from and puts the four municipal wells on emergency duty only — the pass that typed the other CAZG towns had
+# read the CAZG's own pages, which do not settle Chiclana because it buys only part of its water (35 m3/inhab/yr).
+CHICLANA_NATURAL = ("https://chiclananatural.com/wp-content/uploads/Transparencia/Plan_de_Gestion_de_Riesgo_por_Sequia.pdf")
+MUNICIPAL_STATEMENT["11015"] = (
+    "Surface water", 2024,
+    "Chiclana Natural (empresa pública municipal), Plan de Gestión del Riesgo por Sequía, §10 'El sistema de abastecimiento "
+    "de Chiclana': 'Chiclana de la Frontera se encuentra dentro del área de abastecimiento del CAZG, constituido por 16 "
+    "municipios que se abastecen de los embalses de Guadalcacín y Hurones'; the town's four wells 'son de interés para su "
+    "posible uso de forma excepcional en caso de emergencia' and 'la explotación de éstos solo tendrá lugar en situaciones "
+    "puntuales y en caso de escenarios de sequía severos' (the plan's table of volumes shows 7,5 hm³ bought from the CAZG "
+    "against zero extracted from the wells in 2001 and 2002). Emergency sources do not count (CONTRIBUTING.md), so the "
+    "whole ordinary supply is the consortium's reservoir water: Chiclana Natural bought 7.080.550 m³ from the CAZG in "
+    "2019 (https://www.chiclana.es/noticias/detalle-noticia/chiclana-natural-reduce-las-perdidas-de-agua-por-averias-"
+    "fugas-y-fraude-un-238). The municipality's own plan, so not utility-level",
+    CHICLANA_NATURAL)
+MELILLA_PH = ("https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/planificacion-hidrologica/"
+              "PH%20Melilla-%20Digital.pdf")
+MUNICIPAL_STATEMENT["52001"] = (
+    "Desalinated seawater", 2023,
+    "Confederación Hidrográfica del Guadalquivir / MITECO, Plan Hidrológico de la Demarcación Hidrográfica de Melilla "
+    "2022-2027, resumen divulgativo (2023): 'La planta desaladora de ósmosis inversa, que se encuentra en funcionamiento "
+    "desde el 2007, aporta 7 hm³/año de agua desalada a los depósitos de distribución urbana. Los recursos desalados han "
+    "pasado a ser la principal fuente de suministro para el consumo urbano, sustituyendo a las aguas subterráneas que, no "
+    "obstante, mantienen su carácter estratégico como reserva para asegurar la garantía de suministro en circunstancias "
+    "desfavorables'. 'The main source' is a majority (CONTRIBUTING.md, 'How to read the source's words'), and the "
+    "groundwater is described as a reserve. The demarcation has a single municipality, so the statement is the "
+    "municipality's own. The SINAC networks' twelve boreholes are the reserve the plan mentions",
+    MELILLA_PH)
+SANTANDER_PEM = "https://www.santander.es/sites/default/files/cuerpo_pemusan_vigente_noviembre_2024.pdf"
+IGME_PAS = "http://info.igme.es/SidPDF/164000/879/164879_0000001.pdf"
+SYSTEM_NO_INTAKES["39075"] = (
+    "Surface water", 2024,
+    "Ayuntamiento de Santander, Plan de Emergencias Municipal (PEMUSAN), November 2024, 'Riesgo por anomalías en "
+    "suministro de servicios básicos': 'Suministro de agua. Realizado por la compañía de titularidad municipal AQUALIA "
+    "(Privatizada). Procede de los ríos Pas y Pisueña. La capacidad total de captación es de 1.968 l/s'; of that capacity "
+    "the ficha of the CH Cantábrico drought plan assigns 650 l/s to the río Pas at El Soto and 760 l/s to the río Pisueña "
+    "at La Penilla, and it types every ordinary intake of the system as 'Superficial' — the four manantiales de La Molina "
+    "included, captured as they are by azudes on the rivers they form; the only intakes it types 'Subterránea' are the "
+    "seven sondeos PP, and IGME's 'Investigación hidrogeológica en el valle del Pas' (2012) records that 'no se extrae agua "
+    "desde noviembre de 2006'. Emergency sources do not count (CONTRIBUTING.md). SINAC carries no intake row for Santander, "
+    "so the municipality's own plan is the evidence",
+    SANTANDER_PEM)
+
+
 class Fetcher:
     def __init__(self):
         self.s = requests.Session()
@@ -2368,6 +2444,7 @@ def parse():
                       "CH Júcar 2026" if "chj.es" in rule[3] else
                       "CH Segura 2026" if "chsegura" in rule[3] else
                       "Plan Director de Abastecimiento de Asturias" if "asturias.es" in rule[3] else
+                      "Ayuntamiento de Santander" if "santander.es" in rule[3] else
                       "CARR 2026" if "larioja" in rule[3] else "supply system ficha")
             cat, rules[source] = rule[0], rule
             basis = "no SINAC intake rows for the municipality: the supply system's own ficha states the origin"
