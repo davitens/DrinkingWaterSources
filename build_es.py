@@ -1859,6 +1859,101 @@ OPERATOR_MEMBERS["CONSORCIO PLAN ÉCIJA"] = (
      ECIJA_ORIGIN))
 
 
+# Fifteenth pass (2026-12-14): the Mancomunidad de los Canales del Taibilla (MCT), the public bulk supplier of 80
+# municipalities in Murcia, Alicante and Albacete, and the basin authority's map of its urban demand units. The MCT's
+# Memoria de Gestión del Servicio 2025 gives the origin of the 229,461,021 m3 it mobilised in 2025: 62,5% continental
+# (río Taibilla 41,84 hm3 = 18,2%, Trasvase Tajo-Segura 101,49 hm3 = 44,2%) and 37,5% desalinated seawater (86,13 hm3).
+# Continental water (river, reservoir, transfer canal) is surface water, so the system's water is 62,5% surface: a clear
+# majority for the towns whose supply is the MCT's. The hydrological year 2024/2025 gives the same majority (18,4% + 40,3%
+# continental against 41,3% desalinated, 58,7% surface). The CH Segura's Plan Hidrológico 2022-2027 (anejo 3, "Usos y
+# demandas") assigns each municipality to one of the MCT's demand units by the origin of its resources (Tabla 62) and
+# publishes the non-MCT water rights per unit (Tabla 75): UDU 1 is supplied "exclusivamente" from the río Taibilla, UDU 2
+# from the Taibilla or the Tajo-Segura transfer at the Sierra de la Espada plant — both surface — and in UDU 3 the non-MCT
+# rights are 9,743,785 m3/year against a demand of 137,082,094 m3 (7,1%), so at least 93% of the water is the MCT's
+# (0,93 × 62,5% = 58% surface). Municipalities whose own sources the plan names (Caravaca de la Cruz and Moratalla in UDU 1)
+# and those the MCT lists as supplied only "parcialmente" (Aspe, Hondón de las Nieves, and the Mar Menor towns shared with
+# the Valdelentisco plant) are left out, as is Callosa de Segura, whose operator lists its own Sondeo Callosa as a habitual
+# intake. Utility-level rules, so low confidence.
+MCT_2025 = ("https://www.mct.es/documents/74411/0/Memoria+de+Gesti%C3%B3n+del+Servicio+de+la+MCT+2025/"
+            "62d54914-36d5-45b6-8b66-25ad9d30a8bb")
+MCT_2025_SPLIT = ("the MCT's Memoria de Gestión del Servicio 2025: 'Durante 2025 la MCT ha movilizado un volumen total de "
+                  "229.461.021,00 m3 … mediante una combinación equilibrada de recursos continentales (62,5%) y agua "
+                  "desalada (37,5%)', i.e. río Taibilla 41,84 hm3 (18,2%) + Trasvase Tajo-Segura 101,49 hm3 (44,2%) "
+                  "against 86,13 hm3 desalinated (37,5%); the hydrological year 2024/2025 keeps the majority (18,4% + "
+                  "40,3% continental, 41,3% desalinated), and a reservoir, river or transfer canal is surface water "
+                  "(" + MCT_2025 + ")")
+CHS_A03 = ("https://www.chsegura.es/export/sites/chs/descargas/planificacionydma/planificacion21-27/docsdescarga/"
+           "docplan2227BOE/A03_usos_y_demandas/ANEJO_03_Usos_demandas.pdf")
+OPERATOR_MEMBERS["CHS PHDS UDU 1 MCT-Taibilla"] = (
+    set("""30004 30012 30013 30014 30029 30032 02072""".split()),
+    ("Surface water", 2026,
+     "CH Segura, Plan Hidrológico 2022-2027, anejo 3 'Usos y demandas', UDU 1 'MCT-Taibilla': 'Esta unidad de demanda "
+     "urbana está formada por aquellos municipios que se abastecen exclusivamente de recursos del río Taibilla. Los "
+     "municipios que forman parte de esta UDU son los siguientes: Albudeite, Bullas, Calasparra, Campos del Río, Caravaca "
+     "de la Cruz, Cehegín, Moratalla, Mula, Pliego y las Pedanías Altas de Lorca, situados todos en la provincia de Murcia, "
+     "y el municipio de Socovos, en la provincia de Albacete' (Tabla 62). The río Taibilla is a surface source. Caravaca de "
+     "la Cruz and Moratalla are left out because the same text adds that they 'disponen, además, de recursos propios no "
+     "gestionados por la MCT'. Utility-level",
+     CHS_A03))
+OPERATOR_MEMBERS["CHS PHDS UDU 2 MCT-Sierra de la Espada"] = (
+    set("""30002 30009 30011 30018 30019 30031 30034 30040 30042""".split()),
+    ("Surface water", 2026,
+     "CH Segura, Plan Hidrológico 2022-2027, anejo 3, UDU 2 'MCT-Sierra de la Espada': 'Esta unidad de demanda urbana "
+     "agrupa aquellos municipios que pueden abastecerse tanto de recursos procedentes del trasvase Tajo-Segura tratados en "
+     "la ETAP de Sierra de la Espada, como de los recursos del río Taibilla. Los municipios que forman parte de esta UDU "
+     "son los siguientes: Abarán, Archena, Blanca, Ceutí, Cieza, Ojós, Ricote, Ulea y Villanueva del Río Segura' (Tabla 62). "
+     "Both resources are surface water, and Abarán's own supply is also surface: 'El municipio de Abarán cuenta con una toma "
+     "superficial desde el río Segura'. Utility-level",
+     CHS_A03))
+OPERATOR_MEMBERS["CHS PHDS UDU 3 MCT-Central + MCT 2025 mix"] = (
+    set("""30007 30010 30020 30025 30027 30901
+           03005 03012 03015 03024 03025 03034 03044 03055 03058 03059 03061 03062 03064 03070 03074 03076
+           03080 03099 03109 03111 03113 03118 03120 03902 03903 03904""".split()),
+    ("Surface water", 2025,
+     "CH Segura, Plan Hidrológico 2022-2027, anejo 3, UDU 3 'MCT-Central': these municipalities 'pueden ser abastecidos de "
+     "forma conjunta por las desalinizadoras de Torrevieja y San Pedro I y II … Además de estos recursos de "
+     "desalinizadoras, los municipios de esta UDU pueden recibir recursos del río Taibilla y del trasvase Tajo-Segura desde "
+     "distintas ETAPs' (Tabla 62 lists the Alicante ones: Albatera, Algorfa, Almoradí, Benejúzar, Benferri, Benijófar, "
+     "Bigastro, Callosa de Segura, Catral, Crevillente, Cox, Daya Nueva, Daya Vieja, Dolores, Formentera del Segura, Granja "
+     "de Rocamora, Guardamar del Segura, Jacarilla, Los Montesinos, Orihuela, Pilar de la Horadada, Rafal, Redován, Rojales, "
+     "San Fulgencio, San Isidro, San Miguel de Salinas, Torrevieja; the Murcia ones include Alguazas, Beniel, Fortuna, "
+     "Lorquí, Molina de Segura and Santomera). The plan's water rights held by anyone other than the MCT in this unit are "
+     "9.743.785 m3/year against a demand of 137.082.094 m3 in 2021 (Tablas 74 and 75), so at least 93% of the water is the "
+     "MCT's; " + MCT_2025_SPLIT + ", so about 58% of the water reaching these municipalities is surface. Callosa de "
+     "Segura, Aspe, Hondón de las Nieves and the Mar Menor municipalities shared with the Valdelentisco plant are left out "
+     "of the set (own or other sources). Utility-level: no per-municipality share is published, so low confidence",
+     CHS_A03))
+
+# Elche (UDU 4): its operator states that the municipality has no water resources of its own and that the MCT supplies
+# almost all the water, the Villena aquifer wells (5-10%) being out of service and AMAEM's aporte under 1%. The MCT mix
+# above then gives the kind.
+OPERATOR_MEMBERS["Aigües d'Elx - MCT 2025 mix"] = (
+    set(["03065"]),
+    ("Surface water", 2025,
+     "Aigües d'Elx, 'Captació' ('L'origen de l'aigua potable a Elx'): 'El terme municipal d'Elx no disposa de recursos "
+     "hídrics propis per a atendre les necessitats dels habitants del municipi, per la qual cosa tota l'aigua aportada al "
+     "proveïment és de procedència externa'; of the MCT, 'Suministra anualmente casi el 100% del total de agua aportada al "
+     "abastecimiento, a través de 13 tomas directas o a través de depósitos de la propia MCT'. Its other sources are the "
+     "Villena aquifer wells ('entre el 5% y el 10% del agua aportada … pero este suministro se encuentra sin servicio "
+     "actualmente') and an AMAEM aporte that 'no llega al 1%'; " + MCT_2025_SPLIT + ", so almost all of Elche's water is "
+     "surface. Utility-level",
+     "https://www.aigueselx.com/captacion"))
+
+# Hondón de los Frailes (UDU 4): its operator describes the supply zone's habitual intakes as the MCT's Torrealta plant
+# (Tajo-Segura canal) and the Alicante I and II desalination plants, all managed in alta by the bulk supplier, so the same
+# MCT mix applies.
+OPERATOR_MEMBERS["Aqualia - MCT 2025 mix (Hondón de los Frailes)"] = (
+    set(["03078"]),
+    ("Surface water", 2025,
+     "Aqualia, 'Ciclo integral' page for Hondón de los Frailes: 'Las captaciones de uso habitual de esta zona de "
+     "abastecimiento son: Canal Transvase – Torrealta. Orihuela; Captaciones marinas y pozos de las desaladoras Alicante 1 y "
+     "2. Todas gestionadas y con propiedad de gestor en alta' and 'Toda el agua suministrada es tratada en estaciones de "
+     "tratamiento de agua potable (ETAP) en alta: ETAP Torrealta en Orihuela (Cód. 1914); Desaladoras marinas de Alicante 1 "
+     "y 2'. " + MCT_2025_SPLIT + "; utility-level (read through r.jina.ai: the site answers plain requests with an Incapsula "
+     "JavaScript challenge)",
+     AQUALIA_PAGE + "hondon-de-los-frailes"))
+
+
 class Fetcher:
     def __init__(self):
         self.s = requests.Session()
