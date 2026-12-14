@@ -2,27 +2,13 @@
 10320	Loretto
 10321	Stotzing
 10409	Neuberg im Burgenland
-10413	Sankt Michael im Burgenland
-10418	Hackerberg
-10505	Minihof-Liebau
-10507	Neuhaus am Klausenbach
-10509	Sankt Martin an der Raab
-10512	Mühlgraben
 10712	Mönchhof
-10816	Oberpullendorf
-10817	Pilgersdorf
-10827	Weingraben
 10902	Bernstein
-10904	Grafenschachen
 10905	Großpetersdorf
-10906	Hannersdorf
-10909	Litzelsdorf
 10913	Markt Neuhodis
 10918	Pinkafeld
 10919	Rechnitz
 10924	Unterkohlstätten
-10927	Wiesfleck
-10929	Neustift an der Lafnitz
 20412	Keutschach am See
 20415	Krumpendorf am Wörthersee
 20417	Maria Rain
@@ -286,136 +272,51 @@
 32523	Schönbach
 32528	Bad Traunstein
 32529	Waldhausen
-40401	Altheim
-40402	Aspach
-40403	Auerbach
-40405	Burgkirchen
-40406	Eggelsberg
 40407	Feldkirchen bei Mattighofen
 40408	Franking
-40409	Geretsberg
-40410	Gilgenberg am Weilhart
-40411	Haigermoos
-40412	Handenberg
-40413	Helpfau-Uttendorf
-40414	Hochburg-Ach
-40415	Höhnhart
-40416	Jeging
-40417	Kirchberg bei Mattighofen
-40418	Lengau
 40419	Lochen am See
-40420	Maria Schmolln
-40422	Mauerkirchen
-40423	Mining
-40424	Moosbach
-40425	Moosdorf
 40426	Munderfing
 40427	Neukirchen an der Enknach
 40428	Ostermiething
-40429	Palting
-40430	Perwang am Grabensee
-40431	Pfaffstätt
 40432	Pischelsdorf am Engelbach
 40433	Polling im Innkreis
-40434	Roßbach
-40435	St. Georgen am Fillmannsbach
-40436	St. Johann am Walde
-40437	St. Pantaleon
 40438	St. Peter am Hart
-40439	St. Radegund
 40440	St. Veit im Innkreis
 40441	Schalchen
-40442	Schwand im Innkreis
-40443	Tarsdorf
-40444	Treubach
-40445	Überackern
-40446	Weng im Innkreis
-40502	Aschach an der Donau
-40505	Haibach ob der Donau
-40508	Prambachkirchen
-40510	St. Marienkirchen an der Polsenz
-40602	Grünbach
-40603	Gutau
-40605	Hirschbach im Mühlkreis
-40606	Kaltenberg
-40608	Königswiesen
 40609	Lasberg
-40610	Leopoldschlag
-40611	Liebenau
 40613	Pierbach
-40615	Rainbach im Mühlkreis
 40616	Sandl
 40617	St. Leonhard bei Freistadt
-40618	St. Oswald bei Freistadt
 40619	Schönau im Mühlkreis
-40621	Unterweißenbach
-40623	Waldburg
 40625	Weitersfelden
-40626	Windhaag bei Freistadt
-40627	Bad Zell
-40701	Altmünster
-40702	Bad Goisern am Hallstättersee
-40706	Gosau
 40707	Grünau im Almtal
-40708	Gschwandt
 40709	Hallstatt
 40710	Kirchham
 40712	Obertraun
 40713	Ohlsdorf
 40714	Pinsdorf
-40715	Roitham
 40716	St. Konrad
 40717	St. Wolfgang im Salzkammergut
 40718	Traunkirchen
 40719	Scharnstein
-40801	Aistersheim
-40802	Bad Schallerbach
 40804	Eschenau im Hausruckkreis
 40805	Gallspach
-40806	Gaspoltshofen
-40807	Geboltskirchen
-40809	Haag am Hausruck
-40810	Heiligenberg
-40811	Hofkirchen an der Trattnach
-40812	Kallham
-40813	Kematen am Innbach
 40814	Meggenhofen
-40815	Michaelnbach
-40816	Natternbach
 40817	Neukirchen am Walde
 40818	Neumarkt im Hausruckkreis
-40820	Pötting
-40821	Pollham
-40822	Pram
-40823	Rottenbach
-40824	St. Agatha
-40826	St. Thomas
 40827	Schlüßlberg
-40828	Steegen
-40829	Taufkirchen an der Trattnach
 40831	Waizenkirchen
 40832	Wallern an der Trattnach
-40833	Weibern
-40834	Wendling
-40835	Peuerbach
 40901	Edlbach
-40902	Grünburg
-40903	Hinterstoder
 40904	Inzersdorf im Kremstal
 40905	Kirchdorf an der Krems
-40906	Klaus an der Pyhrnbahn
-40907	Kremsmünster
 40908	Micheldorf in Oberösterreich
-40909	Molln
-40910	Nußbach
 40911	Oberschlierbach
-40912	Pettenbach
 40913	Ried im Traunkreis
 40914	Rosenau am Hengstpaß
 40915	Roßleithen
 40916	St. Pankraz
 40917	Schlierbach
-40918	Spital am Pyhrn
 40919	Steinbach am Ziehberg
 40920	Steinbach an der Steyr
 40921	Vorderstoder
@@ -425,66 +326,25 @@
 41004	Eggendorf im Traunkreis
 41006	Hargelsberg
 41008	Hofkirchen im Traunkreis
-41009	Kematen an der Krems
-41011	Kronstorf
-41014	Neuhofen an der Krems
 41015	Niederneukirchen
 41018	Piberbach
 41103	Baumgartenberg
 41104	Dimbach
 41105	Grein
-41107	Klam
 41108	Bad Kreuzen
 41109	Langenstein
-41110	Luftenberg an der Donau
-41111	Mauthausen
 41113	Münzbach
-41115	Pabneukirchen
 41117	Rechberg
 41119	St. Georgen am Walde
-41120	St. Georgen an der Gusen
 41121	St. Nikola an der Donau
 41122	St. Thomas am Blasenstein
 41123	Saxen
-41125	Waldhausen im Strudengau
-41126	Windhaag bei Perg
 41201	Andrichsfurt
-41202	Antiesenhofen
-41203	Aurolzmünster
-41204	Eberschwang
-41205	Eitzing
-41206	Geiersberg
-41207	Geinberg
-41208	Gurten
-41209	Hohenzell
-41210	Kirchdorf am Inn
-41211	Kirchheim im Innkreis
-41212	Lambrechten
-41213	Lohnsburg am Kobernaußerwald
 41214	Mehrnbach
-41215	Mettmach
-41216	Mörschwang
-41217	Mühlheim am Inn
-41218	Neuhofen im Innkreis
-41219	Obernberg am Inn
-41220	Ort im Innkreis
-41221	Pattigham
 41222	Peterskirchen
-41223	Pramet
-41224	Reichersberg
 41226	St. Georgen bei Obernberg am Inn
 41227	St. Marienkirchen am Hausruck
-41228	St. Martin im Innkreis
-41229	Schildorn
-41230	Senftenbach
-41231	Taiskirchen im Innkreis
-41232	Tumeltsham
-41233	Utzenaich
-41234	Waldzell
-41235	Weilbach
 41236	Wippenham
-41306	Atzesberg
-41309	Haslach an der Mühl
 41312	Hofkirchen im Mühlkreis
 41313	Julbach
 41315	Klaffer am Hochficht
@@ -492,146 +352,65 @@
 41318	Lembach im Mühlkreis
 41319	Lichtenau im Mühlkreis
 41320	Nebelberg
-41322	Niederkappel
 41324	Oberkappel
 41326	Peilstein im Mühlviertel
-41327	Pfarrkirchen im Mühlkreis
-41328	Putzleinsdorf
-41329	Neustift im Mühlkreis
-41331	St. Johann am Wimberg
-41333	St. Oswald bei Haslach
 41337	St. Veit im Mühlkreis
 41338	Sarleinsbach
 41341	Schwarzenberg am Böhmerwald
-41342	Ulrichsberg
-41343	Aigen-Schlägl
 41345	Helfenberg
-41346	St. Stefan-Afiesl
 41401	Altschwendt
-41402	Andorf
 41403	Brunnenthal
 41404	Diersbach
 41405	Dorf an der Pram
-41406	Eggerding
-41407	Engelhartszell
-41408	Enzenkirchen
 41409	Esternberg
 41410	Freinberg
-41411	Kopfing im Innkreis
-41412	Mayrhof
 41413	Münzkirchen
-41414	Raab
-41415	Rainbach im Innkreis
 41416	Riedau
-41417	St. Aegidi
-41418	St. Florian am Inn
 41419	St. Marienkirchen bei Schärding
 41420	St. Roman
-41421	St. Willibald
-41422	Schärding
 41423	Schardenberg
-41424	Sigharting
 41425	Suben
-41426	Taufkirchen an der Pram
-41427	Vichtenstein
-41428	Waldkirchen am Wesen
 41429	Wernstein am Inn
 41430	Zell an der Pram
-41502	Aschach an der Steyr
 41504	Dietach
-41505	Gaflenz
-41507	Großraming
 41508	Laussa
 41509	Losenstein
 41510	Maria Neustift
 41512	Reichraming
-41514	St. Ulrich bei Steyr
 41515	Schiedlberg
-41517	Ternberg
-41521	Wolfern
-41522	Weyer
-41603	Bad Leonfelden
 41607	Gallneukirchen
 41608	Goldwörth
-41615	Oberneukirchen
-41616	Ottenschlag im Mühlkreis
-41617	Ottensheim
 41619	Reichenau im Mühlkreis
 41620	Reichenthal
-41622	Schenkenfelden
 41627	Zwettl an der Rodl
-41628	Vorderweißenbach
-41701	Ampflwang im Hausruckwald
 41702	Attersee am Attersee
 41704	Atzbach
-41705	Aurach am Hongar
 41706	Berg im Attergau
-41707	Desselbrunn
 41708	Fornach
 41709	Frankenburg am Hausruck
-41710	Frankenmarkt
-41711	Gampern
-41712	Innerschwand am Mondsee
-41713	Lenzing
 41714	Manning
 41715	Mondsee
-41716	Neukirchen an der Vöckla
-41717	Niederthalheim
-41718	Nußdorf am Attersee
-41719	Oberhofen am Irrsee
 41720	Oberndorf bei Schwanenstadt
-41721	Oberwang
-41722	Ottnang am Hausruck
 41723	Pfaffing
 41724	Pilsbach
 41725	Pitzenberg
-41726	Pöndorf
-41727	Puchkirchen am Trattberg
-41728	Pühret
 41729	Redleiten
-41730	Redlham
-41731	Regau
-41732	Rüstorf
 41733	Rutzenham
-41734	St. Georgen im Attergau
-41735	St. Lorenz
 41736	Schlatt
-41737	Schörfling am Attersee
 41738	Schwanenstadt
-41739	Seewalchen am Attersee
 41740	Steinbach am Attersee
-41741	Straß im Attergau
-41742	Tiefgraben
 41743	Timelkam
-41744	Ungenach
-41745	Unterach am Attersee
-41747	Vöcklamarkt
 41748	Weißenkirchen im Attergau
-41749	Weyregg am Attersee
 41750	Wolfsegg am Hausruck
-41751	Zell am Moos
-41752	Zell am Pettenfirst
-41801	Aichkirchen
-41802	Bachmanning
-41803	Bad Wimsbach-Neydharting
 41804	Buchkirchen
-41805	Eberstalzell
 41806	Edt bei Lambach
-41807	Fischlham
-41808	Gunskirchen
 41810	Krenglbach
 41811	Lambach
-41813	Neukirchen bei Lambach
 41814	Offenhausen
 41815	Pennewang
-41816	Pichl bei Wels
 41817	Sattledt
-41818	Schleißheim
-41819	Sipbachzell
 41820	Stadl-Paura
-41821	Steinerkirchen an der Traun
 41822	Steinhaus
-41823	Thalheim bei Wels
 50307	Ebenau
 50323	Mattsee
 50328	Plainfeld
