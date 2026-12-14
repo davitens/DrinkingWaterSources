@@ -6,49 +6,53 @@ List: `data/raw/gisco_lau/LAU_RG_01M_2021_4326.shp`, `CNTR_CODE == 'AT'`, `LAU_I
 
 Built with `AT/build_at.py` (curated evidence table + the LAU list, plus
 `AT/noe_evidence.py`, the rows generated from the Niederösterreich Wasserbuch crawl by
-`AT/noe_rows.py`). Re-run with `python3 AT/build_at.py` from `data/search`.
+`AT/noe_rows.py`, `AT/wis_evidence.py` and `AT/sb_evidence.py` from the Tirol, Salzburg and
+Steiermark registers, and `AT/ktn_evidence.py` from the Kärnten KAGIS Wasserbuch by
+`AT/ktn_rows.py`). Re-run with `python3 AT/build_at.py` from `data/search`.
 
 ## Result in one line
 
 Austria's public drinking water is groundwater or spring water everywhere. 65 rows are
-`high` (a statement for the municipality itself, often with a share), 322 `medium` (a utility
-or association statement without a municipality-specific share, an older source, or the
-municipality's own supply plant in a provincial Wasserbuch) and 548
-`low` (a supplier's or association's list of the municipalities it serves). 1,159
-municipalities have **no municipality-specific source**; there is no
-open Austrian register that types the supply of every municipality, and the ones that come
-closest — the Wasserbuch registers of Niederösterreich, Tirol and Salzburg — are plant
-registers that have to be walked per municipality. One row is `needs
-check` (St. Johann in Tirol, twelfth pass).
+`high` (a statement for the municipality itself, often with a share), 514 `medium` (a utility
+or association statement without a municipality-specific share, an older source, the
+municipality's own supply plant in a provincial Wasserbuch, or a plant record read from an
+open layer) and 602 `low` (a supplier's or association's list of the municipalities it serves,
+or a cooperative's plant). 913 municipalities have **no municipality-specific source**; there
+is no open Austrian register that types the supply of every municipality, and the ones that
+come closest — the Wasserbuch registers of Niederösterreich, Tirol, Salzburg and (since the
+eighteenth pass) Kärnten — are plant registers that have to be walked per municipality. Two
+rows are `needs check` (St. Johann in Tirol, twelfth pass; Hermagor-Pressegger See, eighteenth
+pass).
 
 | status | rows |
 |---|---|
-| found | 935 |
-| needs check | 1 |
-| no source found | 1,159 |
+| found | 1,180 |
+| needs check | 2 |
+| no source found | 913 |
 
 | found_category | rows |
 |---|---|
-| Groundwater | 1,081 |
+| Groundwater | 1,180 |
 | Surface water | 0 |
 | Mixed | 0 |
 
 | confidence | rows |
 |---|---|
 | high | 65 |
-| medium | 445 |
-| low | 571 |
+| medium | 514 |
+| low | 602 |
 
-Population: 6.86 M of 8.93 M (76.8 %) sit in a municipality with a sourced value.
-Median population of a `found` municipality: ~2,122.
+Population: 7.09 M of 8.93 M (79.4 %) sit in a municipality with a sourced value.
+Median population of a `found` municipality: ~2,164.
 
-By province (found rows): Niederösterreich 327, Tirol 240, Burgenland 146, Steiermark 136,
-Salzburg 106, Oberösterreich 91, Kärnten 17, Vorarlberg 17, Wien 1. The second
+By province (found rows): Niederösterreich 329, Tirol 240, Burgenland 146, Steiermark 137,
+Kärnten 112, Salzburg 106, Oberösterreich 92, Vorarlberg 17, Wien 1. The second
 pass of 2026-12-10 added 63 rows: Steiermark 35, Burgenland 19, Niederösterreich 3,
 Oberösterreich 2, Salzburg 1, Tirol 1, Vorarlberg 1, Kärnten 1; the third pass 52, the
 fourth 62, the fifth 44, the sixth 45, the seventh 24, the eighth 28, the ninth 45, the
-tenth 77, the eleventh 17, the twelfth 6, the thirteenth 14, the fourteenth 111 and the
-sixteenth 165 more (plus one `needs check`) and the seventeenth 146 more — see below.
+tenth 77, the eleventh 17, the twelfth 6, the thirteenth 14, the fourteenth 111, the
+sixteenth 165 and the seventeenth 146 more (plus one `needs check`), and the eighteenth
+98 more (plus one `needs check`) — see below.
 
 ## Dataset-first pass — what exists and what does not
 
@@ -980,10 +984,89 @@ water right's purpose and holder), `AT/wis_rows.py` (reading rules → `AT/wis_e
 at the start, so the scripts can be re-run after `AT.csv` has been rebuilt. The pages are
 cached outside the repository and not committed.
 
+## Eighteenth pass, 2026-12-14 (98 more rows, one `needs check`)
+
+The brief named Kärnten, Vorarlberg, Oberösterreich, Niederösterreich and Steiermark. The
+Kärnten register turned out to be open through a side door, and it is the pass.
+
+**Kärnten, 95 rows (one `needs check`).** The [KAGIS Wasserbuch MapServer](https://gis.ktn.gv.at/arcgis/rest/services/WebGIS/Wasserbuch/MapServer)
+serves the water-right register as ArcGIS layers, and it is *not* behind the login that
+closes `info.ktn.gv.at/wbonline`:
+
+* layer 31 "Versorgungsanlage" — every supply plant with its id (`WIS_ID`), its name and its
+  operator category (`SPRT_NAME`): "Trinkwasserversorgung durch eine Gemeinde / eine
+  Genossenschaft / einen Verband / von Gemeinschaften (TwVo.)". Only those four are public
+  drinking-water supply; "Nutzwasserversorgung", "Trinkwasserversorgung durch Einzelne und
+  Gruppen", "… für Betriebe" and "… durch einen privaten Großverbraucher" are dropped, as in
+  the Tirol operator check;
+* layer 34 "Wasserbuch Grundstücke" — every plant with the municipality of the property it
+  stands on (`GEM_NAME`), the top plant it belongs to (`ROOT_ANL_ID`) and the **public extract
+  URL** (`info.ktn.gv.at/wbonline/wbo_wb_auszug.aspx?ANL_ID=…`).
+
+The extract prints the whole plant tree with each intake and its type, so the register is
+readable exactly like the Tirol one. `AT/ktn_rows.py` fetches, for every open Kärnten
+municipality, the extracts of the public supply plants standing in it (303 extracts for 100
+municipalities) and applies the reading rules in the script:
+
+* springs (`Quelle`), wells (`Brunnen`) and groundwater abstractions (`Grundwasseranlage`)
+  are groundwater; a `Fließgewässeranlage - Entnahme`, `Stehendes Gewässer`, `Bodensee`,
+  `Staulage` or `Staubecken` is surface water; reservoirs, UV plants, protection zones, pipes
+  and pump stations give no kind;
+* a municipality is typed only when at least one intake is recorded for it and **no** intake
+  of its public supply plants is a surface-water intake;
+* plants whose tree lists no intake (a reseller taking water from another plant) are counted
+  and named in `notes`; they are why most rows are `low`;
+* `medium` only when the cited plant is the municipality's own ("Trinkwasserversorgung durch
+  eine Gemeinde" and the plant carries the municipality's name); a cooperative's, a
+  village-named cooperative's or an association's plant is `low` with "utility-level" in
+  `notes`;
+* a plant that merely *stands* in a municipality but is named after another one (the
+  Greifenburg well field in Berg im Drautal, Gmünd's plant in Trebesing, Velden's in
+  Keutschach) types nothing — the property is not evidence that the municipality draws the
+  water. Those three, plus Pörtschach am Wörther See (its plants list no intake), stay open.
+
+95 found rows, 65 `medium` and 30 `low`; the largest are Hermagor-Pressegger See, Kötschach-
+Mauthen, Radenthein, Bleiburg, Arnoldstein, Bad Kleinkirchheim, Malta, Hüttenberg, Ruden,
+Eisenkappel-Vellach. 19 Kärnten municipalities stay open (no public supply plant of their own
+in the register, or no intake recorded). Kärnten's found count rises from 17 to 112.
+
+**Hermagor-Pressegger See — `needs check` (the one surface-water intake found in Austria).**
+The extract of "WVA Hermagor (GWVA Hermagor) 203/783" lists 58 spring and well intakes **and**
+`"Entnahme Förolacher Stollen" ("Typ: Fließgewässeranlage - Entnahme")`. That is a genuine
+surface-water intake of the town's public supply, but the register publishes no share for it,
+so no majority kind can be derived and the row stays open for the operator's own statement.
+It is the first surface-water intake found anywhere in the file (see the merge warnings).
+
+**Three direct rows.** Melk and Ybbs an der Donau from the public NÖ Wasserbuch extract of
+their own plants ("WVA StGde Melk ME-445" with the wells Kolomaniau and Spielberg,
+"Gewässer: Grundwasser"; the three wells of "WVA Ybbs an der Donau ME-176" in the Göttsbach
+well field), Engerwitzdorf from the mayor's statement in the regional press ("durch unsere
+eigenen Tiefbrunnen die gesamte Wasserversorgung in der Gemeinde abdecken"), confirmed by the
+OÖ Landesrechnungshof's 2025 report.
+
+**What could not be done, and why** (all recorded with URLs in `AT/leads.md`):
+
+* **Vorarlberg** (79 open): VOWIS is the same ASP.NET search as Styria, but a web application
+  firewall answers every POST ("Request Rejected … support ID"), and the VOGIS GeoServer WFS
+  (467 layers) holds no supply-plant layer. **Needs a working way into VOWIS or a human.**
+* **Steiermark** (149 open): the search form now answers HTTP 500 to every POST, even an
+  unmodified one with the page's own viewstate; the OGD dataset page is 404 and its INSPIRE
+  WFS returns no features. The Styrian extract states the kind in one page, so a seed id per
+  municipality would still be the cheapest route.
+* **Oberösterreich** (346 open): DORIS holds the water-book plants but serves them through a
+  signed webgis-cloud API, and the extract page needs a Wasserbuch-Postzahl that only the map
+  yields; `ags.doris.at` has no plant layer. `ooewasser.at` has a page per water cooperative
+  with its intake, but no index of them by municipality.
+* **Niederösterreich** (244 open): the fourteenth pass exhausted the crawled component of the
+  register, and the clean data — the whole Wasserbuch as shapefile — sits behind a
+  registration at `geoshop.noel.gv.at` (login). New seed ids and that geoshop are the two
+  ways on.
+
 ## Remaining municipalities
 
-`AT/remaining_municipalities.txt` lists all 1,159 `no source found` rows
-(`lau_id<TAB>name`). The one `needs check` row (St. Johann in Tirol) is not in it. They are
+`AT/remaining_municipalities.txt` lists all 913 `no source found` rows
+(`lau_id<TAB>name`). The two `needs check` rows (St. Johann in Tirol, Hermagor-Pressegger
+See) are not in it. They are
 not "no water" — they are
 municipalities for which no public statement names the intake, and the tenth and twelfth
 passes searched almost none of them one by one (time box): their `notes` keep the file's
@@ -1191,14 +1274,23 @@ checked`, 249 `not stated`, 165 `allowed with conditions` and 193 `not allowed`.
 
 * **Do not read `no source found` as "no supply".** The column means no
   municipality-specific statement was found.
-* **All 935 found values are Groundwater.** No Austrian municipality was found whose
+* **All 1,180 found values are Groundwater.** No Austrian municipality was found whose
   public supply is majority surface water. Rivers and lakes are used for industry,
   hydropower and irrigation, not for drinking water; the Vienna and Innsbruck systems
-  are karst springs, not surface water. **One row is `needs check`:** St. Johann in Tirol,
-  where the only source found names a single spring of the municipal supply without a share.
-  Sankt Stefan ob
-  Stainz, the last one, is typed groundwater because four of its six suppliers publish spring
+  are karst springs, not surface water. **Two rows are `needs check`:** St. Johann in Tirol,
+  where the only source found names a single spring of the municipal supply without a share,
+  and Hermagor-Pressegger See, whose Kärnten water-right record lists a surface-water intake
+  ("Entnahme Förolacher Stollen", "Typ: Fließgewässeranlage - Entnahme") beside 58 spring and
+  well intakes and publishes no share (eighteenth pass). Sankt Stefan ob
+  Stainz is typed groundwater because four of its six suppliers publish spring
   intakes and no well, river or lake intake is documented for any of them (tenth pass).
+* **The 95 Kärnten rows are plant records, not a supply census.** Each rests on the public
+  WIS extract of the public supply plants standing in the municipality (their plant tree and
+  the "Typ" of every intake), 65 of them on the municipality's own plant ("medium"), 30 on a
+  cooperative's or an association's plant ("low", "utility-level" in `notes`). The register
+  gives no share, so no row is `high`; plants without a recorded intake are named in `notes`,
+  and three municipalities whose only plant is another town's plant stay open. `year` is 2026,
+  the year the extract was read, not the year of the water right.
 * **Seventeen rows of the eleventh pass are utility-level or plant-level, not measured
   shares:** Finkenstein (3 of 8 suppliers documented), St. Jakob im Rosental (2 of 2
   documented), Rum and Aldrans (IKB's indirect supply), Himberg (EVN plant), the three
@@ -1387,3 +1479,16 @@ works dominate the volume).
 
 **Reuse.** The Salzburg OGD layer is CC BY 4.0; the WIS extract pages carry no licence
 statement, as for the other provinces (see `AT/reuse.csv`).
+
+## Eighteenth pass: reuse
+
+Two rows were added to `AT/reuse.csv`. The Kärnten source
+(`Amt der Kärntner Landesregierung, Wasserbuch (WIS Kärnten), via KAGIS Wasserbuch
+MapServer`) is `not stated`: the ArcGIS layer metadata names neither a licence nor terms
+(`copyrightText` empty) and the public WIS extract pages carry no licence or terms statement,
+so the 95 Kärnten rows are treated like the Niederösterreich, Salzburg and Steiermark extract
+rows. The Engerwitzdorf source (`Gemeinde Engerwitzdorf / MeinBezirk Urfahr-Umgebung`) is
+`not stated` (the MeinBezirk imprint grants no reuse permission). The Melk and Ybbs rows rest
+on the already-recorded NÖ Wasserbuch row (`not stated`). The validator's split after this
+pass: 328 `not checked`, 311 `allowed with conditions`, 252 `not stated`, 193 `not allowed`;
+no `found` row's source name is missing from `AT/reuse.csv`.
