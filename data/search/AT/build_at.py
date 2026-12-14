@@ -2975,6 +2975,52 @@ for _r in _KTN_ROWS:
 
 
 # ---------------------------------------------------------------------------
+# 21. Nineteenth pass (2026-12-14): Oberösterreich and Burgenland through their
+#     provincial water-book registers, and the Oberösterreich water cooperatives.
+#     (a) OÖ: DORIS serves the water-right register through the same webgis-cloud
+#         API as Burgenland's map; the layer "Trinkwasseranlagen (Wasserbuch)"
+#         returns every drinking-water plant as a point with its WIS id, and the
+#         public extract (e-gov.ooe.gv.at/wiswb2/wbo_wb_auszug.aspx?ANL_ID=…)
+#         prints the plant tree, the holder and the "Lage: Gde" municipality.
+#         AT/ooe_rows.py applies the reading rules (public holder, plant stands in
+#         the municipality, springs/wells only) and writes AT/ooe_evidence.py.
+#     (b) Burgenland: the "Geodaten Burgenland" map answers the layer query
+#         wis@geodaten:versorgungsanlagen with every supply plant and its public
+#         extract (wis.bgld.gv.at/WISOnline/…); AT/bgld_rows.py applies the same
+#         rules as the Kärnten pass (Sparte = public supply, springs/wells only)
+#         and writes AT/bgld_evidence.py.
+#     (c) OÖ: the water cooperatives' own "Anlagenbeschreibung" on ooewasser.at,
+#         one page per cooperative, read by AT/ooe_wg_rows.py into
+#         AT/ooe_wg_evidence.py for the municipalities the register does not
+#         cover. Utility-level, `low`.
+#     Rows are never written over an existing value.
+# ---------------------------------------------------------------------------
+from ooe_evidence import ROWS as _OOE_ROWS  # noqa: E402
+
+for _r in _OOE_ROWS:
+    if _r["muni"] not in ENAME:
+        add(_r["muni"], _r["cat"], _r["conf"], _r["ev"], _r["src"], _r["url"],
+            "2026", _r["note"], status=_r.get("status", "found"),
+            lau_id=_r["lau_id"])
+
+from bgld_evidence import ROWS as _BGLD_ROWS  # noqa: E402
+
+for _r in _BGLD_ROWS:
+    if _r["muni"] not in ENAME:
+        add(_r["muni"], _r["cat"], _r["conf"], _r["ev"], _r["src"], _r["url"],
+            "2026", _r["note"], status=_r.get("status", "found"),
+            lau_id=_r["lau_id"])
+
+from ooe_wg_evidence import ROWS as _OOEWG_ROWS  # noqa: E402
+
+for _r in _OOEWG_ROWS:
+    if _r["muni"] not in ENAME:
+        add(_r["muni"], _r["cat"], _r["conf"], _r["ev"], _r["src"], _r["url"],
+            "2026", _r["note"], status=_r.get("status", "found"),
+            lau_id=_r["lau_id"])
+
+
+# ---------------------------------------------------------------------------
 # 18. Direct pages of the largest remaining towns (2026-12-14).
 # ---------------------------------------------------------------------------
 add("Fohnsdorf", "Groundwater", "medium",

@@ -13,14 +13,14 @@
 
 \title{The main drinking water source of every municipality in Europe from supply registers and utility statements}
 
-\Author[1][david.abert@udg.edu]{David}{Abert}
-\Author[2]{Pol}{Vidal Lamolla}
+\Author[1][david.abert@udg.edu]{David}{Abert-Fern\'andez}
+\Author[1]{Pol}{Vidal Lamolla}
+\Author[1]{H\`ector}{Moncl\'us}
 
-\affil[1]{\todo{Department}, Universitat de Girona, Girona, Spain \todo{full address; confirm}}
-\affil[2]{\todo{affiliation and full address}}
+\affil[1]{LEQUIA, Institute of the Environment, University of Girona, Girona, Catalonia 17004, Spain}
 
 \runningtitle{Drinking water sources of Europe by municipality}
-\runningauthor{D. Abert and P. Vidal Lamolla}
+\runningauthor{D. Abert-Fern\'andez et al.}
 
 \received{}
 \pubdiscuss{}
@@ -312,13 +312,13 @@ population (Fig.~\ref{fig:coverage}), add the registers that are not yet open, a
 new statements.
 
 \codedataavailability{The dataset is available at \todo{https://doi.org/10.5281/zenodo.XXXXXXX} \citep{dataset}
-under \todo{licence}: \texttt{places\_communes.gpkg}, the per-source tables, the supply-zone layers, the search tables
+under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): \texttt{places\_communes.gpkg}, the per-source tables, the supply-zone layers, the search tables
 with their candidate-dataset lists and \texttt{coverage.csv} (Sect.~\ref{sec:dataset}). All processing is done by the
 Python scripts in the repository \url{https://github.com/davitens/DrinkingWaterSources} (\texttt{build\_*.py} for each
 country or source, \texttt{build\_search.py}, \texttt{build\_map.py}, and \texttt{manuscript/make\_manuscript.py} for
 the figures and numbers in this paper), using geopandas, pandas, numpy, rasterio and matplotlib; each script states
 its input files and where they come from. This version was generated from commit \texttt{<<commit>>} on <<date>>.
-\todo{Archive the code with a DOI and state the code licence.}}
+The code is released under the MIT licence and archived with the dataset \todo{code DOI, same Zenodo record}.}
 
 \appendix
 \section{National averages}
@@ -335,8 +335,8 @@ Country & Category & Year & Source \\
 \end{table}
 \noappendix
 
-\authorcontribution{\todo{DA designed the dataset, wrote the processing code and the search protocol, and prepared the
-manuscript. PVL carried out searches for \ldots\ and reviewed the manuscript.}}
+\authorcontribution{\todo{DAF designed the dataset, wrote the processing code and the search protocol, and prepared the
+manuscript. PVL carried out searches for \ldots\ and reviewed the manuscript. HM \ldots}}
 
 \competinginterests{The authors declare that they have no conflict of interest.}
 
