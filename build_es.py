@@ -2477,6 +2477,59 @@ MUNICIPAL_STATEMENT["04902"] = (
     EJIDO_PEM)
 
 
+# Twenty-first pass (2026-12-14). The basin plans' remaining fichas were read (CHT anexo III, CHD PES 2024 anexo VI and
+# the CHE anexo VI): every system of the Tajo, Duero and Ebro plans that names a municipality still blank had already been
+# applied, except the Béjar ficha, which says that only Béjar and Fuentes de Béjar take the Navamuño reservoir as their
+# only source. The other rows below come from municipal pages read one by one.
+ARUCAS = ("https://www.arucas.org/modules.php?mod=portal&file=ver_gen&id=T1RVME1BPT0=")
+MUNICIPAL_STATEMENT["35006"] = (
+    "Desalinated seawater", 2025,
+    "Ayuntamiento de Arucas, 'Arucas recupera más de 73 millones de litros de agua en 2025': 'El origen de este recurso es "
+    "mixto, por un lado, la principal fuente de suministro es la desaladora de Punta Camello, que abastece el 85 por ciento "
+    "de agua que se consume en el municipio; y el 15 por ciento restante se distribuye hacia las zonas altas y de "
+    "medianías, procedente de pozos y galerías de terceros'. A stated 85% share, and the SINAC networks carry the "
+    "'Costera/Mar/Puerto' intakes of the plant. The municipality's own page, so not utility-level",
+    ARUCAS)
+AMES = ("https://www.concellodeames.gal/es/avisos/o-vertido-no-rio-sar-non-afecta-captacion-de-auga-potable-para-"
+        "consumo-domestico")
+MUNICIPAL_STATEMENT["15002"] = (
+    "Surface water", 2025,
+    "Concello de Ames, notice of 17 October 2025 on the Sar spill: 'O Concello de Ames informa de que o vertido no río Sar "
+    "non afecta á auga de consumo doméstico, xa que a captación de auga faise no río Tambre' — the municipality's drinking-"
+    "water capture is on the Tambre, not on the Sar. The municipality's own notice, so not utility-level; the two springs "
+    "of its SINAC pages (Manantial) are village sources the notice does not quantify, so the confidence is medium",
+    AMES)
+VILAGARCIA = ("https://diariodearousa.elidealgallego.com/vilagarcia/2026-10-15/el-embalse-de-castroagudin-se-encuentra-"
+              "solo-al-6-de-su-ocupacion-885134.html")
+MUNICIPAL_STATEMENT["36060"] = (
+    "Surface water", 2026,
+    "Diario de Arousa, 15 October 2026, on the Umia system: 'Cabe recordar que Vilagarcía capta la mayor parte de su agua "
+    "del Umia desde la tubería de Baión, mientras que el resto de la comarca de O Salnés lo hace desde la de Pontearnelas'. "
+    "'La mayor parte' is a majority (CONTRIBUTING.md, 'How to read the source's words'); the town's own capture concession "
+    "on the río Umia at Baión is the one it asked Augas de Galicia to renew in June 2026 "
+    "(https://www.farodevigo.es/arousa/2026/06/19/vilagarcia-solicita-augas-galicia-renovacion-131608885.html). Medium "
+    "confidence: the local paper, not the operator",
+    VILAGARCIA)
+LEREZ = ("https://www.diariodepontevedra.es/pontevedra/cuanta-agua-consumen-concellos-que-beben-rio-lerez/"
+         "202607101002331458331.html")
+MUNICIPAL_STATEMENT["36026"] = (
+    "Surface water", 2026,
+    "Diario de Pontevedra, 10 July 2026, on the supply system Veolia runs for Pontevedra and the ría: 'el sistema que "
+    "abastece a Pontevedra y a los concellos de la ría tiene dos fuentes: el embalse de O Pontillón do Castro, que se nutre "
+    "del río Rons y al que solo se recurrirá si hay peligro de desabastecimiento, y el río Lérez'; of the 9,1 hm³ it "
+    "supplied in 2025, 'Le siguieron Marín (1.935.304 metros cúbicos)' after Pontevedra. The system names Marín as served "
+    "(utility-level, low confidence); its two SINAC springs are village sources the article does not quantify",
+    LEREZ)
+MUNICIPAL_STATEMENT["37139"] = (
+    "Surface water", 2024,
+    "CHT (Confederación Hidrográfica del Tajo), Plan Especial de Sequía 2026, anexo III, ficha 'Mancomunidad del embalse de "
+    "Béjar': 'La situación de los 23 municipios salmantinos integrados es dispar: sólo dos municipios tienen al embalse de "
+    "Navamuño como única fuente de suministro (Béjar y Fuentes de Béjar), el resto de municipios dividen el suministro "
+    "ordinario de su demanda entre el embalse de Navamuño y sus fuentes propias, en proporciones variadas'. A source that "
+    "says the reservoir is the municipality's only supply overrides the wells and springs its SINAC pages list",
+    CHT_PES)
+
+
 class Fetcher:
     def __init__(self):
         self.s = requests.Session()
