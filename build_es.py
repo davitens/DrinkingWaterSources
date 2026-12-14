@@ -2336,9 +2336,9 @@ OPERATOR_MEMBERS["AMAEM (Aguas de Alicante) - volumes by origin 2024/2025"] = (
      AMAEM_OPEN_DATA))
 
 # El Ejido: the 2012 PGOU balance ("esta demanda se ve satisfecha en un 100% por recursos procedentes del Acuífero Inferior
-# del Campo de Dalías") is superseded — the Campo de Dalías desalination plant has been connected since 2019 — but the
-# town's own Plan de Emergencia por Sequía (March 2024, approved by the plenary in October 2024) quantifies both sources as
-# they stand: desalinated water is capped at "2,2-2.4 Hm3 año" by the existing connections (85 l/s at the Balerma and San
+# del Campo de Dalías") is superseded — the Campo de Dalías desalination plant now feeds the town through the Balerma and
+# San Rafael intakes — but the town's own Plan de Emergencia por Sequía (March 2024, approved by the plenary in October 2024)
+# quantifies both sources as they stand: desalinated water is capped at "2,2-2.4 Hm3 año" by the existing connections (85 l/s at the Balerma and San
 # Rafael intakes, against the 7,5 hm³/year assigned to the municipality) while the western lower aquifer wells deliver
 # "unos 6 Hm3 al año (190 l/s)", i.e. about 71% groundwater. The Junta de Andalucía's "Garantía de Abastecimiento en Alta
 # de Agua Desalada" works (12 núcleos, 85% executed in September 2026, completion in the first quarter of 2027) will move
