@@ -11,43 +11,48 @@ No PDF, spreadsheet or crawled page is committed.
 
 | Status | Rows |
 |---|---|
-| found | 335 |
+| found | 382 |
 | needs check | 6 |
-| no source found | 49 |
+| no source found | 2 |
 | **total** | **390** |
+
+Sourced population: 4,809,024 of 4,840,876 (99%).
 
 | found_category | Rows |
 |---|---|
-| Groundwater | 212 |
-| Mixed | 99 |
+| Groundwater | 241 |
+| Mixed | 117 |
 | Surface water | 24 |
-| blank (needs check / no source found) | 55 |
+| blank (needs check / no source found) | 8 |
 
 | Confidence | Rows |
 |---|---|
-| medium | 75 |
-| low | 260 |
-| blank | 55 |
+| medium | 96 |
+| low | 286 |
+| blank | 8 |
 
 | Province (LAU prefix) | found | needs check | no source found | total |
 |---|---|---|---|---|
-| 081 Trapani | 21 | 0 | 3 | 24 |
-| 082 Palermo | 57 | 6 | 19 | 82 |
-| 083 Messina | 104 | 0 | 4 | 108 |
-| 084 Agrigento | 24 | 0 | 19 | 43 |
+| 081 Trapani | 23 | 1 | 0 | 24 |
+| 082 Palermo | 81 | 1 | 0 | 82 |
+| 083 Messina | 104 | 2 | 2 | 108 |
+| 084 Agrigento | 41 | 2 | 0 | 43 |
 | 085 Caltanissetta | 22 | 0 | 0 | 22 |
-| 086 Enna | 16 | 0 | 4 | 20 |
+| 086 Enna | 20 | 0 | 0 | 20 |
 | 087 Catania | 58 | 0 | 0 | 58 |
 | 088 Ragusa | 12 | 0 | 0 | 12 |
 | 089 Siracusa | 21 | 0 | 0 | 21 |
 
-Caltanissetta, Catania, Ragusa and Siracusa are complete. **Agrigento (19) and Palermo (19 + 6) are the gaps**,
-with Enna (4), Trapani (3: two islands) and the four Aeolian comuni of Messina.
+Eight of the nine provinces are complete. The eight remaining rows are the two smallest Aeolian
+comuni (Malfa, Santa Marina Salina — never mentioned in the regional plan) and six comuni whose only
+documented source is outside this file's three categories (desalination and tanker delivery: Ustica,
+Lampedusa e Linosa, Pantelleria, Lipari, Leni) plus Camastra, whose single named source is flagged
+unusable by the ATO plan.
 
 ## What the evidence is
 
 There is **no open table of the drinking-water source per comune** published by ISTAT, ARERA or ARPA
-Sicilia. Three original sources were used instead.
+Sicilia. Five original sources were used instead.
 
 ### 1. Siciliacque — per-comune supply zone and its source (119 rows)
 
@@ -73,7 +78,7 @@ Groundwater**. A ZFI that mixes the two kinds, or a comune served by two ZFIs of
 All of these rows are `confidence=low` and say **"utility-level"**: the ZFI is the bulk delivery
 zone, and the comune's own distribution may add local sources.
 
-### 2. Regione Siciliana, PRGA 2006 — per-comune resource lists (98 rows)
+### 2. Regione Siciliana, PRGA 2006 — per-comune resource lists (151 rows)
 
 The regional water-supply plan (Piano Regolatore Generale degli Acquedotti, published as All. 17 of
 the Piano di Tutela delle Acque) contains, for each of the nine ATOs, a "Tabella XX/C – Comuni
@@ -84,16 +89,13 @@ volume used for drinking water:
 `https://www.regione.sicilia.it/system/files/2021-07/all.17%20-%20prga.pdf` (1.8 MB, 18,500 lines of
 text; `parse_prga.py` extracts 1,810 resources and 827 (resource, utenza) pairs covering 164 comuni).
 
-`confidence=medium` when three or more resources of one kind are named and no resource of the other
-kind; `low` otherwise.
+`confidence=medium` when three or more resources of one kind are named for the comune and no resource
+of the other kind; `low` otherwise.
 
 **Known limitation, stated in `notes` of every such row:** the plan's reservoir (R3) and river
 diversion (R4) tables point to the "tabelle di dettaglio" (SA/A1–A11, AG/A1–A6 …) instead of naming
-the comuni they feed, and those detail tables are not in this PDF. A surface-water contribution
-delivered through an inter-municipal or sovrambito aqueduct can therefore be missing from a list that
-names only springs and wells. That is why **every Palermo-province comune whose only evidence was
-"springs and wells" in the PRGA was moved to `needs check`** (6 rows, e.g. Monreale), and why the
-PRGA rows should be read as "the sources this plan names for this comune", not as a complete mix.
+the comuni they feed. The first pass could not read those tables and therefore put six Palermo-province
+comuni on `needs check`; **the third pass found them in the same PDF** (see §5) and settled all six.
 
 ### 3. Operator statements (36 rows)
 
@@ -126,18 +128,61 @@ URLs: `https://www.regione.sicilia.it/system/files/2023-06/ALL.%2017_piano-ato-s
 `https://www.dropbox.com/s/1ddbp4pt5dggyku/Relazione%20PDA.pdf` (the link the Region lists for the Messina plan),
 `https://www.regione.sicilia.it/system/files/2022-01/A.01_Rel_Gen.pdf`.
 
-Left out on purpose: the Aeolian comuni (Lipari, Leni, Malfa, Santa Marina Salina: desalination and tankers),
-Favignana and Pantelleria (islands), Enna's four (Siciliacque's surface water dominates the province), and
-Agrigento (the plan lists Favara's own wells as not usable without naming its supplier).
+### 5. PRGA 2006 — the per-comune synthesis and the detail tables (53 rows, third pass 2026-12-14)
+
+The gap the first pass left (49 `no source found`, mostly Palermo and Agrigento) was not a gap in the
+sources: it was a parsing gap. The same PDF holds two tables the first pass did not read:
+
+- **"Tabella XX/C – Comuni dell'ATO"**, the *sintesi per comune*: for every comune of every ATO it
+  gives the comune's own aqueduct ("D: Acquedotto di Favara"), the sources the plan assigns to it
+  ("Gruppo pozzi (n. 2 pozzi)"), and the inter-municipal or sovrambito schemes that deliver to it
+  ("I: Acquedotto Voltano", "I: Acquedotto Sovrambito Fanaco - Madonie Ovest"),
+- **"Tabelle XX/A"** (inter-municipal aqueducts) and **"Tabelle SA/A"** (sovrambito aqueducts), which
+  answer the "Vedi tabella di dettaglio XX/An" cells with each aqueduct's own "Fonti di
+  approvvigionamento" and resource codes.
+
+Both are ordinary ruled tables: `pdfplumber`'s `extract_tables()` reads them reliably, while the text
+layer scrambles the columns (which is why a text-based parser missed them). Result: every comune of
+Palermo, Agrigento, Enna and Trapani now has the aqueduct and the sources the plan attributes to it.
+
+The classification follows the same rule as the Siciliacque rows: **one kind named → that kind; both
+kinds named, no share published → `Mixed`**. Examples: the *Acquedotto Voltano* (AG/A1) is fed by
+seven wells, seven springs and drainage galleries, the "Presa Fluente Verdura" and the "Invaso
+Castello", so every comune it supplies alone is `Mixed`; the *Complesso Jato* (PA/A3) is fed only by
+the "Derivazione Madonna del Ponte" and the "Invaso Poma", so a comune that also has its own wells
+(Cinisi, Terrasini) is `Mixed` for the same reason.
+
+Six rows that the first pass had left `needs check` because "the AMAP metropolitan statement cannot be
+excluded" were settled this way: Altofonte (spring + the Biviere wells), Castelbuono (10 springs),
+Contessa Entellina (1 well + 8 springs), Gratteri (4 springs), Pollina (1 well) and Trabia (9 wells)
+have **no** reservoir or river intake anywhere in the plan's per-comune table or in the aqueduct that
+delivers to them, so they are `Groundwater`.
+
+### 6. ATI Agrigento Piano d'Ambito (2023), used to date the PRGA resources
+
+The 2023 plan re-walks the same resource codes per comune and states whether each is in use
+(Tabella 2 for wells, Tabella 4 for springs, Tabella 8 for the Siciliacque volume per comune):
+"il pozzo Rinazzi (codice risorsa: 19AG00 G0030 P0001) ed il pozzo Lucchicello (codice risorsa:
+19AG00 G0048 P0001) non siano utilizzabili a scopo potabile"; all three Racalmuto wells P-SB1/2/3
+likewise; Menfi's Sorgente Misilbesi "non sia attualmente utilizzata" and the Sorgente Favarotta "in
+utilizzabile … a causa della condotta di adduzione fortemente danneggiata"; Santo Stefano Quisquina's
+two Prisa springs no longer counted. This did not change any category (the same comuni are `Mixed`
+through the Voltano, Tre Sorgenti or Fanaco schemes anyway) but it forced **Camastra** back to
+`needs check`: its only named source is the Rinazzi group, which the ATO plan says cannot be used.
+`https://www.atiag9.it/wp-content/uploads/2026/11/Piano-dambito-SII-ATI-AG_110_def.pdf`
 
 ## Datasets and pages examined
 
 | Source | URL | What it gives |
 |---|---|---|
+| Regione Siciliana, PRGA 2006 — Tabella XX/C (per-comune synthesis) | https://www.regione.sicilia.it/system/files/2021-07/all.17%20-%20prga.pdf | Per-comune aqueduct and the sources the plan assigns to it — **used in the third pass** |
+| Regione Siciliana, PRGA 2006 — Tabelle XX/A and SA/A | same PDF | The resource list of each inter-municipal and sovrambito aqueduct — **used in the third pass** |
 | Siciliacque, Qualità dell'acqua (map) | https://www.siciliacque.it/chi-siamo/qualita-dell-acqua/ | Per-comune ZFI and the source of each ZFI — **used** |
 | Siciliacque, Infrastrutture | https://www.siciliacque.it/chi-siamo/infrastrutture/ | Raw water of each potabilizzatore (river/reservoir), 6 reservoirs, 5 plants, 7 well fields, 9 spring groups — **used** |
 | Siciliacque, Sorgenti e pozzi | https://www.siciliacque.it/sorgenti-pozzi-siciliacque-dove-sono/ | 42% of Siciliacque's water comes from wells and springs; names the main well fields and spring groups — used for the README |
-| Regione Siciliana, PRGA 2006 (PTA All. 17) | https://www.regione.sicilia.it/system/files/2021-07/all.17%20-%20prga.pdf | Per-comune resources per ATO, with volumes — **used** |
+| ATI Agrigento (AG9), Piano d'Ambito SII (2023) | https://www.atiag9.it/wp-content/uploads/2026/11/Piano-dambito-SII-ATI-AG_110_def.pdf | Tabelle 2/4: per-comune wells and springs with an "in esercizio / non utilizzabile" status; Tabella 8: Siciliacque volume per comune — **used to date 6 rows** |
+| ATI Trapani (ATO 7), Piano d'Ambito — Aggiornamento 2021 | https://www.ati.trapani.it/ATITRAPANI/po/mostra_news.php?id=5&area=H | Tabella 9: per-comune "Comunale / Siciliacque" for captazione+adduzione and the six inter-municipal schemes — checked, not used in a row |
+| Regione Siciliana, PRGA 2006 (PTA All. 17) | https://www.regione.sicilia.it/system/files/2021-07/all.17%20-%20prga.pdf | Wells, springs, reservoirs and diversions per comune, with volumes — **used** |
 | ARPA Sicilia, PTA All. 15 (censimento acque superficiali potabili) | https://www.regione.sicilia.it/system/files/2021-07/all.15%20-%20cens%20e%20class%20acque%20potabili.pdf | Surface sources, their potabilizzatore and managing body — cross-check only |
 | ARPA Sicilia WebGIS, acque destinate alla potabilizzazione | https://webgis.arpa.sicilia.it/lizmap/lizmap-web-client/lizmap/www/index.php/view/ | Monitoring points at the intakes; no supply link to comuni |
 | ARPA Sicilia, Annuario dei dati ambientali 2022 | https://www.snpambiente.it/wp-content/uploads/2022/12/Annuario-Dati-Ambientali-ARPA-Sicilia-Edizione-2022-4.pdf | 17 surface sources used for drinking water, with classification and plant |
@@ -151,9 +196,10 @@ Agrigento (the plan lists Favara's own wells as not usable without naming its su
 
 **Dead ends:** no per-comune supply register from ARERA (operator performance only) or ARPA Sicilia
 (monitoring networks, not supply); the Open Data portal has no water-source dataset; AMAP, AMAM and
-Iblea publish water-quality pages per comune but not the source of each comune; the PRGA "tabelle A"
-(inter-municipal and sovrambito aqueduct detail) were not found in the published PDF (all.18 returns
-404).
+Iblea publish water-quality pages per comune but not the source of each comune; the Trapani ATO plan is
+published only as signed `.p7m` envelopes (`openssl smime -verify -noverify -inform DER` opens them, but
+its per-comune tables give the operator, not the source kind); Sicily's four "autogestione" comuni have
+no operator statement at all.
 
 ## Regional figures (README only, never in a row)
 
@@ -172,26 +218,36 @@ Iblea publish water-quality pages per comune but not the source of each comune; 
 
 ## What was not searched
 
-- **49 comuni are still `no source found` with `notes = not searched (time box)`** (132 before the second pass; the list below is from the first pass). They are mostly the
-  smaller comuni of the provinces of Messina (42), Catania (27), Agrigento (19), Palermo (19, outside
-  AMAP and Siciliacque), Siracusa (13), Ragusa (5) and Enna (4). The largest of them are Paternò
-  (45,756), Barcellona Pozzo di Gotto (40,263), Favara (32,446), Avola (30,492), Misilmeri (28,587),
-  Gravina di Catania (25,116), San Giovanni la Punta (22,846), Floridia (21,138), Rosolini (20,667),
-  Scordia (16,234); the rest are between 1,000 and 16,000 people.
+- **Two comuni are still `no source found`: Malfa (976) and Santa Marina Salina (843)**, the two
+  smallest Aeolian comuni. The PRGA's per-comune table for the ATO of Messina does not list them at
+  all (their neighbours Lipari and Leni are listed as desalination and tanker comuni), the ATI Messina
+  statement is ATO-wide, and no municipal page was opened for them. They are the only blanks a
+  per-comune pass over the municipal websites could close.
+- **Six comuni are `needs check` for the same reason**: the only source any document names for them is
+  desalination or a tanker — Ustica (1,291), Lampedusa e Linosa (6,373), Pantelleria (7,391), Lipari
+  (12,334), Leni (684) — plus Camastra (1,960), whose single named well group the 2023 ATO plan marks
+  unusable. This file uses only Groundwater, Surface water and Mixed; the dataset schema does carry a
+  `Desalinated seawater` category, and a maintainer has to decide whether these five should take it.
 - No comune-by-comune pass over municipal websites, per-comune water-quality PDFs (AMAP, AMAM, Iblea,
-  Aretusacque publish one per comune) or local news. That is the obvious next step and would convert
-  most of the 132 gaps.
+  Aretusacque publish one per comune) or local news. That is the obvious next step for the last eight
+  rows, and would also let the rows now typed from the 2006 plan be dated to the present.
 - The three ATOs without a gestore unico (Messina, Trapani, Siracusa) and Catania (SIE not yet
   operating the whole province) have no single operator statement to lean on, which is why they are
   the weakest part.
 
 ## Merge warnings
 
-- **190 of the 252 `found` rows are `confidence=low`**: 119 are utility-level (Siciliacque ZFI) or
-  bulk-supply, 34 are the AMAP statement applied to a comune AMAP manages without a per-comune
-  split, the rest are one-or-two-resource PRGA lists. Only 62 rows are `medium` (three or more
-  resources of one kind in the PRGA, or a city-level operator statement).
-- **The AMAP rows are the weakest family.** The ~50% reservoir figure is for AMAP's whole
+- **286 of the 382 `found` rows are `confidence=low`**: 119 are utility-level (Siciliacque ZFI) or
+  bulk-supply, 34 are the AMAP statement applied to a comune AMAP manages without a per-comune split,
+  53 are the 2006 PRGA per-comune synthesis (an allocation plan, not a measurement — some of its
+  resources were already out of service when it was written), and the rest are one-or-two-resource
+  PRGA lists. 96 rows are `medium`.
+- **The 2006 rows are the bulk of the Palermo and Agrigento provinces** and they are now the file's
+  weakest family after the AMAP rows: the plan names the aqueducts, but it is 20 years old and the
+  kinds it gives (especially `Mixed` for the Voltano and Fanaco systems) are the plan's own resource
+  lists, not metered shares. The ATI Agrigento plan shows how much moved: the Favara, Naro, Racalmuto
+  and Camastra wells it lists are no longer usable for drinking water.
+- **The AMAP rows are the second weakest family.** The ~50% reservoir figure is for AMAP's whole
   metropolitan system; for an inland comune on AMAP's list (Corleone, Caccamo, San Mauro
   Castelverde…) `Mixed` may overstate the surface share. The maintainer may prefer to drop the AMAP
   rows and keep the regional average for those comuni.
@@ -204,17 +260,22 @@ Iblea publish water-quality pages per comune but not the source of each comune; 
 - **Siciliacque does not serve every comune it lists as a "comune" page**: three labels in its map
   are not comuni ("Castelvetrano (Marinella di Selinunte)", "Gela Serbatoio (Montelungo)",
   "Vicari." with a full stop); they were mapped onto the comuni they belong to.
+- **In the 53 new rows the sources are the plan's own words**, translated and quoted: the resource
+  names are Italian ("Gruppo pozzi (n. 2 pozzi)"), the aqueduct names are the plan's ("Complesso
+  acquedottistico Scanzano - Risalaimi"). Nothing was added from a second document except the ATI
+  Agrigento 2023 status of six Agrigento resources, which the `notes` of those rows say.
 - `population` is POP_2021 from the GISCO LAU 2021 list, not the operator's or ISTAT 2001 figure.
 - `lau_id` is the 6-digit ISTAT/GISCO code with leading zeros, untouched.
 - `current_category` / `current_value_type` repeat what `data/places_it_average_communes.csv` already
   puts on these comuni (`average`); the CSV does not add an average of its own.
 
-## Rechecked rows (five random `found` rows, URL and quote opened again)
+## Rechecked rows (six `found` rows re-opened on 2026-12-14)
 
 | lau_id | Comune | Category | Source | What was checked |
 |---|---|---|---|---|
-| 083038 | Letojanni | Groundwater | Siciliacque ZFI | page lists `Sorgente Alcantara` as the "Fonte di approvvigionamento della ZFI"; the Alcantara gallery is a groundwater intake |
-| 083076 | Rometta | Groundwater | PRGA 2006 | R1/R2 rows name Pozzo Scarcelli, Pozzo S. Andrea 2, Pozzo Battaglia and two springs for Rometta |
-| 082007 | Balestrate | Mixed | AMAP | comune is on AMAP's list of 49; the ~50% reservoir statement is on the invasi page |
-| 085003 | Butera | Surface water | Siciliacque ZFI | ZFI "Potabilizzatore Ancipa + Potabilizzatore Blufi", both plants treat reservoir/river water |
-| 086009 | Enna | Surface water | Siciliacque ZFI | ZFI "Potabilizzatore Ancipa" (+ the Ancipa+Blufi+Fanaco zone), all surface |
+| 084017 | Favara | Mixed | PRGA 2006, Tabella AG/C + AG/A1 | the table gives "D: Acquedotto di Favara — Gruppo pozzi (n. 2 pozzi)" and "I: Acquedotto Voltano"; the Voltano row of Tabella AG/A1 lists the 7 wells, 7 springs/galleries, "Presa Fluente Verdura" and "Invaso Castello". The ATI Agrigento 2023 plan's Tabella 2 marks the same group "Non utilizzabile a scopo potabile" — added to the row's notes |
+| 082048 | Misilmeri | Mixed | PRGA 2006, Tabella PA/C + PA/A4 | the per-comune table gives "D: Complesso acquedottistico Scanzano - Risalaimi", "D: Complesso Acquedottistico Scillato - Presidiana" and Pozzo Marcianò / Pozzo Militello; Tabella PA/A4 lists "Sorgente Risalaimi, Invaso Piana degli Albanesi, Invaso Scanzano, Invaso Rosamarina, Derivazione Eleuterio" |
+| 086006 | Catenanuova | Groundwater | PRGA 2006, Tabella EN/C + EN/A1 | "D: Acquedotto di Catenanuova — Pozzo C.da Castellace" and "I: Acquedotto intercomunale Centuripe"; Tabella EN/A1 lists Nocera Superiore / Mediana / Inferiore, Cucchiara, Pozzo Ciappe and Pozzi Cardà — all groundwater |
+| 081005 | Castellammare del Golfo | Groundwater | PRGA 2006, Tabella TP/C + TP/A1 + TP/A2 | the table gives Pozzo Inici, Pozzo Fraginesi, Pozzo Romito plus the frazioni' springs, and "I: Acquedotto Consortile Alcamo-Castellammare" / "I: Acquedotto Mirto di Alcamo"; TP/A1 lists the Cannizzaro and Chiusa spring groups, TP/A2 the "sorgente Mirto" |
+| 082007 | Balestrate | Mixed | AMAP | the page still carries "Le acque di invaso contribuiscono mediamente per circa il 50% degli approvvigionamenti idrici", so the `Mixed` + `low` row stands |
+| 083076 | Rometta | Groundwater | PRGA 2006, Tabella ME/C + ME/R1 | corrected: the row named "Pozzo Scarcelli", the "Sorgente Olivarella-Maniace" and the "Sorgente Calvaruso", which the same tables assign to Villafranca Tirrena and Rodì Milici. It now names Pozzo Sant' Andrea 1 and 2, Pozzo Battaglia and the "Gruppo Sorgenti Brignoli" (19ME00 G0077 S0001), which the plan does assign to Rometta |
