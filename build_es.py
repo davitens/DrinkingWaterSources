@@ -1571,6 +1571,12 @@ GDN_ANEXO4 = {
     "16277": (0.013, "Las Pedroñeras y municipios de su entorno", "Zafra de Záncara", "ATS"),
     "21902": (0.139, "Mancomunidad de Aguas Costa de Huelva - ETAP Andévalo", "Zarza-Perrunal, La", "E. Andévalo"),
     "45075": (0.015, "Hontanar", "Hontanar", "Sondeo (Fuera de masa)"),
+    # Twenty-second pass: three rows of the same table whose origin names one kind only and whose municipality was still
+    # blank (they had been left out with the mixed rows of their systems in the twenty-first pass).
+    "06051": (0.202, "Fuenlabrada de los Montes y Garbayuela", "Fuenlabrada de los Montes",
+              "Río Guadalemar (E. Fuenlabrada de los Montes)"),
+    "13016": (0.085, "Almuradiel", "Almuradiel", "E. Santa María (CHGuadalquivir)/E. Fresneda (CHGuadalquivir)"),
+    "10048": (0.010, "Mancomunidad de Cornalbo", "Carrascalejo (El)", "E. Alange"),
 }
 
 
@@ -2529,6 +2535,144 @@ MUNICIPAL_STATEMENT["37139"] = (
     "says the reservoir is the municipality's only supply overrides the wells and springs its SINAC pages list",
     CHT_PES)
 
+# Twenty-second pass (2026-12-14). The CHG's PES 2026 also publishes, in anexo IX, one ficha per supply system over 20,000
+# inhabitants with the volume assigned to each source; for systems whose water is (almost) all one kind and whose
+# municipalities the ficha names, that is the per-municipality split the anexo IV table does not give. And the
+# Comunidad de Usuarios del Embalse de Montoro (Ciudad Real) states the origin of the five municipalities it supplies.
+OPERATOR_MEMBERS["CH Guadiana PES 2026 - Campo de Montiel"] = (
+    set("13008 13090 13093".split()),
+    ("Surface water", 2026,
+     "CH Guadiana, Plan Especial de Sequía 2026, anexo IX 'Fichas de sistemas de abastecimiento de más de 20.000 "
+     "habitantes', ficha 'Sistema de abastecimiento de Campo de Montiel': '1. Embalse de La Cabezuela en el río Jabalón, con "
+     "volumen de 1,08 hm3/año. 2. Sondeos fuera de masa en la UTE 4, con volumen de 0,07 hm3/año' — 93,9% of the water "
+     "allocated to the system is the reservoir, and its 'Municipio / Núcleos atendidos' list names Albadalejo, Alcubillas, "
+     "Almedina, Cózar, Pozo de la Serna, Puebla del Príncipe, Santa Cruz de los Cañamos, Villamanrique and Villanueva de los "
+     "Infantes. The anexo IV row of each of these three municipalities mixes the reservoir with 'Sondeo (fuera de masa)', so "
+     "the ficha's volume split is what decides. Utility-level (confidence low): the pozos SINAC also lists for them are not "
+     "quantified by any source. Cózar is left out because its own anexo IV row gives it a sondeo as its only origin",
+     GDN_PES))
+
+PUERTOLLANO_IDS = ("https://www.aguasdepuertollano.com/documents/1831964/1833368/AGUAS_PUERTOLLANO_IDS+2021_DIGITAL.pdf/"
+                   "a5c30448-a328-5d39-0c06-5e4a450a79f1")
+PUERTOLLANO_POUM = "https://www.puertollano.es/wp-content/uploads/2017/07/02_anexo_i_memoria_de_infraestructuras.pdf"
+OPERATOR_MEMBERS["AGUAS DE PUERTOLLANO"] = (
+    set("13015 13026 13048 13055 13071".split()),
+    ("Surface water", 2021,
+     "Aguas de Puertollano (Sociedad Mixta Aguas de Puertollano, Aquona), Informe de Desarrollo Sostenible 2021: 'Los "
+     "recursos hídricos disponibles en el municipio de Puertollano para el abastecimiento de agua potable tienen un único "
+     "origen, el Embalse de Montoro, que mediante dos estaciones de bombeo capta el agua desde distintos niveles de "
+     "profundidad'. The Ayuntamiento de Puertollano's PGOU (anexo I, memoria de infraestructuras, 2017) adds that the supply "
+     "is managed jointly with Almodóvar del Campo, Mestanza, Hinojosas de Calatrava and Cabezarrubias del Puerto, and that "
+     "the CHG's concession for the 'Comunidad de Usuarios Abastecimiento del Embalse de Montoro (integrada por los "
+     "municipios de Puertollano, Almodóvar del Campo, Mestanza, Hinojosas de Calatrava y Cazarrubias del Puerto)' is 7,70 "
+     "hm3/yr of surface water from that reservoir, distributed as Puertollano 83,00%, Almodóvar del Campo 7,60%, Mestanza "
+     "3,97%, Cabezarrubias del Puerto 2,78% and Hinojosas de Calatrava 2,65% — the whole estimated demand of each member. "
+     "Municipal operator for Puertollano; for the other four it is utility-level (confidence low), since the pozos SINAC "
+     "also lists are not part of the concession and no source quantifies them",
+     PUERTOLLANO_IDS))
+
+# Balearic Islands (twenty-second pass): the Direcció General de Recursos Hídrics publishes, per municipality and year, the
+# volume supplied from each origin in hm3 (Subterránea, Desalinizada, Superficial, Potabilizada, Indiferenciada). 2024 gives
+# the split for all 67 municipalities of the islands, so it is a region-wide register: a kind above half of the volume
+# supplied is the municipality's category (Potabilizada and Indiferenciada count in the denominator as unresolved, like the
+# unresolved networks of SINAC). It agrees with the categories already on the map for almost every municipality and with the
+# Observatori de l'Aigua's 2024 report on four of the five Eivissa municipalities; the five that it leaves blank (the three
+# Mallorcan ones and the two big Eivissa ones) are the rows below.
+BALEARIC = "https://www.caib.es/sites/aigua/es/abastecimiento_distribucian_potabilizacian/"
+BALEARIC_SUPPLY = {
+    # Mallorca
+    "07005": ("Desalinated seawater", "subterránea 0,507 hm³, desalinizada 1,704 hm³ (77,1%), superficial 0 (Andratx)"),
+    "07008": ("Surface water", "subterránea 0,206 hm³, superficial 0,232 hm³ (53,0%), desalinizada 0 (Binissalem)"),
+    "07011": ("Desalinated seawater", "subterránea 5,208 hm³, desalinizada 7,408 hm³ (58,7%), superficial 0 (Calvià)"),
+    # Eivissa
+    "07026": ("Desalinated seawater", "subterránea 0,201 hm³, desalinizada 4,923 hm³ (96,1%), superficial 0 (Eivissa)"),
+    "07046": ("Desalinated seawater",
+              "subterránea 1,342 hm³, desalinizada 1,744 hm³ (56,5%), superficial 0 (Sant Antoni de Portmany)"),
+    "07048": ("Desalinated seawater", "subterránea 0,961 hm³, desalinizada 4,313 hm³ (81,8%), superficial 0 (Sant Josep)"),
+    "07050": ("Groundwater", "subterránea 0,379 hm³ (63,9%), desalinizada 0,214 hm³, superficial 0 (Sant Joan de Labritja)"),
+    "07054": ("Groundwater", "subterránea 4,236 hm³ (74,5%), desalinizada 1,450 hm³, superficial 0 (Santa Eulària des Riu)"),
+}
+
+# CH Guadalquivir, Plan Especial de Sequía 2025 (October 2025), anexo 1 "Sistemas de Abastecimiento de más de 20.000
+# habitantes": one ficha per supply system with the "Municipio / Núcleos atendidos", the population attended and an
+# "Origen y tipo de recursos (hm3)" table that gives the volume assigned to each kind of resource. Where the table (or the
+# ficha's own description) leaves one kind only, the system's water is of that kind, and it is the water of every
+# municipality the ficha lists: the volume per inhabitant (80-91 m3/yr in all the systems used here) is the whole urban
+# demand of the population attended, so the springs, wells and river intakes SINAC also lists for those municipalities are
+# the villages' old sources. Applied only where the SINAC networks left the municipality unresolved and carry an intake of
+# that kind; the 2025 plan reads like the CH Guadiana's anexo IV, so the note starts with "region-wide".
+CHG_PES = "https://www.chguadalquivir.es/documents/10182/1623748/PES_Guadalquivir_Apendice1.pdf"
+CHG_SYSTEMS = {
+    "La Loma": (
+        """23057 23048 23020 23085 23080 23046 23014 23074 23075 23088 23097 23095 23009 23092""".split(),
+        ("Surface water", 2025,
+         "'El origen del recurso es el embalse de Aguascebas y el bombeo desde el río Guadalquivir'; its origin table gives "
+         "'Superficiales regulados 10 hm³' (Ordinario, Embalse) and no other kind (the two sondeos in the tail of the "
+         "reservoir are emergency intakes), for a 'Población atendida' of 115.697 — the 15 municipalities it lists, Úbeda "
+         "and Baeza among them",
+         CHG_PES)),
+    "Dañador": (
+        """23029 23084 23062 23008 23025 23079 23063""".split(),
+        ("Surface water", 2025,
+         "'El origen del recurso es el embalse del Dañador y los bombeos desde el embalse de Guadalmena en situación de "
+         "escasez'; its origin table gives 'Superficiales regulados 1,67 hm³' from that reservoir and no other kind, for a "
+         "'Población atendida' of 20.984",
+         CHG_PES)),
+    "La Carolina-Vilches": (
+        """23094 23024""".split(),
+        ("Surface water", 2025,
+         "'El origen del recurso procede de los embalses de La Fernandina, Guadalén y Giribaile'; its origin table gives "
+         "'Superficiales regulados 1,92 hm³' from those reservoirs and no other kind, for a 'Población atendida' of 21.037",
+         CHG_PES)),
+    "Consorcio del Rumblar": (
+        """23032 23021 23027 23049 23011 23039 23096 23903 23059 23061 23010 23005""".split(),
+        ("Surface water", 2025,
+         "'El origen del recurso es el embalse de Rumblar' and 'Todas las tomas del sistema dependen del mismo embalse "
+         "principal, el de Rumblar' (the intakes at the Zocuenca azud and the dam feed the ETAP de Rumblar); its origin "
+         "table gives 'Superficiales regulados 8,44 hm³' and no other kind, for a 'Población atendida' of 94.737 — "
+         "Andújar and Bailén among the 12 municipalities",
+         CHG_PES)),
+    "Córdoba Sur": (
+        """14038 14042 14040 14053 14057 14027 14017 14007 14019""".split(),
+        ("Surface water", 2025,
+         "the system's 'Subsistema Iznajar: un total de tres tomas del embalse de Iznajar … Es el principal y atiende al "
+         "resto de la población del sistema', and its origin table gives 'Superficiales regulados 26,18 hm³' (procedencia "
+         "'Embalse y manantiales') and no other kind, for a 'Población atendida' of 290.477. Baena and Castro del Río are "
+         "in the Fuente Alhama subsystem — the plan's own table counts that water as superficial regulada too, and the "
+         "operator (Emproacsa) calls the Sur system's water surface water, the reading that already types the other "
+         "Fuente Alhama members",
+         CHG_PES)),
+    "Consorcio Huesna": (
+        """41073""".split(),
+        ("Surface water", 2025,
+         "'El origen del recurso es el embalse del Huesna … El embalse es de uso exclusivo para abastecimiento humano'; its "
+         "origin table gives 'Superficiales regulados 21,86 hm³' from that reservoir and no other kind, for a 'Población "
+         "atendida' of 253.683",
+         CHG_PES)),
+    "Plan Écija": (
+        """41078 41074""".split(),
+        ("Surface water", 2025,
+         "'El origen de los recursos procede de los embalses de Bembézar y Retortillo … En circunstancias normales la "
+         "explotación recae sobre Bembezar durante la campaña de riego y de Retortillo el resto del año'; its origin table "
+         "has a single row, 'Superficiales regulados … Embalses' (the volume cell is not filled), for a 'Población "
+         "atendida' of 222.064. The only other intake is 'una toma de emergencia en el río Genil … que no forma parte de "
+         "la alternativa razonable'",
+         CHG_PES)),
+    "Área Metropolitana Granada. Diefontes (Consorcio de la Vega)": (
+        """18048 18115 18111 18079 18059 18158 18911 18153 18175 18022 18003 18127""".split(),
+        ("Groundwater", 2025,
+         "'La fuente principal de suministro para esta UDU es el Manantial de Deifontes (aprox. el 80%), junto con los RRPP "
+         "de los que disponen algunos municipios para abastecer a aquellos núcleos de población que no están conectados al "
+         "Sistema General'; the complementary sources are also groundwater ('Como fuente complementaria se usan los pozos "
+         "de la Ronda Sur de Granada'), and the embalse de Colomera only 'puede recibir agua'. 'Población atendida' 129.611, "
+         "the twelve municipalities it lists",
+         CHG_PES)),
+}
+CHG_SYSTEM_MEMBERS = {lau: (name, rule) for name, (members, rule) in CHG_SYSTEMS.items() for lau in members}
+
+
+
+
 
 class Fetcher:
     def __init__(self):
@@ -2627,11 +2771,13 @@ def parse():
     for redes in sorted(CACHE.glob("redes_*.html")):
         muni = redes.stem.split("_")[1]
         weights, labels, gestores, rules, total = {}, [], set(), {}, 0
+        supplied_kinds = set()
         for red_file in sorted(files.get(muni, [])):
             intakes, pop, gestor = parse_red(red_file.read_text(encoding="utf-8"))
             if not intakes:
                 continue
             kinds = {kind(lab) for lab, _ in intakes}
+            supplied_kinds |= kinds
             unknown |= {lab for lab, _ in intakes if kind(lab) is None}
             total += max(pop, 1)
             labels += [f"{lab} ({n})" for lab, n in intakes]
@@ -2660,6 +2806,13 @@ def parse():
             basis = ("the supply system's own statement of origin (volumes), which overrides the SINAC intake counts"
                      if "chminosil" in rule[3] else
                      "the supply system's own statement of origin, which overrides the SINAC intake counts")
+        elif f"{int(muni):05d}" in BALEARIC_SUPPLY:
+            cat, detail = BALEARIC_SUPPLY[f"{int(muni):05d}"]
+            rules = {"Govern de les Illes Balears - abastecimiento urbano 2024": (cat, 2024, "", BALEARIC)}
+            basis = ("region-wide: Direcció General de Recursos Hídrics (Govern de les Illes Balears), 'Datos de suministro "
+                     "urbano, consumos y pérdidas de agua por municipios' 2024 — the volume supplied from each origin is "
+                     + detail + ", so " + cat.lower() + " is above half of the water supplied; the SINAC networks of the "
+                     "municipality carry intakes of that kind (" + BALEARIC + ", 2024)")
         elif f"{int(muni):05d}" in GDN_ANEXO4 and gdn_kind(GDN_ANEXO4[f"{int(muni):05d}"][3]):
             vol, udu, name, origin = GDN_ANEXO4[f"{int(muni):05d}"]
             cat = gdn_kind(origin)
@@ -2685,6 +2838,13 @@ def parse():
             rule = NO_SINAC_NETWORK[f"{int(muni):05d}"]
             cat, rules["operator"] = rule[0], rule
             basis = "no SINAC network for the municipality: the operator's own statement of origin"
+        elif cat is None and f"{int(muni):05d}" in CHG_SYSTEM_MEMBERS and \
+                CHG_SYSTEM_MEMBERS[f"{int(muni):05d}"][1][0] in supplied_kinds:
+            system, rule = CHG_SYSTEM_MEMBERS[f"{int(muni):05d}"]
+            cat, rules["CH Guadalquivir PES 2025 - anexo 1"] = rule[0], rule
+            basis = ("region-wide: CH Guadalquivir, Plan Especial de Sequía 2025, anexo 1 — the ficha of the supply system '"
+                     + system + "' lists this municipality among its 'Municipio / Núcleos atendidos' and gives the "
+                     "system's origin by volume: " + rule[2] + " (" + CHG_PES + ", 2025)")
         elif rules:
             basis += "; networks with several kinds resolved by the operator's statement: " + " | ".join(
                 f"{r[2]} ({r[3]}, {r[1]})" for r in rules.values())
