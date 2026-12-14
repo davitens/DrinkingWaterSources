@@ -4,36 +4,34 @@ Canton-level file for the Swiss dataset. `data/search/CH_VD.csv` has **316 rows*
 inside the canton (312 communes + 4 lake areas). Swiss LAU IDs (`CH0001`…) do not encode the canton, so the list was
 built by geometry, not by ID prefix.
 
-## What is in the file
+## Result in one line
+
+**135 of 316 units are sourced (635,169 of 806,285 people = 78.8 %)**; 4 municipalities are `needs check` and 177
+have no value (171 not searched, 2 with an older trinkwasser.ch original only, 4 lake areas).
 
 | Status | Rows | Population |
 |---|---|---|
-| `found` | 70 | 515,640 (64.0% of the file's population) |
-| `no source found` | 246 | 290,645 |
-| of which: already has a trinkwasser.ch original (not re-researched) | 6 | 15,388 |
+| `found` | 135 | 635,169 (78.8 % of the file's population) |
+| `needs check` | 4 | 12,224 |
+| `no source found` | 177 | 158,892 |
+| of which: not searched (time box) | 171 | 151,467 |
+| of which: already has a trinkwasser.ch original (not re-researched) | 2 | 7,425 |
 | of which: lake area, no supply of its own | 4 | 0 |
-| of which: not searched (time box) | 236 | 275,257 |
 
 | `found_category` | Rows |
 |---|---|
-| Groundwater | 35 |
-| Surface water | 35 |
-| Mixed | 0 |
+| Groundwater | 90 |
+| Surface water | 44 |
+| Mixed | 1 |
 
 | `confidence` | Rows |
 |---|---|
-| high | 11 |
-| medium | 2 |
-| low (all utility-level) | 57 |
+| high | 26 |
+| medium | 7 |
+| low (utility-level or partial) | 102 |
 
-No `Mixed` or `Bank filtration` row was needed: every source found gives a clear majority one way or the other.
-
-**Population coverage is 64%, below the 80% target**: the 3-hour box ran out after the biggest utilities and the
-largest towns. The remainder is marked `not searched (time box)`, largest population first:
-Blonay (6,150), Moudon (6,067), Saint-Prex (5,766), Villeneuve (5,763), Echallens (5,726), Oron (5,661),
-Saint-Légier-La Chiésaz (5,247), Chavornay (5,130), Sainte-Croix (4,891), Le Chenit (4,642), Avenches (4,295),
-Lucens (4,199), Cossonay, Vallorbe, Founex, Belmont-sur-Lausanne, Château-d'Oex, Yvonand, Savigny, Grandson …
-(236 in total, listed in the CSV).
+First pass (2026-12-10): 70 found / 515,640 people (64.0 %). Second pass (2026-12-14): **+65 found rows,
++119,529 people**, every earlier row preserved.
 
 ## Municipality list
 
@@ -55,31 +53,61 @@ a note saying so.
 
 Every row was read on the live page named in `source_url`; the wording is quoted in `evidence`.
 
-| Source | URL | Applies to | Kind of evidence |
-|---|---|---|---|
-| trinkwasser.ch (SVGW), existing originals | https://www.trinkwasser.ch/karte | 6 communes (Bourg-en-Lavaux, Leysin, Puidoux, Chéserex, Duillier, Yvorne) + Nyon | supply: shares per supply area, already in `data/places_ch_communes.csv`; recorded in `current_*` only. The deep supplier links stored in that file returned HTTP 404 when re-checked (2026-12-10), so the working map page is cited. |
-| Canton de Vaud, OFCO — Liste des distributeurs actifs par districts et communes (juin 2022) | https://www.vd.ch/environnement/eaux/eau-potable/organisation-de-la-distribution-deau-dans-le-canton-de-vaud | whole canton | who supplies each commune (no source kind); used to attribute utility statements |
-| Ville de Lausanne / SiL (eauservice) | https://www.lausanne.ch/vie-pratique/energies-et-eau/eau/qualite/reservoir-recherche.html | 21 communes | utility: "provient majoritairement du lac Léman" + serviced-commune list |
-| SIGE, Vevey | https://vevey.ch/sites/default/files/2026-05/23.03.2026_SIGE%C2%A0-%20Information%20qualit%C3%A9%20de%20l%27eau%20_0.pdf | 8 communes | utility: 82% springs, 18% Lake Léman (10-year mean) |
-| SIDERE, Rolle | https://sidere.ch/le-sidere | 12 communes | utility: 22 springs ≈45%, Lake Léman plant 55% |
-| SI Nyon / SAPAN | https://www.sinyon.ch/nos-energies/eau/l-essentiel-sur-l-eau | 6 communes | utility: 2025 shares 56% springs, 28% lake, 16% water table |
-| Canton de Vaud, OFCO — Fournisseurs par communes (janvier 2009) | https://www.vd.ch/fileadmin/user_upload/organisation/dse/scav/Fournisseurs_par_communes-janvier_2009.pdf | whole canton | older commune → distributor list, used as a cross-check |
-| Yverdon Énergies | https://www.yverdon-energies.ch/eau/ | Yverdon-les-Bains | commune utility: the two main intakes are a well field and springs |
-| Commune d'Ependes (SAGENORD notice) | https://ependesvd.ch/wp-content/uploads/2026/02/Information-qualite-eau-2025.pdf | 10 SAGENORD communes | supply mix 58.3% well field + 34.3% springs vs 6% lake |
-| Commune de Cheseaux-Noréaz | https://cheseaux-noreaz.ch/fileadmin/user_upload/Images/Qualite_EauPotable_2025.pdf | Cheseaux-Noréaz | own 2025 shares |
-| Ville de Pully | http://www.pully.ch/media/b4cnwr2q/circulaire-qualit%C3%A9-eau-2025-et-relev%C3%A9s-compteurs-2026.pdf | Pully | own 2025 shares (91.16% Lausanne water) |
-| Ville de Morges | https://www.morges.ch/vivre-a-morges/leau-potable-de-morges-une-eau-naturellement-pure-212936 | Morges | own resource: source du Morand in the water table |
-| Services industriels de Lutry | https://www.lutry.ch/vivre-a-lutry/environnement-eau-et-energie/eau/eau-potable | Lutry | own 2025: 100% bought from Lausanne |
-| Commune d'Aigle | https://www.aigle.ch/N411/qualite-de-l-eau-potable.html | Aigle | own notice: springs + a well |
-| Commune de Bex | http://www.bex.ch/N7578/distribution-de-l-eau.html | Bex | own: three gravity spring catchments |
-| Commune d'Aubonne | https://www.aubonne.ch/fileadmin/documents/aubonne.ch/pdf/Services_industriels/2025_Qualit%C3%A9_de_l_eau.pdf | Aubonne | own 2025 shares |
-| Commune d'Aubonne (Montherod network) | https://www.aubonne.ch/fileadmin/documents/aubonne.ch/pdf/Services_industriels/2025_Qualit%C3%A9_de_l_eau_Montherod.pdf | Montherod | own 2025 shares |
-| Ville de Gland | https://www.gland.ch/vivre-a-gland/vie-pratique/eau/eau-potable | Gland | own: 90% springs, 10% lake |
-| Ville de Payerne | https://www.payerne.ch/infrastructures/information-sur-votre-eau-de-consommation | Payerne | own table: 29% springs, 71% well field |
-| Ville d'Orbe | https://orbe.ch/images/BULL_Infeau_2024.pdf | Orbe | own bulletin: four springs + the Saint-Germain well |
-| Commune d'Ollon | https://www.ollon.ch/conseilcommunal/download.asp?d=692 | Ollon | own préavis: the Poutet spring is "la principale ressource" |
+### Intercommunal distributors (one document → several communes)
 
-Leads checked before the municipality pass are in `data/search/CH/leads.md` (13 checked).
+| Source | URL | Communes typed | Kind of evidence |
+|---|---|---|---|
+| SITSE, Services industriels de Terre Sainte et Environs | https://sitse.ch/images/documents/circulaire_qualite_de_l_eau.pdf | 9 (Bogis-Bossey … Tannay) | utility: "30 % d'eau en provenance des sources et 70 % d'eau en provenance du lac" per year (90 % lake in summer) |
+| ACRG, Association des communes de la région de Grandson | https://www.acrg.ch/2017/03/le-but-optionnel-eau.html | 13 (Bonvillars … Tévenon) | utility: "L'eau potable est fournie par des sources locales et les réserves souterraines. Le pompage dans le lac n'est autorisé que lorsque les autres ressources sont insuffisantes" |
+| Groupement Vy de Mauraz | https://cossonay.ch/documents/1-administration/9-eau-potable-et-epuration?download=3384:devoir-dinformation-a-la-population-vy-de-mauraz-2025 | 8 (Chavannes-le-Veyron … Senarclens) | utility 2025 notice: "provient des sources des Mousses … les sources de Vuichime … nos puits de captage « En Fayet »" |
+| ValRégiEaux, Vallée de Joux | https://www.communeduchenit.ch/wp-content/uploads/2025/05/Tableau-dinformation-sur-les-eaux-potables-VDJ-2025.pdf | 3 (Le Chenit, L'Abbaye, Le Lieu) | utility 2024: "provient de sources et de puits", per village |
+| AIAE, Echallens et environs | https://www.bavois.ch/files/1770911987-bavois_formulaire-autocontrole-2025-4551.pdf | 12 (Echallens … Vuarrens, incl. Bavois) | utility 2025: "L'eau alimentant le réseau communal provient de sources … la redondance est assurée via le réseau SEL (Lausanne)" |
+| AIESFE, Servion – Ferlens – Essertes | https://www.oron.ch/data/dataimages/Upload/Info_qualite_eau_2025_AIESFE.pdf | 1 (Servion) | utility 2025: six named spring/well resources on Servion and Les Cullayes |
+| EPUDEHL, Haut-Lac | https://epudehl.ch/ + https://www.noville.ch/qualite-de-l-eau-potable/ | 1 (Noville) | utility: three spring catchments (Saxelles, Tinière, Lizettes) feed the Pissot network |
+| SIGE, Vevey | https://vevey.ch/sites/default/files/2026-05/23.03.2026_SIGE%C2%A0-%20Information%20qualit%C3%A9%20de%20l%27eau%20_0.pdf | 8 | utility: 82 % springs, 18 % Lake Léman (10-year mean) |
+| SIDERE, Rolle | https://sidere.ch/le-sidere | 12 | utility: 22 springs ≈45 %, Lake Léman plant 55 % |
+| SI Nyon / SAPAN | https://www.sinyon.ch/nos-energies/eau/l-essentiel-sur-l-eau | 6 | utility: 2025 shares 56 % springs, 28 % lake, 16 % water table |
+| Ville de Lausanne / SiL (eauservice) | https://www.lausanne.ch/vie-pratique/energies-et-eau/eau/qualite/reservoir-recherche.html | 21 | utility: "provient majoritairement du lac Léman" + serviced-commune list |
+| SAGENORD | member communes' notices (Ependes, Cheseaux-Noréaz) | 10 | utility: 58.3 % well field + 29.4 % springs vs 6 % lake |
+
+### Commune documents (one document → one commune)
+
+| Source | URL | Commune |
+|---|---|---|
+| Commune de Moudon 2025 | https://www.moudon.ch/sites/default/files/documents/2025/08/Information%20qualit%C3%A9%20eau%20potable-JUI-2025.pdf | "provient exclusivement du pompage à la Nappe de Plan-Dessous" |
+| Commune de Noville | https://www.noville.ch/qualite-de-l-eau-potable/ | three named springs |
+| Commune de Romainmôtier-Envy 2025 | https://romainmotier.ch/wp-content/uploads/2025/01/reseau-eau-2025.pdf | "captages du Bois de Ban" |
+| Ville de Grandson 2025 | https://www.grandson.ch/wp-content/uploads/2026/01/Grandson_Fiche_eau_2025v2.pdf | nappe d'Onnens + sources de Novalles |
+| Commune de Jorat-Mézières 2025 | https://www.jorat-mezieres.ch/files/1771415731-info_qualite_eau_25_etat_02-26-23633.pdf | Lake Léman + Lac de Bret + springs → `Mixed` |
+| Commune de Blonay – Saint-Légier | https://www.blonay-saint-legier.ch/_rte/tour/14947 | springs on the Pléiades (two LAU rows, one commune since 2022) |
+| Commune de Vallorbe | https://www.vallorbe.ch/_rtr/amt_7402 | source "La Gerlette" |
+| Commune d'Etoy 2025 | https://www.etoy.ch/N1716/2025-information-qualite-de-l-eau.html | Chanivaz + Vosettaz well fields, source Jotterand |
+| Commune de Froideville | https://www.froideville.ch/_doc/6683984 | 46 % springs + Rossy water table |
+| Commune de Begnins | https://www.begnins.ch/_doc/7303732 | local springs, two pressure zones |
+| Commune de Montanaire 2025 | https://montanaire.ch/wp-content/uploads/2026/01/Donnees-sur-leau-Montanaire-2025.pdf | "Origine de l'eau" per village, all springs |
+| Commune de Genolier | https://www.genolier.ch/informations/service-des-eaux/ | 2025: 76 % Le Montant, 23 % Bas-des-Côtes, 1 % SAPAN |
+| Commune de Savigny | https://savigny.ch/wp-content/uploads/2026/06/1673359831-distributiondel-eauinformationannee2013-f1_fr-5735-731.pdf | 23 spring catchments, 55 % (2011) to 90 % (2013) |
+| Commune de Penthalaz | https://www.penthalaz.ch/eau/ | Islettaz plant + Lausanne lake water → `needs check` |
+| Commune de Chexbres | https://chexbres.ch/officiel/services-communaux/service-technique-batiments-eaux-parcs-routes-voirie.html | own springs + bought Lausanne water → `needs check` |
+| Commune de Forel (Lavaux) 2026 | https://www.forel.ch/fileadmin/documents/forel.ch/pdf/Eau/Information_qualit%C3%A9_eau_piliers_publics_mars_2026.pdf | AIEJ network + Charbonnières springs → `needs check` |
+| Commune d'Oron 2025 | https://www.oron.ch/data/dataimages/Upload/info-qualite-de-l-eau-2025.pdf | 46.6 % own well/springs, 53.4 % bought → `needs check` |
+| trinkwasser.ch supplier entries, new URL scheme | `/de/versorger/<supplier>/<slug>/<reading-id>/<area>` | Leysin, Puidoux, Yvorne, Chéserex, Villeneuve, Gland, Nyon |
+
+Earlier sources (first pass) are listed in the git history of this file: Aubonne, Cheseaux-Noréaz, Orbe, Ollon, Bex,
+Aigle, Payerne, Pully, Morges, Lutry, Ependes, Gland. Leads checked before each pass are in
+`data/search/CH/leads.md` (20 checked, 7 of them in the second pass).
+
+## The trinkwasser.ch re-check (second pass)
+
+The platform changed: `https://trinkwasser.ch/karte` no longer embeds the readings. `var regions = [...]` now carries
+only `name`/`lat`/`long`/`tooltip` (1,154 areas), and each tooltip links
+`https://trinkwasser.ch/de/versorger/<supplier-id>/<supplier-slug>/<reading-id>/<area-slug>`. The origin shares are on
+that page in a Chart.js pie (`labels: ["Quellwasser (80%)", "Zugekauft (20%)"], data: [80, 20]`).
+
+All 1,154 areas were placed on the Vaud LAU polygons (`CH_VD/trinkwasser_vaud_pages.py`): **19 areas with a reading fall
+inside 9 Vaud communes** — the same 19 as the previous pass. Only 26 suppliers publish for the whole canton, so the
+platform stays a thin lead for Vaud; what it did give is a better-quality source for Villeneuve and new rows for
+Leysin, Puidoux, Yvorne and Chéserex (5 rows, 14,507 people).
 
 ## Canton-level figures (README only, never in a row)
 
@@ -90,57 +118,80 @@ Leads checked before the municipality pass are in `data/search/CH/leads.md` (13 
   1,2,4-triazole page, https://vd.ch/environnement/eaux/eau-potable/124-triazole-dans-leau-potable
 - The canton counts "quelques 280 distributeurs" (https://www.vd.ch/environnement/eaux/eau-potable), against 344 in
   2011 (PDCn fiche F43, https://www.vd.ch/fileadmin/user_upload/themes/territoire/amenagement/PDCn/4quinquies/F43_Eau_potable.pdf).
+- The OFCO table of active distributors (juin 2022) lists 40 distributors for 188 communes; 24 of them are
+  intercommunal bodies, which is why one document can type a whole group.
 
 ## What was not searched, and what could not be reached
 
-- 236 communes, `not searched (time box)` — mostly under ~5,000 inhabitants. Each of them has its own yearly
-  "information sur la qualité de l'eau" notice (the OPBD art. 5 obligation) which always names the resource, so the
-  remaining 30% of the population is reachable commune by commune; that is the next pass.
+- 171 communes, `not searched (time box)`, 151,467 people — the largest are Saint-Prex (5,766), Oron (5,661,
+  `needs check`), Bourg-en-Lavaux (5,343), Chavornay (5,130), Avenches (4,295), Lucens (4,199), Belmont-sur-Lausanne
+  (3,774), Château-d'Oex (3,456), Yvonand (3,432), Valbroye (3,295), Vully-les-Lacs (3,274), Echichens (3,071),
+  Arzier-Le Muids (2,807), La Sarraz (2,646), Saint-Cergue (2,589), Corcelles-près-Payerne (2,564), Gimel (2,236).
+  Each has its yearly `information sur la qualité de l'eau` notice (OPBD art. 5), which always names the resource, so
+  the rest is reachable the same way; the 2026-12-14 pass did about one commune per minute of research.
 - **SIRE**, the canton's water-network geoportal (catchments, pipes, reservoirs, per supply zone) needs a
   distributor login: https://www.vd.ch/environnement/eaux/eau-potable/systeme-dinformation-des-reseaux-deau-sire.
   This is the single dataset that would give the whole canton at once. → "Needs a human" list.
-- lausanne.ch and several commune sites sit behind a bot filter; they answer a normal browser user-agent but return
-  HTTP 334 to a plain client. The pages quoted here were read with a browser user-agent.
-- `odici.ch` (the SIGE's tap-water campaign site) had an expired TLS certificate on 2026-12-10; the SIGE statement was
-  therefore taken from the bulletin hosted by the Ville de Vevey instead.
-- `payerne.ch` did not answer direct requests from the search machine (connection timeouts, both http and https), while
-  the page itself is live; its provenance table was read on the page. The row is kept, with that caveat in `notes`.
+- The small intercommunal distributors have no website at all: `aiej.ch`, `eauxdujorat.ch`, `la-menthue.ch`,
+  `aism.ch`, `aidev.ch` do not resolve; `sagep.ch` is a parked "site en construction". AIEJ (8 communes),
+  AIAE La Menthue (9), SAGEP (11), AIDEV (6), AISM (6), AIVB (3), AIEM (5), EIEVMV (3), RIPO (2) and the remaining
+  ententes can only be typed through a member commune's notice.
+- lausanne.ch and several commune sites sit behind a bot filter (WAF): on 2026-12-14 the lausanne.ch quality page
+  answered "Request Rejected" to this machine's client, so the Lausanne quote could not be re-read this time; it was
+  read with a browser user-agent in the first pass and is unchanged. The same filter blocked `villeneuve.ch`.
+- Wikimedia/Bing/Google HTML endpoints return JS-only pages and DuckDuckGo blocks the machine, so discovery was done
+  by crawling the commune domains directly and by using the hydrocal.ch atlas as an index of primary documents
+  (`CH/leads.md`, second pass).
+- **trinkwasser.ch throttles the machine.** The 19 Vaud area pages were opened one by one between 11:53 and 12:00 on
+  2026-12-14 (every one HTTP 200, the shares parsed from the page) and the five rows built from them are kept. From
+  about 12:55 the host stopped answering (`curl` timeouts, no HTTP code) after roughly forty area requests, while the
+  municipal PDFs above still answered 200. A later pass should re-open the five pages before merging them.
 
 ## Warnings for the merge
 
-1. **57 rows are `confidence=low` and `utility-level`.** They rest on a distributor's statement, applied to the
-   communes that distributor serves (named in the distributor's own page or in the communes' documents). By BRIEF.md
-   they are usable, but they are not commune-level measurements.
-   - The 21 Lausanne rows are the largest block: with one statement (majority Lake Léman) they type 33% of the
-     canton's population. Lausanne also supplies a few more communes per the OFCO table (Aclens, Mex,
-     Villars-Sainte-Croix, Vufflens-la-Ville) that are **not** in the lausanne.ch serviced-commune list, so they were
-     left `no source found`. If the maintainer accepts the OFCO table as the serviced list, four more rows can be typed.
-   - The SIGE block (8 communes) is the second: 82% springs is a 10-year mean, and the share varies by season.
-2. **The 6 communes that already had a trinkwasser.ch original** carry `current_category`/`current_value_type` and
-   `status = no source found` with a note; they were deliberately not re-researched, so the merge should keep the
-   existing original. Nyon appears both ways (trinkwasser.ch says Groundwater; SI Nyon's 2025 shares say 72%
-   groundwater) — the two agree.
-3. **The 4 lake LAU units** are not communes; they will stay grey on the map. Nothing is missing there.
-4. **Morges** is typed from the town's single resource (source du Morand). The Morges services industriels also
-   deliver to Echichens and other neighbours per the OFCO table; those are not typed.
-5. **Payerne** also supplies Fétigny (canton of Fribourg): the FR file, not this one, should carry that.
-6. Population is the GISCO POP_2021 of the LAU unit, not a figure from the water notices; where a notice gives its
-   own "habitants approvisionnés" (Gland 14,192; Payerne 10,918 + 1,293) it is not used, to keep one population
-   source across the file.
-7. The LAU 2021 file is a pre-July-2021 snapshot for Vaud (Reverolle, Bussy-Chardonney, Apples, Pampigny, Sévery,
+1. **102 rows are `confidence=low`; 104 rows carry "utility-level" in `notes`.** They rest on a distributor's
+   statement applied to the communes that distributor serves, named in the distributor's own page or in the
+   communes' documents. By BRIEF.md they are usable, but they are not commune-level measurements. The big blocks are
+   Lausanne (21), SITSE (9), AIAE (12), ACRG (13), Vy de Mauraz (8), SIDERE (12), SIGE (8), SAGENORD (10),
+   ValRégiEaux (3), SAPAN/SI Nyon (6).
+2. **The AIAE block is a majority call.** The AIAE's own 2025 notice states the Lausanne lake-water supply and the
+   member communes' notices state "provient de sources" with Lausanne only as redundancy; the 2025 Bavois sheet calls
+   the Lausanne supply "très faible". The lake share moves from year to year, so those 12 rows are `low`.
+3. **`Mixed` is used once** (Jorat-Mézières): its notice names Lake Léman, Lac de Bret and spring water without any
+   share. No `Bank filtration` row was needed.
+4. **Blonay and Saint-Légier-La Chiésaz are two LAU 2021 rows for one commune** (merged 1 January 2022); both rows
+   carry the same network and the same URL.
+5. **The 2 remaining trinkwasser.ch originals** (Bourg-en-Lavaux, Duillier) keep `current_category`/
+   `current_value_type` and `status = no source found`. Bourg-en-Lavaux's five supply areas disagree (13 % to 93 %
+   spring, the rest bought in) so no kind reaches 50 %, and the origin of the bought-in volume is not published;
+   Duillier has no public area page. Both stay unsourced until a commune document is found.
+6. **The 4 lake LAU units** are not communes; they will stay grey on the map. Nothing is missing there.
+7. **Savigny's newest published notice is the 2013 one** (55 % spring in 2011, 90 % in 2013): the row is
+   `confidence=medium` for that reason.
+8. **Oron, Penthalaz, Chexbres and Forel (Lavaux) are `needs check`**: each names two or more resources (or buys more
+   than half its volume) and publishes no share, so no kind can be shown above 50 %.
+9. **Payerne** also supplies Fétigny (canton of Fribourg); **Payerne** and **Grandson** sit in the SAGENORD/ACRG area
+   where the OFCO table and the communes' notices do not always list the same distributors. The commune's own notice
+   was preferred wherever it exists.
+10. Population is the GISCO POP_2021 of the LAU unit, not a figure from the water notices; where a notice gives its
+   own "habitants approvisionnés" it is not used, to keep one population source across the file.
+11. The LAU 2021 file is a pre-July-2021 snapshot for Vaud (Reverolle, Bussy-Chardonney, Apples, Pampigny, Sévery,
    Cottens still appear separately). If the LAU list is refreshed, those rows will have to be re-keyed.
 
 ## Checked by hand after the build
 
-Five `found` rows were re-opened and re-read (URL, quote, category):
+Five `found` rows re-opened and re-read on 2026-12-14 (URL, quote, category):
 
 | Commune | URL | Quote re-read | Category |
 |---|---|---|---|
-| Pully | pully.ch circulaire 2025 (PDF) | 91.16% Lausanne water, 7.36% AIEJ sources, 1.48% Savigny; Lausanne water "principalement du lac Léman" | Surface water ✔ |
-| Gland | gland.ch eau potable | "90 % de trois sources communales … Le 10% restant provient du lac (SAPAN)" | Groundwater ✔ |
-| Orbe | orbe.ch BULL_Infeau_2024.pdf | "plusieurs sources : la Tufière, des EauxVives, de Montcherand et de Boven. Le puits de Saint-Germain …" | Groundwater ✔ |
-| Rolle | sidere.ch/le-sidere | "22 sources … environ 45%" / "lac Léman … 55 %" | Surface water ✔ |
-| Ependes (VD) | ependesvd.ch notice 2025 | 58.3% nappe (puits d'Onnens), 29.4% sources du Cossaux, 6% lac de Neuchâtel | Groundwater ✔ |
+| Moudon | moudon.ch 2025 PDF | "L'eau alimentant le réseau communal provient exclusivement du pompage à la Nappe de Plan-Dessous" | Groundwater ✔ |
+| Genolier | genolier.ch service des eaux | "En 2025, environ 76 % … du Montant, 23 % des sources du Bas-des-Côtes et 1 % de la SAPAN" | Groundwater ✔ |
+| Pully (existing row) | pully.ch circulaire 2025 (PDF) | "eau achetée à la Ville de Lausanne: 91.16 % … (lac Léman)" | Surface water ✔ |
+| Founex (SITSE) | sitse.ch circulaire PDF | "30 % d'eau en provenance des sources et 70 % d'eau en provenance du lac" | Surface water ✔ |
+| Grandson | grandson.ch fiche 2025 | "nappe phréatique d'Onnens … eau des sources de Novalles" | Groundwater ✔ |
+
+The first pass re-checked Pully, Gland, Orbe, Rolle and Ependes (2026-12-10); those rows are unchanged.
+See `CH_ZH_README.md` § "Five rechecked `found` rows" for the Zurich equivalent.
 
 Validation: `python data/search/validate_countries.py --require-leads CH_VD` → ALL OK.
 
@@ -150,7 +201,8 @@ Validation: `python data/search/validate_countries.py --require-leads CH_VD` →
 |---|---|
 | `CH_VD/build_municipalities.py` | canton polygon from geo.admin.ch + LAU 2021 spatial join → `municipalities.csv` |
 | `CH_VD/diag_overlap.py` | prints the area share of each LAU unit inside Vaud (border check) |
-| `CH_VD/trinkwasser_vaud.py` | places the trinkwasser.ch supply areas in the canton → `trinkwasser_areas.csv` |
+| `CH_VD/trinkwasser_vaud.py` | old pass: places the areas of the JSON embedded in the map page (that JSON no longer carries the readings; kept for the record) |
+| `CH_VD/trinkwasser_vaud_pages.py` | **current** pass: places every area on the Vaud LAU polygons and reads its 19 supplier pages (new URL scheme) → `trinkwasser_areas_pages.csv` |
 | `CH_VD/parse_fournisseurs.py` | reads the OFCO distributor XLSX → `commune_distributors.csv` |
 | `CH_VD/probe.py` | fetch a page and print the sentences about water origin (search helper) |
 | `CH_VD/build_csv.py` | assembles `data/search/CH_VD.csv` from the researched rows |
