@@ -1,5 +1,11 @@
 # Drinking Water Sources of Europe
 
+> [!WARNING]
+> **This repository is outdated and no longer maintained.** The dataset has moved to
+> **[davitens/drinking-water-sources-europe](https://github.com/davitens/drinking-water-sources-europe)**, where all new
+> data, releases and contributions go. Cite it as [doi:10.5281/zenodo.25192249](https://doi.org/10.5281/zenodo.25192249).
+> Please do not open pull requests here.
+
 The main source of drinking water for each municipality or supply zone in Europe, with the official source behind every
 value. Where no source exists for a municipality, the value is a labelled national or regional average.
 
